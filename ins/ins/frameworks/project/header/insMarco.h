@@ -1,0 +1,52 @@
+//
+//  insMarco.h
+//  ins
+//
+//  Created by DaVinci on 2023/7/27.
+//
+
+#ifndef insMarco_h
+#define insMarco_h
+//
+#define APP_Secret_Key @"fea4e61b7fea4c23b2226948646632bd"
+#define APP_product_id_week @"testApp_week_one"
+#define APP_product_id_week_trial @"testApp_week_trial"
+
+
+
+
+
+#define USER_INS_login @"USER_INS_login"
+
+#define IAP_KEYCHAIN_ServiceNamee @"insDownLoad_repost"
+#define UserDefaultNetParameter @"UserDefaultNetParameter"
+#define UserDefaultIpinfo @"UserDefaultIpinfo"
+
+#define UserDefaultfirstInstall @"UserDefaultfirstInstall"
+
+#define UserDefaultfirstInstallTime @"UserDefaultfirstInstallTime"
+
+
+/**********************************************************小工具*************************************************************/
+#define SCREENW [UIScreen mainScreen].bounds.size.width//screenwidth
+#define SCREENH [UIScreen mainScreen].bounds.size.height//screenheight
+#define DD_IS_IPHONE (UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPhone)
+#define DD_IS_IOS_11  ([[[UIDevice currentDevice] systemVersion] floatValue] >= 11.f)
+#define DD_IS_IPHONE_X (DD_IS_IOS_11 && DD_IS_IPHONE && (MIN([UIScreen mainScreen].bounds.size.width, [UIScreen mainScreen].bounds.size.height) >= 375 && MAX([UIScreen mainScreen].bounds.size.width, [UIScreen mainScreen].bounds.size.height) >= 812))
+
+#define StatusBar_Height [[UIApplication sharedApplication] statusBarFrame].size.height
+
+#define Navigation_Height ([[UIApplication sharedApplication] statusBarFrame].size.height + self.navigationController.navigationBar.frame.size.height)
+#define TabBar_Height (DD_IS_IPHONE_X ? 83 : 49)
+#define TabBar_Bottom (DD_IS_IPHONE_X ? 34 : 0)
+
+//多国语言包
+#define STRING(stringkey)  NSLocalizedString(stringkey, nil)
+/*****************************************************************************************************************************/
+
+//
+#define  NOTIFACATIION_PASTEBOARD_STRING @"Notification_pasteboard_String"
+
+
+
+#endif /* insMarco_h */

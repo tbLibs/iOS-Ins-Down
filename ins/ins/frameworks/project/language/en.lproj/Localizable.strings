@@ -1,0 +1,162 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+/*
+ Repost Video
+ */
+//时间选择器
+
+"BRPicker_sure" = "Sure";
+"BRPicker_cancel" = "Cancel";
+//弹窗
+"Toast_pleaseEnter"="please enter";
+"Toast_hashTagscopied"="hashTags copied";
+"Toast_Error" = "Error";
+"Toast_Captioncopied" = "Caption copied";
+"Toast_Errortryagain" = "Error,try again";
+"Toast_RepostScheduled" = "Repost Scheduled";
+
+
+
+//home
+"RepostVideo_RepostVideo" = "Repost Video";
+"RepostVideo_Howtorepost" = "How to repost?";
+"RepostVideo_Howtorepost_detail" = "1. Open Instagram\n2. Find the photo or video you want to repost\n3. Tap ... button in the top right corner and select《Link》\n4. Return to Repost and wait for the post to show up!";
+"RepostVideo_Active" = "Active";
+"RepostVideo_Processing" = "Processing";
+"RepostVideo_Reposted" = "Reposted";
+"RepostVideo_clear" = "clear";
+//detail
+"RepostVideo_Detail_MarkColor" = "Mark Color";
+"RepostVideo_Detail_MarkPosition" = "Mark Position";
+
+"RepostVideo_Detail_Nowatermark" = "No watermark";
+"RepostVideo_Detail_LowerLeft" = "Lower Left";
+"RepostVideo_Detail_LowerRight" = "Lower Right";
+"RepostVideo_Detail_TopLeft" = "Top Left";
+"RepostVideo_Detail_TopRight" = "Top Right";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "Edit and revise copy writing";
+"RepostVideo_Detail_clicktoentertomodify" = "The copy has been copied to the clipboard, click to enter to modify";
+
+"RepostVideo_Detail_Schedule" = "Schedule";
+"RepostVideo_Detail_Repost" = "Repost";
+//repost
+"RepostVideo_repost_ContentReposting" = "Content Reposting";
+"RepostVideo_repost_ContentReposting_detail" = "By using this app, you agree to our Terms of Use. You alsoagree it is your full responsibility to make sure that you haveall necessary permissions to share all content that you arereposting. You will not share it without permission fromcopyright owners.You remain solely responsible for allcontent you upload.";
+"RepostVideo_repost_IAgree" = "I Agree";
+"RepostVideo_repost_IDisagree" = "I Disagreee";
+"RepostVideo_repost_Processing" = "Processing. Please wait...";
+"RepostVideo_repost_Cancel" = "Cancel";
+
+/*
+AI Caption
+ */
+"AICaption_AICaption" = "AI Caption";
+"AICaption_searchcaptionsbykeyword" = "search captions by keyword";
+"AICaption_Writecaptions" = "Write 20 captions for me and return them to me in a JSON array  about";
+"AICaption_Captioncopied" = "Caption copied";
+
+/*
+Schedule
+ */
+
+"Schedule_Schedule" = "Schedule";
+"Schedule_Schedule_Deleteallexpiredeminders" = "Delete all expired reminders";
+"Schedule_Schedule_Deleteallreminders" = "Delete all reminders";
+"Schedule_Schedule_Cancel" = "Cancel";
+"Schedule_Schedule_ScheduledPosts" = "Scheduled Posts";
+"Schedule_Schedule_ViewPost" = "View Post";
+"Schedule_Schedule_EditSchedule" = "Edit Schedule";
+"Schedule_Schedule_RepostScheduled" = "Repost Scheduled!";
+"Schedule_Schedule_DeleteReminder" = "Delete Reminder";
+"Schedule_Schedule_nodata_detail" = "You currently have 0 scheduled posts. Click the \"Schedule\" button on the post page to receive a reminder notification when the post is published.";
+//Schedule Repost
+"Schedule_ScheduleRepost" = "Schedule Repost";
+"Schedule_ScheduleRepost_detail" = "Scheduled a reminder notification for reposting this post. Clicking on the notification will directly take you to the resharing page of this post.";
+"Schedule_ScheduleRepost_SelectAtime" = "Select a time:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "Add to Schedule";
+"Schedule_ScheduleRepost_Selectatime" = "Select a time";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "Your scheduled time has come.";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "Notification permission not granted, please go to settings";
+"Schedule_ScheduleRepost_Cancel" = "Cancel";
+"Schedule_ScheduleRepost_Go" = "Go";
+/*
+HashTags
+ */
+
+"Hashtags_Hashtags" = "Hashtags";
+"Hashtags_Hashtags_title" = "#Hashtags";
+"Hashtags_Hashtags_content" = "Provide a primary label and list a group of tags, or \nyou can select from the similar topic tags we've found.";
+"Hashtags_Hashtags_chatgpt"="The search content comes from chatgpt";
+"Hashtags_Hashtags_please_enter" = "please enter";
+/*
+Setting
+ */
+
+"Setting_Howtorepost" = "How to repost";
+"Setting_Rateus" = "Rate us";
+"Setting_Contact" = "Contact";
+"Setting_Shareapp" = "Share app";
+"Setting_PrivacyPolicy" = "Privacy Policy";
+"Setting_TermsofService" = "Terms of Service";
+"Setting_Language" = "Language";
+
+//new
+"Schedule_Schedule_search" = "Schedule Repost";
+"Hashtags_Hashtags_search" = "search hashtags";
+"LanguageSetting_LanguageOptions" = "Language Options";
+
+"EditCaption_Edit" = "Edit";
+"EditCaption_Copycaptionautomatically" = "Copy caption automatically";
+"EditCaption_Copycaptionautomatically_content" = "Copying the caption to your clipboard, allows you to paste ito Instagram manually";
+"EditCaption_Done" = "Done";
+"EditCaption_copysuccessfully"="copy successfully";
+"EditCaption_Copy" = "Copy";
+"EditCaption_Edit" = "Edit";
+"EditCaption_Reset" = "Reset";
+"EditCaption_CaptionTemplate"= "Caption Template: Original Caption";
+
+"Hashtags_Hashtags_title_trending" = "#trending";
+"Hashtags_Hashtags_title_comedy" = "#comedy";
+"Hashtags_Hashtags_title_like" = "#like";
+"Hashtags_Hashtags_title_foryou" = "#foryou";
+"Hashtags_Hashtags_title_funnylove" = "#funnylove";
+"Hashtags_Hashtags_title_music" = "#music";
+"Hashtags_Hashtags_title_meme" = "#meme";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#fashion";
+"Hashtags_Hashtags_title_musculacao" = "#musculacao";
+"Hashtags_Hashtags_title_maromba" = "#maromba";
+"Hashtags_Hashtags_title_fitgirl" = "#fitgirl";
+"Hashtags_Hashtags_title_waist" = "#waist";
+"Hashtags_Hashtags_title_bodybuild" = "#bodybuild";
+
+"Hashtags_HashtagsDetail_Copy" = "Copy";
+"Hashtags_HashtagsDetail_Share" = "Share";
+"Hashtags_HashtagsDetail_describe"="You can select a collection of tags to copy & share.";
+
+"Caption_Nodata_title1" = "1. Type rewriting + copy writing can help you regenerate keywords";
+"Caption_Nodata_describe1" = "eg: rewrite the weather is so nice today";
+"Caption_Nodata_title2" = "2. Belonging to keywords can help you generate beautiful copy writing";
+"Caption_Nodata_describe2" = "eg: Sunlight beach drinks";
+"Caption_Nodata_Search_title1" = "rewrite the weather is so nice today";
+"Caption_Nodata_Search_title1_content1" = "What a lovely day to rewrite the weather!";
+"Caption_Nodata_Search_title1_content2" = "The weather is simply perfect forrewriting today.";
+"Caption_Nodata_Search_title2" = "Sunlight beach drinks";
+"Caption_Nodata_Search_title2_content1" = "Sip on sunshine with our refreshingbeach drinks.";
+"Caption_Nodata_Search_title2_content2" = "Sunlight illuminates the colors of your beachside drinks";
+"Caption_Nodata_chatGpt"= "The search content comes from chatgpt";
+
+"LoginWithInstagram_navigation_title" = "Login with Instagram";
+"LoginWithInstagram_describe" = "Your Instagram account is secure. Your password is invisible for us and we can't store it. We will never take any action on behalf of your account";
+
+"Copy_insLink_pop_title" = "Repost this post again?";
+"Copy_insLink_pop_content" = "Found a new post, but this post has already been added, would you like to add it here?";
+"Copy_insLink_pop_YES" = "YES";
+"Copy_insLink_pop_NO" = "NO";
+"Menu_Accounts" = "Accounts";

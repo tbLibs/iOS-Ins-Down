@@ -1,0 +1,154 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+
+"BRPicker_sure" = "Да";
+"BRPicker_cancel" = "Отмена";
+"Toast_pleaseEnter" = "Пожалуйста, введите";
+"Toast_hashTagscopied" = "Хэштеги скопированы";
+"Toast_Error" = "Ошибка";
+"Toast_Captioncopied" = "Подпись скопирована";
+"Toast_Errortryagain" = "Ошибка, попробуйте снова";
+"Toast_RepostScheduled" = "Запланирована повторная публикация";
+/*
+ Repost Video
+ */
+"RepostVideo_RepostVideo" = "Репост видео";
+"RepostVideo_Howtorepost" = "Как репостнуть?";
+"RepostVideo_Howtorepost_detail" = "1. Откройте Instagram\n2. Найдите фото или видео, которое вы хотите репостнуть\n3. Нажмите на кнопку трех точек в правом верхнем углу и выберите \"Ссылка\"\n4. Вернитесь на страницу репоста и дождитесь появления поста!";
+"RepostVideo_Active" = "Активный";
+"RepostVideo_Processing" = "Обработка";
+"RepostVideo_Reposted" = "Репостнуто";
+"RepostVideo_clear" = "Очистить";
+//детали
+"RepostVideo_Detail_MarkColor" = "Цвет маркировки";
+"RepostVideo_Detail_MarkPosition" = "Положение маркировки";
+
+"RepostVideo_Detail_Nowatermark" = "Без водяного знака";
+"RepostVideo_Detail_LowerLeft" = "Внизу слева";
+"RepostVideo_Detail_LowerRight" = "Внизу справа";
+"RepostVideo_Detail_TopLeft" = "Вверху слева";
+"RepostVideo_Detail_TopRight" = "Вверху справа";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "Редактировать и пересмотреть копирование текста";
+"RepostVideo_Detail_clicktoentertomodify" = "Текст был скопирован в буфер обмена. Нажмите, чтобы ввести и изменить.";
+
+"RepostVideo_Detail_Schedule" = "Планировать";
+"RepostVideo_Detail_Repost" = "Репост";
+//репост
+"RepostVideo_repost_ContentReposting" = "Репост контента";
+"RepostVideo_repost_ContentReposting_detail" = "Используя это приложение, вы соглашаетесь с нашими Условиями использования. Вы также соглашаетесь с тем, что это полностью ваша ответственность убедиться, что у вас есть все необходимые разрешения на распространение всего контента, который вы репостите. Вы не будете делиться им без разрешения владельцев авторских прав. Вы остаетесь полностью ответственными за весь контент, который вы загружаете.";
+"RepostVideo_repost_IAgree" = "Согласен";
+"RepostVideo_repost_IDisagree" = "Не согласен";
+"RepostVideo_repost_Processing" = "Обработка. Пожалуйста, подождите...";
+"RepostVideo_repost_Cancel" = "Отмена";
+
+/*
+AI Заголовок
+ */
+"AICaption_AICaption" = "AI Заголовок";
+"AICaption_searchcaptionsbykeyword" = "поиск заголовков по ключевому слову";
+"AICaption_Writecaptions" = "Напишите для меня 20 заголовков и верните их мне в формате JSON-массива.";
+"AICaption_Captioncopied" = "Заголовок скопирован";
+
+/*
+Планировать
+ */
+
+"Schedule_Schedule" = "Планировать";
+"Schedule_Schedule_Deleteallexpiredeminders" = "Удалить все просроченные напоминания";
+"Schedule_Schedule_Deleteallreminders" = "Удалить все напоминания";
+"Schedule_Schedule_Cancel" = "Отмена";
+"Schedule_Schedule_ScheduledPosts" = "Запланированные публикации";
+"Schedule_Schedule_ViewPost" = "Просмотреть публикацию";
+"Schedule_Schedule_EditSchedule" = "Редактировать расписание";
+"Schedule_Schedule_RepostScheduled" = "Запланированный репост!";
+"Schedule_Schedule_DeleteReminder" = "Удалить напоминание";
+"Schedule_Schedule_nodata_detail" = "У вас пока нет запланированных публикаций. Нажмите кнопку \"Планировать\" на странице публикации, чтобы получить уведомление о напоминании, когда публикация будет опубликована.";
+//Планировать Репост
+"Schedule_ScheduleRepost" = "Планировать Репост";
+"Schedule_ScheduleRepost_detail" = "Запланировать уведомление о репосте этой публикации. Нажатие на уведомление перенесет вас непосредственно на страницу повторного публикования этой публикации.";
+"Schedule_ScheduleRepost_SelectAtime" = "Выберите время:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "Добавить в расписание";
+"Schedule_ScheduleRepost_Selectatime" = "Выбрать время";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "Ваше запланированное время наступило.";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "Не предоставлено разрешение на уведомления, пожалуйста, перейдите в настройки";
+"Schedule_ScheduleRepost_Cancel" = "Отмена";
+"Schedule_ScheduleRepost_Go" = "Перейти";
+/*
+Хэштеги
+ */
+
+"Hashtags_Hashtags" = "Хэштеги";
+"Hashtags_Hashtags_title" = "#Хэштеги";
+"Hashtags_Hashtags_content" = "Укажите основную метку и перечислите группу тегов, или вы можете выбрать из похожих тематических тегов, которые мы нашли.";
+"Hashtags_Hashtags_chatgpt"="Содержание поиска предоставлено ChatGPT";
+"Hashtags_Hashtags_please_enter" = "введите, пожалуйста";
+/*
+Настройки
+ */
+
+"Setting_How
+
+torepost" = "Как репостнуть";
+"Setting_Rateus" = "Оцените нас";
+"Setting_Contact" = "Контакт";
+"Setting_Shareapp" = "Поделиться приложением";
+"Setting_PrivacyPolicy" = "Политика конфиденциальности";
+"Setting_TermsofService" = "Условия использования";
+"Setting_Language" = "Язык";
+
+
+"Schedule_Schedule_search" = "Запланировать репост";
+"Hashtags_Hashtags_search" = "поиск хэштегов";
+"LanguageSetting_LanguageOptions" = "Варианты языка";
+"EditCaption_Edit" = "Редактировать";
+"EditCaption_Copycaptionautomatically" = "Автоматически скопировать подпись";
+"EditCaption_Copycaptionautomatically_content" = "Копирование подписи в буфер обмена позволяет вставить ее в Instagram вручную";
+"EditCaption_Done" = "Готово";
+"EditCaption_copysuccessfully" = "успешно скопировано";
+"EditCaption_Copy" = "Копировать";
+"EditCaption_Edit" = "Редактировать";
+"EditCaption_Reset" = "Сброс";
+"EditCaption_CaptionTemplate" = "Шаблон подписи: Оригинальная подпись";
+"Hashtags_Hashtags_title_trending" = "#тренды";
+"Hashtags_Hashtags_title_comedy" = "#комедия";
+"Hashtags_Hashtags_title_like" = "#нравится";
+"Hashtags_Hashtags_title_foryou" = "#длятебя";
+"Hashtags_Hashtags_title_funnylove" = "#смешнаялюбовь";
+"Hashtags_Hashtags_title_music" = "#музыка";
+"Hashtags_Hashtags_title_meme" = "#мем";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#мода";
+"Hashtags_Hashtags_title_musculacao" = "#мускуляция";
+"Hashtags_Hashtags_title_maromba" = "#маромба";
+"Hashtags_Hashtags_title_fitgirl" = "#фитдевушка";
+"Hashtags_Hashtags_title_waist" = "#талия";
+"Hashtags_Hashtags_title_bodybuild" = "#строениетела";
+"Hashtags_HashtagsDetail_Copy" = "Копировать";
+"Hashtags_HashtagsDetail_Share" = "Поделиться";
+"Hashtags_HashtagsDetail_describe" = "Вы можете выбрать набор тегов для копирования и публикации.";
+"Caption_Nodata_title1" = "1. Переписывание и копирайтинг могут помочь вам восстановить ключевые слова";
+"Caption_Nodata_describe1" = "пример: перепишите, погода сегодня такая хорошая";
+"Caption_Nodata_title2" = "2. Принадлежность к ключевым словам может помочь вам создать красивый копирайтинг";
+"Caption_Nodata_describe2" = "пример: Солнечный пляж напитки";
+"Caption_Nodata_Search_title1" = "перепишите, погода сегодня такая хорошая";
+"Caption_Nodata_Search_title1_content1" = "Какой прекрасный день для переписывания погоды!";
+"Caption_Nodata_Search_title1_content2" = "Погода сегодня просто идеальная для переписывания.";
+"Caption_Nodata_Search_title2" = "Солнечный пляж напитки";
+"Caption_Nodata_Search_title2_content1" = "Попейте солнечный свет с нашими освежающими напитками на пляже.";
+"Caption_Nodata_Search_title2_content2" = "Солнечный свет освещает цвета напитков на пляже.";
+"Caption_Nodata_chatGpt"= "Содержание поиска поступает из ChatGPT";
+
+"LoginWithInstagram_navigation_title" = "Войти через Instagram";
+"LoginWithInstagram_describe" = "Ваш аккаунт Instagram защищен. Ваш пароль невидим для нас, и мы не можем его сохранить. Мы никогда не предпримем никаких действий от вашего имени.";
+"Copy_insLink_pop_title" = "Перепостить этот пост снова?";
+"Copy_insLink_pop_content" = "Найден новый пост, но этот пост уже был добавлен, хотели бы вы добавить его здесь?";
+"Copy_insLink_pop_YES" = "ДА";
+"Copy_insLink_pop_NO" = "НЕТ";
+
+"Menu_Accounts" = "Счета";

@@ -1,0 +1,150 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+//Aquí tienes la traducción al español de los contenidos a la derecha del signo igual (=):
+"BRPicker_sure" = "Aceptar";
+"BRPicker_cancel" = "Cancelar";
+
+"Toast_pleaseEnter" = "Por favor ingrese";
+"Toast_hashTagscopied" = "Etiquetas de hashtag copiadas";
+"Toast_Error" = "Error";
+"Toast_Captioncopied" = "Título copiado";
+"Toast_Errortryagain" = "Error, intente nuevamente";
+"Toast_RepostScheduled" = "Reprogramación de publicación";
+
+"RepostVideo_RepostVideo" = "Repostar Video";
+"RepostVideo_Howtorepost" = "¿Cómo repostear?";
+"RepostVideo_Howtorepost_detail" = "1. Abre Instagram\n2. Encuentra la foto o video que deseas repostear\n3. Toca el botón de los tres puntos en la esquina superior derecha y selecciona \"Enlace\"\n4. Regresa a Repostar y espera a que aparezca la publicación.";
+"RepostVideo_Active" = "Activo";
+"RepostVideo_Processing" = "Procesando";
+"RepostVideo_Reposted" = "Reposteado";
+"RepostVideo_clear" = "Limpiar";
+//detalle
+"RepostVideo_Detail_MarkColor" = "Color de marca";
+"RepostVideo_Detail_MarkPosition" = "Posición de marca";
+
+"RepostVideo_Detail_Nowatermark" = "Sin marca de agua";
+"RepostVideo_Detail_LowerLeft" = "Abajo a la izquierda";
+"RepostVideo_Detail_LowerRight" = "Abajo a la derecha";
+"RepostVideo_Detail_TopLeft" = "Arriba a la izquierda";
+"RepostVideo_Detail_TopRight" = "Arriba a la derecha";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "Editar y revisar el texto copiado";
+"RepostVideo_Detail_clicktoentertomodify" = "El texto ha sido copiado al portapapeles, haz clic para entrar y modificar";
+
+"RepostVideo_Detail_Schedule" = "Programar";
+"RepostVideo_Detail_Repost" = "Repostar";
+//repostear
+"RepostVideo_repost_ContentReposting" = "Repostar Contenido";
+"RepostVideo_repost_ContentReposting_detail" = "Al usar esta aplicación, aceptas nuestros Términos de Uso. También aceptas que es tu responsabilidad asegurarte de tener todos los permisos necesarios para compartir todo el contenido que estás repostando. No lo compartirás sin permiso de los propietarios de derechos de autor. Sigues siendo el único responsable de todo el contenido que cargas.";
+"RepostVideo_repost_IAgree" = "Acepto";
+"RepostVideo_repost_IDisagree" = "No acepto";
+"RepostVideo_repost_Processing" = "Procesando. Por favor espera...";
+"RepostVideo_repost_Cancel" = "Cancelar";
+
+/*
+AI Caption
+ */
+"AICaption_AICaption" = "Leyenda de IA";
+"AICaption_searchcaptionsbykeyword" = "buscar leyendas por palabra clave";
+"AICaption_Writecaptions" = "Escríbeme 20 leyendas y devuélvemelas en formato de arreglo JSON sobre";
+"AICaption_Captioncopied" = "Leyenda copiada";
+
+/*
+Programar
+ */
+
+"Schedule_Schedule" = "Programar";
+"Schedule_Schedule_Deleteallexpiredeminders" = "Eliminar todos los recordatorios vencidos";
+"Schedule_Schedule_Deleteallreminders" = "Eliminar todos los recordatorios";
+"Schedule_Schedule_Cancel" = "Cancelar";
+"Schedule_Schedule_ScheduledPosts" = "Publicaciones Programadas";
+"Schedule_Schedule_ViewPost" = "Ver Publicación";
+"Schedule_Schedule_EditSchedule" = "Editar Programación";
+"Schedule_Schedule_RepostScheduled" = "¡Reposteado Programado!";
+"Schedule_Schedule_DeleteReminder" = "Eliminar Recordatorio";
+"Schedule_Schedule_nodata_detail" = "Actualmente no tienes publicaciones programadas. Haz clic en el botón \"Programar\" en la página de la publicación para recibir una notificación de recordatorio cuando se publique la publicación.";
+//Programar Repost
+"Schedule_ScheduleRepost" = "Programar Repost";
+"Schedule_ScheduleRepost_detail" = "Programar una notificación de recordatorio para repostear esta publicación. Al hacer clic en la notificación, serás llevado directamente a la página de re-compartir de esta publicación.";
+"Schedule_ScheduleRepost_SelectAtime" = "Seleccionar una hora:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "Agregar a Programación";
+"Schedule_ScheduleRepost_Selectatime" = "Seleccionar una hora";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "Ha llegado tu hora programada.";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "Permiso de notificación no otorgado, por favor ve a ajustes";
+"Schedule_ScheduleRepost_Cancel" = "Cancelar";
+"Schedule_ScheduleRepost_Go" = "Ir";
+/*
+Etiquetas de Hashtags
+ */
+
+"Hashtags_Hashtags" = "Etiquetas de Hashtags";
+"Hashtags_Hashtags_title" = "#Etiquetas de Hashtags";
+"Hashtags_Hashtags_content" = "Proporciona una etiqueta principal y enumera un grupo de etiquetas, o puedes seleccionar entre las etiquetas de temas similares que hemos encontrado.";
+"Hashtags_Hashtags_chatgpt"="El contenido de la búsqueda proviene de ChatGPT";
+"Hashtags_Hashtags_please_enter" = "por favor ingresa";
+/*
+Ajustes
+ */
+
+"Setting_Howtorepost" = "Cómo repostear";
+"Setting_Rateus" = "Califícanos";
+"Setting_Contact" = "Contacto";
+"Setting_Shareapp" = "Compartir aplicación";
+"Setting_PrivacyPolicy" = "Política de privacidad";
+"Setting_TermsofService" = "Términos de servicio";
+"Setting_Language" = "Idioma";
+
+
+"Schedule_Schedule_search" = "Programar Repost";
+"Hashtags_Hashtags_search" = "buscar etiquetas";
+"LanguageSetting_LanguageOptions" = "Opciones de idioma";
+"EditCaption_Edit" = "Editar";
+"EditCaption_Copycaptionautomatically" = "Copiar automáticamente la leyenda";
+"EditCaption_Copycaptionautomatically_content" = "Copiar la leyenda en tu portapapeles te permite pegarla en Instagram manualmente";
+"EditCaption_Done" = "Hecho";
+"EditCaption_copysuccessfully" = "copia exitosa";
+"EditCaption_Copy" = "Copiar";
+"EditCaption_Edit" = "Editar";
+"EditCaption_Reset" = "Restablecer";
+"EditCaption_CaptionTemplate" = "Plantilla de subtítulo: Subtítulo original";
+"Hashtags_Hashtags_title_trending" = "#tendencia";
+"Hashtags_Hashtags_title_comedy" = "#comedia";
+"Hashtags_Hashtags_title_like" = "#me gusta";
+"Hashtags_Hashtags_title_foryou" = "#parati";
+"Hashtags_Hashtags_title_funnylove" = "#amordivertido";
+"Hashtags_Hashtags_title_music" = "#música";
+"Hashtags_Hashtags_title_meme" = "#meme";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#moda";
+"Hashtags_Hashtags_title_musculacao" = "#musculacao";
+"Hashtags_Hashtags_title_maromba" = "#maromba";
+"Hashtags_Hashtags_title_fitgirl" = "#chicafit";
+"Hashtags_Hashtags_title_waist" = "#cintura";
+"Hashtags_Hashtags_title_bodybuild" = "#construccióncorporal";
+"Hashtags_HashtagsDetail_Copy" = "Copiar";
+"Hashtags_HashtagsDetail_Share" = "Compartir";
+"Hashtags_HashtagsDetail_describe" = "Puede seleccionar una colección de etiquetas para copiar y compartir.";
+"Caption_Nodata_title1" = "1. La reescritura y la redacción pueden ayudarte a regenerar palabras clave";
+"Caption_Nodata_describe1" = "ejemplo: reescribe que el clima está tan agradable hoy";
+"Caption_Nodata_title2" = "2. Las palabras clave de pertenencia pueden ayudarte a generar una hermosa redacción";
+"Caption_Nodata_describe2" = "ejemplo: Sol playa bebidas";
+"Caption_Nodata_Search_title1" = "reescribe que el clima está tan agradable hoy";
+"Caption_Nodata_Search_title1_content1" = "¡Qué día encantador para reescribir el clima!";
+"Caption_Nodata_Search_title1_content2" = "El clima es simplemente perfecto para reescribir hoy.";
+"Caption_Nodata_Search_title2" = "Sol playa bebidas";
+"Caption_Nodata_Search_title2_content1" = "Sorbe el sol con nuestras refrescantes bebidas de playa.";
+"Caption_Nodata_Search_title2_content2" = "El sol ilumina los colores de tus bebidas junto a la playa.";
+"Caption_Nodata_chatGpt"= "El contenido de la búsqueda proviene de ChatGPT";
+
+"LoginWithInstagram_navigation_title" = "Iniciar sesión con Instagram";
+"LoginWithInstagram_describe" = "Tu cuenta de Instagram está segura. Tu contraseña es invisible para nosotros y no podemos almacenarla. Nunca tomaremos ninguna acción en nombre de tu cuenta.";
+"Copy_insLink_pop_title" = "¿Reenviar esta publicación de nuevo?";
+"Copy_insLink_pop_content" = "Encontró una nueva publicación, pero esta publicación ya ha sido agregada, ¿le gustaría agregarla aquí?";
+"Copy_insLink_pop_YES" = "SÍ";
+"Copy_insLink_pop_NO" = "NO";
+"Menu_Accounts" = "Cuentas";

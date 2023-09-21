@@ -1,0 +1,1 @@
+../../../Target Support Files/ThinkingSDK/ThinkingSDK-umbrella.h

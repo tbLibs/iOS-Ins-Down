@@ -1,0 +1,151 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+//以下は、等号（=）の右側の内容の日本語への翻訳です：
+"BRPicker_sure" = "はい";
+"BRPicker_cancel" = "キャンセル";
+"Toast_pleaseEnter" = "入力してください";
+"Toast_hashTagscopied" = "ハッシュタグがコピーされました";
+"Toast_Error" = "エラー";
+"Toast_Captioncopied" = "キャプションがコピーされました";
+"Toast_Errortryagain" = "エラー、もう一度お試しください";
+"Toast_RepostScheduled" = "再投稿がスケジュールされました";
+
+
+"RepostVideo_RepostVideo" = "動画を再投稿する";
+"RepostVideo_Howtorepost" = "どのように再投稿するか？";
+"RepostVideo_Howtorepost_detail" = "1. Instagramを開く\n2. 再投稿したい写真または動画を見つける\n3. 右上の三点リーダーメニューをタップし、「リンク」を選択\n4. 再投稿に戻り、投稿が表示されるのを待つ！";
+"RepostVideo_Active" = "アクティブ";
+"RepostVideo_Processing" = "処理中";
+"RepostVideo_Reposted" = "再投稿済み";
+"RepostVideo_clear" = "クリア";
+//詳細
+"RepostVideo_Detail_MarkColor" = "マークの色";
+"RepostVideo_Detail_MarkPosition" = "マークの位置";
+
+"RepostVideo_Detail_Nowatermark" = "ウォーターマークなし";
+"RepostVideo_Detail_LowerLeft" = "左下";
+"RepostVideo_Detail_LowerRight" = "右下";
+"RepostVideo_Detail_TopLeft" = "左上";
+"RepostVideo_Detail_TopRight" = "右上";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "コピーされたテキストを編集・修正";
+"RepostVideo_Detail_clicktoentertomodify" = "テキストはクリップボードにコピーされました。クリックして入力して編集してください。";
+
+"RepostVideo_Detail_Schedule" = "スケジュール";
+"RepostVideo_Detail_Repost" = "再投稿";
+//再投稿
+"RepostVideo_repost_ContentReposting" = "コンテンツの再投稿";
+"RepostVideo_repost_ContentReposting_detail" = "このアプリを使用することにより、利用規約に同意するものとします。また、再投稿するすべてのコンテンツに対して必要な許可を持っていることが、完全な責任を持って確認することに同意します。著作権所有者の許可なしに共有しないでください。アップロードしたコンテンツについては、引き続き全ての責任を負います。";
+"RepostVideo_repost_IAgree" = "同意する";
+"RepostVideo_repost_IDisagree" = "同意しない";
+"RepostVideo_repost_Processing" = "処理中。お待ちください...";
+"RepostVideo_repost_Cancel" = "キャンセル";
+
+/*
+AIキャプション
+ */
+"AICaption_AICaption" = "AIキャプション";
+"AICaption_searchcaptionsbykeyword" = "キーワードでキャプションを検索";
+"AICaption_Writecaptions" = "私に20のキャプションを書いて、それらをJSON配列形式で返してください。内容は以下の通りです";
+"AICaption_Captioncopied" = "キャプションがコピーされました";
+
+/*
+スケジュール
+ */
+
+"Schedule_Schedule" = "スケジュール";
+"Schedule_Schedule_Deleteallexpiredeminders" = "すべての期限切れのリマインダーを削除する";
+"Schedule_Schedule_Deleteallreminders" = "すべてのリマインダーを削除する";
+"Schedule_Schedule_Cancel" = "キャンセル";
+"Schedule_Schedule_ScheduledPosts" = "予定された投稿";
+"Schedule_Schedule_ViewPost" = "投稿を表示";
+"Schedule_Schedule_EditSchedule" = "スケジュールを編集";
+"Schedule_Schedule_RepostScheduled" = "再投稿が予定されました！";
+"Schedule_Schedule_DeleteReminder" = "リマインダーを削除";
+"Schedule_Schedule_nodata_detail" = "現在、予定された投稿はありません。投稿ページの「スケジュール」ボタンをクリックして、投稿が公開された際にリマインダー通知を受け取るよう設定してください。";
+//スケジュールされた再投稿
+"Schedule_ScheduleRepost" = "スケジュールされた再投稿";
+"Schedule_ScheduleRepost_detail" = "この投稿の再投稿のリマインダー通知をスケジュールします。通知をクリックすると、この投稿の再共有ページに直接移動します。";
+"Schedule_ScheduleRepost_SelectAtime" = "時間を選択：";
+"Schedule_ScheduleRepost_AddtoSchedule" = "スケジュールに追加";
+"Schedule_ScheduleRepost_Selectatime" = "時間を選択";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "予定された時間が来ました。";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "通知の許可が許可されていません。設定に移動してください。";
+"Schedule_ScheduleRepost_Cancel" = "キャンセル";
+"Schedule_ScheduleRepost_Go" = "移動";
+/*
+ハッシュタグ
+ */
+
+"Hashtags_Hashtags" = "ハッシュタグ";
+"Hashtags_Hashtags_title" = "#ハッシュタグ";
+"Hashtags_Hashtags_content" = "メインラベルを提供し、タグのグループをリストアップするか、私たちが見つけた類似のトピックタグから選択できます。";
+"Hashtags_Hashtags_chatgpt"="検索コンテンツはChatGPTから提供されています";
+"Hashtags_Hashtags_please_enter" = "入力してください";
+/*
+設定
+ */
+
+"Setting_Howtorepost" = "再投稿の方法";
+"Setting_Rateus" = "評価する";
+"Setting_Contact" = "お問い合わせ";
+"Setting_Shareapp" = "アプリの共有";
+"Setting_PrivacyPolicy" = "プライバシーポリシー";
+"Setting_TermsofService" = "利用規約";
+"Setting_Language" = "言語";
+
+
+"Schedule_Schedule_search" = "リポストのスケジュール";
+"Hashtags_Hashtags_search" = "ハッシュタグを検索";
+"LanguageSetting_LanguageOptions" = "言語オプション";
+"EditCaption_Edit" = "編集";
+"EditCaption_Copycaptionautomatically" = "キャプションを自動コピーする";
+"EditCaption_Copycaptionautomatically_content" = "キャプションをクリップボードにコピーすると、Instagramに手動で貼り付けられます";
+"EditCaption_Done" = "完了";
+"EditCaption_copysuccessfully" = "正常にコピー";
+"EditCaption_Copy" = "コピー";
+"EditCaption_Edit" = "編集";
+"EditCaption_Reset" = "リセット";
+"EditCaption_CaptionTemplate" = "キャプションテンプレート：元のキャプション";
+"Hashtags_Hashtags_title_trending" = "#トレンディング";
+"Hashtags_Hashtags_title_comedy" = "#コメディ";
+"Hashtags_Hashtags_title_like" = "#いいね";
+"Hashtags_Hashtags_title_foryou" = "#あなたのために";
+"Hashtags_Hashtags_title_funnylove" = "#おかしな愛";
+"Hashtags_Hashtags_title_music" = "#音楽";
+"Hashtags_Hashtags_title_meme" = "#ミーム";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#ファッション";
+"Hashtags_Hashtags_title_musculacao" = "#筋トレ";
+"Hashtags_Hashtags_title_maromba" = "#マロンバ";
+"Hashtags_Hashtags_title_fitgirl" = "#フィットガール";
+"Hashtags_Hashtags_title_waist" = "#ウエスト";
+"Hashtags_Hashtags_title_bodybuild" = "#ボディビル";
+"Hashtags_HashtagsDetail_Copy" = "コピー";
+"Hashtags_HashtagsDetail_Share" = "シェア";
+"Hashtags_HashtagsDetail_describe" = "コピーして共有するタグのコレクションを選択できます。";
+"Caption_Nodata_title1" = "1. 改稿と転記はキーワードを再生成するのに役立ちます";
+"Caption_Nodata_describe1" = "例：今日は天気がとてもいいと書き直す";
+"Caption_Nodata_title2" = "2. キーワードの所属は美しい転記を生成するのに役立ちます";
+"Caption_Nodata_describe2" = "例：日光ビーチドリンク";
+"Caption_Nodata_Search_title1" = "今日は天気がとてもいいと書き直す";
+"Caption_Nodata_Search_title1_content1" = "天気が素晴らしい日に天気を書き直すのは素晴らしいです！";
+"Caption_Nodata_Search_title1_content2" = "今日は天気がとても良く、書き直すのに最適です。";
+"Caption_Nodata_Search_title2" = "日光ビーチドリンク";
+"Caption_Nodata_Search_title2_content1" = "リフレッシュするビーチドリンクで日光を楽しみましょう。";
+"Caption_Nodata_Search_title2_content2" = "日光がビーチサイドの飲み物の色を照らします。";
+"Caption_Nodata_chatGpt"= "検索内容はChatGPTから来ています";
+
+"LoginWithInstagram_navigation_title" = "Instagramでログイン";
+"LoginWithInstagram_describe" = "あなたのInstagramアカウントは安全です。あなたのパスワードは私たちには見えず、保存もできません。私たちは決してあなたのアカウントを代理して行動しません。";
+"Copy_insLink_pop_title" = "この投稿を再投稿しますか？";
+"Copy_insLink_pop_content" = "新しい投稿を見つけましたが、この投稿はすでに追加されています。ここに追加しますか？";
+"Copy_insLink_pop_YES" = "はい";
+"Copy_insLink_pop_NO" = "いいえ";
+
+"Menu_Accounts" = "アカウント";

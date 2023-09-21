@@ -1,0 +1,175 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+///*
+// Repost Video
+// */
+//
+//"RepostVideo_RepostVideo" = "转发视频";
+//
+//"RepostVideo_Howtorepost" = "如何重新发布?";
+//"RepostVideo_Active" = "活跃";
+//
+///*
+//AI Caption
+// */
+//
+///*
+//Schedule
+// */
+//
+///*
+//HashTags
+// */
+//
+//
+///*
+//Setting
+// */
+"BRPicker_sure" = "确定";
+"BRPicker_cancel" = "取消";
+"Toast_pleaseEnter" = "请输入";
+"Toast_hashTagscopied" = "已复制哈希标签";
+"Toast_Error" = "错误";
+"Toast_Captioncopied" = "已复制标题";
+"Toast_Errortryagain" = "错误，请重试";
+"Toast_RepostScheduled" = "已安排重新发布";
+
+
+
+"RepostVideo_RepostVideo" = "转发视频";
+"RepostVideo_Howtorepost" = "如何转发？";
+"RepostVideo_Howtorepost_detail" = "1. 打开Instagram\n2. 找到您想要转发的照片或视频\n3. 点击右上角的...按钮，选择《链接》\n4. 返回到转发页面，等待帖子显示！";
+"RepostVideo_Active" = "活跃";
+"RepostVideo_Processing" = "处理中";
+"RepostVideo_Reposted" = "已转发";
+"RepostVideo_clear" = "清除";
+//detail
+"RepostVideo_Detail_MarkColor" = "水印颜色";
+"RepostVideo_Detail_MarkPosition" = "水印位置";
+
+"RepostVideo_Detail_Nowatermark" = "无水印";
+"RepostVideo_Detail_LowerLeft" = "左下角";
+"RepostVideo_Detail_LowerRight" = "右下角";
+"RepostVideo_Detail_TopLeft" = "左上角";
+"RepostVideo_Detail_TopRight" = "右上角";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "编辑和修订副本文字";
+"RepostVideo_Detail_clicktoentertomodify" = "该副本已复制到剪贴板，请点击进入修改";
+
+"RepostVideo_Detail_Schedule" = "计划";
+"RepostVideo_Detail_Repost" = "转发";
+//repost
+"RepostVideo_repost_ContentReposting" = "内容转发";
+"RepostVideo_repost_ContentReposting_detail" = "使用此应用程序，即表示您同意遵守我们的使用条款。您还同意确保您拥有转发所有内容所需的所有必要许可。未经版权所有者的许可，您不会分享内容。您仍然对您上传的所有内容负全部责任。";
+"RepostVideo_repost_IAgree" = "我同意";
+"RepostVideo_repost_IDisagree" = "我不同意";
+"RepostVideo_repost_Processing" = "处理中。请稍候...";
+"RepostVideo_repost_Cancel" = "取消";
+
+/*
+AI Caption
+ */
+"AICaption_AICaption" = "AI标题";
+"AICaption_searchcaptionsbykeyword" = "按关键字搜索标题";
+"AICaption_Writecaptions" = "为我编写20个标题，并将它们以JSON数组格式返回给我，关于";
+"AICaption_Captioncopied" = "标题已复制";
+
+/*
+Schedule
+ */
+
+"Schedule_Schedule" = "计划";
+"Schedule_Schedule_Deleteallexpiredeminders" = "删除所有过期的提醒";
+"Schedule_Schedule_Deleteallreminders" = "删除所有提醒";
+"Schedule_Schedule_Cancel" = "取消";
+"Schedule_Schedule_ScheduledPosts" = "已计划的帖子";
+"Schedule_Schedule_ViewPost" = "查看帖子";
+"Schedule_Schedule_EditSchedule" = "编辑计划";
+"Schedule_Schedule_RepostScheduled" = "已计划的转发！";
+"Schedule_Schedule_DeleteReminder" = "删除提醒";
+"Schedule_Schedule_nodata_detail" = "您目前没有计划的帖子。在帖子页面点击“计划”按钮，以在帖子发布时接收提醒通知。";
+//Schedule Repost
+"Schedule_ScheduleRepost" = "计划转发";
+"Schedule_ScheduleRepost_detail" = "计划一个转发此帖子的提醒通知。点击通知将直接带您进入此帖子的转发页面。";
+"Schedule_ScheduleRepost_SelectAtime" = "选择时间：";
+"Schedule_ScheduleRepost_AddtoSchedule" = "添加到计划";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "您的计划时间已到。";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "未授予通知权限，请前往设置";
+"Schedule_ScheduleRepost_Cancel" = "取消";
+"Schedule_ScheduleRepost_Go" = "前往";
+/*
+HashTags
+ */
+
+"Hashtags_Hashtags" = "标签";
+"Hashtags_Hashtags_title" = "#标签";
+"Hashtags_Hashtags_content" = "提供一个主要标签并列出一组标签，或者您可以从我们找到的类似主题标签中进行选择";
+"Hashtags_Hashtags_chatgpt"="搜索内容来自chatgpt";
+"Hashtags_Hashtags_please_enter" = "请输入";
+/*
+Setting
+ */
+
+"Setting_Howtorepost" = "如何转发";
+"Setting_Rateus" = "给我们评分";
+"Setting_Contact" = "联系我们";
+"Setting_Shareapp" = "分享应用";
+"Setting_PrivacyPolicy" = "隐私政策";
+"Setting_TermsofService" = "服务条款";
+"Setting_Language" = "语言";
+
+
+"Schedule_Schedule_search" = "日程重发";
+"Hashtags_Hashtags_search" = "搜索标签";
+"LanguageSetting_LanguageOptions" = "语言选项";
+"EditCaption_Edit" = "编辑";
+"EditCaption_Copycaptionautomatically" = "自动复制字幕";
+"EditCaption_Copycaptionautomatically_content" = "将字幕复制到剪贴板，可以手动粘贴到Instagram";
+"EditCaption_Done" = "完成";
+"EditCaption_copysuccessfully" = "成功复制";
+"EditCaption_Copy" = "复制";
+"EditCaption_Edit" = "编辑";
+"EditCaption_Reset" = "重置";
+"EditCaption_CaptionTemplate" = "字幕模板：原始字幕";
+"Hashtags_Hashtags_title_trending" = "#热门";
+"Hashtags_Hashtags_title_comedy" = "#喜剧";
+"Hashtags_Hashtags_title_like" = "#点赞";
+"Hashtags_Hashtags_title_foryou" = "#为你";
+"Hashtags_Hashtags_title_funnylove" = "#搞笑爱情";
+"Hashtags_Hashtags_title_music" = "#音乐";
+"Hashtags_Hashtags_title_meme" = "#梗";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#时尚";
+"Hashtags_Hashtags_title_musculacao" = "#肌肉锻炼";
+"Hashtags_Hashtags_title_maromba" = "#马龙巴";
+"Hashtags_Hashtags_title_fitgirl" = "#健身女孩";
+"Hashtags_Hashtags_title_waist" = "#腰部";
+"Hashtags_Hashtags_title_bodybuild" = "#健美";
+"Hashtags_HashtagsDetail_Copy" = "复制";
+"Hashtags_HashtagsDetail_Share" = "分享";
+"Hashtags_HashtagsDetail_describe" = "您可以选择一组标签进行复制和分享。";
+"Caption_Nodata_title1" = "1. 使用改写和创作可以帮助您重新生成关键词";
+"Caption_Nodata_describe1" = "例如：改写今天天气真好";
+"Caption_Nodata_title2" = "2. 属于关键词可以帮助您生成美丽的创作";
+"Caption_Nodata_describe2" = "例如：阳光海滩饮品";
+"Caption_Nodata_Search_title1" = "改写今天天气真好";
+"Caption_Nodata_Search_title1_content1" = "多么可爱的一天，可以重新改写天气！";
+"Caption_Nodata_Search_title1_content2" = "今天的天气简直是改写的绝佳时机。";
+"Caption_Nodata_Search_title2" = "阳光海滩饮品";
+"Caption_Nodata_Search_title2_content1" = "用我们的清爽海滩饮品品尝阳光。";
+"Caption_Nodata_Search_title2_content2" = "阳光照亮了您海滨饮品的色彩。";
+"Caption_Nodata_chatGpt"= "搜索内容来自ChatGPT";
+
+
+"LoginWithInstagram_navigation_title" = "使用Instagram登录";
+"LoginWithInstagram_describe" = "您的Instagram帐户是安全的。您的密码对我们来说是不可见的，我们无法存储它。我们永远不会代表您的帐户采取任何行动。";
+"Copy_insLink_pop_title" = "重新发布此帖？";
+"Copy_insLink_pop_content" = "发现了一篇新帖子，但此帖子已经被添加，您是否想要在此处添加它？";
+"Copy_insLink_pop_YES" = "是";
+"Copy_insLink_pop_NO" = "否";
+"Menu_Accounts" = "账户";

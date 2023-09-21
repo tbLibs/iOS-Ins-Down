@@ -1,0 +1,1 @@
+../../../ThinkingSDK/ThinkingSDK/Source/Util/TDSDKUtil.h

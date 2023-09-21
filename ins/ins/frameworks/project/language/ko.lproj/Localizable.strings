@@ -1,0 +1,152 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+"BRPicker_sure" = "확인";
+"BRPicker_cancel" = "취소";
+"Toast_pleaseEnter" = "입력 해 주세요";
+"Toast_hashTagscopied" = "해시 태그가 복사되었습니다";
+"Toast_Error" = "오류";
+"Toast_Captioncopied" = "캡션이 복사되었습니다";
+"Toast_Errortryagain" = "오류, 다시 시도해주세요";
+"Toast_RepostScheduled" = "재게시 예정";
+/*
+ Repost Video
+ */
+"RepostVideo_RepostVideo" = "동영상 다시 공유";
+"RepostVideo_Howtorepost" = "어떻게 다시 공유하나요?";
+"RepostVideo_Howtorepost_detail" = "1. 인스타그램 열기\n2. 다시 공유하려는 사진 또는 동영상 찾기\n3. 오른쪽 상단의 세 점 버튼을 탭하고 \"링크\" 선택\n4. 다시 공유로 돌아가서 게시물이 나타날 때까지 기다리세요!";
+"RepostVideo_Active" = "활성화됨";
+"RepostVideo_Processing" = "처리 중";
+"RepostVideo_Reposted" = "다시 공유함";
+"RepostVideo_clear" = "지우기";
+//상세
+"RepostVideo_Detail_MarkColor" = "마크 색상";
+"RepostVideo_Detail_MarkPosition" = "마크 위치";
+
+"RepostVideo_Detail_Nowatermark" = "워터마크 없음";
+"RepostVideo_Detail_LowerLeft" = "왼쪽 아래";
+"RepostVideo_Detail_LowerRight" = "오른쪽 아래";
+"RepostVideo_Detail_TopLeft" = "왼쪽 위";
+"RepostVideo_Detail_TopRight" = "오른쪽 위";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "복사한 텍스트 편집 및 수정";
+"RepostVideo_Detail_clicktoentertomodify" = "텍스트가 클립 보드에 복사되었습니다. 수정하려면 클릭하세요.";
+
+"RepostVideo_Detail_Schedule" = "일정";
+"RepostVideo_Detail_Repost" = "다시 공유";
+//다시 공유
+"RepostVideo_repost_ContentReposting" = "컨텐츠 다시 공유";
+"RepostVideo_repost_ContentReposting_detail" = "이 앱을 사용하면 이용 약관에 동의하게 됩니다. 또한 다시 공유하는 모든 콘텐츠에 대한 필요한 모든 권한을 갖고 있다는 것을 확인하는 것은 전적으로 당신의 책임입니다. 저작권 소유자의 허락 없이 공유하지 마십시오. 업로드한 모든 콘텐츠에 대한 전적인 책임은 여전히 당신에게 있습니다.";
+"RepostVideo_repost_IAgree" = "동의합니다";
+"RepostVideo_repost_IDisagree" = "동의하지 않습니다";
+"RepostVideo_repost_Processing" = "처리 중. 기다려주세요...";
+"RepostVideo_repost_Cancel" = "취소";
+
+/*
+AI 자막
+ */
+"AICaption_AICaption" = "AI 자막";
+"AICaption_searchcaptionsbykeyword" = "키워드로 자막 검색";
+"AICaption_Writecaptions" = "20개의 자막을 작성하여 JSON 배열 형식으로 반환하세요.";
+"AICaption_Captioncopied" = "자막이 복사되었습니다";
+
+/*
+일정
+ */
+
+"Schedule_Schedule" = "일정";
+"Schedule_Schedule_Deleteallexpiredeminders" = "모든 만료된 알림 삭제";
+"Schedule_Schedule_Deleteallreminders" = "모든 알림 삭제";
+"Schedule_Schedule_Cancel" = "취소";
+"Schedule_Schedule_ScheduledPosts" = "일정에 추가된 게시물";
+"Schedule_Schedule_ViewPost" = "게시물 보기";
+"Schedule_Schedule_EditSchedule" = "일정 수정";
+"Schedule_Schedule_RepostScheduled" = "일정에 추가된 다시 공유!";
+"Schedule_Schedule_DeleteReminder" = "알림 삭제";
+"Schedule_Schedule_nodata_detail" = "현재 일정에 추가된 게시물이 없습니다. 게시물 페이지에서 \"일정\" 버튼을 클릭하여 게시물이 게시될 때 알림을 받으십시오.";
+//일정에 다시 공유
+"Schedule_ScheduleRepost" = "일정에 다시 공유";
+"Schedule_ScheduleRepost_detail" = "이 게시물을 다시 공유하는 알림을 일정에 추가합니다. 알림을 클릭하면 이 게시물의 다시 공유 페이지로 바로 이동합니다.";
+"Schedule_ScheduleRepost_SelectAtime" = "시간 선택:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "일정에 추가";
+"Schedule_ScheduleRepost_Selectatime" = "
+
+시간 선택";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "일정에 추가한 시간이 되었습니다.";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "알림 권한이 허용되지 않았습니다. 설정으로 이동하세요";
+"Schedule_ScheduleRepost_Cancel" = "취소";
+"Schedule_ScheduleRepost_Go" = "이동";
+/*
+해시태그
+ */
+
+"Hashtags_Hashtags" = "해시태그";
+"Hashtags_Hashtags_title" = "#해시태그";
+"Hashtags_Hashtags_content" = "기본 라벨을 제공하고 일련의 태그를 나열하거나 우리가 찾은 유사한 주제 태그 중에서 선택할 수 있습니다.";
+"Hashtags_Hashtags_chatgpt"="검색 내용은 ChatGPT에서 제공됩니다";
+"Hashtags_Hashtags_please_enter" = "입력하세요";
+/*
+설정
+ */
+
+"Setting_Howtorepost" = "다시 공유하는 방법";
+"Setting_Rateus" = "평가하기";
+"Setting_Contact" = "연락처";
+"Setting_Shareapp" = "앱 공유";
+"Setting_PrivacyPolicy" = "개인정보 처리방침";
+"Setting_TermsofService" = "이용 약관";
+"Setting_Language" = "언어";
+
+
+"Schedule_Schedule_search" = "스케줄 재게시";
+"Hashtags_Hashtags_search" = "해시태그 검색";
+"LanguageSetting_LanguageOptions" = "언어 옵션";
+"EditCaption_Edit" = "편집";
+"EditCaption_Copycaptionautomatically" = "자동으로 캡션 복사";
+"EditCaption_Copycaptionautomatically_content" = "캡션을 클립 보드에 복사하여 수동으로 Instagram에 붙여 넣을 수 있습니다";
+"EditCaption_Done" = "완료";
+"EditCaption_copysuccessfully" = "성공적으로 복사";
+"EditCaption_Copy" = "복사";
+"EditCaption_Edit" = "편집";
+"EditCaption_Reset" = "재설정";
+"EditCaption_CaptionTemplate" = "자막 템플릿: 원본 자막";
+"Hashtags_Hashtags_title_trending" = "#트렌딩";
+"Hashtags_Hashtags_title_comedy" = "#코미디";
+"Hashtags_Hashtags_title_like" = "#좋아요";
+"Hashtags_Hashtags_title_foryou" = "#foryou";
+"Hashtags_Hashtags_title_funnylove" = "#재미있는사랑";
+"Hashtags_Hashtags_title_music" = "#음악";
+"Hashtags_Hashtags_title_meme" = "#밈";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#패션";
+"Hashtags_Hashtags_title_musculacao" = "#근육훈련";
+"Hashtags_Hashtags_title_maromba" = "#마롬바";
+"Hashtags_Hashtags_title_fitgirl" = "#피트걸";
+"Hashtags_Hashtags_title_waist" = "#허리";
+"Hashtags_Hashtags_title_bodybuild" = "#체력단련";
+"Hashtags_HashtagsDetail_Copy" = "복사";
+"Hashtags_HashtagsDetail_Share" = "공유";
+"Hashtags_HashtagsDetail_describe" = "복사 및 공유할 태그 컬렉션을 선택할 수 있습니다.";
+"Caption_Nodata_title1" = "1. 수정과 작성을 통해 키워드를 재생성할 수 있습니다";
+"Caption_Nodata_describe1" = "예시: 오늘 날씨 정말 좋아";
+"Caption_Nodata_title2" = "2. 키워드 소속은 아름다운 작성을 생성하는 데 도움이 될 수 있습니다";
+"Caption_Nodata_describe2" = "예시: 햇빛 비치 음료";
+"Caption_Nodata_Search_title1" = "오늘 날씨 정말 좋아";
+"Caption_Nodata_Search_title1_content1" = "날씨가 좋아서 작성을 다시 하는 멋진 날이에요!";
+"Caption_Nodata_Search_title1_content2" = "오늘 날씨는 단순히 작성하기에 완벽해요.";
+"Caption_Nodata_Search_title2" = "햇빛 비치 음료";
+"Caption_Nodata_Search_title2_content1" = "상쾌한 비치 음료로 햇빛을 마셔보세요.";
+"Caption_Nodata_Search_title2_content2" = "햇빛은 해변 음료의 색상을 밝혀줍니다.";
+"Caption_Nodata_chatGpt"= "검색 내용은 ChatGPT에서 가져온 것입니다";
+
+"LoginWithInstagram_navigation_title" = "Instagram으로 로그인";
+"LoginWithInstagram_describe" = "귀하의 Instagram 계정은 안전합니다. 귀하의 비밀번호는 저희에게 보이지 않으며 저장할 수 없습니다. 저희는 귀하의 계정을 대신하여 어떠한 행동도 취하지 않을 것입니다.";
+"Copy_insLink_pop_title" = "이 게시물을 다시 게시하시겠습니까?";
+"Copy_insLink_pop_content" = "새로운 게시물을 찾았지만 이미이 게시물이 추가되었습니다. 여기에 추가 하시겠습니까?";
+"Copy_insLink_pop_YES" = "예";
+"Copy_insLink_pop_NO" = "아니요";
+"Menu_Accounts" = "계정";

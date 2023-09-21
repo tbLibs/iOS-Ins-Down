@@ -1,0 +1,155 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+
+
+"BRPicker_sure" = "Ya";
+"BRPicker_cancel" = "Batal";
+"Toast_pleaseEnter" = "Silakan masukkan";
+"Toast_hashTagscopied" = "Tanda pagar terekam";
+"Toast_Error" = "Kesalahan";
+"Toast_Captioncopied" = "Keterangan terekam";
+"Toast_Errortryagain" = "Kesalahan, coba lagi";
+"Toast_RepostScheduled" = "Jadwal Ulang Publikasi";
+/*
+ Repost Video
+ */
+"RepostVideo_RepostVideo" = "Repost Video";
+"RepostVideo_Howtorepost" = "Bagaimana cara repost?";
+"RepostVideo_Howtorepost_detail" = "1. Buka Instagram\n2. Temukan foto atau video yang ingin Anda repost\n3. Ketuk tombol tiga titik di sudut kanan atas dan pilih \"Tautan\"\n4. Kembali ke Repost dan tunggu hingga postingan muncul!";
+"RepostVideo_Active" = "Aktif";
+"RepostVideo_Processing" = "Memproses";
+"RepostVideo_Reposted" = "Telah direpost";
+"RepostVideo_clear" = "Bersihkan";
+//detail
+"RepostVideo_Detail_MarkColor" = "Warna Tanda";
+"RepostVideo_Detail_MarkPosition" = "Posisi Tanda";
+
+"RepostVideo_Detail_Nowatermark" = "Tanpa watermark";
+"RepostVideo_Detail_LowerLeft" = "Kiri Bawah";
+"RepostVideo_Detail_LowerRight" = "Kanan Bawah";
+"RepostVideo_Detail_TopLeft" = "Kiri Atas";
+"RepostVideo_Detail_TopRight" = "Kanan Atas";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "Edit dan revisi tulisan salinan";
+"RepostVideo_Detail_clicktoentertomodify" = "Teks telah disalin ke clipboard, klik untuk masuk dan ubah";
+
+"RepostVideo_Detail_Schedule" = "Jadwalkan";
+"RepostVideo_Detail_Repost" = "Repost";
+//repost
+"RepostVideo_repost_ContentReposting" = "Reposting Konten";
+"RepostVideo_repost_ContentReposting_detail" = "Dengan menggunakan aplikasi ini, Anda setuju dengan Ketentuan Penggunaan kami. Anda juga setuju bahwa Anda sepenuhnya bertanggung jawab untuk memastikan Anda memiliki semua izin yang diperlukan untuk berbagi semua konten yang Anda repost. Anda tidak akan membagikannya tanpa izin dari pemilik hak cipta. Anda tetap sepenuhnya bertanggung jawab atas semua konten yang Anda unggah.";
+"RepostVideo_repost_IAgree" = "Saya Setuju";
+"RepostVideo_repost_IDisagree" = "Saya Tidak Setuju";
+"RepostVideo_repost_Processing" = "Memproses. Harap tunggu...";
+"RepostVideo_repost_Cancel" = "Batalkan";
+
+/*
+AI Keterangan
+ */
+"AICaption_AICaption" = "AI Keterangan";
+"AICaption_searchcaptionsbykeyword" = "cari keterangan berdasarkan kata kunci";
+"AICaption_Writecaptions" = "Tulis 20 keterangan untuk saya dan kembalikan dalam bentuk array JSON.";
+"AICaption_Captioncopied" = "Keterangan disalin";
+
+/*
+Jadwalkan
+ */
+
+"Schedule_Schedule" = "Jadwalkan";
+"Schedule_Schedule_Deleteallexpiredeminders" = "Hapus semua pengingat yang kedaluwarsa";
+"Schedule_Schedule_Deleteallreminders" = "Hapus semua pengingat";
+"Schedule_Schedule_Cancel" = "Batal";
+"Schedule_Schedule_ScheduledPosts" = "Posting Terjadwal";
+"Schedule_Schedule_ViewPost" = "Lihat Posting";
+"Schedule_Schedule_EditSchedule" = "Edit Jadwal";
+"Schedule_Schedule_RepostScheduled" = "Repost Terjadwal!";
+"Schedule_Schedule_DeleteReminder" = "Hapus Pengingat";
+"Schedule_Schedule_nodata_detail" = "Anda saat ini tidak memiliki posting terjadwal. Klik tombol \"Jadwalkan\" pada halaman posting untuk menerima pemberitahuan pengingat ketika posting dipublikasikan.";
+//Jadwalkan Repost
+"Schedule_ScheduleRepost" = "Jadwalkan Repost";
+"Schedule_ScheduleRepost_detail" = "Jadwalkan pemberitahuan repost untuk posting ini. Klik pemberitahuan akan membawa Anda langsung ke halaman berbagi ulang posting ini.";
+"Schedule_ScheduleRepost_SelectAtime" = "Pilih waktu:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "Tambahkan ke Jadwal";
+"Schedule_ScheduleRepost_Selectatime" = "Pilih waktu";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "Waktu yang dijadwalkan telah tiba.";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "Izin pemberitahuan belum diberikan, silakan pergi ke pengaturan";
+"Schedule_ScheduleRepost_Cancel" = "Batalkan";
+"Schedule_ScheduleRepost_Go" = "Lanjut";
+/*
+Hashtags
+ */
+
+
+
+"Hashtags_Hashtags" = "Hashtags";
+"Hashtags_Hashtags_title" = "#Hashtags";
+"Hashtags_Hashtags_content" = "Berikan label utama dan daftar sekelompok tag, atau Anda dapat memilih dari tag-topik serupa yang kami temukan.";
+"Hashtags_Hashtags_chatgpt"="Konten pencarian berasal dari ChatGPT";
+"Hashtags_Hashtags_please_enter" = "silakan masukkan";
+/*
+Pengaturan
+ */
+
+"Setting_Howtorepost" = "Bagaimana cara repost";
+"Setting_Rateus" = "Beri nilai kami";
+"Setting_Contact" = "Kontak";
+"Setting_Shareapp" = "Bagikan aplikasi";
+"Setting_PrivacyPolicy" = "Kebijakan Privasi";
+"Setting_TermsofService" = "Syarat Layanan";
+"Setting_Language" = "Bahasa";
+
+
+"Schedule_Schedule_search" = "Jadwalkan Repost";
+"Hashtags_Hashtags_search" = "cari tagar";
+"LanguageSetting_LanguageOptions" = "Pilihan Bahasa";
+
+"EditCaption_Edit" = "Edit";
+"EditCaption_Copycaptionautomatically" = "Salin keterangan secara otomatis";
+"EditCaption_Copycaptionautomatically_content" = "Menyalin keterangan ke papan klip memungkinkan Anda untuk menempelkannya ke Instagram secara manual";
+"EditCaption_Done" = "Selesai";
+"EditCaption_copysuccessfully" = "berhasil disalin";
+"EditCaption_Copy" = "Salin";
+"EditCaption_Edit" = "Edit";
+"EditCaption_Reset" = "Atur ulang";
+"EditCaption_CaptionTemplate" = "Template Keterangan: Keterangan Asli";
+"Hashtags_Hashtags_title_trending" = "#sedangtrending";
+"Hashtags_Hashtags_title_comedy" = "#komedi";
+"Hashtags_Hashtags_title_like" = "#suka";
+"Hashtags_Hashtags_title_foryou" = "#foryou";
+"Hashtags_Hashtags_title_funnylove" = "#cintalucu";
+"Hashtags_Hashtags_title_music" = "#musik";
+"Hashtags_Hashtags_title_meme" = "#meme";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#fashion";
+"Hashtags_Hashtags_title_musculacao" = "#musculacao";
+"Hashtags_Hashtags_title_maromba" = "#maromba";
+"Hashtags_Hashtags_title_fitgirl" = "#fitgirl";
+"Hashtags_Hashtags_title_waist" = "#pinggang";
+"Hashtags_Hashtags_title_bodybuild" = "#bodybuild";
+"Hashtags_HashtagsDetail_Copy" = "Salin";
+"Hashtags_HashtagsDetail_Share" = "Bagikan";
+"Hashtags_HashtagsDetail_describe" = "Anda dapat memilih kumpulan tag untuk disalin dan dibagikan.";
+"Caption_Nodata_title1" = "1. Penulisan ulang + penulisan salin dapat membantu Anda membangkitkan kata kunci";
+"Caption_Nodata_describe1" = "misalnya: menulis ulang cuaca sangat bagus hari ini";
+"Caption_Nodata_title2" = "2. Kata kunci kepemilikan dapat membantu Anda menghasilkan tulisan salin yang indah";
+"Caption_Nodata_describe2" = "misalnya: Minuman pantai sinar matahari";
+"Caption_Nodata_Search_title1" = "menulis ulang cuaca sangat bagus hari ini";
+"Caption_Nodata_Search_title1_content1" = "Hari yang indah untuk menulis ulang cuaca!";
+"Caption_Nodata_Search_title1_content2" = "Cuaca begitu sempurna untuk menulis ulang hari ini.";
+"Caption_Nodata_Search_title2" = "Minuman pantai sinar matahari";
+"Caption_Nodata_Search_title2_content1" = "Nikmati sinar matahari dengan minuman pantai yang menyegarkan kami.";
+"Caption_Nodata_Search_title2_content2" = "Sinar matahari menerangi warna minuman Anda di tepi pantai.";
+"Caption_Nodata_chatGpt"= "Konten pencarian berasal dari ChatGPT";
+
+"LoginWithInstagram_navigation_title" = "Login dengan Instagram";
+"LoginWithInstagram_describe" = "Akun Instagram Anda aman. Kata sandi Anda tidak terlihat oleh kami dan kami tidak dapat menyimpannya. Kami tidak akan pernah mengambil tindakan atas nama akun Anda.";
+"Copy_insLink_pop_title" = "Apakah Anda ingin memposting ulang posting ini lagi?";
+"Copy_insLink_pop_content" = "Menemukan postingan baru, tetapi postingan ini sudah ditambahkan, apakah Anda ingin menambahkannya di sini?";
+"Copy_insLink_pop_YES" = "YA";
+"Copy_insLink_pop_NO" = "TIDAK";
+"Menu_Accounts" = "Akun";

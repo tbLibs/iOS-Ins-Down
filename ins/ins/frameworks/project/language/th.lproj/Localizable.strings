@@ -1,0 +1,150 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+
+"BRPicker_sure" = "ใช่";
+"BRPicker_cancel" = "ยกเลิก";
+"Toast_pleaseEnter" = "โปรดใส่";
+"Toast_hashTagscopied" = "คัดลอกแฮชแท็กแล้ว";
+"Toast_Error" = "ข้อผิดพลาด";
+"Toast_Captioncopied" = "คัดลอกคำบรรยายแล้ว";
+"Toast_Errortryagain" = "ข้อผิดพลาด โปรดลองอีกครั้ง";
+"Toast_RepostScheduled" = "กำหนดการโพสต์ใหม่";
+/*
+ Repost Video
+ */
+
+"RepostVideo_RepostVideo" = "รีโพสต์วิดีโอ";
+"RepostVideo_Howtorepost" = "วิธีการรีโพสต์?";
+"RepostVideo_Howtorepost_detail" = "1. เปิด Instagram\n2. ค้นหาภาพหรือวิดีโอที่ต้องการรีโพสต์\n3. แตะปุ่มสามจุดที่มุมขวาบนและเลือก \"ลิงก์\"\n4. กลับไปที่รีโพสต์และรอให้โพสต์ปรากฏขึ้น!";
+"RepostVideo_Active" = "ใช้งาน";
+"RepostVideo_Processing" = "กำลังประมวลผล";
+"RepostVideo_Reposted" = "รีโพสต์แล้ว";
+"RepostVideo_clear" = "ล้าง";
+//รายละเอียด
+"RepostVideo_Detail_MarkColor" = "สีเครื่องหมาย";
+"RepostVideo_Detail_MarkPosition" = "ตำแหน่งเครื่องหมาย";
+
+"RepostVideo_Detail_Nowatermark" = "ไม่มีลายน้ำ";
+"RepostVideo_Detail_LowerLeft" = "ล่างซ้าย";
+"RepostVideo_Detail_LowerRight" = "ล่างขวา";
+"RepostVideo_Detail_TopLeft" = "บนซ้าย";
+"RepostVideo_Detail_TopRight" = "บนขวา";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "แก้ไขและตรวจสอบข้อความสำเนา";
+"RepostVideo_Detail_clicktoentertomodify" = "ข้อความถูกคัดลอกไปยังคลิปบอร์ด คลิกเพื่อเข้าและแก้ไข";
+
+"RepostVideo_Detail_Schedule" = "ตารางเวลา";
+"RepostVideo_Detail_Repost" = "รีโพสต์";
+//รีโพสต์
+"RepostVideo_repost_ContentReposting" = "รีโพสต์เนื้อหา";
+"RepostVideo_repost_ContentReposting_detail" = "โดยใช้แอปนี้ คุณยินยอมตามข้อกำหนดการใช้งานของเรา คุณยินยอมว่าคุณมีความรับผิดชอบเต็มที่ในการตรวจสอบให้แน่ใจว่าคุณมีสิทธิ์ที่จำเป็นทั้งหมดในการแบ่งปันเนื้อหาที่คุณกำลังรีโพสต์ คุณจะไม่แบ่งปันได้โดยไม่ได้รับอนุญาตจากเจ้าของลิขสิทธิ์ คุณยังคงรับผิดชอบอย่างเดียวสำหรับเนื้อหาทั้งหมดที่คุณอัปโหลด";
+"RepostVideo_repost_IAgree" = "ฉันยินยอม";
+"RepostVideo_repost_IDisagree" = "ฉันไม่เห็นด้วย";
+"RepostVideo_repost_Processing" = "กำลังประมวลผล โปรดรอ...";
+"RepostVideo_repost_Cancel" = "ยกเลิก";
+
+/*
+คำบรรยาย AI
+ */
+"AICaption_AICaption" = "คำบรรยาย AI";
+"AICaption_searchcaptionsbykeyword" = "ค้นหาคำบรรยายโดยคำหลัก";
+"AICaption_Writecaptions" = "เขียนคำบรรยาย 20 ข้อให้ฉันและคืนคืนให้ฉันในรูปแบบอาร์เรย์ JSON";
+"AICaption_Captioncopied" = "คัดลอกคำบรรยายแล้ว";
+
+/*
+ตารางเวลา
+ */
+
+"Schedule_Schedule" = "ตารางเวลา";
+"Schedule_Schedule_Deleteallexpiredeminders" = "ลบการแจ้งเตือนที่หมดอายุทั้งหมด";
+"Schedule_Schedule_Deleteallreminders" = "ลบการแจ้งเตือนทั้งหมด";
+"Schedule_S
+
+chedule_Cancel" = "ยกเลิก";
+"Schedule_Schedule_ScheduledPosts" = "โพสต์ที่ตั้งเวลาแล้ว";
+"Schedule_Schedule_ViewPost" = "ดูโพสต์";
+"Schedule_Schedule_EditSchedule" = "แก้ไขตารางเวลา";
+"Schedule_Schedule_RepostScheduled" = "รีโพสต์ตามตารางเวลา!";
+"Schedule_Schedule_DeleteReminder" = "ลบการแจ้งเตือน";
+"Schedule_Schedule_nodata_detail" = "คุณไม่มีโพสต์ที่ตั้งเวลาในขณะนี้ คลิกปุ่ม \"ตารางเวลา\" ในหน้าโพสต์เพื่อรับการแจ้งเตือนเมื่อโพสต์เผยแพร่";
+//ตารางเวลารีโพสต์
+"Schedule_ScheduleRepost" = "ตารางเวลารีโพสต์";
+"Schedule_ScheduleRepost_detail" = "ตารางการแจ้งเตือนการรีโพสต์สำหรับโพสต์นี้ คลิกที่การแจ้งเตือนจะพาคุณไปที่หน้ารีโพสต์โพสต์นี้โดยตรง";
+"Schedule_ScheduleRepost_SelectAtime" = "เลือกเวลา:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "เพิ่มในตารางเวลา";
+"Schedule_ScheduleRepost_Selectatime" = "เลือกเวลา";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "เวลาที่คุณกำหนดไว้ได้มาแล้ว";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "ไม่ได้รับอนุญาตให้แสดงการแจ้งเตือน โปรดไปที่การตั้งค่า";
+"Schedule_ScheduleRepost_Cancel" = "ยกเลิก";
+"Schedule_ScheduleRepost_Go" = "ไป";
+/*
+แฮชแท็ก
+ */
+
+"Hashtags_Hashtags" = "แฮชแท็ก";
+"Hashtags_Hashtags_title" = "#แฮชแท็ก";
+"Hashtags_Hashtags_content" = "ระบุป้ายกำกับหลักและรายการแท็กกลุ่มหรือคุณสามารถเลือกจากแท็กหัวข้อที่คล้ายกันที่เราพบ";
+"Hashtags_Hashtags_chatgpt"="เนื้อหาการค้นหามาจาก ChatGPT";
+"Hashtags_Hashtags_please_enter" = "โปรดป้อน";
+//
+"Setting_Howtorepost" = "วิธีการโพสต์ใหม่";
+"Setting_Rateus" = "ให้คะแนนเรา";
+"Setting_Contact" = "ติดต่อ";
+"Setting_Shareapp" = "แชร์แอป";
+"Setting_PrivacyPolicy" = "นโยบายความเป็นส่วนตัว";
+"Setting_TermsofService" = "เงื่อนไขการให้บริการ";
+"Setting_Language" = "ภาษา";
+
+"Schedule_Schedule_search" = "ตารางเวลารีโพสต์";
+"Hashtags_Hashtags_search" = "ค้นหาแฮชแท็ก";
+"LanguageSetting_LanguageOptions" = "ตัวเลือกภาษา";
+"EditCaption_Edit" = "แก้ไข";
+"EditCaption_Copycaptionautomatically" = "คัดลอกคำบรรยายโดยอัตโนมัติ";
+"EditCaption_Copycaptionautomatically_content" = "การคัดลอกคำบรรยายไปยังคลิปบอร์ดช่วยให้คุณสามารถวางลงใน Instagram ด้วยตนเองได้";
+"EditCaption_Done" = "เสร็จสิ้น";
+"EditCaption_copysuccessfully" = "คัดลอกสำเร็จ";
+"EditCaption_Copy" = "คัดลอก";
+"EditCaption_Edit" = "แก้ไข";
+"EditCaption_Reset" = "รีเซ็ต";
+"EditCaption_CaptionTemplate" = "แม่แบบคำบรรยาย: คำบรรยายเดิม";
+"Hashtags_Hashtags_title_trending" = "#เทรนด์";
+"Hashtags_Hashtags_title_comedy" = "#คอมเมดี้";
+"Hashtags_Hashtags_title_like" = "#ถูกใจ";
+"Hashtags_Hashtags_title_foryou" = "#foryou";
+"Hashtags_Hashtags_title_funnylove" = "#รักตลก";
+"Hashtags_Hashtags_title_music" = "#เพลง";
+"Hashtags_Hashtags_title_meme" = "#มีม";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#แฟชั่น";
+"Hashtags_Hashtags_title_musculacao" = "#ออกกำลังกาย";
+"Hashtags_Hashtags_title_maromba" = "#มาโรมบา";
+"Hashtags_Hashtags_title_fitgirl" = "#ผู้หญิงออกกำลังกาย";
+"Hashtags_Hashtags_title_waist" = "#เอว";
+"Hashtags_Hashtags_title_bodybuild" = "#สร้างร่างกาย";
+"Hashtags_HashtagsDetail_Copy" = "คัดลอก";
+"Hashtags_HashtagsDetail_Share" = "แชร์";
+"Hashtags_HashtagsDetail_describe" = "คุณสามารถเลือกชุดแท็กเพื่อคัดลอกและแชร์ได้。";
+"Caption_Nodata_title1" = "1. การเขียนใหม่และการเขียนคัดลอกช่วยให้คุณสามารถสร้างคำสำคัญใหม่ได้";
+"Caption_Nodata_describe1" = "ตัวอย่าง: เขียนใหม่พระอาทิตย์มีดีมากในวันนี้";
+"Caption_Nodata_title2" = "2. การเชื่อมโยงไปยังคำสำคัญช่วยให้คุณสร้างการเขียนคัดลอกที่สวยงาม";
+"Caption_Nodata_describe2" = "ตัวอย่าง: แสงแดดชายหาดเครื่องดื่ม";
+"Caption_Nodata_Search_title1" = "เขียนใหม่พระอาทิตย์มีดีมากในวันนี้";
+"Caption_Nodata_Search_title1_content1" = "วันที่น่ารักที่จะเขียนใหม่ให้กับอากาศ!";
+"Caption_Nodata_Search_title1_content2" = "อากาศเป็นอย่างเพียงพอสำหรับการเขียนใหม่ในวันนี้";
+"Caption_Nodata_Search_title2" = "แสงแดดชายหาดเครื่องดื่ม";
+"Caption_Nodata_Search_title2_content1" = "ชิมแสงแดดด้วยเครื่องดื่มชายหาดที่สดชื่นของเรา";
+"Caption_Nodata_Search_title2_content2" = "แสงแดดส่องสว่างสีของเครื่องดื่มที่ชายหาดของคุณ";
+"Caption_Nodata_chatGpt"= "เนื้อหาการค้นหามาจาก ChatGPT";
+
+"LoginWithInstagram_navigation_title" = "เข้าสู่ระบบด้วย Instagram";
+"LoginWithInstagram_describe" = "บัญชี Instagram ของคุณปลอดภัยค่ะ รหัสผ่านของคุณเป็นสิ่งที่เรามองไม่เห็นและเราไม่สามารถเก็บไว้ได้ เราจะไม่ดำเนินการใด ๆ แทนบัญชีของคุณ";
+"Copy_insLink_pop_title" = "คุณต้องการโพสต์นี้อีกครั้งหรือไม่?";
+"Copy_insLink_pop_content" = "พบโพสต์ใหม่ แต่โพสต์นี้ได้ถูกเพิ่มไปแล้ว คุณต้องการเพิ่มไหม?";
+"Copy_insLink_pop_YES" = "ใช่";
+"Copy_insLink_pop_NO" = "ไม่";
+"Menu_Accounts" = "บัญชี";

@@ -1,0 +1,1 @@
+../../../ThinkingSDK/ThinkingSDK/Source/EventTracker/Property/Validate/TAValidatorProtocol.h

@@ -1,0 +1,19 @@
+# Uncomment the next line to define a global platform for your project
+platform :ios, '10.0'
+use_modular_headers!
+target 'ins' do
+	pod 'AFNetworking'
+	pod 'Masonry'
+	pod 'SDWebImage'
+	pod 'MJExtension'
+	pod 'YYText'
+	pod 'Toast', '~> 4.0.0'
+	pod 'FMDB'
+	pod 'FCUUID'
+	pod 'MBProgressHUD'
+	pod 'JDStatusBarNotification'
+	pod 'CYLTabBarController'
+  pod 'Flurry-iOS-SDK/FlurrySDK'
+	pod 'ThinkingSDK'  #ThinkingSDK
+  pod 'FirebaseAnalytics', '~> 8.15.0'
+end

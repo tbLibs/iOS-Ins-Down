@@ -1,0 +1,1 @@
+../../../ThinkingSDK/ThinkingSDK/Source/Config/TDConfig.h

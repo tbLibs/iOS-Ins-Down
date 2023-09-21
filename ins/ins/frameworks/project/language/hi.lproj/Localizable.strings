@@ -1,0 +1,154 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+
+"BRPicker_sure" = "हाँ";
+"BRPicker_cancel" = "रद्द करें";
+"Toast_pleaseEnter" = "कृपया दर्ज करें";
+"Toast_hashTagscopied" = "हैशटैग कॉपी किए गए";
+"Toast_Error" = "त्रुटि";
+"Toast_Captioncopied" = "कैप्शन कॉपी किया गया";
+"Toast_Errortryagain" = "त्रुटि, पुन: प्रयास करें";
+"Toast_RepostScheduled" = "पुनः पोस्ट की योजना बनाई गई है";
+/*
+ Repost Video
+ */
+
+"RepostVideo_RepostVideo" = "वीडियो पुनरावृत्ति";
+"RepostVideo_Howtorepost" = "कैसे पुनरावृत्ति करें?";
+"RepostVideo_Howtorepost_detail" = "1. इंस्टाग्राम खोलें\n2. पुनरावृत्ति करने के लिए फ़ोटो या वीडियो ढूंढें\n3. उपरी दाएँ कोने में तीन बिंदु बटन दबाएं और \"लिंक\" चुनें\n4. पुनरावृत्ति पर वापस जाएं और पोस्ट आने की प्रतीक्षा करें!";
+"RepostVideo_Active" = "सक्रिय";
+"RepostVideo_Processing" = "प्रोसेसिंग";
+"RepostVideo_Reposted" = "पुनरावृत्ति की गई";
+"RepostVideo_clear" = "साफ़ करें";
+//विवरण
+"RepostVideo_Detail_MarkColor" = "मार्क रंग";
+"RepostVideo_Detail_MarkPosition" = "मार्क स्थिति";
+
+"RepostVideo_Detail_Nowatermark" = "कोई जलमार्क नहीं";
+"RepostVideo_Detail_LowerLeft" = "नीचे बाएँ";
+"RepostVideo_Detail_LowerRight" = "नीचे दाएँ";
+"RepostVideo_Detail_TopLeft" = "ऊपर बाएँ";
+"RepostVideo_Detail_TopRight" = "ऊपर दाएँ";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "कॉपी किए गए पाठ को संपादित और संशोधित करें";
+"RepostVideo_Detail_clicktoentertomodify" = "पाठ क्लिपबोर्ड में कॉपी किया गया है, संशोधित करने के लिए क्लिक करें";
+
+"RepostVideo_Detail_Schedule" = "अनुसूची";
+"RepostVideo_Detail_Repost" = "पुनरावृत्ति";
+//पुनरावृत्ति
+"RepostVideo_repost_ContentReposting" = "सामग्री पुनरावृत्ति";
+"RepostVideo_repost_ContentReposting_detail" = "इस ऐप का उपयोग करके, आप हमारे उपयोग की शर्तों से सहमत होते हैं। आप यह भी स्वीकार करते हैं कि आपको सभी उन अनुमतियाँ उपलब्ध कराने की पूरी जिम्मेदारी है जो आपको उन सभी सामग्रियों को साझा करने की आवश्यकता होती है जिन्हें आप पुनरावृत्ति कर रहे हैं। आप उसे कॉपीराइट स्वामियों की अनुमति के बिना साझा नहीं करेंगे। आप उन सभी सामग्रियों के लिए एकमात्र उत्तरदायी रहते हैं जो आप अपलोड करते हैं।";
+"RepostVideo_repost_IAgree" = "मैं सहमत हूं";
+"RepostVideo_repost_IDisagree" = "मैं सहमत नहीं हूं";
+"RepostVideo_repost_Processing" = "प्रोसेसिंग। कृपया प्रतीक्षा करें...";
+"RepostVideo_repost_Cancel" = "रद्द करें";
+
+/*
+AI उपनाम
+ */
+"AICaption_AICaption" = "AI उपनाम";
+"AICaption_searchcaptionsbykeyword" = "कीवर्ड से उपनाम खोजें";
+"AICaption_Writecaptions" = "मेरे लिए 20 उपनाम लिखें और उन्हें JSON एरे में मुझे वापस करें।";
+"AICaption_Captioncopied" = "उपनाम कॉपी किया गया";
+
+/*
+अनुसूची
+ */
+
+"Schedule_Schedule" = "अनुसूची";
+"Schedule_Schedule_Deleteallexpiredeminders" = "सभी समाप्त हो गए अनुस्मारकों को
+
+ हटाएं";
+"Schedule_Schedule_Deleteallreminders" = "सभी अनुस्मारकों को हटाएं";
+"Schedule_Schedule_Cancel" = "रद्द करें";
+"Schedule_Schedule_ScheduledPosts" = "अनुसूचित पोस्ट";
+"Schedule_Schedule_ViewPost" = "पोस्ट देखें";
+"Schedule_Schedule_EditSchedule" = "अनुसूची संपादित करें";
+"Schedule_Schedule_RepostScheduled" = "पुनरावृत्ति की अनुसूचना!";
+"Schedule_Schedule_DeleteReminder" = "अनुस्मारक हटाएं";
+"Schedule_Schedule_nodata_detail" = "आपके पास वर्तमान में कोई अनुसूचित पोस्ट नहीं है। पोस्ट पृष्ठ पर \"अनुसूची\" बटन पर क्लिक करें ताकि पोस्ट प्रकाशित होने पर एक अनुस्मारक अधिसूचना प्राप्त करें।";
+//अनुसूची पुनरावृत्ति
+"Schedule_ScheduleRepost" = "पुनरावृत्ति अनुसूची";
+"Schedule_ScheduleRepost_detail" = "इस पोस्ट की पुनरावृत्ति की एक अनुस्मारक अधिसूचना अनुसूचीत करें। अधिसूचना पर क्लिक करने से आप सीधे इस पोस्ट की पुनरावृत्ति पृष्ठ पर ले जाएँगे।";
+"Schedule_ScheduleRepost_SelectAtime" = "समय चुनें:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "अनुसूची में जोड़ें";
+"Schedule_ScheduleRepost_Selectatime" = "समय चुनें";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "आपका निर्धारित समय आ गया है।";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "अधिसूचना की अनुमति नहीं दी गई है, कृपया सेटिंग्स में जाएं";
+"Schedule_ScheduleRepost_Cancel" = "रद्द करें";
+"Schedule_ScheduleRepost_Go" = "जाएं";
+/*
+हैशटैग
+ */
+
+"Hashtags_Hashtags" = "हैशटैग";
+"Hashtags_Hashtags_title" = "#हैशटैग";
+"Hashtags_Hashtags_content" = "प्राथमिक लेबल प्रदान करें और एक समूह टैग की सूची दें, या आप हमारे द्वारा पाए गए समान विषय वाले टैगों में से चुन सकते हैं।";
+"Hashtags_Hashtags_chatgpt"="खोज सामग्री ChatGPT से प्राप्त होती है";
+"Hashtags_Hashtags_please_enter" = "कृपया दर्ज करें";
+/*
+सेटिंग
+ */
+
+"Setting_Howtorepost" = "कैसे पुनरावृत्ति करें";
+"Setting_Rateus" = "हमें रेट करें";
+"Setting_Contact" = "संपर्क";
+"Setting_Shareapp" = "ऐप साझा करें";
+"Setting_PrivacyPolicy" = "गोपनीयता नीति";
+"Setting_TermsofService" = "सेवा की शर्तें";
+"Setting_Language" = "भाषा";
+
+"Schedule_Schedule_search" = "रीपोस्ट शेड्यूल करें";
+"Hashtags_Hashtags_search" = "हैशटैग खोजें";
+"LanguageSetting_LanguageOptions" = "भाषा विकल्प";
+
+"EditCaption_Edit" = "संपादित करें";
+"EditCaption_Copycaptionautomatically" = "कैप्शन स्वचालित रूप से कॉपी करें";
+"EditCaption_Copycaptionautomatically_content" = "कैप्शन को अपने क्लिपबोर्ड पर कॉपी करने से आप इसे Instagram पर मैन्युअली पेस्ट कर सकते हैं";
+"EditCaption_Done" = "किया हुआ";
+"EditCaption_copysuccessfully" = "सफलतापूर्वक कॉपी किया";
+"EditCaption_Copy" = "कॉपी करें";
+"EditCaption_Edit" = "संपादित करें";
+"EditCaption_Reset" = "रीसेट";
+"EditCaption_CaptionTemplate" = "कैप्शन टेम्पलेट: मूल कैप्शन";
+"Hashtags_Hashtags_title_trending" = "#ट्रेंडिंग";
+"Hashtags_Hashtags_title_comedy" = "#कॉमेडी";
+"Hashtags_Hashtags_title_like" = "#पसंद";
+"Hashtags_Hashtags_title_foryou" = "#आपकेलिए";
+"Hashtags_Hashtags_title_funnylove" = "#मजाकिया प्रेम";
+"Hashtags_Hashtags_title_music" = "#संगीत";
+"Hashtags_Hashtags_title_meme" = "#मीम";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#फैशन";
+"Hashtags_Hashtags_title_musculacao" = "#मसल्स";
+"Hashtags_Hashtags_title_maromba" = "#मरोम्बा";
+"Hashtags_Hashtags_title_fitgirl" = "#फिटगर्ल";
+"Hashtags_Hashtags_title_waist" = "#कमर";
+"Hashtags_Hashtags_title_bodybuild" = "#बॉडी बिल्डिंग";
+"Hashtags_HashtagsDetail_Copy" = "कॉपी करें";
+"Hashtags_HashtagsDetail_Share" = "साझा करें";
+"Hashtags_HashtagsDetail_describe" = "आप कॉपी और साझा करने के लिए एक संग्रहण टैग का चयन कर सकते हैं।";
+"Caption_Nodata_title1" = "1. टाइप पुनर्लेखन + कॉपी राइटिंग आपकी पुनर्जीवन शब्दावली में मदद कर सकते हैं";
+"Caption_Nodata_describe1" = "उदाहरण: आज मौसम बहुत अच्छा है दोबारा लिखें";
+"Caption_Nodata_title2" = "2. कीवर्डों का स्वामित्व आपको सुंदर कॉपी राइटिंग उत्पन्न करने में मदद कर सकता है";
+"Caption_Nodata_describe2" = "उदाहरण: सूरज किनारे पीने की चीजें";
+"Caption_Nodata_Search_title1" = "आज मौसम बहुत अच्छा है दोबारा लिखें";
+"Caption_Nodata_Search_title1_content1" = "मौसम को दोबारा लिखने का यह कितना प्यारा दिन है!";
+"Caption_Nodata_Search_title1_content2" = "मौसम आज फिरसे लिखने के लिए बस उत्तम है।";
+"Caption_Nodata_Search_title2" = "सूरज किनारे पीने की चीजें";
+"Caption_Nodata_Search_title2_content1" = "हमारे ताजगीदार किनारे की पीने की चीजों के साथ सूरज का स्वाद लीजिए।";
+"Caption_Nodata_Search_title2_content2" = "सूरज किनारे आपकी चटपटी पीने की चीजों के रंग को प्रकाशित करता है।";
+"Caption_Nodata_chatGpt"= "खोज सामग्री चैटजीपीटी से आता है";
+
+"LoginWithInstagram_navigation_title" = "Instagram से लॉगिन करें";
+"LoginWithInstagram_describe" = "आपका Instagram खाता सुरक्षित है। आपका पासवर्ड हमारे लिए अदृश्य है और हम इसे सहेज नहीं सकते। हम कभी भी आपके खाते के प्रतिनिधित्व में कोई कार्रवाई नहीं करेंगे।";
+"Copy_insLink_pop_title" = "क्या आप इस पोस्ट को फिर से शेयर करना चाहेंगे?";
+"Copy_insLink_pop_content" = "नई पोस्ट मिली है, लेकिन यह पोस्ट पहले ही जोड़ी गई है, क्या आप इसे यहां जोड़ना चाहेंगे?";
+"Copy_insLink_pop_YES" = "हाँ";
+"Copy_insLink_pop_NO" = "नहीं";
+"Menu_Accounts" = "खाता";

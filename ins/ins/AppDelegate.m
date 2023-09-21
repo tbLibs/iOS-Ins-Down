@@ -1,0 +1,281 @@
+//
+//  AppDelegate.m
+//  ins
+//
+//  Created by DaVinci on 2023/7/27.
+//
+
+#import "AppDelegate.h"
+#import "DDNavigationController.h"
+#import "DDRepostViewController.h"
+
+
+#import "DDTabbarControllerConfig.h"
+#import <UserNotifications/UserNotifications.h>
+#import "DDRepostDetailViewController.h"
+#import <AppTrackingTransparency/AppTrackingTransparency.h>
+#import <Flurry_iOS_SDK/Flurry_iOS_SDK.h>
+#import <ThinkingSDK.h>
+
+#import <FirebaseCore.h>
+
+@interface AppDelegate ()<UNUserNotificationCenterDelegate>
+
+@end
+
+@implementation AppDelegate
+
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
+    self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+    self.window.rootViewController =[[DDTabbarControllerConfig alloc] init].tabBarController;
+    [self.window makeKeyAndVisible];
+    [self customizeInterface];
+    [self firstInstall];
+    [self Getipinfo];
+    [self installData];
+//    [self initIAP];
+    [self initNotification];
+    //test
+    [self initFirebase];
+    [self initFlurry];
+    [self initThinkingData];
+    return YES;
+}
+- (void)customizeInterface {
+  
+    if (@available(iOS 13.0, *)) {
+        UITabBar *tabBar = [UITabBar appearance];
+        [tabBar setTintColor:[UIColor colorWithHexString:@"#3797ef"]];
+        [tabBar setUnselectedItemTintColor:[[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.5]];
+    }else {
+        // 设置文字属性
+        // 普通状态下的文字属性
+        NSMutableDictionary *normalAttrs = [NSMutableDictionary dictionary];
+        normalAttrs[NSForegroundColorAttributeName] = [[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.5];
+        normalAttrs[NSFontAttributeName] = [UIFont fontWithName:@"Poppins-Regular" size:11];
+        // 选中状态下的文字属性
+        NSMutableDictionary *selectedAttrs = [NSMutableDictionary dictionary];
+        selectedAttrs[NSForegroundColorAttributeName] = [UIColor colorWithHexString:@"#3797ef"];
+        selectedAttrs[NSFontAttributeName] = [UIFont fontWithName:@"Poppins-Regular" size:11];
+        UITabBarItem *tabBar = [UITabBarItem appearance];
+        [tabBar setTitleTextAttributes:normalAttrs forState:UIControlStateNormal];
+        [tabBar setTitleTextAttributes:selectedAttrs forState:UIControlStateSelected];
+    }
+}
+-(void)installData{
+    [UIApplication sharedApplication].statusBarStyle = UIStatusBarStyleLightContent;
+    
+    CSToastStyle *style = [[CSToastStyle alloc] initWithDefaultStyle];
+
+    // this is just one of many style options
+    style.backgroundColor = [UIColor colorWithHexString:@"#3797EF"];
+    style.messageColor = [UIColor whiteColor];
+    [CSToastManager setSharedStyle:style];
+    
+    
+    SDImageCache *imageCache = [SDImageCache sharedImageCache];
+    SDImageCacheConfig *cacheConfig = imageCache.config;
+    cacheConfig.maxDiskAge = -1;
+}
+-(void)firstInstall{
+    BOOL isNoFirstInstall = [[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall];
+    if(isNoFirstInstall){
+        
+    }else{
+        //第一次
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:UserDefaultfirstInstall];
+        [[NSUserDefaults standardUserDefaults] setObject:[NSString stringWithFormat:@"%ld",(long)[DDDeviceInfoTool applicationLaunchedCurrentTimestamp]] forKey:UserDefaultfirstInstallTime];
+    }
+}
+-(void)readPastboard{
+    UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
+    NSString *string = [pasteboard.string copy];
+    if(string.length == 0){
+        return;
+    }
+    
+    [[DDAnalyzeTool shareInstance] track:@"ins_detect" properties:@{ @"islink": string?:@""}];
+    
+    if([string sui_isInsURL]){
+        [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFACATIION_PASTEBOARD_STRING object:string];
+    }else{
+        [[DDAnalyzeTool shareInstance] track:@"ins_detect" properties:@{ @"site": @"other"}];
+        [[DDAnalyzeTool shareInstance] track:@"ins_detect" properties:@{@"noislink":string?:@""}];
+    }
+}
+-(void)applicationDidBecomeActive:(UIApplication *)application{
+
+    if (@available(iOS 14.0, *)) {
+         [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {}];
+        if(ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusDenied){
+            [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {}];
+        }
+    }else{
+        
+    }
+}
+//- (void)applicationDidBecomeActive:(UIApplication *)application {
+//    NSLog(@"已经获得焦点：%s",__func__);
+//}
+//
+//- (void)applicationWillResignActive:(UIApplication *)application {
+//    NSLog(@"将要释放焦点：%s",__func__);
+//}
+//
+//- (void)applicationDidEnterBackground:(UIApplication *)application {
+//    NSLog(@"已经进入后台：%s",__func__);
+//}
+
+- (void)applicationWillEnterForeground:(UIApplication *)application {
+    [self readPastboard];
+    NSLog(@"将要进入前台：%s",__func__);
+}
+
+//- (void)applicationWillTerminate:(UIApplication *)application {
+//
+//    NSLog(@"程序将要退出：%s",__func__);
+//}
+
+
+-(void)Getipinfo{
+    [[AFHTTPSessionManager manager] GET:@"https://ipinfo.io/json" parameters:nil headers:@{} progress:^(NSProgress * _Nonnull downloadProgress) {
+        } success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+            [[NSUserDefaults standardUserDefaults] setObject:responseObject forKey:UserDefaultIpinfo];
+            [self initializeNetparameter];
+        } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
+            [self initializeNetparameter];
+        }];
+}
+-(void)initFirebase{
+    [FIRApp configure];
+}
+-(void)initFlurry{
+        FlurrySessionBuilder* builder = [[[[FlurrySessionBuilder new]
+                      withLogLevel:FlurryLogLevelAll]
+                      withCrashReporting:YES]
+                      withSessionContinueSeconds:10];
+        [Flurry startSession:@"SFJB3R659ZG78SNVBM42" withSessionBuilder:builder];
+}
+-(void)initThinkingData{
+    [[DDAnalyzeTool shareInstance] initializeApi];
+}
+-(void)initializeNetparameter{
+
+    AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
+    manager.responseSerializer = [AFHTTPResponseSerializer  serializer];
+    manager.responseSerializer.acceptableContentTypes  = [NSSet setWithObjects:@"text/html",@"application/json", @"text/json" ,@"text/javascript", nil];
+  
+    
+    
+    NSMutableDictionary *paramters = [[NSMutableDictionary alloc] init];
+    [self addCommentWith:paramters];
+    NSString *parametersString = [self URLString:paramters];
+    NSString *encodeString =  [ASDESTools encodeDesCBCWithString:parametersString];
+    NSDictionary *encoodeParameters = [[NSDictionary alloc] initWithObjectsAndKeys:encodeString,@"v",nil];
+    [manager GET:@"https://ins.freeapptools.com/ins.php" parameters:encoodeParameters headers:@{} progress:^(NSProgress * _Nonnull downloadProgress) {
+
+        } success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+
+            NSString *des_string = [[NSString alloc] initWithData:responseObject encoding:NSUTF8StringEncoding];
+            NSString *json_string= [ASDESTools decodeDesCBCWithString:des_string];
+
+            NSDictionary *dict_responseObject = [json_string mj_JSONObject];
+             if([dict_responseObject.allKeys containsObject:@"err_code"]){
+                if([[NSString sui_stringFromObject:dict_responseObject[@"err_code"]] integerValue] == 0){
+                    [[NSUserDefaults standardUserDefaults] setObject:dict_responseObject forKey:UserDefaultNetParameter];
+                }
+            }
+        } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
+
+        }];
+}
+
+-(NSString *)URLString:(NSDictionary *)dict{
+    __block NSString *paramString = @"m=init";
+    [dict enumerateKeysAndObjectsUsingBlock:^(NSString *  _Nonnull key, NSString *   _Nonnull obj, BOOL * _Nonnull stop) {
+       paramString = [paramString stringByAppendingString:[NSString stringWithFormat:@"&%@=%@",key,obj]];
+    }];
+    return [paramString copy];
+}
+-(void)addCommentWith:(NSMutableDictionary *)paramters{
+    
+    NSDictionary *dict = [[NSUserDefaults standardUserDefaults] objectForKey:UserDefaultIpinfo];
+    if(dict){
+        [paramters sui_setObj:dict[@"country"] forKey:@"country"];
+        [paramters sui_setObj:dict[@"org"] forKey:@"isp"];
+    }
+    [paramters sui_setObj:[[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleIdentifier"] forKey:@"pk"];
+    [paramters sui_setObj:[DDLanguageTool preferredLanguage] forKey:@"lang"];
+    [paramters sui_setObj:[[[[NSBundle mainBundle] infoDictionary] objectForKey:@"CFBundleShortVersionString"] sui_replaceString:@"." withString:@""] forKey:@"ver"];
+    [paramters sui_setObj:[[UIDevice currentDevice] uuid] forKey:@"uuid"];
+    [paramters sui_setObj:[DDDeviceInfoTool networkType] forKey:@"network_type"];
+    [paramters sui_setObj:[[NSUserDefaults standardUserDefaults] objectForKey:UserDefaultfirstInstallTime]?:@"" forKey:@"firstInstallTime"];
+    [paramters sui_setObj:[DDDeviceInfoTool phoneSystemVersion] forKey:@"sdk"];
+    [paramters sui_setObj:[DDDeviceInfoTool getOperatorInfomation] forKey:@"operator"];
+    
+}
+
+-(void)initIAP{
+    if(![IAPShare sharedHelper].iap) {
+          NSSet* dataSet = [[NSSet alloc] initWithObjects:APP_product_id_week,APP_product_id_week_trial, nil];
+          [IAPShare sharedHelper].iap = [[IAPHelper alloc] initWithProductIdentifiers:dataSet];
+      }
+    [IAPShare sharedHelper].iap.production = NO;
+    [[IAPShare sharedHelper].iap requestProductsWithCompletion:^(SKProductsRequest *request, SKProductsResponse *response) {}];
+}
+
+//通知
+-(void)initNotification{
+     UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
+     center.delegate = self;
+     [center requestAuthorizationWithOptions:UNAuthorizationOptionAlert|UNAuthorizationOptionSound completionHandler:^(BOOL granted, NSError * _Nullable error) {
+         if (granted) {
+                 // 用户同意通知授权
+             } else {
+                 // 用户拒绝通知授权
+             }
+         
+     }];
+}
+
+//// The method will be called on the delegate only if the application is in the foreground. If the method is not implemented or the handler is not called in a timely manner then the notification will not be presented. The application can choose to have the notification presented as a sound, badge, alert and/or in the notification list. This decision should be based on whether the information in the notification is otherwise visible to the user.
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler{
+    if (@available(iOS 14.0, *)) {
+        completionHandler(UNNotificationPresentationOptionBanner|UNNotificationPresentationOptionList|UNNotificationPresentationOptionSound);
+    } else {
+        completionHandler(UNNotificationPresentationOptionAlert|UNNotificationPresentationOptionSound);
+    }
+}
+
+// The method will be called on the delegate when the user responded to the notification by opening the application, dismissing the notification or choosing a UNNotificationAction. The delegate must be set before the application returns from application:didFinishLaunchingWithOptions:.
+- (void)userNotificationCenter:(UNUserNotificationCenter *)center didReceiveNotificationResponse:(UNNotificationResponse *)response withCompletionHandler:(void(^)(void))completionHandler {
+    
+    [[ThinkingAnalyticsSDK sharedInstance] track:@"click_notify_scheduie"];
+    NSDictionary *dict = response.notification.request.content.userInfo;
+    DDRepostDetailViewController *VC = [[DDRepostDetailViewController alloc] init];
+    VC.repostType = 1;
+    VC.repostModel = [DDRepostModel mj_objectWithKeyValues:dict];
+    [[[DDKitTool sharemanager] getCurrentRootViewController].navigationController pushViewController:VC animated:YES];
+}
+//
+- (void)updateTabbarByLogin:(NSInteger)selectIndex controllers:(NSMutableArray *)controllers {
+    DDTabbarControllerConfig *tabBarControllerConfig = [[DDTabbarControllerConfig alloc] init];
+    CYLTabBarController *tabBarController = tabBarControllerConfig.tabBarController;
+//    tabBarController.delegate = self;
+    tabBarController.hidesBottomBarWhenPushed = YES;
+    tabBarController.selectedIndex = selectIndex;
+    UINavigationController *nvc = tabBarController.selectedViewController;
+    NSMutableArray *vcs = nvc.viewControllers.mutableCopy;
+    [vcs addObjectsFromArray:controllers];
+    [self customizeInterface];
+    //解决奇怪的动画bug。异步执行
+    __weak typeof(self)weakself = self;
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [weakself.window setRootViewController:tabBarController];
+        nvc.viewControllers = vcs;
+    });
+}
+
+
+@end

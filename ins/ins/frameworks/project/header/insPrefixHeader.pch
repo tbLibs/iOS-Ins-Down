@@ -1,0 +1,22 @@
+//
+//  insPrefixHeader.pch
+//  ins
+//
+//  Created by DaVinci on 2023/7/27.
+//
+
+#ifndef insPrefixHeader_pch
+#define insPrefixHeader_pch
+//头文件
+#import "insHeader.h"
+#import "insMarco.h"
+
+
+
+#pragma mark - Log
+#ifdef DEBUG
+#define NSLog(...)                      NSLog(__VA_ARGS__);
+#else
+#define NSLog(...) {}
+#endif
+#endif /* insPrefixHeader_pch */

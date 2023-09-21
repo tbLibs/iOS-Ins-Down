@@ -1,0 +1,336 @@
+//
+//  DDIAPViewController.m
+//  ins
+//
+//  Created by DaVinci on 2023/8/8.
+//
+
+#import "DDIAPViewController.h"
+#import "DDIAPTrialView.h"
+#import "DDDescribeView.h"
+typedef enum : NSUInteger {
+    IAPStyle_week = 1,
+    IAPStyle_week_trial,
+} IAPStyle;
+@interface DDIAPViewController ()
+@property(nonatomic, strong) DDIAPTrialView *trialView;
+@property(nonatomic, strong) UIImageView *closeBtn;
+@property(nonatomic, strong) UIButton *restoreBtn;
+@property(nonatomic, strong) UIButton *continue_button;
+
+@property(nonatomic, strong) UILabel *fee_label;
+
+
+
+
+
+//iap
+@property(nonatomic, assign) IAPStyle iapStyle;
+
+
+@property (nonatomic, strong) SKProduct* product;
+@property (nonatomic, strong) NSMutableArray* productArray;
+@end
+
+@implementation DDIAPViewController
+
+- (void)viewDidLoad {
+    [super viewDidLoad];
+    [self initData];
+    [self initUI];
+   
+}
+
+-(void)initData{
+    self.iapStyle = IAPStyle_week;
+    self.productArray = [[NSMutableArray alloc] init];
+    if([IAPShare sharedHelper].iap.products.count > 0){
+        for (SKProduct* product in [IAPShare sharedHelper].iap.products) {
+            if ([product.productIdentifier isEqualToString:APP_product_id_week]) {
+                if(self.iapStyle == IAPStyle_week){
+                    self.product = product;
+                }
+                NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
+                [self.productArray addObject:dict];
+            }else if ([product.productIdentifier isEqualToString:APP_product_id_week_trial]){
+                if(self.iapStyle == IAPStyle_week_trial){
+                    self.product = product;
+                }
+                NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week_trial),@"IAPStyle", nil];
+                [self.productArray addObject:dict];
+                
+            }
+        }
+    }else{
+        [self requestProduct];
+    }
+   
+}
+
+-(void)initUI{
+    __weak typeof(self)weakself = self;
+    
+   
+    [IAPShare sharedHelper].iap.callBackSuccess = ^{
+        [weakself back];
+    };
+
+    UIImageView *content_BGView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"iap_bg"]];
+    [self.view addSubview:content_BGView];
+    [content_BGView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.right.left.equalTo(self.view);
+        make.height.mas_equalTo(SCREENW*(562.00/414.00));
+    }];
+    
+    CAGradientLayer *gl = [CAGradientLayer layer];
+    gl.frame = CGRectMake(0,0, SCREENW, SCREENH);
+    gl.startPoint = CGPointMake(0,1);
+    gl.endPoint = CGPointMake(0, 0);
+    gl.colors = @[(__bridge id)[[UIColor colorWithHexString:@"#040617"] colorWithAlphaComponent:0.84].CGColor,(__bridge id)[[UIColor colorWithHexString:@"#040617"] colorWithAlphaComponent:0.0].CGColor];
+    gl.locations = @[@(0.0f),@(1.0f)];
+    [self.view.layer addSublayer:gl];
+
+    NSDictionary *attributes = @{NSFontAttributeName:[UIFont fontWithName:@"Poppins-Regular" size:10], NSForegroundColorAttributeName:[[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.4]};
+    NSMutableAttributedString *text = [[NSMutableAttributedString alloc] initWithString:@"Privacy Policy and Terms of Use" attributes:attributes];
+    [text yy_setUnderlineStyle:NSUnderlineStyleSingle range:[[text string] rangeOfString:@"Privacy Policy"]];
+    [text yy_setUnderlineStyle:NSUnderlineStyleSingle range:[[text string] rangeOfString:@"Terms of Use"]];
+    [text yy_setTextHighlightRange:[[text string] rangeOfString:@"Privacy Policy"] color:[[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.4] backgroundColor:[UIColor clearColor] tapAction:^(UIView * _Nonnull containerView, NSAttributedString * _Nonnull text, NSRange range, CGRect rect) {
+
+
+    }];
+    //设置高亮色和点击事件
+    [text yy_setTextHighlightRange:[[text string] rangeOfString:@"Terms of Use"] color:[[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.4] backgroundColor:[UIColor clearColor] tapAction:^(UIView * _Nonnull containerView, NSAttributedString * _Nonnull text, NSRange range, CGRect rect) {
+        
+
+    }];
+    YYLabel *bottom_label = [[YYLabel alloc] init];
+    bottom_label.attributedText = text;
+    [self.view addSubview:bottom_label];
+    [bottom_label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.centerX.equalTo(self.view);
+        make.bottom.equalTo(self.view).offset(-TabBar_Bottom-20);
+    }];
+    
+    UILabel *cancel_label = [[UILabel alloc] init];
+    cancel_label.textColor = [[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.4];
+    cancel_label.font = [UIFont fontWithName:@"Poppins-Regular" size:10];
+    cancel_label.text = @"You can cancel subscription anytime";
+    [self.view addSubview:cancel_label];
+    [cancel_label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.bottom.equalTo(bottom_label.mas_top);
+        make.centerX.equalTo(self.view);
+    }];
+    
+    
+    UIButton *continue_button = [UIButton buttonWithType:UIButtonTypeCustom];
+    continue_button.backgroundColor = [UIColor colorWithHexString:@"#3797EF"];
+    continue_button.sui_cornerRadius  = 10;
+    [continue_button setTitle:@"Continue" forState:UIControlStateNormal];
+    [continue_button setTitleColor:[UIColor colorWithHexString:@"#FFFFFF"] forState:UIControlStateNormal];
+    continue_button.titleLabel.font = [UIFont fontWithName:@"Poppins-Medium" size:20];
+    [self.view addSubview:continue_button];
+    [continue_button mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self.view).offset(20);
+        make.right.equalTo(self.view).offset(-20);
+        make.bottom.equalTo(cancel_label.mas_top).offset(-15);
+        make.height.equalTo(@60);
+    }];
+    self.continue_button = continue_button;
+    
+    [self.view addSubview:self.trialView];
+    [self.trialView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self.view).offset(20);
+        make.right.equalTo(self.view).offset(-20);
+        make.bottom.equalTo(continue_button.mas_top).offset(-24);
+        make.height.equalTo(@60);
+    }];
+    
+    UILabel *fee_label = [[UILabel alloc] init];
+    fee_label.textColor = [UIColor colorWithHexString:@"#FFFFFF"];
+    fee_label.font = [UIFont fontWithName:@"Poppins-Regular" size:18];
+    fee_label.text = @"Just for $4.99/month";
+    fee_label.textAlignment = NSTextAlignmentCenter;
+    [self.view addSubview:fee_label];
+    [fee_label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.bottom.equalTo(self.trialView.mas_top).offset(-15);
+        make.centerX.equalTo(self.view);
+    }];
+    
+    
+    NSDictionary *Removeattributes = @{NSFontAttributeName:[UIFont fontWithName:@"Poppins-Regular" size:18], NSForegroundColorAttributeName:[UIColor colorWithHexString:@"#FFFFFF"]};
+    NSMutableAttributedString *Removetext = [[NSMutableAttributedString alloc] initWithString:@"Remove watermark" attributes:Removeattributes];
+    [Removetext yy_setFont:[UIFont fontWithName:@"Poppins-SemiBold" size:18] range:[[Removetext string] rangeOfString:@"Remove"]];
+    [Removetext yy_setColor:[UIColor colorWithHexString:@"#3797EF"] range:[[Removetext string] rangeOfString:@"Remove"]];
+    DDDescribeView *RemoveView = [[DDDescribeView alloc] init];
+    RemoveView.title_label.attributedText  = Removetext;
+    [self.view addSubview:RemoveView];
+    [RemoveView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.centerX.equalTo(self.view);
+        make.bottom.equalTo(fee_label.mas_top).offset(-80);
+    }];
+    
+    NSDictionary *Noadsattributes = @{NSFontAttributeName:[UIFont fontWithName:@"Poppins-Regular" size:18], NSForegroundColorAttributeName:[UIColor colorWithHexString:@"#FFFFFF"]};
+    NSMutableAttributedString *noAdstext = [[NSMutableAttributedString alloc] initWithString:@"100%No ads" attributes:Noadsattributes];
+    [noAdstext yy_setFont:[UIFont fontWithName:@"Poppins-SemiBold" size:18] range:[[noAdstext string] rangeOfString:@"100%"]];
+    [noAdstext yy_setColor:[UIColor colorWithHexString:@"#3797EF"] range:[[noAdstext string] rangeOfString:@"100%"]];
+    DDDescribeView *noAdsView = [[DDDescribeView alloc] init];
+    noAdsView.title_label.attributedText  = noAdstext;
+    [self.view addSubview:noAdsView];
+    [noAdsView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(RemoveView);
+        make.top.equalTo(RemoveView.mas_bottom).offset(40);
+    }];
+    
+    UILabel *title_label = [[UILabel alloc] init];
+    title_label.textColor = [UIColor colorWithHexString:@"#FFFFFF"];
+    title_label.font = [UIFont fontWithName:@"Poppins-SemiBold" size:44];
+    title_label.text = @"Get unlimited\n access now";
+    title_label.numberOfLines = 2;
+    title_label.textAlignment = NSTextAlignmentCenter;
+    [self.view addSubview:title_label];
+    [title_label mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.bottom.equalTo(RemoveView.mas_top).offset(-30);
+        make.centerX.equalTo(self.view);
+    }];
+    self.fee_label = fee_label;
+    [self.view addSubview:self.closeBtn];
+    [self.closeBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.equalTo(self.view).offset(21);
+        make.size.mas_equalTo(CGSizeMake(28, 28));
+        make.top.equalTo(self.view).offset(16+StatusBar_Height);
+    }];
+    
+    [self.closeBtn sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        [weakself back];
+    }];
+    
+    
+    [self.view addSubview:self.restoreBtn];
+    [self.restoreBtn mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.right.equalTo(self.view).offset(-23);
+        make.centerY.equalTo(self.closeBtn);
+        make.size.mas_equalTo(CGSizeMake(80, 30));
+    }];
+
+    
+    //methods
+    [self.trialView sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        if(weakself.iapStyle == IAPStyle_week){
+            weakself.iapStyle = IAPStyle_week_trial;
+        }else{
+            weakself.iapStyle = IAPStyle_week;
+        }
+    }];
+    [self.continue_button sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        NSLog(@"%@",weakself.product.productIdentifier);
+        if(!weakself.product || !weakself.product.productIdentifier){
+            return;
+        }
+        [weakself buyWith:weakself.product];
+    }];
+    [self.restoreBtn sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        [[IAPShare sharedHelper].iap restoreProductsWithCompletion:^(SKPaymentQueue *payment, NSError *error) {
+        }];
+    }];
+}
+-(void)back{
+    [super back];
+    [self dismissViewControllerAnimated:YES completion:^{ }];
+}
+
+-(DDIAPTrialView *)trialView{
+    
+    if(!_trialView){
+        
+        _trialView = [[DDIAPTrialView alloc] init];
+        _trialView.sui_cornerRadius = 10;
+    }
+    
+    
+    return _trialView;
+}
+
+-(UIImageView *)closeBtn{
+    if(!_closeBtn){
+        _closeBtn = [[UIImageView alloc] init];
+        _closeBtn.image = [UIImage imageNamed:@"iap_close"];
+    }
+    return _closeBtn;
+    
+}
+-(UIButton *)restoreBtn{
+    if(!_restoreBtn){
+        _restoreBtn = [[UIButton alloc] init];
+        _restoreBtn.backgroundColor = [[UIColor colorWithHexString:@"#000000"] colorWithAlphaComponent:0.2];
+        _restoreBtn.sui_cornerRadius = 8;
+        [_restoreBtn setTitle:@"Restore" forState:UIControlStateNormal];
+        [_restoreBtn setTitleColor:[UIColor colorWithHexString:@"#FFFFFF"] forState:UIControlStateNormal];
+        _restoreBtn.titleLabel.font = [UIFont fontWithName:@"Poppins-Regular" size:12];
+        [_restoreBtn setImage:[UIImage imageNamed:@"restore"] forState:UIControlStateNormal];
+    }
+    return _restoreBtn;
+}
+
+//function
+-(void)setIapStyle:(IAPStyle)iapStyle{
+    _iapStyle = iapStyle;
+    if(_iapStyle == IAPStyle_week){
+        self.trialView.icon_imageView.image = [UIImage imageNamed:@"iap_trail_unselect"];
+        self.trialView.title_label.text  = @"Not sure?Activate free trial";
+        self.trialView.sui_borderColor = [UIColor colorWithHexString:@"#FFFFFF"];
+        self.continue_button.backgroundColor = [UIColor colorWithHexString:@"#3797EF"];
+        self.fee_label.text = @"Just for $4.99/month";
+        for (NSDictionary *dict in self.productArray) {
+            if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week){
+                self.product = dict[@"product"];
+            }
+        }
+    }else{
+        self.trialView.icon_imageView.image = [UIImage imageNamed:@"iap_trail_select"];
+        self.trialView.title_label.text  = @"free trial activated";
+        self.trialView.sui_borderColor = [UIColor colorWithHexString:@"#2AF0A5"];
+        self.continue_button.backgroundColor = [UIColor colorWithHexString:@"#2AF0A5"];
+        self.fee_label.text = @"3-day free trial, then $4.99/month";
+        for (NSDictionary *dict in self.productArray) {
+            if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week_trial){
+                self.product = dict[@"product"];
+            }
+        }
+        
+    }
+    
+}
+
+//buy
+-(void)requestProduct{
+    __weak typeof(self)weakself = self;
+    [[IAPShare sharedHelper].iap requestProductsWithCompletion:^(SKProductsRequest* request,SKProductsResponse* response)
+       {
+           if(response.products > 0 ) {
+
+               for (SKProduct* product in [IAPShare sharedHelper].iap.products) {
+                   if ([product.productIdentifier isEqualToString:APP_product_id_week]) {
+                       if(weakself.iapStyle == IAPStyle_week){
+                           weakself.product = product;
+                       }
+                       NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
+                       [weakself.productArray addObject:dict];
+                   }else if ([product.productIdentifier isEqualToString:APP_product_id_week_trial]){
+                       if(weakself.iapStyle == IAPStyle_week_trial){
+                           weakself.product = product;
+                       }
+                       NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week_trial),@"IAPStyle", nil];
+                       [weakself.productArray addObject:dict];
+                       
+                   }
+               }
+           }
+    }];
+}
+-(void)buyWith:(SKProduct* )product{
+    [[IAPShare sharedHelper].iap buyProduct:product
+                                         onCompletion:^(SKPaymentTransaction* trans){
+                                         }];
+    
+}
+@end

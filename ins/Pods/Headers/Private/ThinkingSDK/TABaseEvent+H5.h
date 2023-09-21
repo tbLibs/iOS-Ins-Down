@@ -1,0 +1,1 @@
+../../../ThinkingSDK/ThinkingSDK/Source/EventTracker/EventModel/TABaseEvent+H5.h

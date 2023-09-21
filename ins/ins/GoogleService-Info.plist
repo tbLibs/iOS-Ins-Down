@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>918646160236-dfej72usq2kge4svrmuttuhhuuo7gg7t.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.918646160236-dfej72usq2kge4svrmuttuhhuuo7gg7t</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCc_4E14-B8jAIuiXz_RG9wtl1ENFas2c0</string>
+	<key>GCM_SENDER_ID</key>
+	<string>918646160236</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.seamobitech.repost</string>
+	<key>PROJECT_ID</key>
+	<string>repost-68637</string>
+	<key>STORAGE_BUCKET</key>
+	<string>repost-68637.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:918646160236:ios:2162c93ea1db5197925149</string>
+</dict>
+</plist>

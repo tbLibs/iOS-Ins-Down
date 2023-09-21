@@ -1,0 +1,6 @@
+module JDStatusBarNotification {
+  umbrella header "JDStatusBarNotification-umbrella.h"
+
+  export *
+  module * { export * }
+}

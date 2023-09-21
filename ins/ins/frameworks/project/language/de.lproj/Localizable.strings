@@ -1,0 +1,156 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+//Hier ist die Übersetzung ins Deutsche der Inhalte rechts vom Gleichheitszeichen (=):
+"BRPicker_sure" = "Ja";
+"BRPicker_cancel" = "Abbrechen";
+"Toast_pleaseEnter" = "Bitte eingeben";
+"Toast_hashTagscopied" = "Hashtags kopiert";
+"Toast_Error" = "Fehler";
+"Toast_Captioncopied" = "Untertitel kopiert";
+"Toast_Errortryagain" = "Fehler, bitte erneut versuchen";
+"Toast_RepostScheduled" = "Neuveröffentlichung geplant";
+
+
+"RepostVideo_RepostVideo" = "Video erneut teilen";
+"RepostVideo_Howtorepost" = "Wie wird erneut geteilt?";
+"RepostVideo_Howtorepost_detail" = "1. Öffnen Sie Instagram\n2. Finden Sie das Foto oder Video, das Sie erneut teilen möchten\n3. Tippen Sie auf das Dreipunkte-Menü in der oberen rechten Ecke und wählen Sie \"Link\"\n4. Gehen Sie zurück zum Repost und warten Sie, bis der Beitrag angezeigt wird!";
+"RepostVideo_Active" = "Aktiv";
+"RepostVideo_Processing" = "Verarbeiten";
+"RepostVideo_Reposted" = "Erneut geteilt";
+"RepostVideo_clear" = "Löschen";
+//Detail
+"RepostVideo_Detail_MarkColor" = "Markierungsfarbe";
+"RepostVideo_Detail_MarkPosition" = "Markierungsposition";
+
+"RepostVideo_Detail_Nowatermark" = "Kein Wasserzeichen";
+"RepostVideo_Detail_LowerLeft" = "Unten links";
+"RepostVideo_Detail_LowerRight" = "Unten rechts";
+"RepostVideo_Detail_TopLeft" = "Oben links";
+"RepostVideo_Detail_TopRight" = "Oben rechts";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "Kopierten Text bearbeiten und überarbeiten";
+"RepostVideo_Detail_clicktoentertomodify" = "Der Text wurde in die Zwischenablage kopiert. Klicken Sie hier, um ihn zu bearbeiten.";
+
+"RepostVideo_Detail_Schedule" = "Zeitplan";
+"RepostVideo_Detail_Repost" = "Erneut teilen";
+//Erneutes Teilen
+"RepostVideo_repost_ContentReposting" = "Inhalte erneut teilen";
+"RepostVideo_repost_ContentReposting_detail" = "Durch die Nutzung dieser App stimmen Sie unseren Nutzungsbedingungen zu. Sie stimmen auch zu, dass es Ihre volle Verantwortung ist sicherzustellen, dass Sie alle erforderlichen Berechtigungen haben, um alle Inhalte, die Sie erneut teilen, weiterzugeben. Sie werden es nicht ohne Genehmigung der Urheberrechtsinhaber teilen. Sie bleiben allein für alle von Ihnen hochgeladenen Inhalte verantwortlich.";
+"RepostVideo_repost_IAgree" = "Ich stimme zu";
+"RepostVideo_repost_IDisagree" = "Ich stimme nicht zu";
+"RepostVideo_repost_Processing" = "Verarbeitung. Bitte warten...";
+"RepostVideo_repost_Cancel" = "Abbrechen";
+
+/*
+KI-Untertitel
+ */
+"AICaption_AICaption" = "KI-Untertitel";
+"AICaption_searchcaptionsbykeyword" = "Untertitel nach Schlüsselwort suchen";
+"AICaption_Writecaptions" = "Schreiben Sie mir 20 Untertitel und geben Sie sie mir im JSON-Array-Format zurück über";
+"AICaption_Captioncopied" = "Untertitel kopiert";
+
+/*
+Zeitplan
+ */
+
+"Schedule_Schedule" = "Zeitplan";
+"Schedule_Schedule_Deleteallexpiredeminders" = "Alle abgelaufenen Erinnerungen löschen";
+"Schedule_Schedule_Deleteallreminders" = "Alle Erinnerungen löschen";
+"Schedule_Schedule_Cancel" = "Abbrechen";
+"Schedule_Schedule_ScheduledPosts" = "Geplante Beiträge";
+"Schedule_Schedule_ViewPost" = "Beitrag anzeigen";
+"Schedule_Schedule_EditSchedule" = "Zeitplan bearbeiten";
+"Schedule_Schedule_RepostScheduled" = "Erneut Teilen geplant!";
+"Schedule_Schedule_DeleteReminder" = "Erinnerung löschen";
+"Schedule_Schedule_nodata_detail" = "Derzeit sind keine Beiträge geplant. Klicken Sie auf die Schaltfläche \"Zeitplan\" auf der Beitragsseite, um eine Erinnerungsbenachrichtigung zu erhalten, wenn der Beitrag veröffentlicht wird.";
+//Geplantes Erneutes Teilen
+"Schedule_ScheduleRepost" = "Geplantes Erneutes Teilen";
+"Schedule_ScheduleRepost_detail" = "Planen Sie eine Erinnerungsbenachrichtigung für das erneute Teilen dieses Beitrags. Durch Klicken auf die Benachrichtigung gelangen Sie direkt zur Seite für das erneute Teilen dieses Beitrags.";
+"Schedule_ScheduleRepost_SelectAtime" = "Zeit auswählen:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "Zum Zeitplan hinzufügen";
+"Schedule_ScheduleRepost_Selectatime" = "Zeit auswählen";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "Ihre geplante Zeit ist gekommen.";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "Benachrichtigungsberechtigung nicht erteilt. Bitte gehen Sie zu den Einstellungen";
+"Schedule_ScheduleRepost_Cancel" = "Abbrechen";
+"Schedule_ScheduleRepost_Go" = "Los";
+/*
+Hashtags
+ */
+
+"Hashtags_Hashtags" = "Hashtags";
+"Hashtags_Hashtags_title" = "#Hashtags";
+"Hashtags_Hashtags_content" = "Geben Sie ein Hauptlabel ein und listen Sie eine Gruppe von Tags auf, oder wählen Sie aus den ähnlichen Themen-Tags aus, die wir gefunden haben.";
+"Hashtags_Hashtags_chatgpt"="Der Suchinhalt stammt von ChatGPT";
+"Hashtags_Hashtags_please_enter" = "bitte eingeben";
+/*
+Einstellungen
+ */
+
+"Setting_Howtorepost" = "Wie erneut teilen";
+"Setting_Rateus" = "Bewerten Sie uns";
+"Setting_Contact" = "Kontakt";
+"Setting_Shareapp" = "App teilen";
+"Setting_PrivacyPolicy" = "Datenschutzrichtlinie";
+"Setting_TermsofService" = "Nutzungsbedingungen";
+"Setting_Language" = "Sprache";
+
+
+
+"Schedule_Schedule_search" = "Repost planen";
+"Hashtags_Hashtags_search" = "Hashtags suchen";
+"LanguageSetting_LanguageOptions" = "Sprachoptionen";
+"EditCaption_Edit" = "Bearbeiten";
+"EditCaption_Copycaptionautomatically" = "Beschreibung automatisch kopieren";
+"EditCaption_Copycaptionautomatically_content" = "Wenn Sie die Beschreibung in Ihre Zwischenablage kopieren, können Sie sie manuell in Instagram einfügen";
+"EditCaption_Done" = "Fertig";
+"EditCaption_copysuccessfully" = "Erfolgreich kopiert";
+"EditCaption_Copy" = "Kopieren";
+"EditCaption_Edit" = "Bearbeiten";
+"EditCaption_Reset" = "Zurücksetzen";
+"EditCaption_CaptionTemplate" = "Untertitelvorlage: Originalunterschrift";
+"Hashtags_Hashtags_title_trending" = "#trendig";
+"Hashtags_Hashtags_title_comedy" = "#komödie";
+"Hashtags_Hashtags_title_like" = "#gefällt";
+"Hashtags_Hashtags_title_foryou" = "#fürdich";
+"Hashtags_Hashtags_title_funnylove" = "#lustigeliebe";
+"Hashtags_Hashtags_title_music" = "#musik";
+"Hashtags_Hashtags_title_meme" = "#meme";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#mode";
+"Hashtags_Hashtags_title_musculacao" = "#musculacao";
+"Hashtags_Hashtags_title_maromba" = "#maromba";
+"Hashtags_Hashtags_title_fitgirl" = "#fitgirl";
+"Hashtags_Hashtags_title_waist" = "#taille";
+"Hashtags_Hashtags_title_bodybuild" = "#körperbau";
+"Hashtags_HashtagsDetail_Copy" = "Kopieren";
+"Hashtags_HashtagsDetail_Share" = "Teilen";
+"Hashtags_HashtagsDetail_describe" = "Sie können eine Sammlung von Tags auswählen, um sie zu kopieren und zu teilen.";
+"Caption_Nodata_title1" = "1. Das Umschreiben und das Schreiben können Ihnen helfen, Schlüsselwörter zu regenerieren";
+"Caption_Nodata_describe1" = "Beispiel: Schreiben Sie um, das Wetter ist so schön heute";
+"Caption_Nodata_title2" = "2. Zu Schlüsselwörtern gehören kann Ihnen helfen, eine schöne Schreibweise zu generieren";
+"Caption_Nodata_describe2" = "Beispiel: Sonnenlicht Strand Getränke";
+"Caption_Nodata_Search_title1" = "Schreiben Sie um, das Wetter ist so schön heute";
+"Caption_Nodata_Search_title1_content1" = "Was für ein schöner Tag, um das Wetter umzuschreiben!";
+"Caption_Nodata_Search_title1_content2" = "Das Wetter ist einfach perfekt, um es heute umzuschreiben.";
+"Caption_Nodata_Search_title2" = "Sonnenlicht Strand Getränke";
+"Caption_Nodata_Search_title2_content1" = "Genießen Sie das Sonnenlicht mit unseren erfrischenden Strandgetränken.";
+"Caption_Nodata_Search_title2_content2" = "Das Sonnenlicht beleuchtet die Farben Ihrer Strandgetränke.";
+"Caption_Nodata_chatGpt"= "Der Suchinhalt stammt von ChatGPT";
+
+
+"LoginWithInstagram_navigation_title" = "Mit Instagram anmelden";
+"LoginWithInstagram_describe" = "Dein Instagram-Konto ist sicher. Dein Passwort ist für uns unsichtbar und wir können es nicht speichern. Wir werden niemals in deinem Namen handeln.";
+"Copy_insLink_pop_title" = "Diesen Beitrag erneut veröffentlichen?";
+"Copy_insLink_pop_content" = "Ein neuer Beitrag wurde gefunden, aber dieser Beitrag wurde bereits hinzugefügt. Möchten Sie ihn hier hinzufügen?";
+"Copy_insLink_pop_YES" = "JA";
+"Copy_insLink_pop_NO" = "NEIN";
+
+"Menu_Accounts" = "Konten";
+
+
+

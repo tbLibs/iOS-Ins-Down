@@ -1,0 +1,152 @@
+/* 
+  Localizable.strings
+  ins
+
+  Created by DaVinci on 2023/8/22.
+  
+*/
+//Ecco la traduzione in italiano dei contenuti a destra del segno uguale (=):
+"BRPicker_sure" = "Sì";
+"BRPicker_cancel" = "Annulla";
+"Toast_pleaseEnter" = "Per favore inserisci";
+"Toast_hashTagscopied" = "Hashtag copiati";
+"Toast_Error" = "Errore";
+"Toast_Captioncopied" = "Didascalia copiata";
+"Toast_Errortryagain" = "Errore, riprova";
+"Toast_RepostScheduled" = "Ripubblicazione programmata";
+
+"RepostVideo_RepostVideo" = "Ripubblica il video";
+"RepostVideo_Howtorepost" = "Come ripubblicare?";
+"RepostVideo_Howtorepost_detail" = "1. Apri Instagram\n2. Trova la foto o il video che vuoi ripubblicare\n3. Tocca il pulsante a tre punti in alto a destra e seleziona \"Collegamento\"\n4. Torna a Ripubblica e attendi che il post venga visualizzato!";
+"RepostVideo_Active" = "Attivo";
+"RepostVideo_Processing" = "Elaborazione";
+"RepostVideo_Reposted" = "Ripubblicato";
+"RepostVideo_clear" = "Cancella";
+//dettagli
+"RepostVideo_Detail_MarkColor" = "Colore del marchio";
+"RepostVideo_Detail_MarkPosition" = "Posizione del marchio";
+
+"RepostVideo_Detail_Nowatermark" = "Nessun watermark";
+"RepostVideo_Detail_LowerLeft" = "In basso a sinistra";
+"RepostVideo_Detail_LowerRight" = "In basso a destra";
+"RepostVideo_Detail_TopLeft" = "In alto a sinistra";
+"RepostVideo_Detail_TopRight" = "In alto a destra";
+
+"RepostVideo_Detail_Editandrevisecopywriting" = "Modifica e rivedi il testo copiato";
+"RepostVideo_Detail_clicktoentertomodify" = "Il testo è stato copiato negli appunti, clicca per inserire e modificare";
+
+"RepostVideo_Detail_Schedule" = "Programma";
+"RepostVideo_Detail_Repost" = "Ripubblica";
+//ripubblicare
+"RepostVideo_repost_ContentReposting" = "Ripubblicazione contenuto";
+"RepostVideo_repost_ContentReposting_detail" = "Utilizzando questa app, accetti i nostri Termini di utilizzo. Accetti anche che è tua completa responsabilità assicurarti di avere tutte le autorizzazioni necessarie per condividere tutti i contenuti che stai ripubblicando. Non lo condividerai senza il permesso dei proprietari dei diritti d'autore. Rimani l'unico responsabile di tutti i contenuti che carichi.";
+"RepostVideo_repost_IAgree" = "Accetto";
+"RepostVideo_repost_IDisagree" = "Non accetto";
+"RepostVideo_repost_Processing" = "Elaborazione in corso. Attendere...";
+"RepostVideo_repost_Cancel" = "Annulla";
+
+/*
+Didascalia AI
+ */
+"AICaption_AICaption" = "Didascalia AI";
+"AICaption_searchcaptionsbykeyword" = "cerca didascalie per parola chiave";
+"AICaption_Writecaptions" = "Scrivimi 20 didascalie e restituiscimele in formato array JSON su";
+"AICaption_Captioncopied" = "Didascalia copiata";
+
+/*
+Programma
+ */
+
+"Schedule_Schedule" = "Programma";
+"Schedule_Schedule_Deleteallexpiredeminders" = "Elimina tutti i promemoria scaduti";
+"Schedule_Schedule_Deleteallreminders" = "Elimina tutti i promemoria";
+"Schedule_Schedule_Cancel" = "Annulla";
+"Schedule_Schedule_ScheduledPosts" = "Pubblicazioni programmate";
+"Schedule_Schedule_ViewPost" = "Visualizza post";
+"Schedule_Schedule_EditSchedule" = "Modifica programma";
+"Schedule_Schedule_RepostScheduled" = "Ripubblicazione programmata!";
+"Schedule_Schedule_DeleteReminder" = "Elimina promemoria";
+"Schedule_Schedule_nodata_detail" = "Al momento non hai alcune pubblicazioni programmate. Fai clic sul pulsante \"Programma\" sulla pagina del post per ricevere una notifica di promemoria quando il post viene pubblicato.";
+//Programma Ripubblica
+"Schedule_ScheduleRepost" = "Programma Ripubblica";
+"Schedule_ScheduleRepost_detail" = "Programma una notifica di promemoria per ripubblicare questo post. Cliccando sulla notifica sarai indirizzato direttamente alla pagina di condivisione di questo post.";
+"Schedule_ScheduleRepost_SelectAtime" = "Seleziona un orario:";
+"Schedule_ScheduleRepost_AddtoSchedule" = "Aggiungi al programma";
+"Schedule_ScheduleRepost_Selectatime" = "Seleziona un orario";
+"Schedule_ScheduleRepost_Yourscheduledtimehascome" = "Il tuo orario programmato è arrivato.";
+"Schedule_ScheduleRepost_Notificationpermissionnotgrantedpleasegotosettings" = "Autorizzazione alle notifiche non concessa, vai alle impostazioni";
+"Schedule_ScheduleRepost_Cancel" = "Annulla";
+"Schedule_ScheduleRepost_Go" = "Vai";
+/*
+Hashtag
+ */
+
+"Hashtags_Hashtags" = "Hashtag";
+"Hashtags_Hashtags_title" = "#Hashtag";
+"Hashtags_Hashtags_content" = "Fornisci un'etichetta principale e elenca un gruppo di tag, oppure puoi selezionare tra i tag di argomenti simili che abbiamo trovato.";
+"Hashtags_Hashtags_chatgpt"="I contenuti della ricerca provengono da ChatGPT";
+"Hashtags_Hashtags_please_enter" = "inserisci per favore";
+/*
+Impostazioni
+ */
+
+"Setting_Howtorepost" = "Come ripubblicare";
+"Setting_Rateus" = "Vota";
+"Setting_Contact" = "Contatto";
+"Setting_Shareapp" = "Condividi app";
+"Setting_PrivacyPolicy" = "In
+
+formativa sulla privacy";
+"Setting_TermsofService" = "Termini di servizio";
+"Setting_Language" = "Lingua";
+
+"Schedule_Schedule_search" = "Pianifica Repost";
+"Hashtags_Hashtags_search" = "cerca hashtags";
+"LanguageSetting_LanguageOptions" = "Opzioni di lingua";
+
+"EditCaption_Edit" = "Modifica";
+"EditCaption_Copycaptionautomatically" = "Copia automaticamente la didascalia";
+"EditCaption_Copycaptionautomatically_content" = "Copiando la didascalia negli appunti, puoi incollarla manualmente su Instagram";
+"EditCaption_Done" = "Fatto";
+"EditCaption_copysuccessfully" = "copia riuscita";
+"EditCaption_Copy" = "Copia";
+"EditCaption_Edit" = "Modifica";
+"EditCaption_Reset" = "Reimposta";
+"EditCaption_CaptionTemplate" = "Modello di didascalia: Didascalia originale";
+"Hashtags_Hashtags_title_trending" = "#trend";
+"Hashtags_Hashtags_title_comedy" = "#commedia";
+"Hashtags_Hashtags_title_like" = "#mi_piace";
+"Hashtags_Hashtags_title_foryou" = "#pertu";
+"Hashtags_Hashtags_title_funnylove" = "#amoredivertente";
+"Hashtags_Hashtags_title_music" = "#musica";
+"Hashtags_Hashtags_title_meme" = "#meme";
+"Hashtags_Hashtags_title_fyp" = "#fyp";
+"Hashtags_Hashtags_title_fashion" = "#moda";
+"Hashtags_Hashtags_title_musculacao" = "#musculacao";
+"Hashtags_Hashtags_title_maromba" = "#maromba";
+"Hashtags_Hashtags_title_fitgirl" = "#fitgirl";
+"Hashtags_Hashtags_title_waist" = "#vita";
+"Hashtags_Hashtags_title_bodybuild" = "#bodybuild";
+"Hashtags_HashtagsDetail_Copy" = "Copia";
+"Hashtags_HashtagsDetail_Share" = "Condividi";
+"Hashtags_HashtagsDetail_describe" = "Puoi selezionare una collezione di tag da copiare e condividere.";
+"Caption_Nodata_title1" = "1. La riscrittura e la scrittura possono aiutarti a rigenerare le parole chiave";
+"Caption_Nodata_describe1" = "esempio: riscrivi il tempo è così bello oggi";
+"Caption_Nodata_title2" = "2. Le parole chiave di appartenenza possono aiutarti a generare una bella scrittura";
+"Caption_Nodata_describe2" = "esempio: Sole spiaggia bevande";
+"Caption_Nodata_Search_title1" = "riscrivi il tempo è così bello oggi";
+"Caption_Nodata_Search_title1_content1" = "Che bella giornata per riscrivere il tempo!";
+"Caption_Nodata_Search_title1_content2" = "Il tempo è semplicemente perfetto per riscrivere oggi.";
+"Caption_Nodata_Search_title2" = "Sole spiaggia bevande";
+"Caption_Nodata_Search_title2_content1" = "Sorprenditi con il sole con le nostre rinfrescanti bevande da spiaggia.";
+"Caption_Nodata_Search_title2_content2" = "La luce del sole illumina i colori delle tue bevande sulla spiaggia.";
+"Caption_Nodata_chatGpt"= "Il contenuto della ricerca proviene da ChatGPT";
+
+"LoginWithInstagram_navigation_title" = "Accedi con Instagram";
+"LoginWithInstagram_describe" = "Il tuo account Instagram è sicuro. La tua password è invisibile per noi e non possiamo memorizzarla. Non prenderemo mai alcuna azione per conto del tuo account.";
+"Copy_insLink_pop_title" = "Vuoi ripubblicare questo post?";
+"Copy_insLink_pop_content" = "Hai trovato un nuovo post, ma questo post è già stato aggiunto, vuoi aggiungerlo qui?";
+"Copy_insLink_pop_YES" = "SÌ";
+"Copy_insLink_pop_NO" = "NO";
+
+"Menu_Accounts" = "Account";

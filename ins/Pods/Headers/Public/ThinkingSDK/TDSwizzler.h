@@ -1,0 +1,1 @@
+../../../ThinkingSDK/ThinkingSDK/Source/TDRuntime/Swizzle/TDSwizzler.h
