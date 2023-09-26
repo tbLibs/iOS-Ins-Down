@@ -116,15 +116,16 @@ Setting
  */
 
 "Setting_Howtorepost" = "如何转发";
+"Setting_Tryallfeaturesforfree" = "免费尝试所有功能";
 "Setting_Rateus" = "给我们评分";
 "Setting_Contact" = "联系我们";
 "Setting_Shareapp" = "分享应用";
 "Setting_PrivacyPolicy" = "隐私政策";
 "Setting_TermsofService" = "服务条款";
 "Setting_Language" = "语言";
+"Setting_Restorepurchases" = "恢复购买";
 
-
-"Schedule_Schedule_search" = "日程重发";
+"Schedule_Schedule_search" = "关键词搜索标题";
 "Hashtags_Hashtags_search" = "搜索标签";
 "LanguageSetting_LanguageOptions" = "语言选项";
 "EditCaption_Edit" = "编辑";

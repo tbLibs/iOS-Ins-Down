@@ -16,4 +16,6 @@ target 'ins' do
   pod 'Flurry-iOS-SDK/FlurrySDK'
 	pod 'ThinkingSDK'  #ThinkingSDK
   pod 'FirebaseAnalytics', '~> 8.15.0'
+  pod 'FirebaseCrashlytics'
+  pod 'FirebasePerformance'
 end

@@ -94,6 +94,7 @@ AI 자막
  */
 
 "Setting_Howtorepost" = "다시 공유하는 방법";
+"Setting_Tryallfeaturesforfree" = "모든 기능 무료로 시도해보세요";
 "Setting_Rateus" = "평가하기";
 "Setting_Contact" = "연락처";
 "Setting_Shareapp" = "앱 공유";
@@ -101,8 +102,8 @@ AI 자막
 "Setting_TermsofService" = "이용 약관";
 "Setting_Language" = "언어";
 
-
-"Schedule_Schedule_search" = "스케줄 재게시";
+"Setting_Restorepurchases" = "구매를 복원";
+"Schedule_Schedule_search" = "키워드로 제목 검색";
 "Hashtags_Hashtags_search" = "해시태그 검색";
 "LanguageSetting_LanguageOptions" = "언어 옵션";
 "EditCaption_Edit" = "편집";

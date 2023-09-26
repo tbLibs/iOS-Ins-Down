@@ -96,14 +96,15 @@ AI उपनाम
  */
 
 "Setting_Howtorepost" = "कैसे पुनरावृत्ति करें";
+"Setting_Tryallfeaturesforfree" = "सभी सुविधाओं को मुफ्त में प्रयास करें";
 "Setting_Rateus" = "हमें रेट करें";
 "Setting_Contact" = "संपर्क";
 "Setting_Shareapp" = "ऐप साझा करें";
 "Setting_PrivacyPolicy" = "गोपनीयता नीति";
 "Setting_TermsofService" = "सेवा की शर्तें";
 "Setting_Language" = "भाषा";
-
-"Schedule_Schedule_search" = "रीपोस्ट शेड्यूल करें";
+"Setting_Restorepurchases" = "खरीदारी वापस लौटाएं";
+"Schedule_Schedule_search" = "कीवर्ड द्वारा शीर्षक खोजें";
 "Hashtags_Hashtags_search" = "हैशटैग खोजें";
 "LanguageSetting_LanguageOptions" = "भाषा विकल्प";
 

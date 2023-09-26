@@ -91,16 +91,15 @@ Impostazioni
  */
 
 "Setting_Howtorepost" = "Come ripubblicare";
+"Setting_Tryallfeaturesforfree" = "Prova tutte le funzionalità gratuitamente";
 "Setting_Rateus" = "Vota";
 "Setting_Contact" = "Contatto";
 "Setting_Shareapp" = "Condividi app";
-"Setting_PrivacyPolicy" = "In
-
-formativa sulla privacy";
+"Setting_PrivacyPolicy" = "Informativa sulla privacy";
 "Setting_TermsofService" = "Termini di servizio";
 "Setting_Language" = "Lingua";
-
-"Schedule_Schedule_search" = "Pianifica Repost";
+"Setting_Restorepurchases" = "Ripristinare gli acquisti";
+"Schedule_Schedule_search" = "Cerca titoli per parola chiave";
 "Hashtags_Hashtags_search" = "cerca hashtags";
 "LanguageSetting_LanguageOptions" = "Opzioni di lingua";
 

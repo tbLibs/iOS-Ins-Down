@@ -117,9 +117,16 @@
 }
 
 -(void)collectionView:(UICollectionView *)collectionView didSelectItemAtIndexPath:(NSIndexPath *)indexPath{
+    
+    if(indexPath.row == 0){
+        if(!DDVipTool.isVip){
+            return  [DDTool pushIAPViewController];
+        };
+        
+    }
+    
     self.select_idx = indexPath.row;
     [self.collectionView reloadData];
-    
     if(self.callBack){
         self.callBack(self.select_idx);
     }

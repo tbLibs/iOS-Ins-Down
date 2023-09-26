@@ -36,17 +36,17 @@
         // Check for previously purchased products
         NSMutableSet * purchasedProducts = [NSMutableSet set];
         for (NSString * productIdentifier in _productIdentifiers) {
-            
+
             BOOL productPurchased = NO;
-            
+
             NSString* password = [SFHFKeychainUtils getPasswordForUsername:productIdentifier andServiceName:IAP_KEYCHAIN_ServiceNamee error:nil];
             if([password isEqualToString:@"YES"])
             {
                 productPurchased = YES;
             }
-            
+
             if (productPurchased) {
-                [purchasedProducts addObject:productIdentifier];  
+                [purchasedProducts addObject:productIdentifier];
             }
         }
         if ([SKPaymentQueue defaultQueue]) {
@@ -99,7 +99,7 @@
     }
 
 }
-
+#pragma mark -- Record the transaction on the server side...
 - (void)recordTransaction:(SKPaymentTransaction *)transaction {    
     // TODO: Record the transaction on the server side...
     
@@ -108,32 +108,36 @@
         [self checkReceipt:[NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]] AndSharedSecret:APP_Secret_Key onCompletion:^(NSString *response, NSError *error) {
                  if(error){
                         [MBProgressHUD hideHUDForView:[UIApplication sharedApplication].keyWindow animated:YES];
-                        [JDStatusBarNotification showWithStatus:[NSString stringWithFormat:@"%@",error] dismissAfter:2.0 styleName:JDStatusBarStyleError];
+                        [JDStatusBarNotification showWithStatus:[NSString stringWithFormat:@"%@",error.localizedDescription] dismissAfter:3.0 styleName:JDStatusBarStyleError];
                         return;
                     }
                    if(response.length == 0) return;
                    NSDictionary* rec = [IAPShare toJSON:response];
                     if([rec[@"status"] integerValue]==0)
                     {
-                     
+                        [weakself handleReponse:rec];
                     }else if([rec[@"status"] integerValue]==21007){
                         self.production = NO;
                         [MBProgressHUD showHUDAddedTo:[UIApplication sharedApplication].keyWindow animated:YES];
                         [self checkReceipt:[NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]] AndSharedSecret:APP_Secret_Key onCompletion:^(NSString *response, NSError *error) {
-                           
+                            NSDictionary* rec = [IAPShare toJSON:response];
+                             if([rec[@"status"] integerValue]==0)
+                             {
+                                 [weakself handleReponse:rec];
+                             }
                         }];
                     }else if ([rec[@"status"] integerValue]==21008){
                         self.production = YES;
                         [MBProgressHUD showHUDAddedTo:[UIApplication sharedApplication].keyWindow animated:YES];
                         [self checkReceipt:[NSData dataWithContentsOfURL:[[NSBundle mainBundle] appStoreReceiptURL]] AndSharedSecret:APP_Secret_Key onCompletion:^(NSString *response, NSError *error) {
-                
+                            NSDictionary* rec = [IAPShare toJSON:response];
+                             if([rec[@"status"] integerValue]==0)
+                             {
+                                 [weakself handleReponse:rec];
+                             }
                         }];
                     }
         }];
-        
-        
-        
-        
     }else{
         [MBProgressHUD hideHUDForView:[UIApplication sharedApplication].keyWindow animated:YES];
         [JDStatusBarNotification showWithStatus:STRING(@"Toast_Errortryagain") dismissAfter:2.0 styleName:JDStatusBarStyleError];
@@ -399,7 +403,7 @@
 
 -(void)connectionDidFinishLoading:(NSURLConnection *)connection {
     NSString *response = [[NSString alloc] initWithData:self.receiptRequestData encoding:NSUTF8StringEncoding];
-    
+    NSLog(@"response: %@ ", response);
     [MBProgressHUD hideHUDForView:[UIApplication sharedApplication].keyWindow animated:YES];
     NSDictionary* rec = [IAPShare toJSON:response];
     if([rec[@"status"] integerValue]==0){
@@ -407,7 +411,6 @@
             self.callBackSuccess();
         }
     }else{
-      
         [JDStatusBarNotification showWithStatus:STRING(@"Toast_Errortryagain") dismissAfter:2.0 styleName:JDStatusBarStyleError];
     }
     
@@ -427,10 +430,31 @@
         return [formatter stringFromNumber:product.price];
     }
     return @"";
-    
-    
 }
 -(BOOL)paymentQueue:(SKPaymentQueue *)queue shouldAddStorePayment:(SKPayment *)payment forProduct:(SKProduct *)product{
     return YES;
+}
+
+
+
+
+
+
+#pragma mark -- handel
+-(void)handleReponse:(NSDictionary *)reponse{
+    NSArray *latest_receipt_info = [reponse objectForKey:@"latest_receipt_info"];
+    NSDate *datenow = [NSDate date];
+    NSString *timeSp = [NSString stringWithFormat:@"%ld", (long)[datenow timeIntervalSince1970]*1000];
+    [latest_receipt_info enumerateObjectsUsingBlock:^(NSDictionary  * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+            NSString *expires_date_ms = [obj objectForKey:@"expires_date_ms"];
+            if(expires_date_ms.doubleValue > timeSp.doubleValue){
+                DDVipTool.expires_date_ms = expires_date_ms;
+                DDVipTool.isVip = YES;
+                *stop = YES;
+            }else{
+                DDVipTool.isVip = NO;
+            }
+    }];
+    [[NSNotificationCenter defaultCenter] postNotificationName:USER_VIP_Statue_Change object:nil];
 }
 @end

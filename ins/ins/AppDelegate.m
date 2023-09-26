@@ -34,12 +34,12 @@
     [self firstInstall];
     [self Getipinfo];
     [self installData];
-//    [self initIAP];
+    [self initIAP];
     [self initNotification];
     //test
-    [self initFirebase];
-    [self initFlurry];
-    [self initThinkingData];
+//    [self initFirebase];
+//    [self initFlurry];
+//    [self initThinkingData];
     return YES;
 }
 - (void)customizeInterface {
@@ -218,11 +218,17 @@
 
 -(void)initIAP{
     if(![IAPShare sharedHelper].iap) {
-          NSSet* dataSet = [[NSSet alloc] initWithObjects:APP_product_id_week,APP_product_id_week_trial, nil];
+          NSSet* dataSet = [[NSSet alloc] initWithObjects:APP_product_id_week,APP_product_id_week_trial ,nil];
           [IAPShare sharedHelper].iap = [[IAPHelper alloc] initWithProductIdentifiers:dataSet];
+          [IAPShare sharedHelper].iap.production = NO;
       }
-    [IAPShare sharedHelper].iap.production = NO;
-    [[IAPShare sharedHelper].iap requestProductsWithCompletion:^(SKProductsRequest *request, SKProductsResponse *response) {}];
+    NSDate *datenow = [NSDate date];
+    NSString *timeSp = [NSString stringWithFormat:@"%ld", (long)[datenow timeIntervalSince1970]*1000];
+    if(DDVipTool.expires_date_ms.doubleValue >timeSp.doubleValue){
+        DDVipTool.isVip = YES;
+    }else{
+        DDVipTool.isVip = NO;
+    }
 }
 
 //通知

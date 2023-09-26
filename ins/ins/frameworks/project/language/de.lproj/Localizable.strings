@@ -92,16 +92,17 @@ Einstellungen
  */
 
 "Setting_Howtorepost" = "Wie erneut teilen";
+"Setting_Tryallfeaturesforfree" = "Alle Funktionen kostenlos ausprobieren";
 "Setting_Rateus" = "Bewerten Sie uns";
 "Setting_Contact" = "Kontakt";
 "Setting_Shareapp" = "App teilen";
 "Setting_PrivacyPolicy" = "Datenschutzrichtlinie";
 "Setting_TermsofService" = "Nutzungsbedingungen";
 "Setting_Language" = "Sprache";
+"Setting_Restorepurchases" = "Einkäufe wiederherstellen";
 
 
-
-"Schedule_Schedule_search" = "Repost planen";
+"Schedule_Schedule_search" = "Titel nach Stichworten suchen";
 "Hashtags_Hashtags_search" = "Hashtags suchen";
 "LanguageSetting_LanguageOptions" = "Sprachoptionen";
 "EditCaption_Edit" = "Bearbeiten";

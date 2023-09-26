@@ -95,15 +95,16 @@ AI Заголовок
 "Setting_How
 
 torepost" = "Как репостнуть";
+"Setting_Tryallfeaturesforfree" = "Попробуйте все функции бесплатно";
 "Setting_Rateus" = "Оцените нас";
 "Setting_Contact" = "Контакт";
 "Setting_Shareapp" = "Поделиться приложением";
 "Setting_PrivacyPolicy" = "Политика конфиденциальности";
 "Setting_TermsofService" = "Условия использования";
 "Setting_Language" = "Язык";
+"Setting_Restorepurchases" = "Восстановить покупки";
 
-
-"Schedule_Schedule_search" = "Запланировать репост";
+"Schedule_Schedule_search" = "Поиск заголовков по ключевому слову";
 "Hashtags_Hashtags_search" = "поиск хэштегов";
 "LanguageSetting_LanguageOptions" = "Варианты языка";
 "EditCaption_Edit" = "Редактировать";

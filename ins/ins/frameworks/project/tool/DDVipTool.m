@@ -15,4 +15,13 @@
 + (BOOL)isVip{
     return [[NSUserDefaults standardUserDefaults] boolForKey:@"UserDefaults_isVip"];
 }
+
++ (void)setExpires_date_ms:(NSString *)expires_date_ms{
+    [[NSUserDefaults standardUserDefaults] setObject:expires_date_ms forKey:@"expires_date_ms"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
++(NSString *)expires_date_ms{
+    return [[NSUserDefaults standardUserDefaults] objectForKey:@"expires_date_ms"];
+}
 @end

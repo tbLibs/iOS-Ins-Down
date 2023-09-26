@@ -14,6 +14,7 @@
 #import "DDHowToRepostViewController.h"
 #import "DDLangueViewController.h"
 #import "DDHashtagsFlowlayout.h"
+#import "DDMyAccountViewController.h"
 
 @interface DDHashTagsViewController ()<UITextFieldDelegate,UICollectionViewDataSource,UICollectionViewDelegate>
 @property(nonatomic, strong) DDSearchView *searchView;
@@ -42,22 +43,32 @@
     
 }
 -(void)Didmenu:(NSInteger)selectIdx{
+    
+    
+    
+    
     switch (selectIdx) {
        
-//        case 0:
-//        {
-//            [DDTool pushIAPViewController];
-//        }
-//            break;
         case 0:
+        {
+            [DDTool pushIAPViewController];
+        }
+            break;
+        case 1:
         {
             DDHowToRepostViewController *VC = [[DDHowToRepostViewController alloc] init];
             [self.navigationController pushViewController:VC animated:YES];
         }
             break;
-        case 6:
+        case 7:
         {
             DDLangueViewController *VC = [[DDLangueViewController alloc] init];
+            [self.navigationController pushViewController:VC animated:YES];
+        }
+            break;
+        case 8:
+        {
+            DDMyAccountViewController *VC = [[DDMyAccountViewController alloc] init];
             [self.navigationController pushViewController:VC animated:YES];
         }
             break;

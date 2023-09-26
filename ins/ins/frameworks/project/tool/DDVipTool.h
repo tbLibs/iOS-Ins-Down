@@ -11,6 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface DDVipTool : NSObject
 @property(nonatomic, assign,class) BOOL isVip;
+@property(nonatomic, copy,class) NSString *expires_date_ms;
 @end
 
 NS_ASSUME_NONNULL_END

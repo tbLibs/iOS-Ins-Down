@@ -24,6 +24,10 @@
     [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"back_dark"] andNavi:self andSEL:@selector(back)];
     [self initData];
     [self initUI];
+    NSIndexPath *indexPath = [NSIndexPath indexPathForRow:self.select_index inSection:0];
+    [self.tableView scrollToRowAtIndexPath:indexPath
+                                atScrollPosition:UITableViewScrollPositionMiddle
+                                        animated:YES];
 }
 -(void)initData{
     __weak typeof(self)weakself = self;
@@ -87,7 +91,6 @@
         NSDictionary *dict = self.dataArray[self.select_index];
         [DDLanguageTool setLanguage:dict[@"languageCode"]];
     }
-    [self.tableView reloadData];
     NSInteger index = ((CYLTabBarController *)[UIApplication sharedApplication].windows[0].rootViewController).selectedIndex;
     NSMutableArray *vcs = [self checkCurrentNavigationControllers];
     AppDelegate *appDelegate = (AppDelegate *)[[UIApplication sharedApplication] delegate];
@@ -126,8 +129,6 @@
             @{@"name":@"हिंदी",@"iv":@"Hindi",@"languageCode":@"hi"},
             @{@"name":@"bahasa Indonesia",@"iv":@"Indonesian",@"languageCode":@"id"},
             @{@"name":@"แบบไทย",@"iv":@"Thai",@"languageCode":@"th"},
-            
-          
         ];
     }
     return _dataArray;

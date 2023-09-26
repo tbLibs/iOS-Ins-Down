@@ -37,5 +37,6 @@
 #import "DDAnalyzeTool.h"
 #import "NSBundle+DDBundle.h"
 #import "DDUserDeafultTool.h"
+#import "DDVipTool.h"
 
 #endif /* insHeader_h */

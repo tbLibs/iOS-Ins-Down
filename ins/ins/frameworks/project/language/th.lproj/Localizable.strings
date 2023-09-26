@@ -93,14 +93,15 @@ chedule_Cancel" = "ยกเลิก";
 "Hashtags_Hashtags_please_enter" = "โปรดป้อน";
 //
 "Setting_Howtorepost" = "วิธีการโพสต์ใหม่";
+"Setting_Tryallfeaturesforfree" = "ลองใช้คุณสมบัติทั้งหมดฟรี";
 "Setting_Rateus" = "ให้คะแนนเรา";
 "Setting_Contact" = "ติดต่อ";
 "Setting_Shareapp" = "แชร์แอป";
 "Setting_PrivacyPolicy" = "นโยบายความเป็นส่วนตัว";
 "Setting_TermsofService" = "เงื่อนไขการให้บริการ";
 "Setting_Language" = "ภาษา";
-
-"Schedule_Schedule_search" = "ตารางเวลารีโพสต์";
+"Setting_Restorepurchases" = "เรียกคืนการซื้อสินค้า";
+"Schedule_Schedule_search" = "ค้นหาชื่อเรื่องด้วยคำสำคัญ";
 "Hashtags_Hashtags_search" = "ค้นหาแฮชแท็ก";
 "LanguageSetting_LanguageOptions" = "ตัวเลือกภาษา";
 "EditCaption_Edit" = "แก้ไข";

@@ -16,6 +16,8 @@
 
 
 
+
+#define USER_VIP_Statue_Change @"USER_VIP_Statue_Change"
 #define USER_INS_login @"USER_INS_login"
 
 #define IAP_KEYCHAIN_ServiceNamee @"insDownLoad_repost"

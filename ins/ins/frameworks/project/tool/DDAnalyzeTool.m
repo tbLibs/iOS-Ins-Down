@@ -47,9 +47,11 @@
     
     AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
     manager.requestSerializer = [AFJSONRequestSerializer serializer];
-    NSMutableDictionary *paramters = [[NSMutableDictionary alloc] init];
+    NSMutableDictionary *paramters = [[NSMutableDictionary alloc] initWithDictionary:paragram];
     [self addCommentWith:paramters];
-    [manager POST:@"https://ins.freeapptools.com/report.php" parameters:paramters headers:@{} progress:^(NSProgress * _Nonnull downloadProgress) {} success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {} failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {}];
+    [manager POST:@"https://ins.freeapptools.com/report.php" parameters:paramters headers:@{} progress:^(NSProgress * _Nonnull downloadProgress) {} success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+        
+    } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {}];
 }
 -(void)addCommentWith:(NSMutableDictionary *)paramters{
     NSDictionary *dict = [[NSUserDefaults standardUserDefaults] objectForKey:UserDefaultIpinfo];
@@ -74,6 +76,5 @@
     [paramters sui_setObj: [NSTimeZone systemTimeZone].name forKey:@"timezone"];
     [paramters sui_setObj: @"" forKey:@"campaign"];
     [paramters sui_setObj: @"" forKey:@"channel"];
-   
 }
 @end

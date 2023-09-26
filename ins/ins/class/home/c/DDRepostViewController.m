@@ -120,13 +120,15 @@ typedef void(^DownloadCompletionBlock)(void);
     [self initUI];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pasteBoardNotifaction:) name:NOTIFACATIION_PASTEBOARD_STRING object:nil];
     //内购
-//    [self presentIAP];
-//    [self ReviewPopup];
+    [self presentIAP];
 }
 
 -(void)presentIAP{
-    [DDTool pushIAPViewController];
     
+    if (!DDVipTool.isVip) {
+        [DDTool pushIAPViewController];
+    }
+   
 }
 -(void)initNav{
     self.navigationItem.title = STRING(@"RepostVideo_RepostVideo");
@@ -153,24 +155,24 @@ typedef void(^DownloadCompletionBlock)(void);
     
     switch (selectIdx) {
        
-//        case 0:
-//        {
-//            [DDTool pushIAPViewController];
-//        }
-//            break;
         case 0:
+        {
+            [DDTool pushIAPViewController];
+        }
+            break;
+        case 1:
         {
             DDHowToRepostViewController *VC = [[DDHowToRepostViewController alloc] init];
             [self.navigationController pushViewController:VC animated:YES];
         }
             break;
-        case 6:
+        case 7:
         {
             DDLangueViewController *VC = [[DDLangueViewController alloc] init];
             [self.navigationController pushViewController:VC animated:YES];
         }
             break;
-        case 7:
+        case 8:
         {
             DDMyAccountViewController *VC = [[DDMyAccountViewController alloc] init];
             [self.navigationController pushViewController:VC animated:YES];
@@ -511,12 +513,11 @@ typedef void(^DownloadCompletionBlock)(void);
             if([response_dict isKindOfClass:[NSDictionary class]] && [response_dict.allKeys containsObject:@"shortcode_media"]){
                 dict = responseObject[@"data"][@"shortcode_media"];
             }
-//            NSDictionary *dict = responseObject[@"data"][@"shortcode_media"];
-            
+  
             if(!dict || (dict == nil) || [dict isEqual:[NSNull null]]){
                 
                 [[DDAnalyzeTool shareInstance] track:@"ins_resolve_fail_port" properties:@{ @"site": self.ins_url_trackType}];
-                [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": url,@"type":self.ins_url_trackType,@"parse_client":@"ins",@"parse_result":@"0",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error_msg":[NSString stringWithFormat:@"%@",error]?:@""}];
+                [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": url,@"type":self.ins_url_trackType,@"parse_client":@"ins",@"parse_result":@"0",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error_msg":[NSString stringWithFormat:@"%@",error.localizedDescription]?:@""}];
                 
                 
                 weakself.isLoading = NO;
@@ -539,9 +540,8 @@ typedef void(^DownloadCompletionBlock)(void);
             }
             [[DDAnalyzeTool shareInstance] track:@"ins_resolve_success" properties:@{ @"site": self.ins_url_trackType}];
             [[DDAnalyzeTool shareInstance] track:@"ins_resolve_success_port" properties:@{ @"site": self.ins_url_trackType}];
-            [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": url,@"type":self.ins_url_trackType,@"parse_client":@"ins",@"parse_result":@"1",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error_msg":[NSString stringWithFormat:@"%@",error]?:@""}];
+            [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": url,@"type":self.ins_url_trackType,@"parse_client":@"ins",@"parse_result":@"1",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error_msg":[NSString stringWithFormat:@"%@",error.localizedDescription]?:@""}];
 
-          
             NSString *tempText = @"";
             DDRepostModel *model = [DDRepostModel mj_objectWithKeyValues:dict];
             model.repostId = [NSString stringWithFormat:@"%@%ld",model.id,(long)[[NSDate date] timeIntervalSince1970]];
@@ -587,7 +587,7 @@ typedef void(^DownloadCompletionBlock)(void);
                             } completed:^(NSUInteger noOfFinishedUrls, NSUInteger noOfSkippedUrls) {
                                 dispatch_async(dispatch_get_main_queue(), ^{
                                     if(noOfSkippedUrls == 0){
-                                        [[DDDataBaseTool shareInstance] addRepostTypename:model.__typename owner:dict[@"owner"] contentText:model.contentText editContentText:model.contentText display_resources:dict[@"display_resources"] updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:model.hasTags tip:model.tip media_Array:model.media_Array repostId:model.repostId display_url:model.display_url video_url:model.video_url mediaItems:model.media_list insLink:weakself.ins_url_string];
+                                        [[DDDataBaseTool shareInstance] addRepostTypename:model.__typename owner:dict[@"owner"] contentText:model.contentText editContentText:model.contentText display_resources:dict[@"display_resources"] updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:model.hasTags tip:model.tip media_Array:model.media_Array repostId:model.repostId             display_url:model.display_url video_url:model.video_url mediaItems:model.media_list insLink:weakself.ins_url_string];
                                         [weakself.activeArray insertObject:model atIndex:0];
                                         [weakself.tableView reloadData];
                                         [[DDAnalyzeTool shareInstance] track:@"ins_download_complete" properties:@{ @"site": self.ins_url_trackType}];
@@ -690,7 +690,7 @@ typedef void(^DownloadCompletionBlock)(void);
             
         } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
             [[DDAnalyzeTool shareInstance] track:@"ins_resolve_fail_port" properties:@{ @"site": self.ins_url_trackType}];
-            [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": url,@"type":self.ins_url_trackType,@"parse_client":@"ins",@"parse_result":@"0",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error_msg":[NSString stringWithFormat:@"%@",error]?:@""}];
+            [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": url,@"type":self.ins_url_trackType,@"parse_client":@"ins",@"parse_result":@"0",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error_msg":[NSString stringWithFormat:@"%@",error.localizedDescription]?:@""}];
             [weakself new_requestServer:url];
         }];
 }
@@ -1871,7 +1871,7 @@ typedef void(^DownloadCompletionBlock)(void);
         } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error){
             dispatch_async(dispatch_get_main_queue(), ^{
                 [[DDAnalyzeTool shareInstance] track:@"ins_resolve_fail_server" properties:@{ @"site": weakself.ins_url_trackType}];
-                [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": URL,@"type":weakself.ins_url_trackType,@"parse_client":@"client",@"parse_result":@"0",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error":error?:@""}];
+                [[DDAnalyzeTool shareInstance] server_track:@{ @"ins_url": URL,@"type":weakself.ins_url_trackType,@"parse_client":@"client",@"parse_result":@"0",@"consume_time":[NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])],@"error":[NSString stringWithFormat:@"%@",error.localizedDescription]?:@""}];
                 [weakself loginAnalyzelinkUrl:URL];
 
 //                weakself.isLoading = NO;

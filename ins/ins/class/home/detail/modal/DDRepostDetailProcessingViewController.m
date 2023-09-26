@@ -101,7 +101,6 @@
     }];
     
 }
-
 -(void)downAllMedia{
     __weak typeof(self)weakself =self;
     for (int i = 0; i < self.dataArray.count; i++) {

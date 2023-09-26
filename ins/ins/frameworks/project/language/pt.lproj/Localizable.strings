@@ -94,15 +94,16 @@ Configurações
  */
 
 "Setting_Howtorepost" = "Como repostar";
+"Setting_Tryallfeaturesforfree" = "Experimente todas as funcionalidades gratuitamente";
 "Setting_Rateus" = "Avalie-nos";
 "Setting_Contact" = "Contato";
 "Setting_Shareapp" = "Compartilhar app";
 "Setting_PrivacyPolicy" = "Política de Privacidade";
 "Setting_TermsofService" = "Termos de Serviço";
 "Setting_Language" = "Idioma";
+"Setting_Restorepurchases" = "Restaurar compras";
 
-
-"Schedule_Schedule_search" = "Agendar Repostagem";
+"Schedule_Schedule_search" = "Pesquisar Títulos por Palavra-chave";
 "Hashtags_Hashtags_search" = "buscar hashtags";
 "LanguageSetting_LanguageOptions" = "Opções de idioma";
 "EditCaption_Edit" = "Editar";

@@ -96,15 +96,16 @@ Pengaturan
  */
 
 "Setting_Howtorepost" = "Bagaimana cara repost";
+"Setting_Tryallfeaturesforfree" = "Coba semua fitur secara gratis";
 "Setting_Rateus" = "Beri nilai kami";
 "Setting_Contact" = "Kontak";
 "Setting_Shareapp" = "Bagikan aplikasi";
 "Setting_PrivacyPolicy" = "Kebijakan Privasi";
 "Setting_TermsofService" = "Syarat Layanan";
 "Setting_Language" = "Bahasa";
+"Setting_Restorepurchases" = "Mengembalikan pembelian";
 
-
-"Schedule_Schedule_search" = "Jadwalkan Repost";
+"Schedule_Schedule_search" = " Cari Judul berdasarkan Kata Kunci";
 "Hashtags_Hashtags_search" = "cari tagar";
 "LanguageSetting_LanguageOptions" = "Pilihan Bahasa";
 

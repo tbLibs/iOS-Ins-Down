@@ -19,6 +19,8 @@ PODS:
   - CYLTabBarController/Core (1.29.2)
   - FCUUID (1.3.1):
     - UICKeyChainStore (~> 2.1.0)
+  - FirebaseABTesting (8.15.0):
+    - FirebaseCore (~> 8.0)
   - FirebaseAnalytics (8.15.0):
     - FirebaseAnalytics/AdIdSupport (= 8.15.0)
     - FirebaseCore (~> 8.0)
@@ -46,11 +48,33 @@ PODS:
     - GoogleUtilities/Environment (~> 7.7)
     - GoogleUtilities/Logger (~> 7.7)
     - nanopb (~> 2.30908.0)
+  - FirebaseCrashlytics (8.15.0):
+    - FirebaseCore (~> 8.0)
+    - FirebaseInstallations (~> 8.0)
+    - GoogleDataTransport (~> 9.1)
+    - GoogleUtilities/Environment (~> 7.7)
+    - nanopb (~> 2.30908.0)
+    - PromisesObjC (< 3.0, >= 1.2)
   - FirebaseInstallations (8.15.0):
     - FirebaseCore (~> 8.0)
     - GoogleUtilities/Environment (~> 7.7)
     - GoogleUtilities/UserDefaults (~> 7.7)
     - PromisesObjC (< 3.0, >= 1.2)
+  - FirebasePerformance (8.15.0):
+    - FirebaseCore (~> 8.0)
+    - FirebaseInstallations (~> 8.0)
+    - FirebaseRemoteConfig (~> 8.0)
+    - GoogleDataTransport (~> 9.1)
+    - GoogleUtilities/Environment (~> 7.7)
+    - GoogleUtilities/ISASwizzler (~> 7.7)
+    - GoogleUtilities/MethodSwizzler (~> 7.7)
+    - nanopb (~> 2.30908.0)
+  - FirebaseRemoteConfig (8.15.0):
+    - FirebaseABTesting (~> 8.0)
+    - FirebaseCore (~> 8.0)
+    - FirebaseInstallations (~> 8.0)
+    - GoogleUtilities/Environment (~> 7.7)
+    - "GoogleUtilities/NSData+zlib (~> 7.7)"
   - Flurry-iOS-SDK/CrashReporter (12.2.0)
   - Flurry-iOS-SDK/FlurrySDK (12.2.0):
     - Flurry-iOS-SDK/CrashReporter
@@ -87,6 +111,7 @@ PODS:
     - GoogleUtilities/Network
   - GoogleUtilities/Environment (7.11.1):
     - PromisesObjC (< 3.0, >= 1.2)
+  - GoogleUtilities/ISASwizzler (7.11.1)
   - GoogleUtilities/Logger (7.11.1):
     - GoogleUtilities/Environment
   - GoogleUtilities/MethodSwizzler (7.11.1):
@@ -138,6 +163,8 @@ DEPENDENCIES:
   - CYLTabBarController
   - FCUUID
   - FirebaseAnalytics (~> 8.15.0)
+  - FirebaseCrashlytics
+  - FirebasePerformance
   - Flurry-iOS-SDK/FlurrySDK
   - FMDB
   - JDStatusBarNotification
@@ -154,10 +181,14 @@ SPEC REPOS:
     - AFNetworking
     - CYLTabBarController
     - FCUUID
+    - FirebaseABTesting
     - FirebaseAnalytics
     - FirebaseCore
     - FirebaseCoreDiagnostics
+    - FirebaseCrashlytics
     - FirebaseInstallations
+    - FirebasePerformance
+    - FirebaseRemoteConfig
     - Flurry-iOS-SDK
     - FMDB
     - GoogleAppMeasurement
@@ -179,10 +210,14 @@ SPEC CHECKSUMS:
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
   CYLTabBarController: db44b5901a28693a8a4279e4721b3aafdd36c178
   FCUUID: bb054fc90cd7cd99320f9f6ff8e130fe607fba05
+  FirebaseABTesting: 10cbce8db9985ae2e3847ea44e9947dd18f94e10
   FirebaseAnalytics: 7761cbadb00a717d8d0939363eb46041526474fa
   FirebaseCore: 5743c5785c074a794d35f2fff7ecc254a91e08b1
   FirebaseCoreDiagnostics: 92e07a649aeb66352b319d43bdd2ee3942af84cb
+  FirebaseCrashlytics: feb07e4e9187be3c23c6a846cce4824e5ce2dd0b
   FirebaseInstallations: 40bd9054049b2eae9a2c38ef1c3dd213df3605cd
+  FirebasePerformance: 66eb58c3e3568a0501a9be271c8ff424dea0ff34
+  FirebaseRemoteConfig: 2d6e2cfdb49af79535c8af8a80a4a5009038ec2b
   Flurry-iOS-SDK: acac6eb6761fc39f7accbf1f8c4859ef297c7ee9
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
   GoogleAppMeasurement: 4c19f031220c72464d460c9daa1fb5d1acce958e
@@ -200,6 +235,6 @@ SPEC CHECKSUMS:
   UICKeyChainStore: 85db518bb1d294366d15ec9b92a416c4e670518f
   YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
 
-PODFILE CHECKSUM: ab76ad345784c511fa85bbdacbd65b85c07f1de4
+PODFILE CHECKSUM: c8a2090390481cd0cfe038f33645a20e42602bbf
 
 COCOAPODS: 1.12.1
