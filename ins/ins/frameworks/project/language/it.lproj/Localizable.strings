@@ -149,3 +149,18 @@ Impostazioni
 "Copy_insLink_pop_NO" = "NO";
 
 "Menu_Accounts" = "Account";
+
+"IAP_PrivacyPolicyandTermsofUse" = "Informativa sulla privacy e Termini di utilizzo";
+"IAP_PrivacyPolicy" = "Informativa sulla privacy";
+"IAP_TermsofUse" = "Termini di utilizzo";
+"IAP_Youcancancelsubscriptionanytime" = "È possibile annullare l'abbonamento in qualsiasi momento";
+"IAP_Continue" = "Continua";
+"IAP_Removewatermark" = "Rimuovi filigrana";
+"IAP_100%Noads" = "100% Senza pubblicità";
+"IAP_Getunlimitedaccessnow" = "Ottieni accesso illimitato ora";
+"IAP_Restore" = "Ripristina";
+"IAP_Nosubscriptiondatayet" = "Nessun dato di abbonamento ancora";
+"IAP_verificationfailed" = "Verifica non riuscita";
+"IAP_unknownmistake" = "Errore sconosciuto";
+"IAP_Sorryyoudonothaveanactivesubscription" = "Spiacenti, non hai un abbonamento attivo";
+"IAP_NotsureActivatefreetrial" = "Non sei sicuro? Attiva la prova gratuita";

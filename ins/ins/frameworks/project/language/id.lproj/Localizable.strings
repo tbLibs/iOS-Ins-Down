@@ -154,3 +154,17 @@ Pengaturan
 "Copy_insLink_pop_YES" = "YA";
 "Copy_insLink_pop_NO" = "TIDAK";
 "Menu_Accounts" = "Akun";
+"IAP_PrivacyPolicyandTermsofUse" = "Kebijakan Privasi dan Ketentuan Penggunaan";
+"IAP_PrivacyPolicy" = "Kebijakan Privasi";
+"IAP_TermsofUse" = "Ketentuan Penggunaan";
+"IAP_Youcancancelsubscriptionanytime" = "Anda dapat membatalkan langganan kapan saja";
+"IAP_Continue" = "Lanjutkan";
+"IAP_Removewatermark" = "Hapus watermark";
+"IAP_100%Noads" = "100% Tanpa iklan";
+"IAP_Getunlimitedaccessnow" = "Dapatkan akses tanpa batas sekarang";
+"IAP_Restore" = "Pulihkan";
+"IAP_Nosubscriptiondatayet" = "Belum ada data langganan";
+"IAP_verificationfailed" = "Verifikasi gagal";
+"IAP_unknownmistake" = "Kesalahan tidak diketahui";
+"IAP_Sorryyoudonothaveanactivesubscription" = "Maaf, Anda tidak memiliki langganan yang aktif";
+"IAP_NotsureActivatefreetrial" = "Tidak yakin? Aktifkan uji coba gratis";

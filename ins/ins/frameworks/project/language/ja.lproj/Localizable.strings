@@ -150,3 +150,18 @@ AIキャプション
 "Copy_insLink_pop_NO" = "いいえ";
 
 "Menu_Accounts" = "アカウント";
+
+"IAP_PrivacyPolicyandTermsofUse" = "プライバシーポリシーと利用規約";
+"IAP_PrivacyPolicy" = "プライバシーポリシー";
+"IAP_TermsofUse" = "利用規約";
+"IAP_Youcancancelsubscriptionanytime" = "いつでも購読をキャンセルできます";
+"IAP_Continue" = "続行";
+"IAP_Removewatermark" = "ウォーターマークを削除";
+"IAP_100%Noads" = "100％広告なし";
+"IAP_Getunlimitedaccessnow" = "今すぐ無制限のアクセスを取得";
+"IAP_Restore" = "復元";
+"IAP_Nosubscriptiondatayet" = "まだサブスクリプションデータはありません";
+"IAP_verificationfailed" = "検証に失敗しました";
+"IAP_unknownmistake" = "未知のエラー";
+"IAP_Sorryyoudonothaveanactivesubscription" = "申し訳ありませんが、アクティブなサブスクリプションはありません";
+"IAP_NotsureActivatefreetrial" = "よくわからない場合は、無料トライアルをアクティブ化してください";

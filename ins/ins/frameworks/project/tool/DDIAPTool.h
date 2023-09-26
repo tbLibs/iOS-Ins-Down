@@ -1,0 +1,26 @@
+//
+//  DDIAPTool.h
+//  ins
+//
+//  Created by DaVinci on 2023/9/26.
+//
+
+#import <Foundation/Foundation.h>
+#import <StoreKit/StoreKit.h>
+NS_ASSUME_NONNULL_BEGIN
+
+@interface DDIAPTool : NSObject
++(instancetype)shareInstance;
+@property(nonatomic, copy) NSArray *products;
+@property(nonatomic,copy,nullable) void(^validateReceipt)(NSString *error_string,BOOL success);
+@property(nonatomic,copy,nullable) void(^restoreCompleted)(NSString *error_string,BOOL success);
+@property(nonatomic,copy,nullable) void(^productsRequest)(void);
+
+
+-(void)requestProduct;
+
+-(void)buyPaymen:(SKPayment *)payment;
+-(void)restorePaymen;
+@end
+
+NS_ASSUME_NONNULL_END

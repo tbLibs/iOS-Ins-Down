@@ -149,3 +149,19 @@ Paramètres
 "Copy_insLink_pop_NO" = "NON";
 
 "Menu_Accounts" = "Comptes";
+
+
+"IAP_PrivacyPolicyandTermsofUse" = "Politique de Confidentialité et Conditions d'Utilisation";
+"IAP_PrivacyPolicy" = "Politique de Confidentialité";
+"IAP_TermsofUse" = "Conditions d'Utilisation";
+"IAP_Youcancancelsubscriptionanytime" = "Vous pouvez annuler l'abonnement à tout moment";
+"IAP_Continue" = "Continuer";
+"IAP_Removewatermark" = "Supprimer le filigrane";
+"IAP_100%Noads" = "100% Sans publicité";
+"IAP_Getunlimitedaccessnow" = "Obtenez un accès illimité maintenant";
+"IAP_Restore" = "Restaurer";
+"IAP_Nosubscriptiondatayet" = "Aucune donnée d'abonnement pour le moment";
+"IAP_verificationfailed" = "Échec de la vérification";
+"IAP_unknownmistake" = "Erreur inconnue";
+"IAP_Sorryyoudonothaveanactivesubscription" = "Désolé, vous n'avez pas d'abonnement actif";
+"IAP_NotsureActivatefreetrial" = "Vous n'êtes pas sûr ? Activer l'essai gratuit";

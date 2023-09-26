@@ -149,3 +149,18 @@ Ajustes
 "Copy_insLink_pop_YES" = "SÍ";
 "Copy_insLink_pop_NO" = "NO";
 "Menu_Accounts" = "Cuentas";
+
+"IAP_PrivacyPolicyandTermsofUse" = "Política de Privacidad y Términos de Uso";
+"IAP_PrivacyPolicy" = "Política de Privacidad";
+"IAP_TermsofUse" = "Términos de Uso";
+"IAP_Youcancancelsubscriptionanytime" = "Puede cancelar la suscripción en cualquier momento";
+"IAP_Continue" = "Continuar";
+"IAP_Removewatermark" = "Eliminar marca de agua";
+"IAP_100%Noads" = "100% Sin anuncios";
+"IAP_Getunlimitedaccessnow" = "Obtener acceso ilimitado ahora";
+"IAP_Restore" = "Restaurar";
+"IAP_Nosubscriptiondatayet" = "Aún no hay datos de suscripción";
+"IAP_verificationfailed" = "Verificación fallida";
+"IAP_unknownmistake" = "Error desconocido";
+"IAP_Sorryyoudonothaveanactivesubscription" = "Lo siento, no tiene una suscripción activa";
+"IAP_NotsureActivatefreetrial" = "¿No estás seguro?Activar prueba gratuita";

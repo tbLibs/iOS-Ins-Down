@@ -52,11 +52,8 @@ static const CGFloat topNavigationHeight = 44.0f;
 
 -(void)ChangeVipStyle{
     if (DDVipTool.isVip) {
-//        self.right_imageView.image = [UIImage imageNamed:@"VIP"];
-//        self.right_View.userInteractionEnabled = NO;
         self.right_View.hidden = YES;
     }else{
-//        self.right_imageView.image = [UIImage imageNamed:@"Try_all_features_for_free"];
         self.right_View.hidden = NO;
     }
 }

@@ -33,10 +33,10 @@
 #import "ASDESTools.h"
 #import "DDCacheTool.h"
 #import "DDTool.h"
-#import "IAPShare.h"
 #import "DDAnalyzeTool.h"
 #import "NSBundle+DDBundle.h"
 #import "DDUserDeafultTool.h"
 #import "DDVipTool.h"
+#import "DDIAPTool.h"
 
 #endif /* insHeader_h */

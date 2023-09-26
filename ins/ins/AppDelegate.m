@@ -18,6 +18,7 @@
 #import <ThinkingSDK.h>
 
 #import <FirebaseCore.h>
+#import "DDIAPTool.h"
 
 @interface AppDelegate ()<UNUserNotificationCenterDelegate>
 
@@ -217,11 +218,7 @@
 }
 
 -(void)initIAP{
-    if(![IAPShare sharedHelper].iap) {
-          NSSet* dataSet = [[NSSet alloc] initWithObjects:APP_product_id_week,APP_product_id_week_trial ,nil];
-          [IAPShare sharedHelper].iap = [[IAPHelper alloc] initWithProductIdentifiers:dataSet];
-          [IAPShare sharedHelper].iap.production = NO;
-      }
+    [[DDIAPTool shareInstance] requestProduct];
     NSDate *datenow = [NSDate date];
     NSString *timeSp = [NSString stringWithFormat:@"%ld", (long)[datenow timeIntervalSince1970]*1000];
     if(DDVipTool.expires_date_ms.doubleValue >timeSp.doubleValue){
@@ -229,6 +226,7 @@
     }else{
         DDVipTool.isVip = NO;
     }
+    
 }
 
 //通知
@@ -282,6 +280,4 @@
         nvc.viewControllers = vcs;
     });
 }
-
-
 @end

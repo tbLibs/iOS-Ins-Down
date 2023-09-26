@@ -17,7 +17,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"back_dark"] andNavi:self andSEL:@selector(back)];
-    self.navigationItem.title = @"How To Repost";
+    self.navigationItem.title = STRING(@"Setting_Howtorepost");
     [self initUI];
 }
 -(void)initUI{

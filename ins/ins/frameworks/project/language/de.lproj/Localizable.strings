@@ -155,3 +155,17 @@ Einstellungen
 
 
 
+"IAP_PrivacyPolicyandTermsofUse" = "Datenschutzrichtlinie und Nutzungsbedingungen";
+"IAP_PrivacyPolicy" = "Datenschutzrichtlinie";
+"IAP_TermsofUse" = "Nutzungsbedingungen";
+"IAP_Youcancancelsubscriptionanytime" = "Sie können Ihr Abonnement jederzeit kündigen";
+"IAP_Continue" = "Weiter";
+"IAP_Removewatermark" = "Wasserzeichen entfernen";
+"IAP_100%Noads" = "100% Keine Werbung";
+"IAP_Getunlimitedaccessnow" = "Jetzt unbegrenzten Zugang erhalten";
+"IAP_Restore" = "Wiederherstellen";
+"IAP_Nosubscriptiondatayet" = "Noch keine Abonnementdaten vorhanden";
+"IAP_verificationfailed" = "Verifizierung fehlgeschlagen";
+"IAP_unknownmistake" = "Unbekannter Fehler";
+"IAP_Sorryyoudonothaveanactivesubscription" = "Entschuldigung, Sie haben kein aktives Abonnement";
+"IAP_NotsureActivatefreetrial" = "Nicht sicher? Kostenlose Testversion aktivieren";

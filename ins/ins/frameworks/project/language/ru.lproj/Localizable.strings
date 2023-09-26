@@ -153,3 +153,18 @@ torepost" = "Как репостнуть";
 "Copy_insLink_pop_NO" = "НЕТ";
 
 "Menu_Accounts" = "Счета";
+
+"IAP_PrivacyPolicyandTermsofUse" = "Политика конфиденциальности и Условия использования";
+"IAP_PrivacyPolicy" = "Политика конфиденциальности";
+"IAP_TermsofUse" = "Условия использования";
+"IAP_Youcancancelsubscriptionanytime" = "Вы можете отменить подписку в любое время";
+"IAP_Continue" = "Продолжить";
+"IAP_Removewatermark" = "Удалить водяной знак";
+"IAP_100%Noads" = "100% Без рекламы";
+"IAP_Getunlimitedaccessnow" = "Получите неограниченный доступ сейчас";
+"IAP_Restore" = "Восстановить";
+"IAP_Nosubscriptiondatayet" = "Пока нет данных о подписке";
+"IAP_verificationfailed" = "Ошибка проверки";
+"IAP_unknownmistake" = "Неизвестная ошибка";
+"IAP_Sorryyoudonothaveanactivesubscription" = "Извините, у вас нет активной подписки";
+"IAP_NotsureActivatefreetrial" = "Не уверены? Активируйте бесплатную пробную версию";

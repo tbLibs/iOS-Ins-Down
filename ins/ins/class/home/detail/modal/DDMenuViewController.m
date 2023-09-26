@@ -59,9 +59,9 @@
 -(void)viewWillLayoutSubviews{
     [super viewWillLayoutSubviews];
     if([[NSUserDefaults standardUserDefaults] boolForKey:USER_INS_login]){
-        self.view.frame = CGRectMake(0,SCREENH-660-Navigation_Height-TabBar_Bottom, SCREENW, 660+TabBar_Bottom);
-    }else{
         self.view.frame = CGRectMake(0,SCREENH-590-Navigation_Height-TabBar_Bottom, SCREENW, 590+TabBar_Bottom);
+    }else{
+        self.view.frame = CGRectMake(0,SCREENH-520-Navigation_Height-TabBar_Bottom, SCREENW, 520+TabBar_Bottom);
     }
    
     self.view.layer.cornerRadius = 25;
@@ -90,7 +90,7 @@
     if(!_dataArray){
         _dataArray = @[
            
-            @{@"name":STRING(@"Setting_Tryallfeaturesforfree"),@"iv":@"Try_all_features_for_free"},
+//            @{@"name":STRING(@"Setting_Tryallfeaturesforfree"),@"iv":@"Try_all_features_for_free"},
             @{@"name":STRING(@"Setting_Howtorepost"),@"iv":@"How_to_repost"},
             @{@"name":STRING(@"Setting_Rateus"),@"iv":@"Rate_us"},
             @{@"name":STRING(@"Setting_Contact"),@"iv":@"Contact"},
@@ -141,16 +141,16 @@
     }else{
         cell.line.hidden = NO;
     }
-    if(indexPath.row == 0){
-        if(DDVipTool.isVip){
-            cell.title_Label.text =STRING(@"Setting_Restorepurchases");
-            cell.icon_imageView.image = [UIImage imageNamed:@"Purchase"];
-           
-        }else{
-            cell.title_Label.text = dict[@"name"];
-            cell.icon_imageView.image = [UIImage imageNamed:dict[@"iv"]];
-        }
-    }
+//    if(indexPath.row == 0){
+//        if(DDVipTool.isVip){
+//            cell.title_Label.text =STRING(@"Setting_Restorepurchases");
+//            cell.icon_imageView.image = [UIImage imageNamed:@"Purchase"];
+//
+//        }else{
+//            cell.title_Label.text = dict[@"name"];
+//            cell.icon_imageView.image = [UIImage imageNamed:dict[@"iv"]];
+//        }
+//    }
     return cell;
 }
 
@@ -160,20 +160,20 @@
 -(void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath{
     __weak typeof(self)weakself = self;
     switch (indexPath.row) {
+//        case 0:{
+//            if(DDVipTool.isVip){
+//                [self requestProduct];
+//            }else{
+//                [self dismissViewControllerAnimated:YES completion:^{
+//                    if (weakself.calBack) {
+//                        weakself.calBack(indexPath.row);
+//                    }
+//                }];
+//            }
+//
+//        }
+//            break;
         case 0:{
-            if(DDVipTool.isVip){
-                [self requestProduct];
-            }else{
-                [self dismissViewControllerAnimated:YES completion:^{
-                    if (weakself.calBack) {
-                        weakself.calBack(indexPath.row);
-                    }
-                }];
-            }
-
-        }
-            break;
-        case 1:{
             [self dismissViewControllerAnimated:YES completion:^{
                 if (weakself.calBack) {
                     weakself.calBack(indexPath.row);
@@ -181,14 +181,14 @@
             }];
         }
             break;
-        case 2:{
+        case 1:{
             NSURL *url = [NSURL URLWithString:@"itms-apps://itunes.apple.com/app/6462401460?action=write-review"];
             if([[UIApplication sharedApplication] canOpenURL:url]){
                 [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
             }
         }
             break;
-        case 3:{
+        case 2:{
             if ([MFMailComposeViewController canSendMail]) {
                 MFMailComposeViewController *mailComposer = [[MFMailComposeViewController alloc] init];
                 mailComposer.mailComposeDelegate = self;
@@ -207,7 +207,7 @@
         }
             break;
 
-        case 4:{
+        case 3:{
             
 //            NSString *textToShare = @"Check out this cool app!";
 //            UIImage *imageToShare = [UIImage imageNamed:@"sharelogo"];
@@ -233,21 +233,21 @@
 //            }];
 //        }
 //            break;
-        case 5:{
+        case 4:{
                 NSURL *url = [NSURL URLWithString:@"https://www.seamobitech.com/about/repost_privacy.html"]; // 替换为您要打开的网页的URL
                 SFSafariViewController *safariViewController = [[SFSafariViewController alloc] initWithURL:url];
                 safariViewController.delegate = self;
                 [self presentViewController:safariViewController animated:YES completion:nil];
         }
             break;
-        case 6:{
+        case 5:{
             NSURL *url = [NSURL URLWithString:@"https://www.seamobitech.com/about/repost_tos.html"]; // 替换为您要打开的网页的URL
             SFSafariViewController *safariViewController = [[SFSafariViewController alloc] initWithURL:url];
             safariViewController.delegate = self;
             [self presentViewController:safariViewController animated:YES completion:nil];
         }
             break;
-        case 7:{
+        case 6:{
             [self dismissViewControllerAnimated:YES completion:^{
                 if (weakself.calBack) {
                     weakself.calBack(indexPath.row);
@@ -255,7 +255,7 @@
             }];
         }
             break;
-        case 8:{
+        case 7:{
             [self dismissViewControllerAnimated:YES completion:^{
                 if (weakself.calBack) {
                     weakself.calBack(indexPath.row);
@@ -270,9 +270,9 @@
 
 -(void)requestProduct{
     __weak typeof(self)weakself = self;
-    [[IAPShare sharedHelper].iap restoreProductsWithCompletion:^(SKPaymentQueue *payment, NSError *error) {
-        [weakself dismissViewControllerAnimated:YES completion:nil];
-    }];
+//    [[IAPShare sharedHelper].iap restoreProductsWithCompletion:^(SKPaymentQueue *payment, NSError *error) {
+//        [weakself dismissViewControllerAnimated:YES completion:nil];
+//    }];
 }
 
 - (void)mailComposeController:(MFMailComposeViewController *)controller didFinishWithResult:(MFMailComposeResult)result error:(nullable NSError *)error{

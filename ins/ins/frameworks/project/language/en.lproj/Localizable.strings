@@ -163,3 +163,22 @@ Setting
 "Copy_insLink_pop_YES" = "YES";
 "Copy_insLink_pop_NO" = "NO";
 "Menu_Accounts" = "Accounts";
+
+
+//iap
+
+"IAP_PrivacyPolicyandTermsofUse" = "Privacy Policy and Terms of Use";
+"IAP_PrivacyPolicy" = "Privacy Policy";
+"IAP_TermsofUse" = "Terms of Use";
+"IAP_Youcancancelsubscriptionanytime" = "You can cancel subscription anytime";
+"IAP_Continue" = "Continue";
+"IAP_Removewatermark"="Remove watermark";
+"IAP_100%Noads"="100%No ads";
+"IAP_Getunlimitedaccessnow"="Get unlimited\n access now";
+"IAP_Restore"="Restore";
+"IAP_Nosubscriptiondatayet"="No subscription data yet";
+"IAP_verificationfailed"="verification failed";
+"IAP_unknownmistake"="unknown mistake";
+"IAP_Sorryyoudonothaveanactivesubscription"="Sorry, you do not have an active subscription";
+
+"IAP_NotsureActivatefreetrial" = "Not sure?Activate free trial";

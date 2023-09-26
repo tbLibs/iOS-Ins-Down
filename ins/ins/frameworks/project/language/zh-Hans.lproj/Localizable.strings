@@ -174,3 +174,19 @@ Setting
 "Copy_insLink_pop_YES" = "是";
 "Copy_insLink_pop_NO" = "否";
 "Menu_Accounts" = "账户";
+
+
+"IAP_PrivacyPolicyandTermsofUse" = "隐私政策和使用条款";
+"IAP_PrivacyPolicy" = "隐私政策";
+"IAP_TermsofUse" = "使用条款";
+"IAP_Youcancancelsubscriptionanytime" = "您可以随时取消订阅";
+"IAP_Continue" = "继续";
+"IAP_Removewatermark" = "移除水印";
+"IAP_100%Noads" = "100% 无广告";
+"IAP_Getunlimitedaccessnow" = "立即获取\n无限访问";
+"IAP_Restore" = "恢复";
+"IAP_Nosubscriptiondatayet" = "尚无订阅数据";
+"IAP_verificationfailed" = "验证失败";
+"IAP_unknownmistake" = "未知错误";
+"IAP_Sorryyoudonothaveanactivesubscription" = "抱歉，您没有有效的订阅";
+"IAP_NotsureActivatefreetrial" = "不确定？激活免费试用";

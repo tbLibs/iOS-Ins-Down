@@ -152,3 +152,18 @@ Configurações
 "Copy_insLink_pop_YES" = "SIM";
 "Copy_insLink_pop_NO" = "NÃO";
 "Menu_Accounts" = "Contas";
+
+"IAP_PrivacyPolicyandTermsofUse" = "Política de Privacidade e Termos de Uso";
+"IAP_PrivacyPolicy" = "Política de Privacidade";
+"IAP_TermsofUse" = "Termos de Uso";
+"IAP_Youcancancelsubscriptionanytime" = "Você pode cancelar a assinatura a qualquer momento";
+"IAP_Continue" = "Continuar";
+"IAP_Removewatermark" = "Remover marca d'água";
+"IAP_100%Noads" = "100% Sem anúncios";
+"IAP_Getunlimitedaccessnow" = "Obtenha acesso ilimitado agora";
+"IAP_Restore" = "Restaurar";
+"IAP_Nosubscriptiondatayet" = "Ainda não há dados de assinatura";
+"IAP_verificationfailed" = "Verificação falhou";
+"IAP_unknownmistake" = "Erro desconhecido";
+"IAP_Sorryyoudonothaveanactivesubscription" = "Desculpe, você não possui uma assinatura ativa";
+"IAP_NotsureActivatefreetrial" = "Não tem certeza?Ative o teste gratuito";

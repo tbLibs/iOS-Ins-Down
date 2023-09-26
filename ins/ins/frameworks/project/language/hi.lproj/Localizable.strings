@@ -153,3 +153,17 @@ AI उपनाम
 "Copy_insLink_pop_YES" = "हाँ";
 "Copy_insLink_pop_NO" = "नहीं";
 "Menu_Accounts" = "खाता";
+"IAP_PrivacyPolicyandTermsofUse" = "गोपनीयता नीति और उपयोग की शर्तें";
+"IAP_PrivacyPolicy" = "गोपनीयता नीति";
+"IAP_TermsofUse" = "उपयोग की शर्तें";
+"IAP_Youcancancelsubscriptionanytime" = "आप कभी भी सदस्यता रद्द कर सकते हैं";
+"IAP_Continue" = "जारी रखें";
+"IAP_Removewatermark" = "वॉटरमार्क हटाएं";
+"IAP_100%Noads" = "100% कोई विज्ञापन नहीं";
+"IAP_Getunlimitedaccessnow" = "अब असीमित पहुंच प्राप्त करें";
+"IAP_Restore" = "पुनर्स्थापित करें";
+"IAP_Nosubscriptiondatayet" = "अभी तक कोई सदस्यता डेटा नहीं है";
+"IAP_verificationfailed" = "सत्यापन असफल हुआ";
+"IAP_unknownmistake" = "अज्ञात गलती";
+"IAP_Sorryyoudonothaveanactivesubscription" = "माफ़ करें, आपके पास कोई सक्रिय सदस्यता नहीं है";
+"IAP_NotsureActivatefreetrial" = "निश्चित नहीं? निःशुल्क परीक्षण सक्रिय करें";

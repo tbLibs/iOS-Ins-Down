@@ -27,7 +27,12 @@
 - (instancetype)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier{
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if(self){
-        self.select_idx = 1;
+        if(DDVipTool.isVip){
+            self.select_idx = 0;
+        }else{
+            self.select_idx = 1;
+        }
+        
         self.backgroundColor = [UIColor baseViewBackgroundColor];
         self.contentView.backgroundColor = [UIColor baseViewBackgroundColor];
         self.selectionStyle = UITableViewCellSelectionStyleNone;
