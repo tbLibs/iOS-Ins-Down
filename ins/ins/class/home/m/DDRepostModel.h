@@ -61,6 +61,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 @property (strong, nonatomic) NSDictionary *owerDict;
+@property (nonatomic, strong) NSArray *display_resources_array;
+
 @end
 
 NS_ASSUME_NONNULL_END

@@ -13,6 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 +(instancetype)shareInstance;
 @property(nonatomic, copy) NSArray *products;
 @property(nonatomic,copy,nullable) void(^validateReceipt)(NSString *error_string,BOOL success);
+@property(nonatomic,copy,nullable) void(^TransactionFailed)(NSString *error_string,BOOL success);
 @property(nonatomic,copy,nullable) void(^restoreCompleted)(NSString *error_string,BOOL success);
 @property(nonatomic,copy,nullable) void(^productsRequest)(void);
 

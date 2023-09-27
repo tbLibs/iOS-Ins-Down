@@ -21,13 +21,16 @@
 
 -(void)initializeApi{
             // debug
-//        TDConfig *config = [[TDConfig alloc] init];
-//        config.debugMode = ThinkingAnalyticsDebugOnly;
-//        ThinkingAnalyticsSDK *instance = [ThinkingAnalyticsSDK startWithAppId:@"7bfe3435973b4523bcce52da6e6dd3d7" withUrl:@"https://ss.seamobi.org" withConfig:config];
-    //    [ThinkingAnalyticsSDK setLogLevel:TDLoggingLevelDebug];
+        TDConfig *config = [[TDConfig alloc] init];
+        config.debugMode = ThinkingAnalyticsDebugOnly;
+        ThinkingAnalyticsSDK *instance = [ThinkingAnalyticsSDK startWithAppId:@"7bfe3435973b4523bcce52da6e6dd3d7" withUrl:@"https://ss.seamobi.org" withConfig:config];
+        [ThinkingAnalyticsSDK setLogLevel:TDLoggingLevelDebug];
+    
+     [instance getDeviceId];
+    
               //release
-        TDConfig *config = [[TDConfig alloc] initWithAppId:@"7bfe3435973b4523bcce52da6e6dd3d7" serverUrl:@"https://ss.seamobi.org"];
-        ThinkingAnalyticsSDK *instance = [ThinkingAnalyticsSDK startWithConfig: config];
+//        TDConfig *config = [[TDConfig alloc] initWithAppId:@"7bfe3435973b4523bcce52da6e6dd3d7" serverUrl:@"https://ss.seamobi.org"];
+//        ThinkingAnalyticsSDK *instance = [ThinkingAnalyticsSDK startWithConfig: config];
         // 用户的登录唯一标识，此数据对应上报数据里的#account_id，此时#account_id的值为TA
         [instance login:[[UIDevice currentDevice] uuid]];
         //设置公共事件属性

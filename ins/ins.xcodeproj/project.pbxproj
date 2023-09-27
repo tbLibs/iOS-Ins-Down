@@ -106,6 +106,7 @@
 		859300A42A7B8C0100CD17E7 /* DDNetWrongViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859300A32A7B8C0100CD17E7 /* DDNetWrongViewController.m */; };
 		859300A72A7BA4F500CD17E7 /* DDMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859300A62A7BA4F500CD17E7 /* DDMenuViewController.m */; };
 		859300AA2A7BA7C500CD17E7 /* DDMenuTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 859300A92A7BA7C500CD17E7 /* DDMenuTableViewCell.m */; };
+		8593F1272AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8593F1262AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m */; };
 		859620B92A85DD950066A13C /* DDTabbarControllerConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 859620B82A85DD950066A13C /* DDTabbarControllerConfig.m */; };
 		859620BD2A85DF760066A13C /* DDHashTagsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859620BC2A85DF760066A13C /* DDHashTagsViewController.m */; };
 		859620C12A85E0C40066A13C /* DDScheduleViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859620C02A85E0C40066A13C /* DDScheduleViewController.m */; };
@@ -345,6 +346,8 @@
 		859300A62A7BA4F500CD17E7 /* DDMenuViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDMenuViewController.m; sourceTree = "<group>"; };
 		859300A82A7BA7C500CD17E7 /* DDMenuTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDMenuTableViewCell.h; sourceTree = "<group>"; };
 		859300A92A7BA7C500CD17E7 /* DDMenuTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDMenuTableViewCell.m; sourceTree = "<group>"; };
+		8593F1252AC3FA2A00B306DD /* DDINSURLAnalyzeTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDINSURLAnalyzeTool.h; sourceTree = "<group>"; };
+		8593F1262AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDINSURLAnalyzeTool.m; sourceTree = "<group>"; };
 		859620B72A85DD950066A13C /* DDTabbarControllerConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDTabbarControllerConfig.h; sourceTree = "<group>"; };
 		859620B82A85DD950066A13C /* DDTabbarControllerConfig.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDTabbarControllerConfig.m; sourceTree = "<group>"; };
 		859620BB2A85DF760066A13C /* DDHashTagsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDHashTagsViewController.h; sourceTree = "<group>"; };
@@ -913,6 +916,7 @@
 		858686312A725B6E007BCDBB /* home */ = {
 			isa = PBXGroup;
 			children = (
+				8593F1242AC3F9FC00B306DD /* analyze */,
 				855440402A8A2D9B00413B3D /* schedule */,
 				8566F58D2A7763D3001FF6BA /* detail */,
 				858686342A725B85007BCDBB /* m */,
@@ -1018,6 +1022,15 @@
 				8591C41D2A78DDAF00330B0B /* ZZCountingLabel.m */,
 			);
 			path = ZZCircleProgress;
+			sourceTree = "<group>";
+		};
+		8593F1242AC3F9FC00B306DD /* analyze */ = {
+			isa = PBXGroup;
+			children = (
+				8593F1252AC3FA2A00B306DD /* DDINSURLAnalyzeTool.h */,
+				8593F1262AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m */,
+			);
+			path = analyze;
 			sourceTree = "<group>";
 		};
 		859620B62A85DD950066A13C /* tabbar */ = {
@@ -1293,6 +1306,7 @@
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
 				858686052A724715007BCDBB /* UITextField+SUIAdditions.m in Sources */,
 				855440712A8A392E00413B3D /* BRAddressPickerView.m in Sources */,
+				8593F1272AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m in Sources */,
 				8566F58C2A774A03001FF6BA /* DDDataBaseTool.m in Sources */,
 				8586860C2A724715007BCDBB /* NSDictionary+SUISafeAccess.m in Sources */,
 				8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */,

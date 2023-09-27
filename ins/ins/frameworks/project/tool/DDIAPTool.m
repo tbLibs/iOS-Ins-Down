@@ -102,6 +102,9 @@
                 if ([SKPaymentQueue defaultQueue]) {
                     [[SKPaymentQueue defaultQueue] finishTransaction:transaction];
                 }
+                if(self.TransactionFailed){
+                    self.TransactionFailed(@"transaction failed", NO);
+                }
                 break;
                 
             case SKPaymentTransactionStateRestored:

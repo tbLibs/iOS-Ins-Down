@@ -167,3 +167,7 @@ Configurações
 "IAP_unknownmistake" = "Erro desconhecido";
 "IAP_Sorryyoudonothaveanactivesubscription" = "Desculpe, você não possui uma assinatura ativa";
 "IAP_NotsureActivatefreetrial" = "Não tem certeza?Ative o teste gratuito";
+"IAP_Justfor" = "Apenas para";
+"IAP_month" = "/mês";
+"IAP_freetrial" = "Teste gratuito de 3 dias, depois ";
+"IAP_freetrialactivated" = "teste gratuito ativado";

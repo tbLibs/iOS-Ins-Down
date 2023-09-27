@@ -164,3 +164,7 @@ Impostazioni
 "IAP_unknownmistake" = "Errore sconosciuto";
 "IAP_Sorryyoudonothaveanactivesubscription" = "Spiacenti, non hai un abbonamento attivo";
 "IAP_NotsureActivatefreetrial" = "Non sei sicuro? Attiva la prova gratuita";
+"IAP_Justfor" = "Solo per";
+"IAP_month" = "/mese";
+"IAP_freetrial" = "Prova gratuita di 3 giorni, poi ";
+"IAP_freetrialactivated" = "prova gratuita attivata";

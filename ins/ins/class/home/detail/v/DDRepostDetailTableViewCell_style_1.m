@@ -125,6 +125,7 @@
     
     if(indexPath.row == 0){
         if(!DDVipTool.isVip){
+            [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{ @"source": @"nowatermark"}];
             return  [DDTool pushIAPViewController];
         };
         

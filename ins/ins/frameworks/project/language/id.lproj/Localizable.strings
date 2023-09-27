@@ -168,3 +168,7 @@ Pengaturan
 "IAP_unknownmistake" = "Kesalahan tidak diketahui";
 "IAP_Sorryyoudonothaveanactivesubscription" = "Maaf, Anda tidak memiliki langganan yang aktif";
 "IAP_NotsureActivatefreetrial" = "Tidak yakin? Aktifkan uji coba gratis";
+"IAP_Justfor" = "Hanya untuk";
+"IAP_month" = "/bulan";
+"IAP_freetrial" = "Uji coba gratis 3 hari, kemudian ";
+"IAP_freetrialactivated" = "ujicoba gratis diaktifkan";

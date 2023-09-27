@@ -36,7 +36,10 @@ typedef enum : NSUInteger {
 @end
 
 @implementation DDIAPViewController
-
+-(void)viewWillAppear:(BOOL)animated{
+    [super viewWillAppear:animated];
+    
+}
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self initData];
@@ -64,13 +67,10 @@ typedef enum : NSUInteger {
 
             }
         }
+        
     }else{
         [[DDIAPTool shareInstance] requestProduct];
     }
-    
-    
-    
-       
 }
 - (void)dealloc
 {
@@ -78,6 +78,7 @@ typedef enum : NSUInteger {
     [DDIAPTool shareInstance].restoreCompleted = nil;
     [DDIAPTool shareInstance].validateReceipt = nil;
     [DDIAPTool shareInstance].productsRequest = nil;
+    [DDIAPTool shareInstance].TransactionFailed = nil;
  
 }
 
@@ -157,7 +158,7 @@ typedef enum : NSUInteger {
     UILabel *fee_label = [[UILabel alloc] init];
     fee_label.textColor = [UIColor colorWithHexString:@"#FFFFFF"];
     fee_label.font = [UIFont fontWithName:@"Poppins-Regular" size:18];
-    fee_label.text = @"Just for $4.99/month";
+    fee_label.text = [NSString stringWithFormat:@"%@%@%@",STRING(@"IAP_Justfor"),@"$4.99",STRING(@"IAP_month")];
     fee_label.textAlignment = NSTextAlignmentCenter;
     [self.view addSubview:fee_label];
     [fee_label mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -210,6 +211,7 @@ typedef enum : NSUInteger {
     }];
 
     [self.closeBtn sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        [[ThinkingAnalyticsSDK sharedInstance] track:@"pro_plan_close"];
         [weakself back];
     }];
 
@@ -224,6 +226,7 @@ typedef enum : NSUInteger {
 
     //methods
     [self.trialView sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        [[ThinkingAnalyticsSDK sharedInstance] track:@"pro_plan_cutover"];
         if(weakself.iapStyle == IAPStyle_week){
             weakself.iapStyle = IAPStyle_week_trial;
         }else{
@@ -267,7 +270,12 @@ typedef enum : NSUInteger {
                                 
                 }];
                });
-           
+            if([self.product.productIdentifier isEqualToString:@"APP_product_id_week_trial"]){
+                [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"plan": @"trial plan"}];
+            }else{
+                [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"plan": @"monthly plan"}];
+            }
+            [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"cost": @"4.99$"}];
         }else{
             dispatch_async(dispatch_get_main_queue(), ^{
                    [MBProgressHUD hideHUDForView:weakself.view animated:YES];
@@ -281,6 +289,13 @@ typedef enum : NSUInteger {
                [MBProgressHUD hideHUDForView:weakself.view animated:YES];
                [weakself.view makeToast:error_string duration:2.0 position:CSToastPositionCenter];
            });
+    };
+    
+    [DDIAPTool shareInstance].TransactionFailed = ^(NSString * _Nonnull error_string, BOOL success) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+              [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+              [weakself.view makeToast:error_string duration:2.0 position:CSToastPositionCenter];
+          });
     };
 }
 -(void)back{
@@ -325,12 +340,13 @@ typedef enum : NSUInteger {
 ////function
 -(void)setIapStyle:(IAPStyle)iapStyle{
     _iapStyle = iapStyle;
+    
     if(_iapStyle == IAPStyle_week){
         self.trialView.icon_imageView.image = [UIImage imageNamed:@"iap_trail_unselect"];
         self.trialView.title_label.text  = STRING(@"IAP_NotsureActivatefreetrial");
         self.trialView.sui_borderColor = [UIColor colorWithHexString:@"#FFFFFF"];
         self.continue_button.backgroundColor = [UIColor colorWithHexString:@"#3797EF"];
-        self.fee_label.text = @"Just for $4.99/month";
+        self.fee_label.text = [NSString stringWithFormat:@"%@%@%@",STRING(@"IAP_Justfor"),@"$4.99",STRING(@"IAP_month")];
         for (NSDictionary *dict in self.productArray) {
             if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week){
                 self.product = dict[@"product"];
@@ -338,10 +354,10 @@ typedef enum : NSUInteger {
         }
     }else{
         self.trialView.icon_imageView.image = [UIImage imageNamed:@"iap_trail_select"];
-        self.trialView.title_label.text  = @"free trial activated";
+        self.trialView.title_label.text  = STRING(@"IAP_freetrialactivated");
         self.trialView.sui_borderColor = [UIColor colorWithHexString:@"#2AF0A5"];
         self.continue_button.backgroundColor = [UIColor colorWithHexString:@"#2AF0A5"];
-        self.fee_label.text = @"3-day free trial, then $4.99/month";
+        self.fee_label.text = [NSString stringWithFormat:@"%@%@%@",STRING(@"IAP_freetrial"),@"$4.99",STRING(@"IAP_month")];
         for (NSDictionary *dict in self.productArray) {
             if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week_trial){
                 self.product = dict[@"product"];

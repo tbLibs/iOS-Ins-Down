@@ -19,6 +19,12 @@
 
 #define USER_VIP_Statue_Change @"USER_VIP_Statue_Change"
 #define USER_INS_login @"USER_INS_login"
+#define USER_INS_login_SessionID @"USER_INS_login_SessionID"
+#define USER_INS_login_UserAgent @"USER_INS_login_UserAgent"
+
+
+
+
 
 #define IAP_KEYCHAIN_ServiceNamee @"insDownLoad_repost"
 #define UserDefaultNetParameter @"UserDefaultNetParameter"

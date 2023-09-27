@@ -76,6 +76,14 @@
        NSURLRequest *request = [NSURLRequest requestWithURL:url];
        [self.webView loadRequest:request];
     
+    
+    [self.webView evaluateJavaScript:@"navigator.userAgent" completionHandler:^(id result, NSError *error) {
+        if (!error) {
+
+            [[NSUserDefaults standardUserDefaults] setObject:result forKey:USER_INS_login_UserAgent];
+        }
+    }];
+    
 }
 -(void)back{
     [super back];
@@ -133,6 +141,7 @@
             if([obj.name isEqualToString:@"sessionid"]){
                 [[ThinkingAnalyticsSDK sharedInstance] track:@"ins_login_s"];
                 [[NSUserDefaults standardUserDefaults] setBool:YES forKey:USER_INS_login];
+                [[NSUserDefaults standardUserDefaults] setObject:obj.value forKey:USER_INS_login_SessionID];
                 *stop = YES;
                 [self dismissViewControllerAnimated:YES completion:^{
                     if(self.callBack){

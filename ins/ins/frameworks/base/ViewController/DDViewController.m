@@ -42,6 +42,7 @@ static const CGFloat topNavigationHeight = 44.0f;
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(ChangeVipStyle) name:USER_VIP_Statue_Change object:nil];
 }
 -(void)GoIapVC{
+    [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{ @"source": @"other"}];
     [DDTool pushIAPViewController];
     
 }

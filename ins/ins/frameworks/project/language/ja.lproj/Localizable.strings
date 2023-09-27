@@ -165,3 +165,7 @@ AIキャプション
 "IAP_unknownmistake" = "未知のエラー";
 "IAP_Sorryyoudonothaveanactivesubscription" = "申し訳ありませんが、アクティブなサブスクリプションはありません";
 "IAP_NotsureActivatefreetrial" = "よくわからない場合は、無料トライアルをアクティブ化してください";
+"IAP_Justfor" = "専用";
+"IAP_month" = "/月";
+"IAP_freetrial" = "3日間の無料トライアル、その後 ";
+"IAP_freetrialactivated" = "無料トライアルが有効になりました";

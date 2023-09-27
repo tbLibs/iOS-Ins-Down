@@ -38,6 +38,8 @@
 
 #import "DDMyAccountViewController.h"
 
+#import "DDINSURLAnalyzeTool.h"
+
 
 typedef void(^DownloadCompletionBlock)(void);
 
@@ -81,11 +83,49 @@ typedef void(^DownloadCompletionBlock)(void);
 @end
 
 @implementation DDRepostViewController
+
+//- (NSString *)getRedirectUrl:(NSString *)urlString {
+//    NSString *realUrlString = [urlString containsString:@"/?"] ? urlString : [urlString stringByReplacingOccurrencesOfString:@"?" withString:@"/?"];
+//    NSURL *url = [NSURL URLWithString:realUrlString];
+//
+//
+//    if (url) {
+//        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+//        [request setHTTPMethod:@"HEAD"]; // 使用HEAD请求获取重定向信息，不下载响应体
+//
+//        // 设置连接超时时间
+//        [request setTimeoutInterval:5.0]; // 5秒
+//
+//        NSHTTPURLResponse *response;
+//        NSError *error;
+//
+//        // 发送同步请求
+//        NSData *data = [NSURLConnection sendSynchronousRequest:request returningResponse:&response error:&error];
+//
+//        if (error) {
+//            NSLog(@"Error: %@", error);
+//            return nil;
+//        } else {
+//            if ([response isKindOfClass:[NSHTTPURLResponse class]]) {
+//                NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
+//                if ([httpResponse statusCode] == 301 || [httpResponse statusCode] == 302) {
+//                    NSDictionary *headerFields = [httpResponse allHeaderFields];
+//                    NSString *redirectLocation = [headerFields objectForKey:@"Location"];
+//                    return redirectLocation;
+//                }
+//            }
+//        }
+//    }
+//
+//    return nil;
+//}
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
+    [[ThinkingAnalyticsSDK sharedInstance] track:@"home_first_show"];
     if(!self.isLoading){
         [self reloadDatamainView];
     }
+//    [self getRedirectUrl:@"https://instagram.com/stories/missiaria_sousa/3193504480069053375?utm_source=ig_story_item_share&igshid=MTc4MmM1YmI2Ng=="];
 }
 -(void)reloadDatamainView{
     [self.activeArray removeAllObjects];
@@ -120,11 +160,20 @@ typedef void(^DownloadCompletionBlock)(void);
     [self initUI];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pasteBoardNotifaction:) name:NOTIFACATIION_PASTEBOARD_STRING object:nil];
     //内购
-    [self presentIAP];
+    
+ 
+    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
+        [self presentIAP];
+    }else{
+        
+    }
+    
+    
 }
 
 -(void)presentIAP{
     if (!DDVipTool.isVip) {
+        [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{@"source": @"open_screen"}];
         [DDTool pushIAPViewController];
     }
 }
@@ -1178,7 +1227,9 @@ typedef void(^DownloadCompletionBlock)(void);
     if([[NSURL URLWithString:self.ins_url_string].path containsString:@"/s/"] || [[NSURL URLWithString:self.ins_url_string].path containsString:@"/stories/"]){
         [self new_requestServer:self.ins_url_string];
     }else{
-        [self analyzePorReelURL:self.ins_url_string];
+//        [self analyzePorReelURL:self.ins_url_string];
+        
+        
         
     }
 }
@@ -2239,41 +2290,45 @@ typedef void(^DownloadCompletionBlock)(void);
     });
     
 }
+#pragma mark -- 登陆后ins接口解析
+
+-(void)loginInsRequest:(NSString *)url{
+    __weak typeof(self)weakself = self;
+    if([[NSUserDefaults standardUserDefaults] boolForKey:USER_INS_login]){
+        NSDate *startTime = [NSDate date];
+        [[DDAnalyzeTool shareInstance] track:@"ins_start_resolve_loginapi" properties:@{@"site": self.ins_url_trackType}];
+        [[DDINSURLAnalyzeTool shareInstance] analyzeUrl:url loginNetAnalyzeRequest:^(BOOL success, DDRepostModel * _Nullable model) {
+            [[DDAnalyzeTool shareInstance] track:@"ins_resolve_time_loginapi" properties:@{@"timing": [NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])]}];
+            if(success){
+                [[DDAnalyzeTool shareInstance] track:@"ins_resolve_success_loginapi" properties:@{@"site": self.ins_url_trackType}];
+                [weakself handleCommentModel:model url:url];
+            }else{
+                [[DDAnalyzeTool shareInstance] track:@"ins_resolve_fail_loginapi" properties:@{@"site": self.ins_url_trackType}];
+                [[DDAnalyzeTool shareInstance] track:@"ins_resolve_fail_loginapi" properties:@{@"islink": self.ins_url_string}];
+                [weakself loginAnalyzelinkUrl:url];
+            }
+        }];
+    }else{
+        [self LoginWebView:url];
+    }
+    
+    
+    
+}
 
 #pragma mark -- 登陆解析
 -(void)loginAnalyzelinkUrl:(NSString *)url{
 //    __weak typeof(self)weakself = self;
+    
+    
+    
     [[DDAnalyzeTool shareInstance] track:@"ins_start_resolve_login" properties:@{@"site": self.ins_url_trackType}];
     self.login_repostModel = [[DDRepostModel alloc] init];
     self.recieveTimes = 0;
     NSURL *load_url = [NSURL URLWithString:url];
     NSURLRequest *request = [NSURLRequest requestWithURL:load_url];
     [self.webView loadRequest:request];
-    
-//    if(![[NSUserDefaults standardUserDefaults] boolForKey:USER_INS_login]){
-//        // 获取要删除的 cookie
-//       __block NSHTTPCookie *cookieToDelete;
-//        WKHTTPCookieStore *cookieStore = self.webView.configuration.websiteDataStore.httpCookieStore;
-//        [cookieStore getAllCookies:^(NSArray* cookies) {
-//            for (NSHTTPCookie *cookie in cookies) {
-//                if ([cookie.name isEqualToString:@"sessionid"]) {
-//                       cookieToDelete = cookie;
-//                       break;
-//                    }
-//            }
-//        }];
-//
-//
-//        if (cookieToDelete) {
-//            [cookieStore deleteCookie:cookieToDelete completionHandler:^{
-//                [self.webView loadRequest:request];
-//            }];
-//        }
-//        [self.webView loadRequest:request];
-//
-//    }else{
-//        [self.webView loadRequest:request];
-//    }
+
 }
 
 - (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation {
@@ -2355,7 +2410,6 @@ typedef void(^DownloadCompletionBlock)(void);
         if(!weakself.is_ins_login || ![[NSUserDefaults standardUserDefaults] boolForKey:USER_INS_login]){
              WKHTTPCookieStore *cookieStore = webView.configuration.websiteDataStore.httpCookieStore;
              [cookieStore getAllCookies:^(NSArray* cookies) {
-                       
                  for (NSHTTPCookie *cookie in cookies) {
                      if ([cookie.name isEqualToString:@"sessionid"]) {
                          [cookieStore deleteCookie:cookie completionHandler:^{}];
@@ -2577,6 +2631,160 @@ typedef void(^DownloadCompletionBlock)(void);
         dispatch_async(dispatch_get_main_queue(), ^{
             [SKStoreReviewController requestReview];
         });
+    }
+}
+
+//
+
+
+-(void)LoginWebView:(NSString *)urlString{
+    
+    __weak typeof(self)weakself = self;
+    DDWebViewInsLoginViewController *VC = [[DDWebViewInsLoginViewController alloc] init];
+    DDNavigationController *nav = [[DDNavigationController alloc] initWithRootViewController:VC];
+    nav.modalPresentationStyle = UIModalPresentationFullScreen;
+    [[DDKitTool getMainWindow].rootViewController  presentViewController:nav animated:YES completion:^{}];
+    VC.callBack = ^{
+        NSDate *startTime = [NSDate date];
+        [[DDAnalyzeTool shareInstance] track:@"ins_start_resolve_loginapi" properties:@{@"site": self.ins_url_trackType}];
+        [[DDINSURLAnalyzeTool shareInstance] analyzeUrl:urlString loginNetAnalyzeRequest:^(BOOL success, DDRepostModel * _Nullable model) {
+            [[DDAnalyzeTool shareInstance] track:@"ins_resolve_time_loginapi" properties:@{@"timing": [NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])]}];
+            if(success){
+                [[DDAnalyzeTool shareInstance] track:@"ins_resolve_success_loginapi" properties:@{@"site": self.ins_url_trackType}];
+                [weakself handleCommentModel:model url:urlString];
+            }else{
+                [[DDAnalyzeTool shareInstance] track:@"ins_resolve_fail_loginapi" properties:@{@"site": self.ins_url_trackType}];
+                [[DDAnalyzeTool shareInstance] track:@"ins_resolve_fail_loginapi" properties:@{@"islink": self.ins_url_string}];
+                [weakself loginAnalyzelinkUrl:urlString];
+            }
+        }];
+    };
+    VC.closeCallBack = ^{
+        [weakself pushWrongmessage];
+    };
+}
+
+-(void)handleCommentModel:(DDRepostModel *)model url:(NSString *)url{
+    __weak typeof(self)weakself = self;
+    self.isLoading = NO;
+    [self.activeArray removeObjectAtIndex:0];
+    if([model.__typename isEqualToString:@"GraphSidecar"]){
+        NSMutableArray *tempImages_array = [[NSMutableArray alloc] init];
+        NSMutableArray *tempVideo_array = [[NSMutableArray alloc] init];
+        for (NSDictionary *dict in  model.media_Array){
+            DDRepostDetaiMedialModel *model = [DDRepostDetaiMedialModel mj_objectWithKeyValues:dict];
+            if([model.__typename isEqualToString:@"GraphImage"]){
+                [tempImages_array addObject:[NSURL URLWithString:model.display_url]];
+            }else if ([model.__typename isEqualToString:@"GraphVideo"]){
+                [tempVideo_array addObject:model.video_url];
+            }
+        }
+        
+        if(tempVideo_array.count > 0){
+            [self downloadVideos:tempVideo_array WithURL:url completion:^{
+                [[SDWebImagePrefetcher sharedImagePrefetcher] prefetchURLs:tempImages_array progress:^(NSUInteger noOfFinishedUrls, NSUInteger noOfTotalUrls) {
+                  
+                    } completed:^(NSUInteger noOfFinishedUrls, NSUInteger noOfSkippedUrls) {
+                        dispatch_async(dispatch_get_main_queue(), ^{
+                            if(noOfSkippedUrls == 0){
+                                [[DDDataBaseTool shareInstance] addRepostTypename:model.__typename owner:[model.owner mj_keyValues] contentText:model.contentText editContentText:model.contentText display_resources:model.display_resources_array updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:model.hasTags tip:model.tip media_Array:model.media_Array repostId:model.repostId             display_url:model.display_url video_url:model.video_url mediaItems:model.media_list insLink:weakself.ins_url_string];
+                                [weakself.activeArray insertObject:model atIndex:0];
+                                [weakself.tableView reloadData];
+                                [[DDAnalyzeTool shareInstance] track:@"ins_download_complete" properties:@{ @"site": self.ins_url_trackType}];
+                                DDUserDeafultTool.analyzeSuccessTimes++;
+                            }else{
+                                [[DDAnalyzeTool shareInstance] track:@"ins_download_fail" properties:@{ @"site": self.ins_url_trackType}];
+                                [weakself anylazeError];
+                            }
+                        });
+                      }];
+            }];
+        }else{
+            [[SDWebImagePrefetcher sharedImagePrefetcher] prefetchURLs:tempImages_array progress:^(NSUInteger noOfFinishedUrls, NSUInteger noOfTotalUrls) {
+              
+                } completed:^(NSUInteger noOfFinishedUrls, NSUInteger noOfSkippedUrls) {
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                      
+                        if(noOfSkippedUrls == 0){
+                            [[DDDataBaseTool shareInstance] addRepostTypename:model.__typename owner:[model.owner mj_keyValues] contentText:model.contentText editContentText:model.contentText display_resources:model.display_resources_array updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:model.hasTags tip:model.tip media_Array:model.media_Array repostId:model.repostId display_url:model.display_url video_url:model.video_url mediaItems:model.media_list insLink:weakself.ins_url_string];
+                            [weakself.activeArray insertObject:model atIndex:0];
+                            [weakself.tableView reloadData];
+                            [[DDAnalyzeTool shareInstance] track:@"ins_download_complete" properties:@{ @"site": self.ins_url_trackType}];
+                            DDUserDeafultTool.analyzeSuccessTimes++;
+                        }else{
+                            [[DDAnalyzeTool shareInstance] track:@"ins_download_fail" properties:@{ @"site": self.ins_url_trackType}];
+                            [weakself anylazeError];
+                        }
+                    });
+                                  
+                  }];
+        }
+    }else if ([model.__typename isEqualToString:@"GraphImage"]){
+                [[SDWebImageDownloader sharedDownloader] downloadImageWithURL:[NSURL URLWithString:model.display_url] options:0 progress:^(NSInteger receivedSize, NSInteger expectedSize, NSURL * _Nullable targetURL) {
+
+                } completed:^(UIImage * _Nullable image, NSData * _Nullable data, NSError * _Nullable error, BOOL finished) {
+
+                   
+                        if(error){
+                            [[DDAnalyzeTool shareInstance] track:@"ins_download_fail" properties:@{ @"site": self.ins_url_trackType}];
+                            [weakself anylazeError];
+                        }else{
+                            dispatch_async(dispatch_get_main_queue(), ^{
+                                [[DDDataBaseTool shareInstance] addRepostTypename:model.__typename owner:[model.owner mj_keyValues] contentText:model.contentText editContentText:model.contentText display_resources:model.display_resources_array updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:model.hasTags tip:model.tip media_Array:model.media_Array repostId:model.repostId display_url:model.display_url video_url:model.video_url mediaItems:model.media_list insLink:weakself.ins_url_string];
+                                [weakself.activeArray insertObject:model atIndex:0];
+                                [weakself.tableView reloadData];
+                            });
+                            [[DDAnalyzeTool shareInstance] track:@"ins_download_complete" properties:@{ @"site": self.ins_url_trackType}];
+                            DDUserDeafultTool.analyzeSuccessTimes++;
+                            [[SDImageCache sharedImageCache]  storeImage:image forKey:model.display_url toDisk:YES completion:^{
+                                
+                              }];
+                            
+                        }
+                }];
+        
+    }else if ([model.__typename isEqualToString:@"GraphVideo"]){
+        NSString *fullPath = [[DDCacheTool shareInstance] fullPath:model.video_url];
+        
+        NSFileManager *fileManager = [NSFileManager defaultManager];
+        BOOL isDir = NO;
+        // fileExistsAtPath 判断一个文件或目录是否有效，isDirectory判断是否一个目录
+        BOOL existed = [fileManager fileExistsAtPath:fullPath isDirectory:&isDir];
+        
+        if(existed){
+            [[DDAnalyzeTool shareInstance] track:@"ins_download_complete" properties:@{ @"site": self.ins_url_trackType}];
+            DDUserDeafultTool.analyzeSuccessTimes++;
+            [[DDDataBaseTool shareInstance] addRepostTypename:model.__typename owner:[model.owner mj_keyValues] contentText:model.contentText editContentText:model.contentText display_resources:model.display_resources_array updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:model.hasTags tip:model.tip media_Array:model.media_Array repostId:model.repostId display_url:model.display_url video_url:model.video_url mediaItems:model.media_list insLink:self.ins_url_string];
+            [self.activeArray insertObject:model atIndex:0];
+            [self.tableView reloadData];
+            return;
+        }else{
+            AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
+            NSURL *urlNew = [NSURL URLWithString:model.video_url];
+            NSURLRequest *request = [NSURLRequest requestWithURL:urlNew];
+            NSURLSessionDownloadTask *task =[manager downloadTaskWithRequest:request progress:^(NSProgress * _Nonnull downloadProgress) {
+                
+             } destination:^NSURL * _Nonnull(NSURL * _Nonnull targetPath, NSURLResponse * _Nonnull response) {
+              
+                 return [NSURL fileURLWithPath:fullPath];
+          } completionHandler:^(NSURLResponse * _Nonnull response, NSURL * _Nullable filePath, NSError * _Nullable error) {
+            
+              if(!error){
+                  dispatch_async(dispatch_get_main_queue(), ^{
+                      [[DDDataBaseTool shareInstance] addRepostTypename:model.__typename owner:[model.owner mj_keyValues] contentText:model.contentText editContentText:model.contentText display_resources:model.display_resources_array updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:model.hasTags tip:model.tip media_Array:model.media_Array repostId:model.repostId display_url:model.display_url video_url:model.video_url mediaItems:model.media_list insLink:weakself.ins_url_string];
+                      [weakself.activeArray insertObject:model atIndex:0];
+                      [weakself.tableView reloadData];
+                  });
+                  [[DDAnalyzeTool shareInstance] track:@"ins_download_complete" properties:@{ @"site": self.ins_url_trackType}];
+                  DDUserDeafultTool.analyzeSuccessTimes++;
+              }else{
+                  [weakself anylazeError];
+                  [[DDAnalyzeTool shareInstance] track:@"ins_download_fail" properties:@{ @"site": @"other"}];
+                 
+              }
+          }];
+            [task resume];
+        }
     }
 }
 @end

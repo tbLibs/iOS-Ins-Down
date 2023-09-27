@@ -182,3 +182,8 @@ Setting
 "IAP_Sorryyoudonothaveanactivesubscription"="Sorry, you do not have an active subscription";
 
 "IAP_NotsureActivatefreetrial" = "Not sure?Activate free trial";
+
+"IAP_Justfor" = "Just for";
+"IAP_month" = "/month";
+"IAP_freetrial" = "3-day free trial, then ";
+"IAP_freetrialactivated" = "free trial activated";

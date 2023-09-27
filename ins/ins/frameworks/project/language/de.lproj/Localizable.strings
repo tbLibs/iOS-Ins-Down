@@ -169,3 +169,7 @@ Einstellungen
 "IAP_unknownmistake" = "Unbekannter Fehler";
 "IAP_Sorryyoudonothaveanactivesubscription" = "Entschuldigung, Sie haben kein aktives Abonnement";
 "IAP_NotsureActivatefreetrial" = "Nicht sicher? Kostenlose Testversion aktivieren";
+"IAP_Justfor" = "Nur für";
+"IAP_month" = "/Monat";
+"IAP_freetrial" = "3-tägige kostenlose Testversion, dann ";
+"IAP_freetrialactivated" = "kostenlose Testversion aktiviert";
