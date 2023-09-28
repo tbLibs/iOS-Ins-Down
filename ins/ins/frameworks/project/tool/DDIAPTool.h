@@ -11,12 +11,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface DDIAPTool : NSObject
 +(instancetype)shareInstance;
+@property(nonatomic, assign) BOOL production;
 @property(nonatomic, copy) NSArray *products;
 @property(nonatomic,copy,nullable) void(^validateReceipt)(NSString *error_string,BOOL success);
 @property(nonatomic,copy,nullable) void(^TransactionFailed)(NSString *error_string,BOOL success);
 @property(nonatomic,copy,nullable) void(^restoreCompleted)(NSString *error_string,BOOL success);
 @property(nonatomic,copy,nullable) void(^productsRequest)(void);
-
+//@property(nonatomic,copy,nullable) void(^productsRequest)(void);
 
 -(void)requestProduct;
 

@@ -51,30 +51,39 @@ typedef enum : NSUInteger {
     self.iapStyle = IAPStyle_week;
     self.productArray = [[NSMutableArray alloc] init];
     if([DDIAPTool shareInstance].products.count > 0){
-        for (SKProduct* product in [DDIAPTool shareInstance].products) {
-            if ([product.productIdentifier isEqualToString:APP_product_id_week]) {
-                if(self.iapStyle == IAPStyle_week){
-                    self.product = product;
-                }
-                NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
-                [self.productArray addObject:dict];
-            }else if ([product.productIdentifier isEqualToString:APP_product_id_week_trial]){
-                if(self.iapStyle == IAPStyle_week_trial){
-                    self.product = product;
-                }
-                NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week_trial),@"IAPStyle", nil];
-                [self.productArray addObject:dict];
-
-            }
-        }
-        
+        [self reloadProducts];
     }else{
         [[DDIAPTool shareInstance] requestProduct];
     }
 }
+-(void)reloadProducts{
+    for (SKProduct* product in [DDIAPTool shareInstance].products) {
+        if ([product.productIdentifier isEqualToString:APP_product_id_week]) {
+            if(self.iapStyle == IAPStyle_week){
+                self.product = product;
+            }
+            NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
+            [self.productArray addObject:dict];
+        }else if ([product.productIdentifier isEqualToString:APP_product_id_week_trial]){
+            if(self.iapStyle == IAPStyle_week_trial){
+                self.product = product;
+            }
+            NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week_trial),@"IAPStyle", nil];
+            [self.productArray addObject:dict];
+        }
+        if(self.product.price){
+            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+            [priceFormatter setLocale:self.product.priceLocale];
+            NSString *formattedPrice = [priceFormatter stringFromNumber:self.product.price];
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),formattedPrice,STRING(@"IAP_month")];
+        }else{
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
+        }
+    }
+}
 - (void)dealloc
 {
-    NSLog(@"%s",__func__);
     [DDIAPTool shareInstance].restoreCompleted = nil;
     [DDIAPTool shareInstance].validateReceipt = nil;
     [DDIAPTool shareInstance].productsRequest = nil;
@@ -158,7 +167,15 @@ typedef enum : NSUInteger {
     UILabel *fee_label = [[UILabel alloc] init];
     fee_label.textColor = [UIColor colorWithHexString:@"#FFFFFF"];
     fee_label.font = [UIFont fontWithName:@"Poppins-Regular" size:18];
-    fee_label.text = [NSString stringWithFormat:@"%@%@%@",STRING(@"IAP_Justfor"),@"$4.99",STRING(@"IAP_month")];
+    if(self.product.price){
+        NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+        [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+        [priceFormatter setLocale:self.product.priceLocale];
+        NSString *formattedPrice = [priceFormatter stringFromNumber:self.product.price];
+        fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),formattedPrice,STRING(@"IAP_month")];
+    }else{
+        fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
+    }
     fee_label.textAlignment = NSTextAlignmentCenter;
     [self.view addSubview:fee_label];
     [fee_label mas_makeConstraints:^(MASConstraintMaker *make) {
@@ -234,9 +251,9 @@ typedef enum : NSUInteger {
         }
     }];
     [self.continue_button sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
-        if(!weakself.product || !weakself.product.productIdentifier){
-            return;
-        }
+//        if(!weakself.product || !weakself.product.productIdentifier){
+//            return;
+//        }
         if([DDIAPTool shareInstance].products.count == 0 ){
             dispatch_async(dispatch_get_main_queue(), ^{
                 [MBProgressHUD showHUDAddedTo:weakself.view animated:YES];
@@ -260,15 +277,15 @@ typedef enum : NSUInteger {
     [DDIAPTool shareInstance].productsRequest = ^{
         dispatch_async(dispatch_get_main_queue(), ^{
             [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+            [weakself reloadProducts];
         });
     };
     [DDIAPTool shareInstance].validateReceipt = ^(NSString * _Nonnull error_string, BOOL success) {
         if(success){
             dispatch_async(dispatch_get_main_queue(), ^{
-                [MBProgressHUD hideHUDForView:weakself.view animated:YES];
-                [weakself dismissViewControllerAnimated:YES completion:^{
-                                
-                }];
+                   [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+                   [weakself.view makeToast:error_string duration:2.0 position:CSToastPositionCenter];
+                   [weakself back];
                });
             if([self.product.productIdentifier isEqualToString:@"APP_product_id_week_trial"]){
                 [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"plan": @"trial plan"}];
@@ -346,7 +363,16 @@ typedef enum : NSUInteger {
         self.trialView.title_label.text  = STRING(@"IAP_NotsureActivatefreetrial");
         self.trialView.sui_borderColor = [UIColor colorWithHexString:@"#FFFFFF"];
         self.continue_button.backgroundColor = [UIColor colorWithHexString:@"#3797EF"];
-        self.fee_label.text = [NSString stringWithFormat:@"%@%@%@",STRING(@"IAP_Justfor"),@"$4.99",STRING(@"IAP_month")];
+        if(self.product.price){
+            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+            [priceFormatter setLocale:self.product.priceLocale];
+            NSString *formattedPrice = [priceFormatter stringFromNumber:self.product.price];
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),formattedPrice,STRING(@"IAP_month")];
+        }else{
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
+        }
+       
         for (NSDictionary *dict in self.productArray) {
             if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week){
                 self.product = dict[@"product"];
@@ -357,7 +383,15 @@ typedef enum : NSUInteger {
         self.trialView.title_label.text  = STRING(@"IAP_freetrialactivated");
         self.trialView.sui_borderColor = [UIColor colorWithHexString:@"#2AF0A5"];
         self.continue_button.backgroundColor = [UIColor colorWithHexString:@"#2AF0A5"];
-        self.fee_label.text = [NSString stringWithFormat:@"%@%@%@",STRING(@"IAP_freetrial"),@"$4.99",STRING(@"IAP_month")];
+        if(self.product.price){
+            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+            [priceFormatter setLocale:self.product.priceLocale];
+            NSString *formattedPrice = [priceFormatter stringFromNumber:self.product.price];
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),formattedPrice,STRING(@"IAP_month")];
+        }else{
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
+        }
         for (NSDictionary *dict in self.productArray) {
             if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week_trial){
                 self.product = dict[@"product"];

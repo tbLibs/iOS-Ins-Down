@@ -218,7 +218,10 @@
 }
 
 -(void)initIAP{
+    
     [[DDIAPTool shareInstance] requestProduct];
+    [DDIAPTool shareInstance].production = NO;
+    
     NSDate *datenow = [NSDate date];
     NSString *timeSp = [NSString stringWithFormat:@"%ld", (long)[datenow timeIntervalSince1970]*1000];
     if(DDVipTool.expires_date_ms.doubleValue >timeSp.doubleValue){

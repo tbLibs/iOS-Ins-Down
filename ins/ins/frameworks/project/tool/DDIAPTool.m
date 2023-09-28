@@ -55,6 +55,9 @@
     NSArray *products = response.products;
     if (products.count > 0) {
         [DDIAPTool shareInstance].products = products;
+        if(self.productsRequest){
+            self.productsRequest();
+        }
     }
 }
 #pragma mark - SKPaymentTransactionObserver
@@ -131,7 +134,17 @@
     manager.requestSerializer = [AFJSONRequestSerializer serializer];
     manager.responseSerializer = [AFJSONResponseSerializer serializer];
     
-    [manager POST:@"https://sandbox.itunes.apple.com/verifyReceipt" parameters:params headers:nil progress:nil success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+    
+    NSString *requestURL = nil;
+    if(self.production)
+    {
+        requestURL = @"https://buy.itunes.apple.com/verifyReceipt";
+    }
+    else {
+        requestURL = @"https://sandbox.itunes.apple.com/verifyReceipt";
+    }
+    
+    [manager POST:requestURL parameters:params headers:nil progress:nil success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
         // 请求成功，responseObject 包含了验证结果
         if(![responseObject isKindOfClass:[NSDictionary class]]){
             if(weakself.validateReceipt){
@@ -171,7 +184,7 @@
         }
         [[NSNotificationCenter defaultCenter] postNotificationName:USER_VIP_Statue_Change object:nil];
         if(self.validateReceipt){
-            self.validateReceipt(@"",YES);
+            self.validateReceipt(STRING(@"IAP_Congratulationsonyoursuccessfulpurchase"),YES);
         }
     }else{
         self.validateReceipt(STRING(@"IAP_Nosubscriptiondatayet"),NO);
