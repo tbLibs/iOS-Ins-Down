@@ -166,7 +166,7 @@ Paramètres
 "IAP_Sorryyoudonothaveanactivesubscription" = "Désolé, vous n'avez pas d'abonnement actif";
 "IAP_NotsureActivatefreetrial" = "Vous n'êtes pas sûr ? Activer l'essai gratuit";
 "IAP_Justfor" = "Juste pour";
-"IAP_month" = "/semaine";
+"IAP_month" = "/mois";
 "IAP_freetrial" = "Essai gratuit de 3 jours, puis ";
 "IAP_freetrialactivated" = "essai gratuit activé";
 "IAP_Congratulationsonyoursuccessfulpurchase" = "Félicitations pour votre achat réussi !";

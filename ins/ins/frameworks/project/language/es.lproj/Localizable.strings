@@ -165,7 +165,7 @@ Ajustes
 "IAP_Sorryyoudonothaveanactivesubscription" = "Lo siento, no tiene una suscripción activa";
 "IAP_NotsureActivatefreetrial" = "¿No estás seguro?Activar prueba gratuita";
 "IAP_Justfor" = "Solo para";
-"IAP_month" = "/semana";
+"IAP_month" = "/mes";
 "IAP_freetrial" = "Prueba gratuita de 3 días, luego ";
 "IAP_freetrialactivated" = "prueba gratuita activada";
 "IAP_Congratulationsonyoursuccessfulpurchase" = "Felicitaciones por su compra exitosa!";
