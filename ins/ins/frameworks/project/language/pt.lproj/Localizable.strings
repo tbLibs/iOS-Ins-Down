@@ -168,7 +168,7 @@ Configurações
 "IAP_Sorryyoudonothaveanactivesubscription" = "Desculpe, você não possui uma assinatura ativa";
 "IAP_NotsureActivatefreetrial" = "Não tem certeza?Ative o teste gratuito";
 "IAP_Justfor" = "Apenas para";
-"IAP_month" = "/mês";
+"IAP_month" = "/semana";
 "IAP_freetrial" = "Teste gratuito de 3 dias, depois ";
 "IAP_freetrialactivated" = "teste gratuito ativado";
 "IAP_Congratulationsonyoursuccessfulpurchase" = "Parabéns pela compra bem-sucedida!";

@@ -139,7 +139,6 @@ typedef void(^DownloadCompletionBlock)(void);
             [self.activeArray addObject:model];
         }
     }
-    
     NSArray *tempRArray = [[DDDataBaseTool shareInstance] getAllRepostedRepost];
     if(tempRArray.count > 0){
         for (NSDictionary *dict in tempRArray) {
@@ -2311,17 +2310,11 @@ typedef void(^DownloadCompletionBlock)(void);
     }else{
         [self LoginWebView:url];
     }
-    
-    
-    
 }
 
 #pragma mark -- 登陆解析
 -(void)loginAnalyzelinkUrl:(NSString *)url{
 //    __weak typeof(self)weakself = self;
-    
-    
-    
     [[DDAnalyzeTool shareInstance] track:@"ins_start_resolve_login" properties:@{@"site": self.ins_url_trackType}];
     self.login_repostModel = [[DDRepostModel alloc] init];
     self.recieveTimes = 0;

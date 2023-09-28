@@ -18,6 +18,9 @@
 
 
 #define USER_VIP_Statue_Change @"USER_VIP_Statue_Change"
+#define USER_IAP_Success @"USER_IAP_Success"
+
+
 #define USER_INS_login @"USER_INS_login"
 #define USER_INS_login_SessionID @"USER_INS_login_SessionID"
 #define USER_INS_login_UserAgent @"USER_INS_login_UserAgent"

@@ -12,7 +12,7 @@
 +(void)pushIAPViewController{
     DDIAPViewController *VC = [[DDIAPViewController alloc] init];
     VC.modalPresentationStyle = UIModalPresentationFullScreen;
-    [[DDKitTool getMainWindow].rootViewController presentViewController:VC animated:YES completion:^{
+    [[[DDKitTool sharemanager] getCurrentRootViewController] presentViewController:VC animated:YES completion:^{
         
     }];
 }

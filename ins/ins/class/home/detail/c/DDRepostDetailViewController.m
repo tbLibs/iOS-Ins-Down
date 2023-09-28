@@ -44,7 +44,7 @@
 
 @property (nonatomic, assign) NSInteger select_idx;
 
-
+//@property (nonatomic, strong)  DDRepostDetailTableViewCell_style_1 *DetailTableViewCell_style_1;
 @end
 
 @implementation DDRepostDetailViewController
@@ -64,7 +64,22 @@
 //    NSString *topPath = [[DDCacheTool shareInstance] repostedfullPath:model.display_url];
 //    
 //    [[DDCacheTool shareInstance] moveItemAtPath:fullPath toPath:topPath overwrite:YES error:nil];
+    
+//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(waterStatueChange) name:USER_IAP_Success object:nil];
 }
+
+//-(void)waterStatueChange{
+//    if (DDVipTool.isVip) {
+//        self.DetailTableViewCell_style_1.select_idx = 0;
+//        [self.DetailTableViewCell_style_1.collectionView reloadData];
+//        self.headView.markPositionStyle  = MarkPosition_NoWatermark;
+//        [self.headView switchWaterMark];
+//    };
+//
+//
+//}
+
+
 -(void)back{
     [super back];
     [self.navigationController popViewControllerAnimated:YES];
@@ -370,12 +385,14 @@
     if(!_headView){
         _headView = [[DDRepostDetailHeader alloc] initWithFrame:CGRectMake(0, 0, SCREENW, SCREENW+30)];
         _headView.WarterMarkStyle = WarterMark_Light;
-        _headView.markPositionStyle = MarkPosition_BottomLeft;
+        if(DDVipTool.isVip){
+            _headView.markPositionStyle = MarkPosition_NoWatermark;
+        }else{
+            _headView.markPositionStyle = MarkPosition_BottomLeft;
+        }
         _headView.repostModel = self.repostModel;
         _headView.dataArray = [self.dataArray copy];
-        
     }
-    
     return _headView;
 }
 
@@ -420,6 +437,7 @@
             weakself.headView.markPositionStyle = style;
             [weakself.headView switchWaterMark];
         };
+//        self.DetailTableViewCell_style_1 = cell;
         return cell;
     }
     if(indexPath.row == 2){

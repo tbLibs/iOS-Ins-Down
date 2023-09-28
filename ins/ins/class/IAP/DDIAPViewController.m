@@ -36,15 +36,23 @@ typedef enum : NSUInteger {
 @end
 
 @implementation DDIAPViewController
--(void)viewWillAppear:(BOOL)animated{
-    [super viewWillAppear:animated];
-    
+//-(void)viewWillAppear:(BOOL)animated{
+//    [super viewWillAppear:animated];
+//
+//}
+-(void)viewDidDisappear:(BOOL)animated{
+        [super viewDidDisappear:animated];
+        NSLog(@"%s",__func__);
+        [DDIAPTool shareInstance].restoreCompleted = nil;
+        [DDIAPTool shareInstance].validateReceipt = nil;
+        [DDIAPTool shareInstance].productsRequest = nil;
+        [DDIAPTool shareInstance].TransactionFailed = nil;
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self initData];
     [self initUI];
-   
+    NSLog(@"%s",__func__);
 }
 
 -(void)initData{
@@ -71,26 +79,29 @@ typedef enum : NSUInteger {
             NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week_trial),@"IAPStyle", nil];
             [self.productArray addObject:dict];
         }
+        
+       
         if(self.product.price){
             NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
             [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
             [priceFormatter setLocale:self.product.priceLocale];
             NSString *formattedPrice = [priceFormatter stringFromNumber:self.product.price];
-            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),formattedPrice,STRING(@"IAP_month")];
+            if(self.iapStyle == IAPStyle_week){
+                self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),formattedPrice,STRING(@"IAP_month")];
+            }else{
+                self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_freetrial"),formattedPrice,STRING(@"IAP_month")];
+            }
+            
         }else{
-            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
+            if(self.iapStyle == IAPStyle_week){
+                self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
+            }else{
+                self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_freetrial"),@"--",STRING(@"IAP_month")];
+            }
+           
         }
     }
 }
-- (void)dealloc
-{
-    [DDIAPTool shareInstance].restoreCompleted = nil;
-    [DDIAPTool shareInstance].validateReceipt = nil;
-    [DDIAPTool shareInstance].productsRequest = nil;
-    [DDIAPTool shareInstance].TransactionFailed = nil;
- 
-}
-
 -(void)initUI{
     __weak typeof(self)weakself = self;
 
@@ -318,6 +329,7 @@ typedef enum : NSUInteger {
 -(void)back{
     [super back];
     [self dismissViewControllerAnimated:YES completion:^{ }];
+    [[NSNotificationCenter defaultCenter] postNotificationName:USER_IAP_Success object:nil];
 }
 
 //
@@ -388,9 +400,9 @@ typedef enum : NSUInteger {
             [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
             [priceFormatter setLocale:self.product.priceLocale];
             NSString *formattedPrice = [priceFormatter stringFromNumber:self.product.price];
-            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),formattedPrice,STRING(@"IAP_month")];
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_freetrial"),formattedPrice,STRING(@"IAP_month")];
         }else{
-            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
+            self.fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_freetrial"),@"--",STRING(@"IAP_month")];
         }
         for (NSDictionary *dict in self.productArray) {
             if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week_trial){

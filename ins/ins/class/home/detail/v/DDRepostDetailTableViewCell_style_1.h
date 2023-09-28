@@ -23,6 +23,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic,assign) MarkPositionStyle markPositionStyle;
 
 @property(nonatomic, copy) void(^callBack)(MarkPositionStyle style);
+
+
 @end
 
 NS_ASSUME_NONNULL_END

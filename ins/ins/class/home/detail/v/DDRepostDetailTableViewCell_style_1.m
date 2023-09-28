@@ -8,9 +8,10 @@
 #import "DDRepostDetailTableViewCell_style_1.h"
 #import "DDRepostDetai_style_1_CollectionViewCell.h"
 @interface DDRepostDetailTableViewCell_style_1()<UICollectionViewDelegate,UICollectionViewDataSource>
-@property(nonatomic, strong) UICollectionView *collectionView;
+
 @property(nonatomic, strong) NSArray *dataArray;
 @property(nonatomic, assign) NSInteger select_idx;
+@property(nonatomic, strong) UICollectionView *collectionView;
 @end
 @implementation DDRepostDetailTableViewCell_style_1
 
@@ -55,7 +56,6 @@
         }];
         
         [self.contentView addSubview:self.collectionView];
-        
     }
     
     

@@ -44,7 +44,6 @@ static const CGFloat topNavigationHeight = 44.0f;
 -(void)GoIapVC{
     [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{ @"source": @"other"}];
     [DDTool pushIAPViewController];
-    
 }
 - (void)back{
 
@@ -57,5 +56,8 @@ static const CGFloat topNavigationHeight = 44.0f;
     }else{
         self.right_View.hidden = NO;
     }
+}
+-(void)dealloc{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
 }
 @end
