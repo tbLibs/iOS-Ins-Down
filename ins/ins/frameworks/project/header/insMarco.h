@@ -11,8 +11,10 @@
 #define APP_Secret_Key @"fea4e61b7fea4c23b2226948646632bd"
 #define APP_product_id_week @"testApp_week_one"
 #define APP_product_id_week_trial @"testApp_week_trial"
-
-
+//realse
+//#define APP_Secret_Key @"8f062b66f69047dfb9f53039d331c846"
+//#define APP_product_id_week @"repost_week_one"
+//#define APP_product_id_week_trial @"repost_week_one_trial"
 
 
 
