@@ -70,7 +70,7 @@
     [paramters sui_setObj:[DDDeviceInfoTool phoneSystemVersion] forKey:@"sdk"];
     [paramters sui_setObj:[DDDeviceInfoTool getOperatorInfomation] forKey:@"operator"];
     [paramters sui_setObj:[NSString stringWithFormat:@"%ld",(long)[DDDeviceInfoTool applicationLaunchedCurrentTimestamp]] forKey:@"session_id"];
-    [paramters sui_setBool:NO forKey:@"is_vip"];
+    [paramters sui_setBool:DDVipTool.isVip forKey:@"is_vip"];
     [paramters sui_setBool:NO forKey:@"is_root"];
     [paramters sui_setObj:[UIDevice currentDevice].model forKey:@"phone_model"];
     [paramters sui_setObj:[UIDevice currentDevice].systemVersion forKey:@"phone_sdk"];
