@@ -10,6 +10,9 @@
 		8503B5402A8F7C440030B73F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8503B53F2A8F7C440030B73F /* GoogleService-Info.plist */; };
 		8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852582992AA56B3300CB83BB /* DDRepostViewController.m */; };
 		8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */; };
+		85293E742AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E732AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m */; };
+		85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */; };
+		85293E7A2AD18AA500643E34 /* DDClearTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E792AD18AA400643E34 /* DDClearTool.m */; };
 		853963812AA19C5800FBC0E1 /* ins.js in Resources */ = {isa = PBXBuildFile; fileRef = 853963802AA19C5800FBC0E1 /* ins.js */; };
 		853C3AB52A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.m in Sources */ = {isa = PBXBuildFile; fileRef = 853C3AB42A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.m */; };
 		853C3AB92A7A5B94003A2954 /* UIImage+DDWaterMark.m in Sources */ = {isa = PBXBuildFile; fileRef = 853C3AB82A7A5B94003A2954 /* UIImage+DDWaterMark.m */; };
@@ -153,6 +156,12 @@
 		852582992AA56B3300CB83BB /* DDRepostViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDRepostViewController.m; sourceTree = "<group>"; };
 		8525829D2AA5745B00CB83BB /* DDUserDeafultTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDUserDeafultTool.h; sourceTree = "<group>"; };
 		8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDUserDeafultTool.m; sourceTree = "<group>"; };
+		85293E722AD1839700643E34 /* DDWebViewLoginAnalyzelTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDWebViewLoginAnalyzelTool.h; sourceTree = "<group>"; };
+		85293E732AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDWebViewLoginAnalyzelTool.m; sourceTree = "<group>"; };
+		85293E752AD183DB00643E34 /* DDlocalAnalyzelTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDlocalAnalyzelTool.h; sourceTree = "<group>"; };
+		85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDlocalAnalyzelTool.m; sourceTree = "<group>"; };
+		85293E782AD18AA400643E34 /* DDClearTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDClearTool.h; sourceTree = "<group>"; };
+		85293E792AD18AA400643E34 /* DDClearTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDClearTool.m; sourceTree = "<group>"; };
 		853963802AA19C5800FBC0E1 /* ins.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = ins.js; sourceTree = "<group>"; };
 		853C3AB32A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDRepostDetailHeaderCollectionViewCell_vedio.h; sourceTree = "<group>"; };
 		853C3AB42A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDRepostDetailHeaderCollectionViewCell_vedio.m; sourceTree = "<group>"; };
@@ -1029,6 +1038,12 @@
 			children = (
 				8593F1252AC3FA2A00B306DD /* DDINSURLAnalyzeTool.h */,
 				8593F1262AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m */,
+				85293E722AD1839700643E34 /* DDWebViewLoginAnalyzelTool.h */,
+				85293E732AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m */,
+				85293E752AD183DB00643E34 /* DDlocalAnalyzelTool.h */,
+				85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */,
+				85293E782AD18AA400643E34 /* DDClearTool.h */,
+				85293E792AD18AA400643E34 /* DDClearTool.m */,
 			);
 			path = analyze;
 			sourceTree = "<group>";
@@ -1340,6 +1355,7 @@
 				8586858D2A72419B007BCDBB /* ViewController.m in Sources */,
 				8554403C2A89DAB500413B3D /* DDHasTagsDetailHead.m in Sources */,
 				8566F5962A776DEA001FF6BA /* DDRepostDetailHeader.m in Sources */,
+				85293E7A2AD18AA500643E34 /* DDClearTool.m in Sources */,
 				85ACA6702A73611900E80791 /* DDRepostLoadingTableViewCell.m in Sources */,
 				85BE4EDA2A7CAEE900331A96 /* DDNetParameterModel.m in Sources */,
 				859300AA2A7BA7C500CD17E7 /* DDMenuTableViewCell.m in Sources */,
@@ -1350,6 +1366,7 @@
 				85B6395C2A8B2BE5004A5A19 /* DDEditCaptionViewController.m in Sources */,
 				8554403F2A8A027E00413B3D /* DDCaptionTableViewCell.m in Sources */,
 				858685FF2A724715007BCDBB /* UITableViewCell+SUIAdditions.m in Sources */,
+				85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */,
 				8542BA6D2AA7611000BFB5E4 /* DDMyAcountTableViewCell.m in Sources */,
 				858685B42A7246CC007BCDBB /* UITextView+Placeholder.m in Sources */,
 				858686092A724715007BCDBB /* UIImage+SUIAdditions.m in Sources */,
@@ -1374,6 +1391,7 @@
 				858686042A724715007BCDBB /* UILabel+SUIAdditions.m in Sources */,
 				85C2FD152A8CB3E3003CA574 /* DDCaptionNodata_view.m in Sources */,
 				8566F5AE2A77C135001FF6BA /* DDWaterMark_view.m in Sources */,
+				85293E742AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m in Sources */,
 				8586860E2A724715007BCDBB /* NSIndexPath+SUIAdditions.m in Sources */,
 				858686122A724715007BCDBB /* NSDictionary+SUIAdditions.m in Sources */,
 				859300A12A7B7E0E00CD17E7 /* DDPhotoAuthorizationViewController.m in Sources */,

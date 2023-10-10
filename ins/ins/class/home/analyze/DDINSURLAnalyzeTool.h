@@ -15,7 +15,7 @@ typedef void (^LoginNetAnalyzeRequest)(BOOL success, DDRepostModel * _Nullable m
 
 @interface DDINSURLAnalyzeTool : NSObject
 + (instancetype)shareInstance;
--(void)LoginWebView;
+//-(void)LoginWebView;
 
 -(void)analyzeUrl:(NSString *)urlString loginNetAnalyzeRequest:(LoginNetAnalyzeRequest )LoginNetAnalyzeRequest;
 
