@@ -94,14 +94,22 @@
     }
 }
 -(void)readPastboard{
+    [[ThinkingAnalyticsSDK sharedInstance] track:@"ins_detect_from_clipboard"];
     UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
     NSString *string = [pasteboard.string copy];
+    if(pasteboard.hasStrings){
+        [[ThinkingAnalyticsSDK sharedInstance] track:@"ins_detect_from_clipboard_delog"];
+        if(string.length == 0){
+            [[ThinkingAnalyticsSDK sharedInstance] track:@"ins_detect_from_clipboard_dissagree"];
+            
+        }else{
+            [[DDAnalyzeTool shareInstance] track:@"ins_detect_from_clipboard_agree" properties:@{ @"islink": string?:@""}];
+        }
+    }
     if(string.length == 0){
         return;
     }
-    
     [[DDAnalyzeTool shareInstance] track:@"ins_detect" properties:@{ @"islink": string?:@""}];
-    
     if([string sui_isInsURL]){
         [[NSNotificationCenter defaultCenter] postNotificationName:NOTIFACATIION_PASTEBOARD_STRING object:string];
     }else{

@@ -10,9 +10,7 @@
 		8503B5402A8F7C440030B73F /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8503B53F2A8F7C440030B73F /* GoogleService-Info.plist */; };
 		8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852582992AA56B3300CB83BB /* DDRepostViewController.m */; };
 		8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */; };
-		85293E742AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E732AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m */; };
 		85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */; };
-		85293E7A2AD18AA500643E34 /* DDClearTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E792AD18AA400643E34 /* DDClearTool.m */; };
 		85293E8E2AD3A6C800643E34 /* DDMoreViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E8D2AD3A6C800643E34 /* DDMoreViewController.m */; };
 		853963812AA19C5800FBC0E1 /* ins.js in Resources */ = {isa = PBXBuildFile; fileRef = 853963802AA19C5800FBC0E1 /* ins.js */; };
 		853C3AB52A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.m in Sources */ = {isa = PBXBuildFile; fileRef = 853C3AB42A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.m */; };
@@ -110,7 +108,6 @@
 		859300A42A7B8C0100CD17E7 /* DDNetWrongViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859300A32A7B8C0100CD17E7 /* DDNetWrongViewController.m */; };
 		859300A72A7BA4F500CD17E7 /* DDMenuViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859300A62A7BA4F500CD17E7 /* DDMenuViewController.m */; };
 		859300AA2A7BA7C500CD17E7 /* DDMenuTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 859300A92A7BA7C500CD17E7 /* DDMenuTableViewCell.m */; };
-		8593F1272AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8593F1262AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m */; };
 		859620B92A85DD950066A13C /* DDTabbarControllerConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 859620B82A85DD950066A13C /* DDTabbarControllerConfig.m */; };
 		859620BD2A85DF760066A13C /* DDHashTagsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859620BC2A85DF760066A13C /* DDHashTagsViewController.m */; };
 		859620C12A85E0C40066A13C /* DDScheduleViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 859620C02A85E0C40066A13C /* DDScheduleViewController.m */; };
@@ -151,6 +148,10 @@
 		85D301092AC2FA290020428D /* DDIAPModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 85D301082AC2FA290020428D /* DDIAPModel.m */; };
 		85FAD2462A837BAE00F6C4EA /* DDHowToRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FAD2452A837BAE00F6C4EA /* DDHowToRepostViewController.m */; };
 		85FAD2492A83957200F6C4EA /* DDVipTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FAD2482A83957200F6C4EA /* DDVipTool.m */; };
+		85FC22B42AD4EDEE001EB79F /* DDServerAnlyzeTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22B32AD4EDEE001EB79F /* DDServerAnlyzeTool.m */; };
+		85FC22B72AD4FF29001EB79F /* DDINSServerAnalyzeTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22B62AD4FF29001EB79F /* DDINSServerAnalyzeTool.m */; };
+		85FC22BA2AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22B92AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m */; };
+		85FC22BD2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22BC2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m */; };
 		F6FD18DD7B8E54C5B23CFACE /* libPods-ins.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 771CEF94FFFA8E0EB5D3565C /* libPods-ins.a */; };
 /* End PBXBuildFile section */
 
@@ -161,12 +162,8 @@
 		852582992AA56B3300CB83BB /* DDRepostViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDRepostViewController.m; sourceTree = "<group>"; };
 		8525829D2AA5745B00CB83BB /* DDUserDeafultTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDUserDeafultTool.h; sourceTree = "<group>"; };
 		8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDUserDeafultTool.m; sourceTree = "<group>"; };
-		85293E722AD1839700643E34 /* DDWebViewLoginAnalyzelTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDWebViewLoginAnalyzelTool.h; sourceTree = "<group>"; };
-		85293E732AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDWebViewLoginAnalyzelTool.m; sourceTree = "<group>"; };
 		85293E752AD183DB00643E34 /* DDlocalAnalyzelTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDlocalAnalyzelTool.h; sourceTree = "<group>"; };
 		85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDlocalAnalyzelTool.m; sourceTree = "<group>"; };
-		85293E782AD18AA400643E34 /* DDClearTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDClearTool.h; sourceTree = "<group>"; };
-		85293E792AD18AA400643E34 /* DDClearTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDClearTool.m; sourceTree = "<group>"; };
 		85293E8C2AD3A6C800643E34 /* DDMoreViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDMoreViewController.h; sourceTree = "<group>"; };
 		85293E8D2AD3A6C800643E34 /* DDMoreViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDMoreViewController.m; sourceTree = "<group>"; };
 		853963802AA19C5800FBC0E1 /* ins.js */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.javascript; path = ins.js; sourceTree = "<group>"; };
@@ -362,8 +359,6 @@
 		859300A62A7BA4F500CD17E7 /* DDMenuViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDMenuViewController.m; sourceTree = "<group>"; };
 		859300A82A7BA7C500CD17E7 /* DDMenuTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDMenuTableViewCell.h; sourceTree = "<group>"; };
 		859300A92A7BA7C500CD17E7 /* DDMenuTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDMenuTableViewCell.m; sourceTree = "<group>"; };
-		8593F1252AC3FA2A00B306DD /* DDINSURLAnalyzeTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDINSURLAnalyzeTool.h; sourceTree = "<group>"; };
-		8593F1262AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDINSURLAnalyzeTool.m; sourceTree = "<group>"; };
 		859620B72A85DD950066A13C /* DDTabbarControllerConfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDTabbarControllerConfig.h; sourceTree = "<group>"; };
 		859620B82A85DD950066A13C /* DDTabbarControllerConfig.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDTabbarControllerConfig.m; sourceTree = "<group>"; };
 		859620BB2A85DF760066A13C /* DDHashTagsViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDHashTagsViewController.h; sourceTree = "<group>"; };
@@ -467,6 +462,14 @@
 		85FAD2452A837BAE00F6C4EA /* DDHowToRepostViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDHowToRepostViewController.m; sourceTree = "<group>"; };
 		85FAD2472A83957200F6C4EA /* DDVipTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDVipTool.h; sourceTree = "<group>"; };
 		85FAD2482A83957200F6C4EA /* DDVipTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDVipTool.m; sourceTree = "<group>"; };
+		85FC22B22AD4EDEE001EB79F /* DDServerAnlyzeTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDServerAnlyzeTool.h; sourceTree = "<group>"; };
+		85FC22B32AD4EDEE001EB79F /* DDServerAnlyzeTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDServerAnlyzeTool.m; sourceTree = "<group>"; };
+		85FC22B52AD4FF29001EB79F /* DDINSServerAnalyzeTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDINSServerAnalyzeTool.h; sourceTree = "<group>"; };
+		85FC22B62AD4FF29001EB79F /* DDINSServerAnalyzeTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDINSServerAnalyzeTool.m; sourceTree = "<group>"; };
+		85FC22B82AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDINSServerAnalyzeTool_Login.h; sourceTree = "<group>"; };
+		85FC22B92AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDINSServerAnalyzeTool_Login.m; sourceTree = "<group>"; };
+		85FC22BB2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDWebViewAnalyzelTool_Login.h; sourceTree = "<group>"; };
+		85FC22BC2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDWebViewAnalyzelTool_Login.m; sourceTree = "<group>"; };
 		C035D0C30182544ED8EADB34 /* Pods-ins.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.debug.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -881,6 +884,7 @@
 			children = (
 				858685D92A724715007BCDBB /* NSObject+SUIAdditions.m */,
 				858685DA2A724715007BCDBB /* NSString+SUICrypto.h */,
+				858685E62A724715007BCDBB /* NSDictionary+SUISafeAccess.h */,
 				858685DB2A724715007BCDBB /* NSDictionary+SUISafeAccess.m */,
 				858685DC2A724715007BCDBB /* NSDictionary+SUIAdditions.h */,
 				858685DD2A724715007BCDBB /* NSArray+SUIAdditions.h */,
@@ -889,10 +893,9 @@
 				858685E02A724715007BCDBB /* NSData+SUIAdditions.m */,
 				858685E12A724715007BCDBB /* NSNumber+SUIAdditions.h */,
 				858685E22A724715007BCDBB /* NSDate+SUIAdditions.m */,
+				858685E52A724715007BCDBB /* NSDictionary+SUIAdditions.m */,
 				858685E32A724715007BCDBB /* NSArray+SUISafeAccess.m */,
 				858685E42A724715007BCDBB /* NSString+SUIRegex.h */,
-				858685E52A724715007BCDBB /* NSDictionary+SUIAdditions.m */,
-				858685E62A724715007BCDBB /* NSDictionary+SUISafeAccess.h */,
 				858685E72A724715007BCDBB /* NSString+SUICrypto.m */,
 				858685E82A724715007BCDBB /* NSObject+SUIAdditions.h */,
 				858685E92A724715007BCDBB /* NSData+SUIAdditions.h */,
@@ -1070,14 +1073,16 @@
 		8593F1242AC3F9FC00B306DD /* analyze */ = {
 			isa = PBXGroup;
 			children = (
-				8593F1252AC3FA2A00B306DD /* DDINSURLAnalyzeTool.h */,
-				8593F1262AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m */,
-				85293E722AD1839700643E34 /* DDWebViewLoginAnalyzelTool.h */,
-				85293E732AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m */,
 				85293E752AD183DB00643E34 /* DDlocalAnalyzelTool.h */,
 				85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */,
-				85293E782AD18AA400643E34 /* DDClearTool.h */,
-				85293E792AD18AA400643E34 /* DDClearTool.m */,
+				85FC22B22AD4EDEE001EB79F /* DDServerAnlyzeTool.h */,
+				85FC22B32AD4EDEE001EB79F /* DDServerAnlyzeTool.m */,
+				85FC22B52AD4FF29001EB79F /* DDINSServerAnalyzeTool.h */,
+				85FC22B62AD4FF29001EB79F /* DDINSServerAnalyzeTool.m */,
+				85FC22B82AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.h */,
+				85FC22B92AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m */,
+				85FC22BB2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.h */,
+				85FC22BC2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m */,
 			);
 			path = analyze;
 			sourceTree = "<group>";
@@ -1365,13 +1370,13 @@
 				85AC3E242A9495F600DCC3A2 /* DDlanguageTableViewCell.m in Sources */,
 				858686002A724715007BCDBB /* UIView+ddcategory.m in Sources */,
 				8566F59F2A778AE1001FF6BA /* DDRepostDetailTableViewCell_style_1.m in Sources */,
+				85FC22BA2AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m in Sources */,
 				8542BA6A2AA7606000BFB5E4 /* DDMyAccountViewController.m in Sources */,
 				8591C4212A78DDAF00330B0B /* ZZCountingLabel.m in Sources */,
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
 				858686052A724715007BCDBB /* UITextField+SUIAdditions.m in Sources */,
 				85B912632AD3B3C400D41B7F /* DDMoreTableViewCell_Style0_iconView.m in Sources */,
 				855440712A8A392E00413B3D /* BRAddressPickerView.m in Sources */,
-				8593F1272AC3FA2A00B306DD /* DDINSURLAnalyzeTool.m in Sources */,
 				8566F58C2A774A03001FF6BA /* DDDataBaseTool.m in Sources */,
 				8586860C2A724715007BCDBB /* NSDictionary+SUISafeAccess.m in Sources */,
 				8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */,
@@ -1405,7 +1410,6 @@
 				8586858D2A72419B007BCDBB /* ViewController.m in Sources */,
 				8554403C2A89DAB500413B3D /* DDHasTagsDetailHead.m in Sources */,
 				8566F5962A776DEA001FF6BA /* DDRepostDetailHeader.m in Sources */,
-				85293E7A2AD18AA500643E34 /* DDClearTool.m in Sources */,
 				85ACA6702A73611900E80791 /* DDRepostLoadingTableViewCell.m in Sources */,
 				85BE4EDA2A7CAEE900331A96 /* DDNetParameterModel.m in Sources */,
 				859300AA2A7BA7C500CD17E7 /* DDMenuTableViewCell.m in Sources */,
@@ -1428,8 +1432,11 @@
 				855440472A8A2E4C00413B3D /* DDshceduleTimeViewController.m in Sources */,
 				8566F5A52A778FF8001FF6BA /* DDRepostDetai_style_1_CollectionViewCell.m in Sources */,
 				8554406F2A8A392E00413B3D /* BRAddressModel.m in Sources */,
+				85FC22B72AD4FF29001EB79F /* DDINSServerAnalyzeTool.m in Sources */,
 				85B6395F2A8B8FBD004A5A19 /* DDScheduleTableViewCell.m in Sources */,
+				85FC22BD2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m in Sources */,
 				8586860B2A724715007BCDBB /* NSObject+SUIAdditions.m in Sources */,
+				85FC22B42AD4EDEE001EB79F /* DDServerAnlyzeTool.m in Sources */,
 				8566F5A82A77A3E4001FF6BA /* DDRepostDetaiMedialModel.m in Sources */,
 				859620C52A85E14E0066A13C /* DDCaptionViewController.m in Sources */,
 				858685872A72419B007BCDBB /* AppDelegate.m in Sources */,
@@ -1444,7 +1451,6 @@
 				85C2FD152A8CB3E3003CA574 /* DDCaptionNodata_view.m in Sources */,
 				8566F5AE2A77C135001FF6BA /* DDWaterMark_view.m in Sources */,
 				85B9125D2AD3AE4700D41B7F /* DDMoreTableViewCell_Style0.m in Sources */,
-				85293E742AD1839700643E34 /* DDWebViewLoginAnalyzelTool.m in Sources */,
 				85293E8E2AD3A6C800643E34 /* DDMoreViewController.m in Sources */,
 				8586860E2A724715007BCDBB /* NSIndexPath+SUIAdditions.m in Sources */,
 				858686122A724715007BCDBB /* NSDictionary+SUIAdditions.m in Sources */,
@@ -1653,10 +1659,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = K5W2YQP5XJ;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = K5W2YQP5XJ;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ins/Info.plist;
@@ -1672,10 +1680,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.davinci.testApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = ADHOC;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -1694,9 +1703,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
-				DEVELOPMENT_TEAM = K5W2YQP5XJ;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = K5W2YQP5XJ;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ins/Info.plist;
@@ -1712,10 +1723,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.0.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.davinci.testApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = ADHOC;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;

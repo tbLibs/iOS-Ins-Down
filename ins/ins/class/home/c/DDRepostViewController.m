@@ -38,7 +38,7 @@
 
 #import "DDMyAccountViewController.h"
 
-#import "DDINSURLAnalyzeTool.h"
+#import "DDINSServerAnalyzeTool_Login.h"
 
 
 typedef void(^DownloadCompletionBlock)(void);
@@ -84,48 +84,12 @@ typedef void(^DownloadCompletionBlock)(void);
 
 @implementation DDRepostViewController
 
-//- (NSString *)getRedirectUrl:(NSString *)urlString {
-//    NSString *realUrlString = [urlString containsString:@"/?"] ? urlString : [urlString stringByReplacingOccurrencesOfString:@"?" withString:@"/?"];
-//    NSURL *url = [NSURL URLWithString:realUrlString];
-//
-//
-//    if (url) {
-//        NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
-//        [request setHTTPMethod:@"HEAD"]; // 使用HEAD请求获取重定向信息，不下载响应体
-//
-//        // 设置连接超时时间
-//        [request setTimeoutInterval:5.0]; // 5秒
-//
-//        NSHTTPURLResponse *response;
-//        NSError *error;
-//
-//        // 发送同步请求
-//        NSData *data = [NSURLConnection sendSynchronousRequest:request returningResponse:&response error:&error];
-//
-//        if (error) {
-//            NSLog(@"Error: %@", error);
-//            return nil;
-//        } else {
-//            if ([response isKindOfClass:[NSHTTPURLResponse class]]) {
-//                NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
-//                if ([httpResponse statusCode] == 301 || [httpResponse statusCode] == 302) {
-//                    NSDictionary *headerFields = [httpResponse allHeaderFields];
-//                    NSString *redirectLocation = [headerFields objectForKey:@"Location"];
-//                    return redirectLocation;
-//                }
-//            }
-//        }
-//    }
-//
-//    return nil;
-//}
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     [[ThinkingAnalyticsSDK sharedInstance] track:@"home_first_show"];
     if(!self.isLoading){
         [self reloadDatamainView];
     }
-//    [self getRedirectUrl:@"https://instagram.com/stories/missiaria_sousa/3193504480069053375?utm_source=ig_story_item_share&igshid=MTc4MmM1YmI2Ng=="];
 }
 -(void)reloadDatamainView{
     [self.activeArray removeAllObjects];
@@ -158,9 +122,9 @@ typedef void(^DownloadCompletionBlock)(void);
     [self initData];
     [self initUI];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pasteBoardNotifaction:) name:NOTIFACATIION_PASTEBOARD_STRING object:nil];
-    //内购
-    
- 
+    /*
+     内购
+     */
     if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
         [self presentIAP];
     }else{
@@ -1904,7 +1868,6 @@ typedef void(^DownloadCompletionBlock)(void);
                                                             
                         }];
                         return;
-                        
                     }
                 }
 
@@ -2296,7 +2259,7 @@ typedef void(^DownloadCompletionBlock)(void);
     if([[NSUserDefaults standardUserDefaults] boolForKey:USER_INS_login]){
         NSDate *startTime = [NSDate date];
         [[DDAnalyzeTool shareInstance] track:@"ins_start_resolve_loginapi" properties:@{@"site": self.ins_url_trackType}];
-        [[DDINSURLAnalyzeTool shareInstance] analyzeUrl:url loginNetAnalyzeRequest:^(BOOL success, DDRepostModel * _Nullable model) {
+        [[DDINSServerAnalyzeTool_Login shareInstance] analyzeUrl:url loginNetAnalyzeRequest:^(BOOL success, DDRepostModel * _Nullable model) {
             [[DDAnalyzeTool shareInstance] track:@"ins_resolve_time_loginapi" properties:@{@"timing": [NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])]}];
             if(success){
                 [[DDAnalyzeTool shareInstance] track:@"ins_resolve_success_loginapi" properties:@{@"site": self.ins_url_trackType}];
@@ -2640,7 +2603,7 @@ typedef void(^DownloadCompletionBlock)(void);
     VC.callBack = ^{
         NSDate *startTime = [NSDate date];
         [[DDAnalyzeTool shareInstance] track:@"ins_start_resolve_loginapi" properties:@{@"site": self.ins_url_trackType}];
-        [[DDINSURLAnalyzeTool shareInstance] analyzeUrl:urlString loginNetAnalyzeRequest:^(BOOL success, DDRepostModel * _Nullable model) {
+        [[DDINSServerAnalyzeTool_Login shareInstance] analyzeUrl:urlString loginNetAnalyzeRequest:^(BOOL success, DDRepostModel * _Nullable model) {
             [[DDAnalyzeTool shareInstance] track:@"ins_resolve_time_loginapi" properties:@{@"timing": [NSString stringWithFormat:@"%ld",(long)(-[startTime timeIntervalSinceNow])]}];
             if(success){
                 [[DDAnalyzeTool shareInstance] track:@"ins_resolve_success_loginapi" properties:@{@"site": self.ins_url_trackType}];

@@ -1,21 +1,17 @@
 //
-//  DDINSURLAnalyzeTool.h
+//  DDINSServerAnalyzeTool_Login.h
 //  ins
 //
-//  Created by DaVinci on 2023/9/27.
+//  Created by DaVinci on 2023/10/10.
 //
 
 #import <Foundation/Foundation.h>
 #import "DDRepostModel.h"
-
+typedef void (^LoginNetAnalyzeRequest)(BOOL success, DDRepostModel * _Nullable model);
 NS_ASSUME_NONNULL_BEGIN
 
-
-typedef void (^LoginNetAnalyzeRequest)(BOOL success, DDRepostModel * _Nullable model);
-
-@interface DDINSURLAnalyzeTool : NSObject
+@interface DDINSServerAnalyzeTool_Login : NSObject
 + (instancetype)shareInstance;
-//-(void)LoginWebView;
 
 -(void)analyzeUrl:(NSString *)urlString loginNetAnalyzeRequest:(LoginNetAnalyzeRequest )LoginNetAnalyzeRequest;
 

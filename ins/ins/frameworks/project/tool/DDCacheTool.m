@@ -19,7 +19,7 @@
 }
 
 -(void)initVideoCache{
-    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES);
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentsDirectory = [NSString stringWithFormat:@"%@",[paths objectAtIndex:0]];
     NSString * documentsDirectoryFilePath = [documentsDirectory stringByAppendingPathComponent:@"video"];//将需要创建的串拼接到后面
     NSFileManager *fileManager = [NSFileManager defaultManager];
@@ -31,7 +31,7 @@
     }
 }
 -(void)initImageCache{
-    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES);
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentsDirectory = [NSString stringWithFormat:@"%@",[paths objectAtIndex:0]];
     NSString * documentsDirectoryFilePath = [documentsDirectory stringByAppendingPathComponent:@"image"];//将需要创建的串拼接到后面
     NSFileManager *fileManager = [NSFileManager defaultManager];
@@ -49,14 +49,14 @@
 
 -(NSString *)fullPath:(NSString *)key{
     if(!key) return @"";
-    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES);
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentsDirectory = [NSString stringWithFormat:@"%@",[paths objectAtIndex:0]];
     NSString * documentsDirectoryFilePath = [documentsDirectory stringByAppendingPathComponent:@"video"];//将需要创建的串拼接到后面
     return [NSString stringWithFormat:@"%@/%@", documentsDirectoryFilePath,SDDiskCacheFileNameForKey(key)];
 }
 -(NSString *)repostedfullPath:(NSString *)key{
     if(!key) return @"";
-    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES);
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentsDirectory = [NSString stringWithFormat:@"%@",[paths objectAtIndex:0]];
     NSString * documentsDirectoryFilePath = [documentsDirectory stringByAppendingPathComponent:@"repostedVideo"];//将需要创建的串拼接到后面
     return [NSString stringWithFormat:@"%@/%@", documentsDirectoryFilePath,SDDiskCacheFileNameForKey(key)];
@@ -74,7 +74,7 @@
         return NO;
     }
     
-    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSCachesDirectory, NSUserDomainMask, YES);
+    NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentsDirectory = [NSString stringWithFormat:@"%@",[paths objectAtIndex:0]];
     NSString * documentsDirectoryRepostedFilePath = [documentsDirectory stringByAppendingPathComponent:@"repostedVideo"];//
     

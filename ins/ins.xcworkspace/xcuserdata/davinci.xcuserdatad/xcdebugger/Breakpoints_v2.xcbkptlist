@@ -19,128 +19,17 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "CCAB2D6E-4FB4-4ACC-8CC3-0135C5558E4E"
+            uuid = "34184C7D-06A3-4DAC-B62E-E89160861CE3"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "ins/class/home/c/DDRepostViewController.m"
+            filePath = "ins/class/home/analyze/DDINSServerAnalyzeTool.m"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "1569"
-            endingLineNumber = "1569"
-            landmarkName = "-new_requestServer:"
+            startingLineNumber = "48"
+            endingLineNumber = "48"
+            landmarkName = "-analyzeUrl:INSServerAnalyzeRequest:"
             landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "CCAB2D6E-4FB4-4ACC-8CC3-0135C5558E4E - 332b4efe93b7fa5c"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "__44-[DDRepostViewController new_requestServer:]_block_invoke_3"
-                  moduleName = "ins"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/c/DDRepostViewController.m"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "1570"
-                  endingLineNumber = "1570"
-                  offsetFromSymbolStart = "1900">
-               </Location>
-               <Location
-                  uuid = "CCAB2D6E-4FB4-4ACC-8CC3-0135C5558E4E - 332b4efe93b7fabd"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "__44-[DDRepostViewController new_requestServer:]_block_invoke_3"
-                  moduleName = "ins"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/c/DDRepostViewController.m"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "1569"
-                  endingLineNumber = "1569"
-                  offsetFromSymbolStart = "1900">
-               </Location>
-               <Location
-                  uuid = "CCAB2D6E-4FB4-4ACC-8CC3-0135C5558E4E - 54cba55d83d3aeae"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "__44-[DDRepostViewController new_requestServer:]_block_invoke_3"
-                  moduleName = "ins"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/davinci/Desktop/ins_down/ins/ins/class/home/c/DDRepostViewController.m"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "1569"
-                  endingLineNumber = "1569"
-                  offsetFromSymbolStart = "1900">
-               </Location>
-            </Locations>
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "2B74019F-5B68-44BE-B291-C648C1ACAD72"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "ins/class/hashTags/DDHashTagsViewController.m"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "216"
-            endingLineNumber = "216"
-            landmarkName = "-NEThashTags:"
-            landmarkType = "7">
-         </BreakpointContent>
-      </BreakpointProxy>
-      <BreakpointProxy
-         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
-         <BreakpointContent
-            uuid = "386799F1-520C-472E-B0EE-1D3A6AC28C26"
-            shouldBeEnabled = "Yes"
-            ignoreCount = "0"
-            continueAfterRunningActions = "No"
-            filePath = "ins/class/Caption/DDCaptionViewController.m"
-            startingColumnNumber = "9223372036854775807"
-            endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "241"
-            endingLineNumber = "241"
-            landmarkName = "-requestNet:"
-            landmarkType = "7">
-            <Locations>
-               <Location
-                  uuid = "386799F1-520C-472E-B0EE-1D3A6AC28C26 - c749ff55009f17e0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "__38-[DDCaptionViewController requestNet:]_block_invoke_2"
-                  moduleName = "ins"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/davinci/Desktop/ins_down/ins/ins/class/Caption/DDCaptionViewController.m"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "241"
-                  endingLineNumber = "241"
-                  offsetFromSymbolStart = "1820">
-               </Location>
-               <Location
-                  uuid = "386799F1-520C-472E-B0EE-1D3A6AC28C26 - c749ff55009f17e0"
-                  shouldBeEnabled = "Yes"
-                  ignoreCount = "0"
-                  continueAfterRunningActions = "No"
-                  symbolName = "__38-[DDCaptionViewController requestNet:]_block_invoke_2"
-                  moduleName = "ins"
-                  usesParentBreakpointCondition = "Yes"
-                  urlString = "file:///Users/davinci/Desktop/ins_down/ins/ins/class/Caption/DDCaptionViewController.m"
-                  startingColumnNumber = "9223372036854775807"
-                  endingColumnNumber = "9223372036854775807"
-                  startingLineNumber = "241"
-                  endingLineNumber = "241"
-                  offsetFromSymbolStart = "1940">
-               </Location>
-            </Locations>
          </BreakpointContent>
       </BreakpointProxy>
    </Breakpoints>

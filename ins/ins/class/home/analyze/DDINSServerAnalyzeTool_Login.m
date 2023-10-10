@@ -1,24 +1,26 @@
 //
-//  DDINSURLAnalyzeTool.m
+//  DDINSServerAnalyzeTool_Login.m
 //  ins
 //
-//  Created by DaVinci on 2023/9/27.
+//  Created by DaVinci on 2023/10/10.
 //
 
-#import "DDINSURLAnalyzeTool.h"
+#import "DDINSServerAnalyzeTool_Login.h"
 #import "DDWebViewInsLoginViewController.h"
 #import "DDNavigationController.h"
 #import "DDRepostModel.h"
 #import "DDRepostDetaiMedialModel.h"
+/*
+ ins接口登陆解析
+*/
 
-
-@implementation DDINSURLAnalyzeTool
+@implementation DDINSServerAnalyzeTool_Login
 + (instancetype)shareInstance{
     
-    static DDINSURLAnalyzeTool *instance;
+    static DDINSServerAnalyzeTool_Login *instance;
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        instance = [[DDINSURLAnalyzeTool alloc] init];
+        instance = [[DDINSServerAnalyzeTool_Login alloc] init];
     });
     return instance;
 }
@@ -61,9 +63,6 @@
 }
 
 -(void)analyzeReelorPostWithUrl:(NSString *)urlString loginNetAnalyzeRequest:(LoginNetAnalyzeRequest )LoginNetAnalyzeRequest{
-    
-    
-   
     NSString *mediaID = [self getMediaIdFromURL:urlString];
     NSString *link_Url = [NSString stringWithFormat:@"https://i.instagram.com/api/v1/media/%@/info/",mediaID];
     AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
@@ -82,7 +81,6 @@
             if(LoginNetAnalyzeRequest){
                 LoginNetAnalyzeRequest(NO, nil);
             }
-            
         }];
 }
 
@@ -258,6 +256,4 @@
 //    // 请注意：这部分的具体实现取决于你的网络请求逻辑
 //    // 返回NSURLRequest对象或nil
 //}
-
-
 @end
