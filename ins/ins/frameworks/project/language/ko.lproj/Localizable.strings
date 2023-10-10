@@ -13,6 +13,9 @@
 "Toast_Captioncopied" = "캡션이 복사되었습니다";
 "Toast_Errortryagain" = "오류, 다시 시도해주세요";
 "Toast_RepostScheduled" = "재게시 예정";
+"More_More" = "더";
+"More_More_Tools" = "더 많은 도구";
+"More_Settings" = "설정";
 /*
  Repost Video
  */
@@ -159,7 +162,7 @@ AI 자막
 "IAP_Continue" = "계속";
 "IAP_Removewatermark" = "워터마크 제거";
 "IAP_100%Noads" = "100% 광고 없음";
-"IAP_Getunlimitedaccessnow" = "무제한 액세스를 지금 받아보세요";
+"IAP_Getunlimitedaccessnow" = "무제한 액세스를 \n지금 받아보세요";
 "IAP_Restore" = "복원";
 "IAP_Nosubscriptiondatayet" = "아직 구독 데이터가 없습니다";
 "IAP_verificationfailed" = "인증 실패";

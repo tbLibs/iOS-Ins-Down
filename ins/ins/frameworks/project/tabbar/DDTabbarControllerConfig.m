@@ -14,6 +14,8 @@
 //#import "DDSearchViewController.h"
 //#import "DDUserViewController.h"
 
+#import "DDMoreViewController.h"
+
 @interface  DDTabbarControllerConfig()
 @property (nonatomic, readwrite, strong) CYLTabBarController *tabBarController;
 @end
@@ -53,13 +55,16 @@
     DDNavigationController *caption_nav = [[DDNavigationController alloc] initWithRootViewController:caption_vc];
     
     
+    DDMoreViewController *more_vc = [[DDMoreViewController alloc] init];
+    DDNavigationController *more_nav = [[DDNavigationController alloc] initWithRootViewController:more_vc];
     
   
     NSArray *viewControllers = @[
                                     Repost_nav,
-                                    caption_nav,
-                                    Schedule_nav,
-                                    hashTags_nav,
+//                                    caption_nav,
+//                                    Schedule_nav,
+//                                    hashTags_nav,
+                                    more_nav,
                                  ];
     
 
@@ -91,19 +96,20 @@
                                                     CYLTabBarItemImage : @"tabbar_caption_unselect",
                                                     CYLTabBarItemSelectedImage : @"tabbar_caption_select"
                                                   };
-//    NSDictionary *fiveTabBarItemsAttributes = @{
-//                                                  CYLTabBarItemImage : @"icon_common_tabbar_mine_unselected",
-//                                                  CYLTabBarItemSelectedImage : @"icon_common_tabbar_mine_selected",
-//                                                  };
+    NSDictionary *fiveTabBarItemsAttributes = @{
+                                                    CYLTabBarItemTitle : STRING(@"More_More"),
+                                                    CYLTabBarItemImage : @"home_more_unselete",
+                                                    CYLTabBarItemSelectedImage : @"home_more_seleted",
+                                                  };
     
     NSArray *tabBarItemsAttributes = @[
                                         firstTabBarItemsAttributes,
-                                        fourTabBarItemsAttributes,
-                                        thirdTabBarItemsAttributes,
-                                        secondTabBarItemsAttributes,
+//                                        fourTabBarItemsAttributes,
+//                                        thirdTabBarItemsAttributes,
+//                                        secondTabBarItemsAttributes,
                                         
                                         
-//                                        fiveTabBarItemsAttributes,
+                                        fiveTabBarItemsAttributes,
                                        ];
     return tabBarItemsAttributes;
 }

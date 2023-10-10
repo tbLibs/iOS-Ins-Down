@@ -14,6 +14,9 @@
 "Toast_Captioncopied" = "Подпись скопирована";
 "Toast_Errortryagain" = "Ошибка, попробуйте снова";
 "Toast_RepostScheduled" = "Запланирована повторная публикация";
+"More_More" = "Больше";
+"More_More_Tools" = "Больше инструментов";
+"More_Settings" = "Настройки";
 /*
  Repost Video
  */
@@ -161,7 +164,7 @@ torepost" = "Как репостнуть";
 "IAP_Continue" = "Продолжить";
 "IAP_Removewatermark" = "Удалить водяной знак";
 "IAP_100%Noads" = "100% Без рекламы";
-"IAP_Getunlimitedaccessnow" = "Получите неограниченный доступ сейчас";
+"IAP_Getunlimitedaccessnow" = "Получите неограниченный \nдоступ сейчас";
 "IAP_Restore" = "Восстановить";
 "IAP_Nosubscriptiondatayet" = "Пока нет данных о подписке";
 "IAP_verificationfailed" = "Ошибка проверки";

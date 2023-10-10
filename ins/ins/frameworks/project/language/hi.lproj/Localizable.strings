@@ -17,7 +17,9 @@
 /*
  Repost Video
  */
-
+"More_More" = "अधिक";
+"More_More_Tools" = "अधिक उपकरण";
+"More_Settings" = "सेटिंग्स";
 "RepostVideo_RepostVideo" = "वीडियो पुनरावृत्ति";
 "RepostVideo_Howtorepost" = "कैसे पुनरावृत्ति करें?";
 "RepostVideo_Howtorepost_detail" = "1. इंस्टाग्राम खोलें\n2. पुनरावृत्ति करने के लिए फ़ोटो या वीडियो ढूंढें\n3. उपरी दाएँ कोने में तीन बिंदु बटन दबाएं और \"लिंक\" चुनें\n4. पुनरावृत्ति पर वापस जाएं और पोस्ट आने की प्रतीक्षा करें!";
@@ -160,7 +162,7 @@ AI उपनाम
 "IAP_Continue" = "जारी रखें";
 "IAP_Removewatermark" = "वॉटरमार्क हटाएं";
 "IAP_100%Noads" = "100% कोई विज्ञापन नहीं";
-"IAP_Getunlimitedaccessnow" = "अब असीमित पहुंच प्राप्त करें";
+"IAP_Getunlimitedaccessnow" = "अब असीमित \nपहुंच प्राप्त करें";
 "IAP_Restore" = "पुनर्स्थापित करें";
 "IAP_Nosubscriptiondatayet" = "अभी तक कोई सदस्यता डेटा नहीं है";
 "IAP_verificationfailed" = "सत्यापन असफल हुआ";

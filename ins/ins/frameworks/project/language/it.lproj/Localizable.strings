@@ -14,7 +14,9 @@
 "Toast_Captioncopied" = "Didascalia copiata";
 "Toast_Errortryagain" = "Errore, riprova";
 "Toast_RepostScheduled" = "Ripubblicazione programmata";
-
+"More_More" = "Di più";
+"More_More_Tools" = "Altri strumenti";
+"More_Settings" = "Impostazioni";
 "RepostVideo_RepostVideo" = "Ripubblica il video";
 "RepostVideo_Howtorepost" = "Come ripubblicare?";
 "RepostVideo_Howtorepost_detail" = "1. Apri Instagram\n2. Trova la foto o il video che vuoi ripubblicare\n3. Tocca il pulsante a tre punti in alto a destra e seleziona \"Collegamento\"\n4. Torna a Ripubblica e attendi che il post venga visualizzato!";
@@ -157,7 +159,7 @@ Impostazioni
 "IAP_Continue" = "Continua";
 "IAP_Removewatermark" = "Rimuovi filigrana";
 "IAP_100%Noads" = "100% Senza pubblicità";
-"IAP_Getunlimitedaccessnow" = "Ottieni accesso illimitato ora";
+"IAP_Getunlimitedaccessnow" = "Ottieni accesso \nillimitato ora";
 "IAP_Restore" = "Ripristina";
 "IAP_Nosubscriptiondatayet" = "Nessun dato di abbonamento ancora";
 "IAP_verificationfailed" = "Verifica non riuscita";

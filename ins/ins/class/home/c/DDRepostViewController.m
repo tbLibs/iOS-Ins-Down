@@ -178,7 +178,7 @@ typedef void(^DownloadCompletionBlock)(void);
 }
 -(void)initNav{
     self.navigationItem.title = STRING(@"RepostVideo_RepostVideo");
-    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];
+//    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];
     [[JTNavigationRightView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"ins"] andNavi:self andblock:^{
         if([[UIApplication sharedApplication] canOpenURL:[NSURL URLWithString:@"https://www.instagram.com"]]){
             [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://www.instagram.com"] options:@{} completionHandler:nil];

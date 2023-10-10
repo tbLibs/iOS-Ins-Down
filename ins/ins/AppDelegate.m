@@ -20,7 +20,7 @@
 #import <FirebaseCore.h>
 #import "DDIAPTool.h"
 
-@interface AppDelegate ()<UNUserNotificationCenterDelegate>
+@interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate>
 
 @end
 
@@ -29,7 +29,11 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-    self.window.rootViewController =[[DDTabbarControllerConfig alloc] init].tabBarController;
+    
+    
+    DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
+    config.tabBarController.delegate = self;
+    self.window.rootViewController =config.tabBarController;
     [self.window makeKeyAndVisible];
     [self customizeInterface];
     [self firstInstall];
@@ -282,5 +286,12 @@
         [weakself.window setRootViewController:tabBarController];
         nvc.viewControllers = vcs;
     });
+}
+
+
+-(void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController{
+    if(tabBarController.selectedIndex == 1){
+        [[ThinkingAnalyticsSDK sharedInstance] track:@"click_home_more"];
+    }
 }
 @end

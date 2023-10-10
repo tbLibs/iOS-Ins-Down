@@ -29,7 +29,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.navigationItem.title = STRING(@"AICaption_AICaption");
-    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];
+//    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];
     [self initData];
     [self initUI];
     UITapGestureRecognizer *singleTapGesture = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(closeKeyboard:)];
@@ -152,7 +152,7 @@
 //
 -(UITableView *)tableView{
     if(!_tableView){
-        _tableView =[[UITableView alloc] initWithFrame:CGRectMake(0, 84, SCREENW, SCREENH-TabBar_Height-Navigation_Height-84) style:UITableViewStylePlain];
+        _tableView =[[UITableView alloc] initWithFrame:CGRectMake(0, 84, SCREENW, SCREENH-TabBar_Bottom-Navigation_Height-84) style:UITableViewStylePlain];
         _tableView.backgroundColor = [UIColor baseViewBackgroundColor];
         _tableView.separatorStyle = UITableViewCellSeparatorStyleNone;
         _tableView.delegate = self;
@@ -216,6 +216,14 @@
                 [weakself.tableView reloadData];
                 return;
             }
+            
+            if(!([dict_responseObject isKindOfClass:[NSDictionary class]] && [((NSDictionary *)dict_responseObject[@"data"]).allKeys containsObject:@"answer"])){
+                weakself.dataArray  = @[search_text];
+                [weakself reloadMainView];
+                [weakself.tableView reloadData];
+                return;
+            }
+            
             
             if([[dict_responseObject[@"data"][@"answer"] mj_JSONObject] isKindOfClass:[NSArray class]]){
                 NSArray *array = [dict_responseObject[@"data"][@"answer"] mj_JSONObject];
