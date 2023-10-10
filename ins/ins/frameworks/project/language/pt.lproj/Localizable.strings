@@ -15,6 +15,9 @@
 "Toast_Captioncopied" = "Legenda copiada";
 "Toast_Errortryagain" = "Erro, tente novamente";
 "Toast_RepostScheduled" = "Repostagem Agendada";
+"More_More" = "Mais";
+"More_More_Tools" = "Mais Ferramentas";
+"More_Settings" = "Configurações";
 /*
  Repost Video
  */
@@ -160,7 +163,7 @@ Configurações
 "IAP_Continue" = "Continuar";
 "IAP_Removewatermark" = "Remover marca d'água";
 "IAP_100%Noads" = "100% Sem anúncios";
-"IAP_Getunlimitedaccessnow" = "Obtenha acesso ilimitado agora";
+"IAP_Getunlimitedaccessnow" = "Obtenha acesso \nilimitado agora";
 "IAP_Restore" = "Restaurar";
 "IAP_Nosubscriptiondatayet" = "Ainda não há dados de assinatura";
 "IAP_verificationfailed" = "Verificação falhou";

@@ -14,7 +14,9 @@
 "Toast_Captioncopied" = "Légende copiée";
 "Toast_Errortryagain" = "Erreur, réessayez";
 "Toast_RepostScheduled" = "Republish Programmé";
-
+"More_More" = "Plus";
+"More_More_Tools" = "Plus d'outils";
+"More_Settings" = "Paramètres";
 "RepostVideo_RepostVideo" = "Republier la vidéo";
 "RepostVideo_Howtorepost" = "Comment republier ?";
 "RepostVideo_Howtorepost_detail" = "1. Ouvrez Instagram\n2. Trouvez la photo ou la vidéo que vous souhaitez republier\n3. Appuyez sur le bouton des trois points en haut à droite et sélectionnez \"Lien\"\n4. Revenez à Republier et attendez que la publication apparaisse !";
@@ -158,7 +160,7 @@ Paramètres
 "IAP_Continue" = "Continuer";
 "IAP_Removewatermark" = "Supprimer le filigrane";
 "IAP_100%Noads" = "100% Sans publicité";
-"IAP_Getunlimitedaccessnow" = "Obtenez un accès illimité maintenant";
+"IAP_Getunlimitedaccessnow" = "Obtenez un accès \nillimité maintenant";
 "IAP_Restore" = "Restaurer";
 "IAP_Nosubscriptiondatayet" = "Aucune donnée d'abonnement pour le moment";
 "IAP_verificationfailed" = "Échec de la vérification";

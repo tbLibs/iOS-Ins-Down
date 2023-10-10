@@ -79,5 +79,69 @@
             </Locations>
          </BreakpointContent>
       </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "2B74019F-5B68-44BE-B291-C648C1ACAD72"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/hashTags/DDHashTagsViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "216"
+            endingLineNumber = "216"
+            landmarkName = "-NEThashTags:"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "386799F1-520C-472E-B0EE-1D3A6AC28C26"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/Caption/DDCaptionViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "241"
+            endingLineNumber = "241"
+            landmarkName = "-requestNet:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "386799F1-520C-472E-B0EE-1D3A6AC28C26 - c749ff55009f17e0"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__38-[DDCaptionViewController requestNet:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/ins_down/ins/ins/class/Caption/DDCaptionViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "241"
+                  endingLineNumber = "241"
+                  offsetFromSymbolStart = "1820">
+               </Location>
+               <Location
+                  uuid = "386799F1-520C-472E-B0EE-1D3A6AC28C26 - c749ff55009f17e0"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__38-[DDCaptionViewController requestNet:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/ins_down/ins/ins/class/Caption/DDCaptionViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "241"
+                  endingLineNumber = "241"
+                  offsetFromSymbolStart = "1940">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
    </Breakpoints>
 </Bucket>

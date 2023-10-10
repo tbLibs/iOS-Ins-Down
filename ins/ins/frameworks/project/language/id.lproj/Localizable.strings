@@ -15,6 +15,9 @@
 "Toast_Captioncopied" = "Keterangan terekam";
 "Toast_Errortryagain" = "Kesalahan, coba lagi";
 "Toast_RepostScheduled" = "Jadwal Ulang Publikasi";
+"More_More" = "Lebih";
+"More_More_Tools" = "Lebih Banyak Alat";
+"More_Settings" = "Pengaturan Lebih";
 /*
  Repost Video
  */
@@ -161,7 +164,7 @@ Pengaturan
 "IAP_Continue" = "Lanjutkan";
 "IAP_Removewatermark" = "Hapus watermark";
 "IAP_100%Noads" = "100% Tanpa iklan";
-"IAP_Getunlimitedaccessnow" = "Dapatkan akses tanpa batas sekarang";
+"IAP_Getunlimitedaccessnow" = "Dapatkan akses \ntanpa batas sekarang";
 "IAP_Restore" = "Pulihkan";
 "IAP_Nosubscriptiondatayet" = "Belum ada data langganan";
 "IAP_verificationfailed" = "Verifikasi gagal";

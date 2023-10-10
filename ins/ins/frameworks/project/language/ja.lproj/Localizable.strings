@@ -15,7 +15,9 @@
 "Toast_Errortryagain" = "エラー、もう一度お試しください";
 "Toast_RepostScheduled" = "再投稿がスケジュールされました";
 
-
+"More_More" = "もっと";
+"More_More_Tools" = "もっとツール";
+"More_Settings" = "設定";
 "RepostVideo_RepostVideo" = "動画を再投稿する";
 "RepostVideo_Howtorepost" = "どのように再投稿するか？";
 "RepostVideo_Howtorepost_detail" = "1. Instagramを開く\n2. 再投稿したい写真または動画を見つける\n3. 右上の三点リーダーメニューをタップし、「リンク」を選択\n4. 再投稿に戻り、投稿が表示されるのを待つ！";
@@ -158,7 +160,7 @@ AIキャプション
 "IAP_Continue" = "続行";
 "IAP_Removewatermark" = "ウォーターマークを削除";
 "IAP_100%Noads" = "100％広告なし";
-"IAP_Getunlimitedaccessnow" = "今すぐ無制限のアクセスを取得";
+"IAP_Getunlimitedaccessnow" = "今すぐ無制限\nのアクセスを取得";
 "IAP_Restore" = "復元";
 "IAP_Nosubscriptiondatayet" = "まだサブスクリプションデータはありません";
 "IAP_verificationfailed" = "検証に失敗しました";

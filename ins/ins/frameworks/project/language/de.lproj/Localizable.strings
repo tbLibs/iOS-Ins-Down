@@ -15,7 +15,9 @@
 "Toast_Errortryagain" = "Fehler, bitte erneut versuchen";
 "Toast_RepostScheduled" = "Neuveröffentlichung geplant";
 
-
+"More_More" = "Mehr";
+"More_More_Tools" = "Mehr Tools";
+"More_Settings" = "Einstellungen";
 "RepostVideo_RepostVideo" = "Video erneut teilen";
 "RepostVideo_Howtorepost" = "Wie wird erneut geteilt?";
 "RepostVideo_Howtorepost_detail" = "1. Öffnen Sie Instagram\n2. Finden Sie das Foto oder Video, das Sie erneut teilen möchten\n3. Tippen Sie auf das Dreipunkte-Menü in der oberen rechten Ecke und wählen Sie \"Link\"\n4. Gehen Sie zurück zum Repost und warten Sie, bis der Beitrag angezeigt wird!";
@@ -162,7 +164,7 @@ Einstellungen
 "IAP_Continue" = "Weiter";
 "IAP_Removewatermark" = "Wasserzeichen entfernen";
 "IAP_100%Noads" = "100% Keine Werbung";
-"IAP_Getunlimitedaccessnow" = "Jetzt unbegrenzten Zugang erhalten";
+"IAP_Getunlimitedaccessnow" = "Jetzt unbegrenzten \nZugang erhalten";
 "IAP_Restore" = "Wiederherstellen";
 "IAP_Nosubscriptiondatayet" = "Noch keine Abonnementdaten vorhanden";
 "IAP_verificationfailed" = "Verifizierung fehlgeschlagen";

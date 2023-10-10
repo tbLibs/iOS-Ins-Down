@@ -14,6 +14,9 @@
 "Toast_Captioncopied" = "คัดลอกคำบรรยายแล้ว";
 "Toast_Errortryagain" = "ข้อผิดพลาด โปรดลองอีกครั้ง";
 "Toast_RepostScheduled" = "กำหนดการโพสต์ใหม่";
+"More_More" = "มากขึ้น";
+"More_More_Tools" = "เครื่องมือเพิ่มเติม";
+"More_Settings" = "การตั้งค่าเพิ่มเติม";
 /*
  Repost Video
  */

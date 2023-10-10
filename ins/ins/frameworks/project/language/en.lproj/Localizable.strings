@@ -21,6 +21,13 @@
 "Toast_RepostScheduled" = "Repost Scheduled";
 
 
+/*
+ more
+ */
+
+"More_More" = "More";
+"More_More_Tools" = "More Tools";
+"More_Settings" = "Settings";
 
 //home
 "RepostVideo_RepostVideo" = "Repost Video";

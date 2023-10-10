@@ -15,7 +15,9 @@
 "Toast_Captioncopied" = "Título copiado";
 "Toast_Errortryagain" = "Error, intente nuevamente";
 "Toast_RepostScheduled" = "Reprogramación de publicación";
-
+"More_More" = "Más";
+"More_More_Tools" = "Más herramientas";
+"More_Settings" = "Configuración";
 "RepostVideo_RepostVideo" = "Repostar Video";
 "RepostVideo_Howtorepost" = "¿Cómo repostear?";
 "RepostVideo_Howtorepost_detail" = "1. Abre Instagram\n2. Encuentra la foto o video que deseas repostear\n3. Toca el botón de los tres puntos en la esquina superior derecha y selecciona \"Enlace\"\n4. Regresa a Repostar y espera a que aparezca la publicación.";
@@ -157,7 +159,7 @@ Ajustes
 "IAP_Continue" = "Continuar";
 "IAP_Removewatermark" = "Eliminar marca de agua";
 "IAP_100%Noads" = "100% Sin anuncios";
-"IAP_Getunlimitedaccessnow" = "Obtener acceso ilimitado ahora";
+"IAP_Getunlimitedaccessnow" = "Obtener acceso \nilimitado ahora";
 "IAP_Restore" = "Restaurar";
 "IAP_Nosubscriptiondatayet" = "Aún no hay datos de suscripción";
 "IAP_verificationfailed" = "Verificación fallida";
