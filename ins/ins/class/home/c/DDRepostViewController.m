@@ -38,7 +38,13 @@
 
 #import "DDMyAccountViewController.h"
 
+
+
+#import "DDINSServerAnalyzeTool.h"
+#import "DDServerAnlyzeTool.h"
+#import "DDWebViewInsLoginViewController.h"
 #import "DDINSServerAnalyzeTool_Login.h"
+
 
 
 typedef void(^DownloadCompletionBlock)(void);

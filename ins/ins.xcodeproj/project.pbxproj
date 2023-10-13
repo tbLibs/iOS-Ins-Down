@@ -152,6 +152,7 @@
 		85FC22B72AD4FF29001EB79F /* DDINSServerAnalyzeTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22B62AD4FF29001EB79F /* DDINSServerAnalyzeTool.m */; };
 		85FC22BA2AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22B92AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m */; };
 		85FC22BD2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22BC2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m */; };
+		85FC22C02AD54B43001EB79F /* DDHomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85FC22BF2AD54B43001EB79F /* DDHomeViewController.m */; };
 		F6FD18DD7B8E54C5B23CFACE /* libPods-ins.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 771CEF94FFFA8E0EB5D3565C /* libPods-ins.a */; };
 /* End PBXBuildFile section */
 
@@ -470,6 +471,8 @@
 		85FC22B92AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDINSServerAnalyzeTool_Login.m; sourceTree = "<group>"; };
 		85FC22BB2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDWebViewAnalyzelTool_Login.h; sourceTree = "<group>"; };
 		85FC22BC2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDWebViewAnalyzelTool_Login.m; sourceTree = "<group>"; };
+		85FC22BE2AD54B43001EB79F /* DDHomeViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDHomeViewController.h; sourceTree = "<group>"; };
+		85FC22BF2AD54B43001EB79F /* DDHomeViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDHomeViewController.m; sourceTree = "<group>"; };
 		C035D0C30182544ED8EADB34 /* Pods-ins.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.debug.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -983,6 +986,8 @@
 				85FAD2452A837BAE00F6C4EA /* DDHowToRepostViewController.m */,
 				85BB282A2A988677006F229C /* DDWebViewInsLoginViewController.h */,
 				85BB282B2A988677006F229C /* DDWebViewInsLoginViewController.m */,
+				85FC22BE2AD54B43001EB79F /* DDHomeViewController.h */,
+				85FC22BF2AD54B43001EB79F /* DDHomeViewController.m */,
 			);
 			path = c;
 			sourceTree = "<group>";
@@ -1471,6 +1476,7 @@
 				85ACA6822A738EFE00E80791 /* DDRepostTableViewCell.m in Sources */,
 				858686192A724715007BCDBB /* SUITool+FileManager.m in Sources */,
 				858685BA2A724701007BCDBB /* JTNavigationView.m in Sources */,
+				85FC22C02AD54B43001EB79F /* DDHomeViewController.m in Sources */,
 				858686062A724715007BCDBB /* UIStoryboardSegue+SUIAdditions.m in Sources */,
 				85B1720C2A8214A40073FBDC /* DDKitTool.m in Sources */,
 				859300A42A7B8C0100CD17E7 /* DDNetWrongViewController.m in Sources */,
@@ -1680,7 +1686,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.7;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.davinci.testApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1723,7 +1729,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0.7;
+				MARKETING_VERSION = 1.0.8;
 				PRODUCT_BUNDLE_IDENTIFIER = com.davinci.testApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";

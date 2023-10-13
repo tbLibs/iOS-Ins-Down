@@ -226,14 +226,12 @@
     [paramters sui_setObj:[[NSUserDefaults standardUserDefaults] objectForKey:UserDefaultfirstInstallTime]?:@"" forKey:@"firstInstallTime"];
     [paramters sui_setObj:[DDDeviceInfoTool phoneSystemVersion] forKey:@"sdk"];
     [paramters sui_setObj:[DDDeviceInfoTool getOperatorInfomation] forKey:@"operator"];
-    
 }
 
 -(void)initIAP{
     
     [[DDIAPTool shareInstance] requestProduct];
     [DDIAPTool shareInstance].production = NO;
-    
     NSDate *datenow = [NSDate date];
     NSString *timeSp = [NSString stringWithFormat:@"%ld", (long)[datenow timeIntervalSince1970]*1000];
     if(DDVipTool.expires_date_ms.doubleValue >timeSp.doubleValue){
@@ -254,7 +252,6 @@
              } else {
                  // 用户拒绝通知授权
              }
-         
      }];
 }
 
