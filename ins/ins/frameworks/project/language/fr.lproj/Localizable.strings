@@ -174,3 +174,8 @@ Paramètres
 "IAP_Congratulationsonyoursuccessfulpurchase" = "Félicitations pour votre achat réussi !";
 
 
+"home_mark_as_reposted" = "Marquer comme republié";
+"home_Delete" = "Supprimer";
+"PhotoAuthorization_Photos" = "Photos";
+"PhotoAuthorization_Pleaseallowaccess" = "Veuillez autoriser l'accès aux photos pour republier";
+"PhotoAuthorization_Allow" = "Autoriser";

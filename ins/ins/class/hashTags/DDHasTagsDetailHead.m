@@ -38,10 +38,12 @@
         self.describe_label.textColor = [[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.5];
         self.describe_label.font = [UIFont fontWithName:@"Poppins-Regular" size:11];
         self.describe_label.text = STRING(@"Hashtags_HashtagsDetail_describe");
+        self.describe_label.adjustsFontSizeToFitWidth = YES;
         [self addSubview:self.describe_label];
         [self.describe_label mas_makeConstraints:^(MASConstraintMaker *make) {
             make.left.equalTo(self.describe_imageView.mas_right).offset(6);
             make.centerY.equalTo(self.describe_imageView);
+            make.right.equalTo(self).offset(-6);
         }];
     }
     return self;

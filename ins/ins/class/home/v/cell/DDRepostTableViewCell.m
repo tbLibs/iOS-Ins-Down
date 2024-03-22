@@ -101,19 +101,51 @@
 }
 
 -(void)fillCell:(DDRepostModel *)model{
+    self.content_imageView.image = [UIImage imageNamed:@"placeholder"];
     if(model.display_resources.count > 0){
         DDRepostdisplayRecourceModel *dispalyModel = model.display_resources.firstObject;
         [self.content_imageView sd_setImageWithURL:[NSURL URLWithString:dispalyModel.src] placeholderImage:[UIImage imageNamed:@"placeholder"]];
     }else{
-        UIImage *image =  [[SDImageCache sharedImageCache] imageFromDiskCacheForKey:model.video_url];
-        if(image){
-            self.content_imageView.image = image;
-        }else{
-//            self.content_imageView.image = [UIImage imageNamed:@"placeholder"];
-            self.content_imageView.image =  [self generateThumbnailForVideoAtURL:[NSURL URLWithString:model.video_url] time:CMTimeMakeWithSeconds(5.0, 600)];
-            
-        }
         
+        if (model.video_url.sui_delstrBlankAndWrapInHeadTail.length > 0 ) {
+            UIImage *image =  [[SDImageCache sharedImageCache] imageFromDiskCacheForKey:model.video_url];
+            if(image){
+                self.content_imageView.image = image;
+            }else{
+                __weak typeof(self)weakself = self;
+                [self generateThumbnailForVideoAtURL:[NSURL URLWithString:model.video_url] time:CMTimeMakeWithSeconds(5.0, 600) completion:^(UIImage *thumbnail) {
+                    __strong typeof(weakself) strongSelf = weakself;
+                   if (strongSelf) {
+                       strongSelf.content_imageView.image = thumbnail;
+                   }
+                }];
+                
+            }
+        } else {
+            NSDictionary *mediaDict = model.media_list.firstObject;
+            NSString *mediaType = mediaDict[@"media_type"];
+            NSString *mediaURL = mediaDict[@"media_url"];
+            if([mediaType isEqualToString:@"Post-Video"] ||[mediaType isEqualToString:@"Story-Video"] || [mediaType isEqualToString:@"video"]){
+                
+                UIImage *image = [[SDImageCache sharedImageCache] imageFromDiskCacheForKey:mediaURL];
+                if (image) {
+                    self.content_imageView.image = [[SDImageCache sharedImageCache] imageFromDiskCacheForKey:mediaURL];
+                }else {
+                    __weak typeof(self)weakself = self;
+                    [self generateThumbnailForVideoAtURL:[NSURL URLWithString:mediaURL] time:CMTimeMakeWithSeconds(5.0, 600) completion:^(UIImage *thumbnail) {
+                        __strong typeof(weakself) strongSelf = weakself;
+                       if (strongSelf) {
+                           strongSelf.content_imageView.image = thumbnail;
+                       }
+                    }];
+                }
+                
+               
+            } else{
+                self.content_imageView.image = [[SDImageCache sharedImageCache] imageFromDiskCacheForKey:mediaURL];
+            }
+        }
+       
     }
     [self.avatar_imageView sd_setImageWithURL:[NSURL URLWithString:model.owner.profile_pic_url]];
     self.name_Label.text = model.owner.username;
@@ -128,7 +160,7 @@
         }else{
             if(model.media_list.count >0){
                 NSDictionary *dict = model.media_list.firstObject;
-                if([dict[@"media_type"] isEqualToString:@"Post-Video"] ||[dict[@"media_type"] isEqualToString:@"Story-Video"] ){
+                if([dict[@"media_type"] isEqualToString:@"Post-Video"] ||[dict[@"media_type"] isEqualToString:@"Story-Video"] || [dict[@"media_type"] isEqualToString:@"video"]){
                     self.videoLogo_imageView.hidden = NO;
                     self.videoLogo_imageView.image = [UIImage imageNamed:@"video"];
                 }else if([dict[@"media_type"] isEqualToString:@"Carousel"]){
@@ -169,18 +201,44 @@
     
     
 }
--(UIImage *)generateThumbnailForVideoAtURL:(NSURL *)videoURL time:(CMTime)time {
-    AVURLAsset *asset = [[AVURLAsset alloc] initWithURL:videoURL options:nil];
-    AVAssetImageGenerator *imageGenerator = [[AVAssetImageGenerator alloc] initWithAsset:asset];
+
+
+- (void)generateThumbnailForVideoAtURL:(NSURL *)videoURL time:(CMTime)time completion:(void (^)(UIImage *thumbnail))completion {
     
-    imageGenerator.appliesPreferredTrackTransform = YES;
-    CMTime actualTime;
-    CGImageRef imageRef = [imageGenerator copyCGImageAtTime:time actualTime:&actualTime error:nil];
+    dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+           AVURLAsset *asset = [[AVURLAsset alloc] initWithURL:videoURL options:nil];
+           AVAssetImageGenerator *imageGenerator = [[AVAssetImageGenerator alloc] initWithAsset:asset];
+           
+           imageGenerator.appliesPreferredTrackTransform = YES;
+           CMTime actualTime;
+           NSError *error = nil;
+           CGImageRef imageRef = [imageGenerator copyCGImageAtTime:time actualTime:&actualTime error:&error];
+           
+        if (error) {
+            NSLog(@"Error generating thumbnail: %@", error);
+        }
+        
+           UIImage *thumbnail = [UIImage imageWithCGImage:imageRef];
+           CGImageRelease(imageRef);
+            if(thumbnail) {
+                [[SDImageCache sharedImageCache] storeImage:thumbnail forKey:[videoURL absoluteString] completion:nil];
+            }
+           dispatch_async(dispatch_get_main_queue(), ^{
+               completion(thumbnail);
+           });
+       });
     
-    UIImage *thumbnail = [UIImage imageWithCGImage:imageRef];
-    CGImageRelease(imageRef);
-    
-    return thumbnail;
+//    AVURLAsset *asset = [[AVURLAsset alloc] initWithURL:videoURL options:nil];
+//    AVAssetImageGenerator *imageGenerator = [[AVAssetImageGenerator alloc] initWithAsset:asset];
+//    
+//    imageGenerator.appliesPreferredTrackTransform = YES;
+//    CMTime actualTime;
+//    CGImageRef imageRef = [imageGenerator copyCGImageAtTime:time actualTime:&actualTime error:nil];
+//    
+//    UIImage *thumbnail = [UIImage imageWithCGImage:imageRef];
+//    CGImageRelease(imageRef);
+//    
+//    return thumbnail;
 }
 
 

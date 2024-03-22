@@ -38,27 +38,26 @@
 }
 
 -(void)analyzeStoryWithUrl:(NSString *)urlString loginNetAnalyzeRequest:(LoginNetAnalyzeRequest )LoginNetAnalyzeRequest{
-//    NSString *mediaID = @"M2MyMzgzODVlNw==";
-//    NSString *link_Url = [NSString stringWithFormat:@"https://i.instagram.com/api/v1/feed/reels_media/?reel_ids=%@",mediaID];
-//    AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
-//    [manager.requestSerializer setValue:@"sessionid=60664258848%3AlGzDeVqHwi7gyX%3A22%3AAYfOVTDq0rIg7lEHdYAEyavsRq8D05tFTDx68gIVyw" forHTTPHeaderField:@"Cookie"];
-//    [manager.requestSerializer setValue:@"Mozilla/5.0 (iPhone; CPU iPhone OS 16_5_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148" forHTTPHeaderField:@"User-Agent"];
-//    [manager.requestSerializer setValue:@"1217981644879628" forHTTPHeaderField:@"x-ig-app-id"];
-//     __weak typeof(self)weakself = self;
-//    [manager GET:link_Url parameters:nil headers:@{} progress:^(NSProgress * _Nonnull downloadProgress) {
-//        } success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
-//            if(LoginNetAnalyzeRequest){
-//                LoginNetAnalyzeRequest(NO, nil);
-//            }
-//        } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
-//            if(LoginNetAnalyzeRequest){
-//                LoginNetAnalyzeRequest(NO, nil);
-//            }
-//
-//        }];
-    if(LoginNetAnalyzeRequest){
-        LoginNetAnalyzeRequest(NO, nil);
-    }
+    NSString *mediaID = [self getMediaIdFromURL:urlString];
+    NSString *link_Url = [NSString stringWithFormat:@"https://i.instagram.com/api/v1/feed/reels_media/?reel_ids=%@",mediaID];
+    AFHTTPSessionManager *manager = [AFHTTPSessionManager manager];
+    NSString *sessionID =  [NSString stringWithFormat:@"sessionid=%@",[[NSUserDefaults standardUserDefaults] objectForKey:USER_INS_login_SessionID]?:@""];
+    NSString *userAgent = [[NSUserDefaults standardUserDefaults] objectForKey:USER_INS_login_UserAgent];
+    [manager.requestSerializer setValue:sessionID forHTTPHeaderField:@"Cookie"];
+    [manager.requestSerializer setValue:userAgent forHTTPHeaderField:@"User-Agent"];
+    [manager.requestSerializer setValue:@"1217981644879628" forHTTPHeaderField:@"x-ig-app-id"];
+     __weak typeof(self)weakself = self;
+    [manager GET:link_Url parameters:nil headers:@{} progress:^(NSProgress * _Nonnull downloadProgress) {
+        } success:^(NSURLSessionDataTask * _Nonnull task, id  _Nullable responseObject) {
+            if(LoginNetAnalyzeRequest){
+                LoginNetAnalyzeRequest(YES, [weakself createPostDataFromItem:responseObject[@"items"][0]]);
+            }
+        } failure:^(NSURLSessionDataTask * _Nullable task, NSError * _Nonnull error) {
+            if(LoginNetAnalyzeRequest){
+                LoginNetAnalyzeRequest(NO, nil);
+            }
+
+        }];
     
 }
 
@@ -133,8 +132,14 @@
         insPostData.owner.profile_pic_url = [owner objectForKey:@"profile_pic_url"]?:@"";
         insPostData.owner.username = [owner objectForKey:@"username"] ?: @"";
         insPostData.owner.full_name = [owner objectForKey:@"full_name"] ?: @"";
-        insPostData.contentText = [[item objectForKey:@"caption"] objectForKey:@"text"] ?: @"";
-    
+        insPostData.contentText =  @"";
+        id captionObject = [item objectForKey:@"caption"];
+        if (captionObject && ![captionObject isKindOfClass:[NSNull class]]) {
+            id textObject = [captionObject objectForKey:@"text"];
+            if (textObject && ![textObject isKindOfClass:[NSNull class]]) {
+                insPostData.contentText = textObject;
+            }
+        }
     
             NSDictionary *dict = @{@"src":item[@"image_versions2"][@"candidates"][0][@"url"]?:@""
             };
@@ -196,64 +201,4 @@
         }
         return insPostData;
 }
-
-//- (InsPostDataWrap *)requestStoryInfoWithUrl:(NSString *)url
-//                                       userId:(NSString *)userId
-//                                    storiesId:(NSString *)storiesId
-//                                 highlightId:(NSString *)highlightId
-//                                      cookie:(NSString *)cookie
-//                                  userAgent:(NSString *)userAgent {
-//    NSString *reelId = highlightId ?: userId;
-//    if (!reelId) {
-//        return nil;
-//    }
-//
-//    NSURLRequest *request = [self getUserStoriesRequestWithReelId:reelId cookie:cookie userAgent:userAgent];
-//    __block InsPostDataWrap *targetData = [InsPostDataWrap defaultDataWrap];
-//
-//    if (request) {
-//        dispatch_semaphore_t semaphore = dispatch_semaphore_create(0);
-//
-//        NSURLSessionDataTask *task = [self.session dataTaskWithRequest:request completionHandler:^(NSData *data, NSURLResponse *response, NSError *error) {
-//            if (error) {
-//                targetData = [[InsPostDataWrap alloc] initWithUrl:url code:InsPostDataWrapCodeStoryNetworkError message:@"" data:nil];
-//            } else {
-//                NSHTTPURLResponse *httpResponse = (NSHTTPURLResponse *)response;
-//                if (httpResponse.statusCode == 200) {
-//                    NSString *bodyStr = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-//                    InsPostDataResult *dataResult = [self parseUserMediaWithStoriesId:storiesId highlightId:highlightId bodyString:bodyStr];
-//
-//                    InsPostDataWrapCode code = (dataResult != nil) ? InsPostDataWrapCodeSuccess : InsPostDataWrapCodeStoryParseError;
-//                    targetData = [[InsPostDataWrap alloc] initWithUrl:url code:code message:@"" data:dataResult];
-//                } else {
-//                    targetData = [[InsPostDataWrap alloc] initWithUrl:url code:InsPostDataWrapCodeStoryNetworkFail message:[NSString stringWithFormat:@"%ld", (long)httpResponse.statusCode] data:nil];
-//                }
-//            }
-//
-//            dispatch_semaphore_signal(semaphore);
-//        }];
-//
-//        [task resume];
-//
-//        dispatch_time_t timeout = dispatch_time(DISPATCH_TIME_NOW, 20 * NSEC_PER_SEC);
-//        long result = dispatch_semaphore_wait(semaphore, timeout);
-//
-//        if (result == 0) {
-//            return targetData;
-//        } else {
-//            return [[InsPostDataWrap alloc] initWithUrl:url code:InsPostDataWrapCodeStoryStop message:@"" data:nil];
-//        }
-//    } else {
-//        return [[InsPostDataWrap alloc] initWithUrl:url code:InsPostDataWrapCodeStoryRequestNull message:@"" data:nil];
-//    }
-//}
-//
-//- (NSURLRequest *)getUserStoriesRequestWithReelId:(NSString *)reelId
-//                                            cookie:(NSString *)cookie
-//                                         userAgent:(NSString *)userAgent {
-//    // 创建并返回用于获取用户故事信息的NSURLRequest
-//    // 根据你的实现来创建NSURLRequest
-//    // 请注意：这部分的具体实现取决于你的网络请求逻辑
-//    // 返回NSURLRequest对象或nil
-//}
 @end

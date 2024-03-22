@@ -176,3 +176,9 @@ torepost" = "Как репостнуть";
 "IAP_freetrial" = "3-дневная бесплатная пробная версия, затем ";
 "IAP_freetrialactivated" = "бесплатная пробная версия активирована";
 "IAP_Congratulationsonyoursuccessfulpurchase" = "Поздравляем с удачной покупкой!";
+
+"home_mark_as_reposted" = "Отметить как репост";
+"home_Delete" = "Удалить";
+"PhotoAuthorization_Photos" = "Фотографии";
+"PhotoAuthorization_Pleaseallowaccess" = "Пожалуйста, разрешите доступ к фотографиям для репоста";
+"PhotoAuthorization_Allow" = "Разрешить";

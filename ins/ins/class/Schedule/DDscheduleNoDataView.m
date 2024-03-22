@@ -34,10 +34,14 @@
         self.title_label.text = STRING(@"Schedule_Schedule_ScheduledPosts");
         self.title_label.textColor = [UIColor colorWithHexString:@"#FFFFFF"];
         self.title_label.font = [UIFont fontWithName:@"Poppins-SemiBold" size:30];
+        self.title_label.adjustsFontSizeToFitWidth = YES;
+        self.title_label.textAlignment = NSTextAlignmentCenter;
         [self addSubview:self.title_label];
         [self.title_label mas_makeConstraints:^(MASConstraintMaker *make) {
             make.top.equalTo(self.content_imageView.mas_bottom).offset(12);
             make.centerX.equalTo(self);
+            make.left.equalTo(self).offset(-12);
+            make.right.equalTo(self).offset(-12);
         }];
         
         self.describe_label = [[UILabel alloc] init];

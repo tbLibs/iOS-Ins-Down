@@ -175,3 +175,8 @@ Configurações
 "IAP_freetrial" = "Teste gratuito de 3 dias, depois ";
 "IAP_freetrialactivated" = "teste gratuito ativado";
 "IAP_Congratulationsonyoursuccessfulpurchase" = "Parabéns pela compra bem-sucedida!";
+"home_mark_as_reposted" = "Marcar como republicado";
+"home_Delete" = "Apagar";
+"PhotoAuthorization_Photos" = "Fotos";
+"PhotoAuthorization_Pleaseallowaccess" = "Por favor, permita o acesso às fotos para republicar";
+"PhotoAuthorization_Allow" = "Permitir";

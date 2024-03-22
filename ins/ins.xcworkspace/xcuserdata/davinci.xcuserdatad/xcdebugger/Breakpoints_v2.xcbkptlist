@@ -19,16 +19,127 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "34184C7D-06A3-4DAC-B62E-E89160861CE3"
+            uuid = "F479390B-0289-43B2-B553-D4EFA63B6986"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "ins/class/home/analyze/DDINSServerAnalyzeTool.m"
+            filePath = "ins/class/home/c/DDRepostViewController.m"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "48"
-            endingLineNumber = "48"
-            landmarkName = "-analyzeUrl:INSServerAnalyzeRequest:"
+            startingLineNumber = "557"
+            endingLineNumber = "557"
+            landmarkName = "-analyzePorReelURL:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "F479390B-0289-43B2-B553-D4EFA63B6986 - 330aa3e37eb01a7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__44-[DDRepostViewController analyzePorReelURL:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/c/DDRepostViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "557"
+                  endingLineNumber = "557"
+                  offsetFromSymbolStart = "1080">
+               </Location>
+               <Location
+                  uuid = "F479390B-0289-43B2-B553-D4EFA63B6986 - 330aa3e37eb01a7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__44-[DDRepostViewController analyzePorReelURL:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/c/DDRepostViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "557"
+                  endingLineNumber = "557"
+                  offsetFromSymbolStart = "160">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "94093806-D806-4BDB-B93F-8DE0808E6591"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/analyze/DDINSServerAnalyzeTool_Login.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "158"
+            endingLineNumber = "158"
+            landmarkName = "-createPostDataFromItem:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "94093806-D806-4BDB-B93F-8DE0808E6591 - b992a8752726d28a"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "-[DDINSServerAnalyzeTool_Login createPostDataFromItem:]"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/analyze/DDINSServerAnalyzeTool_Login.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "158"
+                  endingLineNumber = "158"
+                  offsetFromSymbolStart = "1692">
+               </Location>
+               <Location
+                  uuid = "94093806-D806-4BDB-B93F-8DE0808E6591 - b992a8752726d28a"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "-[DDINSServerAnalyzeTool_Login createPostDataFromItem:]"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/analyze/DDINSServerAnalyzeTool_Login.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "158"
+                  endingLineNumber = "158"
+                  offsetFromSymbolStart = "1620">
+               </Location>
+               <Location
+                  uuid = "94093806-D806-4BDB-B93F-8DE0808E6591 - b992a8752726d28a"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "-[DDINSServerAnalyzeTool_Login createPostDataFromItem:]"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/analyze/DDINSServerAnalyzeTool_Login.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "158"
+                  endingLineNumber = "158"
+                  offsetFromSymbolStart = "1588">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "A6AE5A03-BDEA-417D-9C48-DF37F78DA099"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/analyze/DDINSServerAnalyzeTool_Login.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "33"
+            endingLineNumber = "33"
+            landmarkName = "-analyzeUrl:loginNetAnalyzeRequest:"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

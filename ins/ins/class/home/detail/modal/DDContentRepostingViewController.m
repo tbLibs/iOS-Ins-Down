@@ -45,7 +45,7 @@
 }
 -(void)viewWillLayoutSubviews{
     [super viewWillLayoutSubviews];
-    self.view.frame = CGRectMake(0,SCREENH-376-Navigation_Height, SCREENW, 376);
+    self.view.frame = CGRectMake(0,SCREENH-400-Navigation_Height, SCREENW, 400);
     self.view.sui_cornerRadius = 25;
     self.view.backgroundColor = [UIColor colorWithHexString:@"#232323"];
 }

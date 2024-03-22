@@ -176,6 +176,8 @@
 		8542BA692AA7606000BFB5E4 /* DDMyAccountViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDMyAccountViewController.m; sourceTree = "<group>"; };
 		8542BA6B2AA7611000BFB5E4 /* DDMyAcountTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDMyAcountTableViewCell.h; sourceTree = "<group>"; };
 		8542BA6C2AA7611000BFB5E4 /* DDMyAcountTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDMyAcountTableViewCell.m; sourceTree = "<group>"; };
+		854B2FB32BA9A22700FC3B20 /* insDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = insDebug.entitlements; sourceTree = "<group>"; };
+		854B2FB62BA9B65D00FC3B20 /* ins.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ins.entitlements; sourceTree = "<group>"; };
 		855440372A89CD6900413B3D /* DDHashTagsCollectionViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDHashTagsCollectionViewCell.h; sourceTree = "<group>"; };
 		855440382A89CD6900413B3D /* DDHashTagsCollectionViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDHashTagsCollectionViewCell.m; sourceTree = "<group>"; };
 		8554403A2A89DAB400413B3D /* DDHasTagsDetailHead.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDHasTagsDetailHead.h; sourceTree = "<group>"; };
@@ -694,6 +696,8 @@
 		858685842A72419B007BCDBB /* ins */ = {
 			isa = PBXGroup;
 			children = (
+				854B2FB62BA9B65D00FC3B20 /* ins.entitlements */,
+				854B2FB32BA9A22700FC3B20 /* insDebug.entitlements */,
 				8586859E2A7243E2007BCDBB /* class */,
 				8586859F2A7243EC007BCDBB /* frameworks */,
 				858685852A72419B007BCDBB /* AppDelegate.h */,
@@ -1664,13 +1668,12 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = ins/insDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = K5W2YQP5XJ;
+				DEVELOPMENT_TEAM = K5W2YQP5XJ;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ins/Info.plist;
@@ -1681,7 +1684,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1690,7 +1693,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.davinci.testApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = ADHOC;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -1708,10 +1710,11 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = ins/ins.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = K5W2YQP5XJ;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";
@@ -1724,7 +1727,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

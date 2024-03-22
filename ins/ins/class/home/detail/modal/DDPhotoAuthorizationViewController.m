@@ -65,7 +65,7 @@
     UILabel  *title_label = [[UILabel alloc] init];
     title_label.textColor = [[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.5];
     title_label.font = [UIFont fontWithName:@"Poppins-Regular" size:15];
-    title_label.text = @"Photos";
+    title_label.text = STRING(@"PhotoAuthorization_Photos");
     [self.view addSubview:title_label];
     [title_label mas_makeConstraints:^(MASConstraintMaker *make) {
         make.centerX.equalTo(self.view);
@@ -75,7 +75,7 @@
     UILabel *content_label = [[UILabel alloc] init];
     content_label.textColor = [[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.5];
     content_label.font = [UIFont fontWithName:@"Poppins-Regular" size:12];
-    content_label.text = @"Please allow access to Photos to repost";
+    content_label.text = STRING(@"PhotoAuthorization_Pleaseallowaccess");
     [self.view addSubview:content_label];
     [content_label mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.view).offset(30);
@@ -86,7 +86,7 @@
     UIButton *agree_btn = [UIButton buttonWithType:UIButtonTypeCustom];
     agree_btn.backgroundColor = [UIColor colorWithHexString:@"#3797EF"];
     agree_btn.sui_cornerRadius  = 10;
-    [agree_btn setTitle:@"Allow" forState:UIControlStateNormal];
+    [agree_btn setTitle:STRING(@"PhotoAuthorization_Allow") forState:UIControlStateNormal];
     [agree_btn setTitleColor:[UIColor colorWithHexString:@"#FFFFFF"] forState:UIControlStateNormal];
     agree_btn.titleLabel.font = [UIFont fontWithName:@"Poppins-Medium" size:19];
     [self.view addSubview:agree_btn];

@@ -54,6 +54,7 @@
     [self addSubview:content_label];
     [content_label mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self).offset(22);
+        make.right.equalTo(self).offset(-22);
         make.top.equalTo(title_label.mas_bottom).offset(30);
     }];
     

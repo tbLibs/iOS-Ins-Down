@@ -20,6 +20,10 @@
 #import <FirebaseCore.h>
 #import "DDIAPTool.h"
 
+#import "DDCaptionViewController.h"
+#import "DDHashTagsViewController.h"
+#import "DDScheduleViewController.h"
+
 @interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate>
 
 @end
@@ -42,11 +46,84 @@
     [self initIAP];
     [self initNotification];
     //test
+    DDVipTool.isVip = YES;
 //    [self initFirebase];
 //    [self initFlurry];
 //    [self initThinkingData];
+    
+    
     return YES;
 }
+
+- (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray * _Nullable))restorationHandler {
+    if ([userActivity.activityType isEqualToString:NSUserActivityTypeBrowsingWeb]) {
+        NSURL *url = userActivity.webpageURL;
+        // 处理通用链接
+        [self handleUniversalLink:url];
+    }
+    return YES;
+}
+
+- (void)handleUniversalLink:(NSURL *)url {
+    NSString *path = url.path;
+    if ([path isEqual:@"/Home"]) {
+        DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
+        config.tabBarController.delegate = self;
+        config.tabBarController.selectedIndex = 0;
+        [self customizeInterface];
+        __weak typeof(self)weakself = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            weakself.window.rootViewController =config.tabBarController;
+        });
+        
+    } else if ([path isEqual:@"/Caption"]){
+        
+        DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
+        config.tabBarController.delegate = self;
+        config.tabBarController.selectedIndex = 1;
+        UINavigationController *nvc = config.tabBarController.selectedViewController;
+        [self customizeInterface];
+        __weak typeof(self)weakself = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            weakself.window.rootViewController =config.tabBarController;
+        });
+        
+        
+        DDCaptionViewController *vc = [[DDCaptionViewController alloc] init];
+        [nvc pushViewController:vc animated:YES];
+        
+    }else if ([path isEqual:@"/HashTags"]){
+        DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
+        config.tabBarController.delegate = self;
+        config.tabBarController.selectedIndex = 1;
+        UINavigationController *nvc = config.tabBarController.selectedViewController;
+        [self customizeInterface];
+        __weak typeof(self)weakself = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            weakself.window.rootViewController =config.tabBarController;
+        });
+        
+        
+        DDHashTagsViewController *vc = [[DDHashTagsViewController alloc] init];
+        [nvc pushViewController:vc animated:YES];
+    }else if ([path isEqual:@"/Schedule"]){
+        DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
+        config.tabBarController.delegate = self;
+        config.tabBarController.selectedIndex = 1;
+        UINavigationController *nvc = config.tabBarController.selectedViewController;
+        [self customizeInterface];
+        __weak typeof(self)weakself = self;
+        dispatch_async(dispatch_get_main_queue(), ^{
+            weakself.window.rootViewController =config.tabBarController;
+        });
+        DDScheduleViewController *vc = [[DDScheduleViewController alloc] init];
+        [nvc pushViewController:vc animated:YES];
+    }else{
+       
+    }
+
+}
+
 - (void)customizeInterface {
   
     if (@available(iOS 13.0, *)) {
@@ -278,7 +355,6 @@
 - (void)updateTabbarByLogin:(NSInteger)selectIndex controllers:(NSMutableArray *)controllers {
     DDTabbarControllerConfig *tabBarControllerConfig = [[DDTabbarControllerConfig alloc] init];
     CYLTabBarController *tabBarController = tabBarControllerConfig.tabBarController;
-//    tabBarController.delegate = self;
     tabBarController.hidesBottomBarWhenPushed = YES;
     tabBarController.selectedIndex = selectIndex;
     UINavigationController *nvc = tabBarController.selectedViewController;

@@ -195,3 +195,12 @@ Setting
 "IAP_freetrial" = "3-day free trial, then ";
 "IAP_freetrialactivated" = "free trial activated";
 "IAP_Congratulationsonyoursuccessfulpurchase" = "Congratulations on your successful purchase!";
+
+
+//
+
+"home_mark_as_reposted" = "mark as reposted";
+"home_Delete" = "Delete";
+"PhotoAuthorization_Photos" = "Photos";
+"PhotoAuthorization_Pleaseallowaccess" = "Please allow access to Photos to repost";
+"PhotoAuthorization_Allow" = "Allow";
