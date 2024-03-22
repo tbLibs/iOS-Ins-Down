@@ -188,10 +188,13 @@ typedef enum : NSUInteger {
         fee_label.text = [NSString stringWithFormat:@"%@ %@ %@",STRING(@"IAP_Justfor"),@"--",STRING(@"IAP_month")];
     }
     fee_label.textAlignment = NSTextAlignmentCenter;
+    fee_label.adjustsFontSizeToFitWidth = YES;
     [self.view addSubview:fee_label];
     [fee_label mas_makeConstraints:^(MASConstraintMaker *make) {
         make.bottom.equalTo(self.trialView.mas_top).offset(-15);
-        make.centerX.equalTo(self.view);
+//        make.centerX.equalTo(self.view);
+        make.left.equalTo(self.view).offset(12);
+        make.right.equalTo(self.view).offset(-12);
     }];
 
 

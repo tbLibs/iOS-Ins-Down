@@ -46,7 +46,7 @@
     [self initIAP];
     [self initNotification];
     //test
-    DDVipTool.isVip = YES;
+//    DDVipTool.isVip = YES;
 //    [self initFirebase];
 //    [self initFlurry];
 //    [self initThinkingData];
