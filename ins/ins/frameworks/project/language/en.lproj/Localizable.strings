@@ -204,3 +204,5 @@ Setting
 "PhotoAuthorization_Photos" = "Photos";
 "PhotoAuthorization_Pleaseallowaccess" = "Please allow access to Photos to repost";
 "PhotoAuthorization_Allow" = "Allow";
+"home_mark_as_active" = "Mark as active";
+

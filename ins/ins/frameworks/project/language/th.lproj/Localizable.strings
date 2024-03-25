@@ -176,3 +176,5 @@ chedule_Cancel" = "ยกเลิก";
 "PhotoAuthorization_Photos" = "รูปภาพ";
 "PhotoAuthorization_Pleaseallowaccess" = "โปรดอนุญาตให้เข้าถึงรูปภาพเพื่อที่จะโพสต์ซ้ำ";
 "PhotoAuthorization_Allow" = "อนุญาต";
+
+"home_mark_as_active" = "ทำเครื่องหมายเป็นใช้งาน";

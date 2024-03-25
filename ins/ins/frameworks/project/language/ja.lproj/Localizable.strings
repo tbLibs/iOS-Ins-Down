@@ -178,3 +178,5 @@ AIキャプション
 "PhotoAuthorization_Photos" = "写真";
 "PhotoAuthorization_Pleaseallowaccess" = "再投稿するために写真へのアクセスを許可してください";
 "PhotoAuthorization_Allow" = "許可する";
+
+"home_mark_as_active" = "アクティブにマークする";

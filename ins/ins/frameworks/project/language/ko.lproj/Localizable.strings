@@ -179,3 +179,6 @@ AI 자막
 "PhotoAuthorization_Photos" = "사진";
 "PhotoAuthorization_Pleaseallowaccess" = "재게시하려면 사진에 대한 액세스를 허용하세요";
 "PhotoAuthorization_Allow" = "허용";
+
+"home_mark_as_active" = "Segna come attivo";
+"home_mark_as_active" = "활성으로 표시";

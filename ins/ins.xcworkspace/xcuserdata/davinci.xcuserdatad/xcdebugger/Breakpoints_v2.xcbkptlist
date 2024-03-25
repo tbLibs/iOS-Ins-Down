@@ -143,5 +143,385 @@
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "EAB0E99C-3B5A-4164-A398-D230AA7F3BB2"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "384"
+            endingLineNumber = "384"
+            landmarkName = "-checkUserNotificationEnable:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "EAB0E99C-3B5A-4164-A398-D230AA7F3BB2 - 668758856a2e5036"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__60-[DDshceduleTimeViewController checkUserNotificationEnable:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "384"
+                  endingLineNumber = "384"
+                  offsetFromSymbolStart = "140">
+               </Location>
+               <Location
+                  uuid = "EAB0E99C-3B5A-4164-A398-D230AA7F3BB2 - 6d0651b68a4ed4a2"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__60-[DDshceduleTimeViewController checkUserNotificationEnable:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "385"
+                  endingLineNumber = "385"
+                  offsetFromSymbolStart = "36">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "0BC7D7FA-0A23-4093-80D8-25A86962E94E"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "380"
+            endingLineNumber = "380"
+            landmarkName = "-checkUserNotificationEnable:"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "8002B093-0805-4C78-AF9E-FED40566B1C8"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "338"
+            endingLineNumber = "338"
+            landmarkName = "-addLocalNoticeWith:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "8002B093-0805-4C78-AF9E-FED40566B1C8 - 298e1be3d66c9c76"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__51-[DDshceduleTimeViewController addLocalNoticeWith:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "338"
+                  endingLineNumber = "338"
+                  offsetFromSymbolStart = "64">
+               </Location>
+               <Location
+                  uuid = "8002B093-0805-4C78-AF9E-FED40566B1C8 - b0aba0267f21b7d2"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__51-[DDshceduleTimeViewController addLocalNoticeWith:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "339"
+                  endingLineNumber = "339"
+                  offsetFromSymbolStart = "36">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "005624CB-6AD5-4757-9AD6-3CFC2236F6C2"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "305"
+            endingLineNumber = "305"
+            landmarkName = "-updateSchedule"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "B5E4D0A6-92FB-4012-B0F8-21D330867BE7"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "418"
+            endingLineNumber = "418"
+            landmarkName = "-updateNotificationTriggerWithIdentifier:schedule:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "B5E4D0A6-92FB-4012-B0F8-21D330867BE7 - 39a530844778ac70"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "418"
+                  endingLineNumber = "418"
+                  offsetFromSymbolStart = "108">
+               </Location>
+               <Location
+                  uuid = "B5E4D0A6-92FB-4012-B0F8-21D330867BE7 - ef72ee9c84e9701"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "419"
+                  endingLineNumber = "419"
+                  offsetFromSymbolStart = "64">
+               </Location>
+               <Location
+                  uuid = "B5E4D0A6-92FB-4012-B0F8-21D330867BE7 - ef72ee9c84e9701"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "419"
+                  endingLineNumber = "419"
+                  offsetFromSymbolStart = "84">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "C1C50CA3-C653-478E-AC01-1963F030D5ED"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "420"
+            endingLineNumber = "420"
+            landmarkName = "-updateNotificationTriggerWithIdentifier:schedule:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "C1C50CA3-C653-478E-AC01-1963F030D5ED - ef72ee9c84e96c7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "421"
+                  endingLineNumber = "421"
+                  offsetFromSymbolStart = "104">
+               </Location>
+               <Location
+                  uuid = "C1C50CA3-C653-478E-AC01-1963F030D5ED - ef72ee9c84e96c7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "421"
+                  endingLineNumber = "421"
+                  offsetFromSymbolStart = "124">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "1B2476B8-E355-4296-8318-84CC0BF82771"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "438"
+            endingLineNumber = "438"
+            landmarkName = "-updateNotificationTriggerWithIdentifier:schedule:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "1B2476B8-E355-4296-8318-84CC0BF82771 - ef72ee9c84e9094"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "438"
+                  endingLineNumber = "438"
+                  offsetFromSymbolStart = "608">
+               </Location>
+               <Location
+                  uuid = "1B2476B8-E355-4296-8318-84CC0BF82771 - cd4e83c9c3dddadb"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator17.0.sdk/usr/include/dispatch/queue.h"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "623"
+                  endingLineNumber = "623"
+                  offsetFromSymbolStart = "60">
+               </Location>
+               <Location
+                  uuid = "1B2476B8-E355-4296-8318-84CC0BF82771 - ef72ee9c84e9094"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "438"
+                  endingLineNumber = "438"
+                  offsetFromSymbolStart = "636">
+               </Location>
+               <Location
+                  uuid = "1B2476B8-E355-4296-8318-84CC0BF82771 - 1332be6b637060b9"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__81-[DDshceduleTimeViewController updateNotificationTriggerWithIdentifier:schedule:]_block_invoke_2"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.0.sdk/usr/include/dispatch/queue.h"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "623"
+                  endingLineNumber = "623"
+                  offsetFromSymbolStart = "60">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "CAB2B365-B14A-4B38-A798-0A6D802B9C2F"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "ins/class/home/schedule/DDshceduleTimeViewController.m"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "336"
+            endingLineNumber = "336"
+            landmarkName = "-addLocalNoticeWith:"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "CAB2B365-B14A-4B38-A798-0A6D802B9C2F - fc0dd29e07a8ef52"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "-[DDshceduleTimeViewController addLocalNoticeWith:]"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/davinci/Desktop/github_ins/ins/ins/class/home/schedule/DDshceduleTimeViewController.m"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "336"
+                  endingLineNumber = "336"
+                  offsetFromSymbolStart = "688">
+               </Location>
+               <Location
+                  uuid = "CAB2B365-B14A-4B38-A798-0A6D802B9C2F - fb22266e1ad179c7"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__51-[DDshceduleTimeViewController addLocalNoticeWith:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator17.0.sdk/usr/include/dispatch/queue.h"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "623"
+                  endingLineNumber = "623"
+                  offsetFromSymbolStart = "60">
+               </Location>
+               <Location
+                  uuid = "CAB2B365-B14A-4B38-A798-0A6D802B9C2F - 255e1bccba7cc3a5"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "__51-[DDshceduleTimeViewController addLocalNoticeWith:]_block_invoke"
+                  moduleName = "ins"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS17.0.sdk/usr/include/dispatch/queue.h"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "623"
+                  endingLineNumber = "623"
+                  offsetFromSymbolStart = "60">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
    </Breakpoints>
 </Bucket>

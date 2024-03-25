@@ -350,7 +350,7 @@
 -(void)adddataBase:(NSDate *)date{
     NSDictionary *owner = [_repostModel.owner mj_JSONObject];
     NSArray *display_resources = [NSArray mj_keyValuesArrayWithObjectArray:_repostModel.display_resources];
-    _repostModel.repostId = [NSString stringWithFormat:@"%@%ld",_repostModel.repostId,(long)[[NSDate date] timeIntervalSince1970]];
+//    _repostModel.repostId = [NSString stringWithFormat:@"%@%ld",_repostModel.repostId,(long)[[NSDate date] timeIntervalSince1970]];
     [[DDDataBaseTool shareInstance] addScheduleTypename:_repostModel.__typename owner:owner contentText:_repostModel.contentText display_resources:display_resources updataTime:[NSDate date] creatTime:[NSDate date] repostStuate:@1 hasTags:_repostModel.hasTags tip:_repostModel.tip media_Array:_repostModel.media_Array repostId:_repostModel.repostId display_url:_repostModel.display_url video_url:_repostModel.video_url mediaItems:_repostModel.media_list scheduleTime:date editContentText:_repostModel.editContentText];
     
 }
@@ -489,6 +489,11 @@
                     }];
                     
                     break; // 找到匹配的通知后退出循环
+                }else {
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+                        [weakself.view makeToast:STRING(@"Toast_Error") duration:3.0 position:CSToastPositionCenter];
+                    });
                 }
             }
         }

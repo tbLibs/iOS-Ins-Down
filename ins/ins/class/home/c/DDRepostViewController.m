@@ -1331,7 +1331,7 @@ typedef void(^DownloadCompletionBlock)(void);
         if (self.activeArray.count > 0) {
             if(indexPath.row < self.activeArray.count){
                 DDRepostModel *model = self.activeArray[indexPath.row];
-                UIContextualAction *deleteRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:@"Delete" handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
+                UIContextualAction *deleteRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:STRING(@"home_Delete") handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
                     
                     [[DDDataBaseTool shareInstance] removelRepost:model.repostId];
                     [weakself reloadDatamainView];
@@ -1379,7 +1379,7 @@ typedef void(^DownloadCompletionBlock)(void);
     }else{
         if(indexPath.row < self.repostedArray.count){
             DDRepostModel *model = self.repostedArray[indexPath.row];
-            UIContextualAction *deleteRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:@"Delete" handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
+            UIContextualAction *deleteRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:STRING(@"home_Delete") handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
                 [[DDDataBaseTool shareInstance] removelRepost:model.repostId];
                 [weakself reloadDatamainView];
                 [weakself removeFile:model];
@@ -1398,7 +1398,7 @@ typedef void(^DownloadCompletionBlock)(void);
         }
     }
     
-    UIContextualAction *deleteRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:@"Delete" handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
+    UIContextualAction *deleteRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleDestructive title:STRING(@"home_Delete") handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
            }];
     deleteRowAction.image = [UIImage imageNamed:@"delete"];
            UISwipeActionsConfiguration *config = [UISwipeActionsConfiguration configurationWithActions:@[deleteRowAction]];

@@ -10,6 +10,7 @@
 #import "DDDescribeView.h"
 #import <StoreKit/StoreKit.h>
 #import "DDIAPTool.h"
+#import <SafariServices/SafariServices.h>
 
 typedef enum : NSUInteger {
     IAPStyle_week = 1,
@@ -120,17 +121,26 @@ typedef enum : NSUInteger {
     gl.locations = @[@(0.0f),@(1.0f)];
     [self.view.layer addSublayer:gl];
 
+    
+    
+//    __weak typeof(self) weakself = self;
+    
+    
     NSDictionary *attributes = @{NSFontAttributeName:[UIFont fontWithName:@"Poppins-Regular" size:10], NSForegroundColorAttributeName:[[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.4]};
     NSMutableAttributedString *text = [[NSMutableAttributedString alloc] initWithString:STRING(@"IAP_PrivacyPolicyandTermsofUse") attributes:attributes];
     [text yy_setUnderlineStyle:NSUnderlineStyleSingle range:[[text string] rangeOfString:STRING(@"IAP_PrivacyPolicy")]];
     [text yy_setUnderlineStyle:NSUnderlineStyleSingle range:[[text string] rangeOfString:STRING(@"IAP_TermsofUse")]];
     [text yy_setTextHighlightRange:[[text string] rangeOfString:STRING(@"IAP_PrivacyPolicy")] color:[[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.4] backgroundColor:[UIColor clearColor] tapAction:^(UIView * _Nonnull containerView, NSAttributedString * _Nonnull text, NSRange range, CGRect rect) {
-
+        NSURL *url = [NSURL URLWithString:@"https://www.seamobitech.com/about/repost_privacy.html"]; // 替换为您要打开的网页的URL
+        SFSafariViewController *safariViewController = [[SFSafariViewController alloc] initWithURL:url];
+        [weakself presentViewController:safariViewController animated:YES completion:nil];
 
     }];
     //设置高亮色和点击事件
     [text yy_setTextHighlightRange:[[text string] rangeOfString:STRING(@"IAP_TermsofUse")] color:[[UIColor colorWithHexString:@"#FFFFFF"] colorWithAlphaComponent:0.4] backgroundColor:[UIColor clearColor] tapAction:^(UIView * _Nonnull containerView, NSAttributedString * _Nonnull text, NSRange range, CGRect rect) {
-
+        NSURL *url = [NSURL URLWithString:@"https://www.seamobitech.com/about/repost_tos.html"]; // 替换为您要打开的网页的URL
+        SFSafariViewController *safariViewController = [[SFSafariViewController alloc] initWithURL:url];
+        [weakself presentViewController:safariViewController animated:YES completion:nil];
 
     }];
     YYLabel *bottom_label = [[YYLabel alloc] init];
