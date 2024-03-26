@@ -1364,7 +1364,7 @@ typedef void(^DownloadCompletionBlock)(void);
                        }];
                 deleteRowAction.backgroundColor = [UIColor colorWithHexString:@"#EF3748"];
                 deleteRowAction.image = [UIImage imageNamed:@"delete"];
-                UIContextualAction *markRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleNormal title:@"Mark as active" handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
+                UIContextualAction *markRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleNormal title:STRING(@"home_mark_as_active") handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
                             [[DDDataBaseTool shareInstance] UpdaterepostStuate:@1 repostId:model.repostId];
                     [weakself reloadDatamainView];
                        }];
@@ -1386,7 +1386,7 @@ typedef void(^DownloadCompletionBlock)(void);
                    }];
             deleteRowAction.backgroundColor = [UIColor colorWithHexString:@"#EF3748"];
             deleteRowAction.image = [UIImage imageNamed:@"delete"];
-            UIContextualAction *markRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleNormal title:@"Mark as active" handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
+            UIContextualAction *markRowAction = [UIContextualAction contextualActionWithStyle:UIContextualActionStyleNormal title:STRING(@"home_mark_as_active") handler:^(UIContextualAction * _Nonnull action, __kindof UIView * _Nonnull sourceView, void (^ _Nonnull completionHandler)(BOOL)) {
                           [[DDDataBaseTool shareInstance] UpdaterepostStuate:@1 repostId:model.repostId];
                           [weakself reloadDatamainView];
                    }];
