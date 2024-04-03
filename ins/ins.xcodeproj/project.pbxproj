@@ -125,6 +125,9 @@
 		85ACA6792A7378EB00E80791 /* DDRepostModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ACA6782A7378EB00E80791 /* DDRepostModel.m */; };
 		85ACA67F2A738E8300E80791 /* DDRepostRefreshTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ACA67E2A738E8300E80791 /* DDRepostRefreshTableViewCell.m */; };
 		85ACA6822A738EFE00E80791 /* DDRepostTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 85ACA6812A738EFE00E80791 /* DDRepostTableViewCell.m */; };
+		85B126EE2BBD0CD200577C8C /* DDIAPType2ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85B126ED2BBD0CD200577C8C /* DDIAPType2ViewController.m */; };
+		85B126F12BBD2D6500577C8C /* DDIAPType2TrialView.m in Sources */ = {isa = PBXBuildFile; fileRef = 85B126F02BBD2D6500577C8C /* DDIAPType2TrialView.m */; };
+		85B126F42BBD3AC600577C8C /* DDIPATipsView.m in Sources */ = {isa = PBXBuildFile; fileRef = 85B126F32BBD3AC600577C8C /* DDIPATipsView.m */; };
 		85B172062A8211E70073FBDC /* DDIAPViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 85B172052A8211E70073FBDC /* DDIAPViewController.m */; };
 		85B172092A8214810073FBDC /* DDTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85B172082A8214810073FBDC /* DDTool.m */; };
 		85B1720C2A8214A40073FBDC /* DDKitTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85B1720A2A8214A40073FBDC /* DDKitTool.m */; };
@@ -419,6 +422,12 @@
 		85ACA67E2A738E8300E80791 /* DDRepostRefreshTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDRepostRefreshTableViewCell.m; sourceTree = "<group>"; };
 		85ACA6802A738EFE00E80791 /* DDRepostTableViewCell.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDRepostTableViewCell.h; sourceTree = "<group>"; };
 		85ACA6812A738EFE00E80791 /* DDRepostTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDRepostTableViewCell.m; sourceTree = "<group>"; };
+		85B126EC2BBD0CD200577C8C /* DDIAPType2ViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDIAPType2ViewController.h; sourceTree = "<group>"; };
+		85B126ED2BBD0CD200577C8C /* DDIAPType2ViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDIAPType2ViewController.m; sourceTree = "<group>"; };
+		85B126EF2BBD2D6500577C8C /* DDIAPType2TrialView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDIAPType2TrialView.h; sourceTree = "<group>"; };
+		85B126F02BBD2D6500577C8C /* DDIAPType2TrialView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDIAPType2TrialView.m; sourceTree = "<group>"; };
+		85B126F22BBD3AC600577C8C /* DDIPATipsView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDIPATipsView.h; sourceTree = "<group>"; };
+		85B126F32BBD3AC600577C8C /* DDIPATipsView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDIPATipsView.m; sourceTree = "<group>"; };
 		85B172042A8211E70073FBDC /* DDIAPViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDIAPViewController.h; sourceTree = "<group>"; };
 		85B172052A8211E70073FBDC /* DDIAPViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDIAPViewController.m; sourceTree = "<group>"; };
 		85B172072A8214810073FBDC /* DDTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDTool.h; sourceTree = "<group>"; };
@@ -1201,6 +1210,12 @@
 				85B172112A82556F0073FBDC /* DDDescribeView.m */,
 				85D301072AC2FA290020428D /* DDIAPModel.h */,
 				85D301082AC2FA290020428D /* DDIAPModel.m */,
+				85B126EC2BBD0CD200577C8C /* DDIAPType2ViewController.h */,
+				85B126ED2BBD0CD200577C8C /* DDIAPType2ViewController.m */,
+				85B126EF2BBD2D6500577C8C /* DDIAPType2TrialView.h */,
+				85B126F02BBD2D6500577C8C /* DDIAPType2TrialView.m */,
+				85B126F22BBD3AC600577C8C /* DDIPATipsView.h */,
+				85B126F32BBD3AC600577C8C /* DDIPATipsView.m */,
 			);
 			path = IAP;
 			sourceTree = "<group>";
@@ -1375,6 +1390,7 @@
 				8591C40E2A78A4D700330B0B /* DDRepostDetailMoreSetViewController.m in Sources */,
 				8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */,
 				8566F5992A778AB7001FF6BA /* DDRepostDetailCell_style_0.m in Sources */,
+				85B126EE2BBD0CD200577C8C /* DDIAPType2ViewController.m in Sources */,
 				858686072A724715007BCDBB /* UINavigationController+SUIAdditions.m in Sources */,
 				85AC3E242A9495F600DCC3A2 /* DDlanguageTableViewCell.m in Sources */,
 				858686002A724715007BCDBB /* UIView+ddcategory.m in Sources */,
@@ -1391,6 +1407,7 @@
 				8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */,
 				8554406D2A8A392E00413B3D /* BRBaseView.m in Sources */,
 				858686152A724715007BCDBB /* NSNumber+SUIAdditions.m in Sources */,
+				85B126F42BBD3AC600577C8C /* DDIPATipsView.m in Sources */,
 				859620C82A85E3270066A13C /* DDHashTagsDetailViewController.m in Sources */,
 				858685BB2A724701007BCDBB /* JTViewTool.m in Sources */,
 				8586861A2A724715007BCDBB /* SUITool+Camera.m in Sources */,
@@ -1437,6 +1454,7 @@
 				8566F5932A776413001FF6BA /* DDRepostDetailViewController.m in Sources */,
 				8591C4252A78DDE500330B0B /* DDRepostDetailProcessingViewController.m in Sources */,
 				859300A72A7BA4F500CD17E7 /* DDMenuViewController.m in Sources */,
+				85B126F12BBD2D6500577C8C /* DDIAPType2TrialView.m in Sources */,
 				85ACA6762A7371D000E80791 /* DDRepostSectionView.m in Sources */,
 				855440472A8A2E4C00413B3D /* DDshceduleTimeViewController.m in Sources */,
 				8566F5A52A778FF8001FF6BA /* DDRepostDetai_style_1_CollectionViewCell.m in Sources */,

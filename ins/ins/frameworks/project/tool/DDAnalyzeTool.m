@@ -33,9 +33,9 @@
         [instance login:[[UIDevice currentDevice] uuid]];
         //设置公共事件属性
         NSMutableDictionary *superProperties = [NSMutableDictionary new];
-        [superProperties setValue:@"ins1-ios@seamobi" forKey:@"appcode"];//字符串
-        [superProperties setValue:@"AppStore" forKey:@"user_channel"];//数字
-        [instance setSuperProperties:superProperties];//设置公共事件属性
+        [superProperties setValue:@"ins1-ios@seamobi" forKey:@"appcode"];
+        [superProperties setValue:@"AppStore" forKey:@"user_channel"];
+        [instance setSuperProperties:superProperties];
         // 开启自动采集事件(安装，启动，关闭事件)
         [instance enableAutoTrack:ThinkingAnalyticsEventTypeAll];
 }

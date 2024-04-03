@@ -174,7 +174,7 @@ Setting
 
 //iap
 
-"IAP_PrivacyPolicyandTermsofUse" = "Privacy Policy and Terms of Use";
+"IAP_PrivacyPolicyandTermsofUse" = "Privacy Policy | Terms of Use";
 "IAP_PrivacyPolicy" = "Privacy Policy";
 "IAP_TermsofUse" = "Terms of Use";
 "IAP_Youcancancelsubscriptionanytime" = "You can cancel subscription anytime";
@@ -206,3 +206,13 @@ Setting
 "PhotoAuthorization_Allow" = "Allow";
 "home_mark_as_active" = "Mark as active";
 
+
+//new ipa
+"IAP_Getunlimitedaccessnow" = "Get unlimited\naccess now";
+"IAP_Nowatermark" = "No watermark";
+"IAP_Removeallads" = "Remove all ads";
+"IAP_Repoststoryandpost" = "Repost story and post";
+"IAP_FullaccesstoAlcaption" = "Full access to Al caption";
+"IAP_Fullaccesstotrendinghashtags" = "Full access to trending hashtags";
+"IAP_Startfreetrail" = "Start free trail";
+"IAP_Continue" = "Continue";
