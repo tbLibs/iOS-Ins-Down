@@ -204,3 +204,18 @@ Setting
 "PhotoAuthorization_Pleaseallowaccess" = "请允许访问照片以进行转发";
 "PhotoAuthorization_Allow" = "允许";
 "home_mark_as_active" = "标记为活跃";
+
+"IAP_Nowatermark" = "无水印";
+"IAP_Removeallads" = "移除所有广告";
+"IAP_Repoststoryandpost" = "转发故事和帖子";
+"IAP_FullaccesstoAlcaption" = "完全访问 Al 字幕";
+"IAP_Fullaccesstotrendinghashtags" = "完全访问热门话题标签";
+"IAP_Startfreetrail" = "开始免费试用";
+"IAP_Continue" = "继续";
+"IAP_Monthly" = "每月";
+"IAP_theFirstWeek" = "/第一周";
+"IAP_7_DayFullAccess" = "7 天全程访问";
+"IAP_week_trail_discount" = "7 天后自动续订，每周 %@。如果您不满意，可申请退款。";
+"IAP_week_trail_trail" = "每周 %@，免费试用 3 天。如果您不满意，可申请退款。";
+"IAP_week_trail_describe" = "然后%@/周";
+"IAP_3_DayFreeTria" = "3 天免费试用";

@@ -182,3 +182,18 @@ AI 자막
 
 "home_mark_as_active" = "Segna come attivo";
 "home_mark_as_active" = "활성으로 표시";
+
+"IAP_Nowatermark" = "워터마크 없음";
+"IAP_Removeallads" = "모든 광고 제거";
+"IAP_Repoststoryandpost" = "스토리 및 게시물 재게시";
+"IAP_FullaccesstoAlcaption" = "Al 캡션 완전 액세스";
+"IAP_Fullaccesstotrendinghashtags" = "인기 해시태그 완전 액세스";
+"IAP_Startfreetrail" = "무료 트라이얼 시작";
+"IAP_Continue" = "계속";
+"IAP_Monthly" = "월간";
+"IAP_theFirstWeek" = "/첫 주";
+"IAP_7_DayFullAccess" = "7일 전체 액세스";
+"IAP_week_trail_discount" = "7일 후 %@/주 자동 갱신. 100% 만족하지 않으면 환불 요청하세요.";
+"IAP_week_trail_trail" = "주당 %@ 청구, 3일 무료 트라이얼. 100% 만족하지 않으면 환불 요청하세요.";
+"IAP_week_trail_describe" = "그런 다음 %@/주";
+"IAP_3_DayFreeTria" = "3일 무료 트라이얼";

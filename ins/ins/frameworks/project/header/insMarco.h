@@ -8,15 +8,18 @@
 #ifndef insMarco_h
 #define insMarco_h
 //
-#define APP_Secret_Key @"fea4e61b7fea4c23b2226948646632bd"
-#define APP_product_id_week @"testApp_week_one"
-#define APP_product_id_week_trial @"testApp_week_trial"
+#define APP_Secret_Key @"4d09466b40264791bf1e249dd568dd9f"
+#define APP_product_id_week @"month_0_49"
+#define APP_product_id_week_trial @"month_0_49"
+#define APP_product_id_week_discount @"month_0_49"
+#define APP_product_id_month @"LGTVRemote_yeay_3_99"
+
 //realse
 //#define APP_Secret_Key @"8f062b66f69047dfb9f53039d331c846"
 //#define APP_product_id_week @"repost_week_one"
-//#define APP_product_id_week_trial @"repost_week_one_trial"
-
-
+//#define APP_product_id_week_trial @"weekly_pro_default"
+//#define APP_product_id_week_discount @"weekly_pro"
+//#define APP_product_id_month @"repost_week_one"
 
 
 #define USER_VIP_Statue_Change @"USER_VIP_Statue_Change"

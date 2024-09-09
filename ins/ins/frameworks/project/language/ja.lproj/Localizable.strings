@@ -180,3 +180,18 @@ AIキャプション
 "PhotoAuthorization_Allow" = "許可する";
 
 "home_mark_as_active" = "アクティブにマークする";
+
+"IAP_Nowatermark" = "透かし無し";
+"IAP_Removeallads" = "すべての広告を削除";
+"IAP_Repoststoryandpost" = "ストーリーと投稿を再投稿";
+"IAP_FullaccesstoAlcaption" = "Alキャプションへのフルアクセス";
+"IAP_Fullaccesstotrendinghashtags" = "トレンドハッシュタグへのフルアクセス";
+"IAP_Startfreetrail" = "無料トライアルを開始";
+"IAP_Continue" = "続行";
+"IAP_Monthly" = "月額";
+"IAP_theFirstWeek" = "/最初の週";
+"IAP_7_DayFullAccess" = "7日間フルアクセス";
+"IAP_week_trail_discount" = "7日後に%@/週の自動更新。100％満足していない場合は払い戻しをリクエストしてください。";
+"IAP_week_trail_trail" = "週%@/無料トライアル、3日間。100％満足していない場合は払い戻しをリクエストしてください。";
+"IAP_week_trail_describe" = "その後%@/週";
+"IAP_3_DayFreeTria" = "3日間無料トライアル";

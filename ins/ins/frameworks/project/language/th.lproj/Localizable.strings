@@ -159,7 +159,7 @@ chedule_Cancel" = "ยกเลิก";
 "IAP_Continue" = "ดำเนินการต่อ";
 "IAP_Removewatermark" = "ลบลายน้ำ";
 "IAP_100%Noads" = "100% ไม่มีโฆษณา";
-"IAP_Getunlimitedaccessnow" = "รับการเข้าถึงไม่จำกัดตอนนี้";
+"IAP_Getunlimitedaccessnow" = "รับการเข้าถึง\nไม่จำกัดทันที";
 "IAP_Restore" = "คืนค่า";
 "IAP_Nosubscriptiondatayet" = "ยังไม่มีข้อมูลการสมัครสมาชิก";
 "IAP_verificationfailed" = "การตรวจสอบล้มเหลว";
@@ -178,3 +178,18 @@ chedule_Cancel" = "ยกเลิก";
 "PhotoAuthorization_Allow" = "อนุญาต";
 
 "home_mark_as_active" = "ทำเครื่องหมายเป็นใช้งาน";
+
+"IAP_Nowatermark" = "ไม่มีลายน้ำ";
+"IAP_Removeallads" = "ลบโฆษณาทั้งหมด";
+"IAP_Repoststoryandpost" = "โพสต์เรื่องราวและโพสต์อีกครั้ง";
+"IAP_FullaccesstoAlcaption" = "สิทธิ์เข้าถึงคำอธิบายภาพ Al โดยสมบูรณ์";
+"IAP_Fullaccesstotrendinghashtags" = "เข้าถึงแฮชแท็กที่กำลังมาแรงได้อย่างเต็มที่";
+"IAP_Startfreetrail" = "เริ่มทดลองใช้ฟรี";
+"IAP_Continue" = "ดำเนินการต่อ";
+"IAP_Monthly" = "รายเดือน";
+"IAP_theFirstWeek" = "/สัปดาห์แรก";
+"IAP_7_DayFullAccess" = "การเข้าถึงแบบเต็มรูปแบบ 7 วัน";
+"IAP_week_trail_discount" = "เรียกเก็บค่า %@/สัปดาห์ โดยรีไซเคิลอัตโนมัติหลังจาก 7 วัน ร้องขอคืนเงินหากคุณไม่พอใจในร้อยละ 100";
+"IAP_week_trail_trail" = "เรียกเก็บค่า %@/สัปดาห์ ทดลองใช้ฟรีเป็นเวลา 3 วัน ร้องขอคืนเงินหากคุณไม่พอใจในร้อยละ 100";
+"IAP_week_trail_describe" = "จากนั้น %@/สัปดาห์";
+"IAP_3_DayFreeTria" = "ทดลองใช้ฟรี 3 วัน";

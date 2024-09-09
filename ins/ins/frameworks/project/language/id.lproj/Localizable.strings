@@ -185,3 +185,17 @@ Pengaturan
 "PhotoAuthorization_Allow" = "Izinkan";
 
 "home_mark_as_active" = "Tandai sebagai aktif";
+"IAP_Nowatermark" = "Tanpa watermark";
+"IAP_Removeallads" = "Hapus semua iklan";
+"IAP_Repoststoryandpost" = "Repost cerita dan postingan";
+"IAP_FullaccesstoAlcaption" = "Akses penuh ke Al caption";
+"IAP_Fullaccesstotrendinghashtags" = "Akses penuh ke hashtag trending";
+"IAP_Startfreetrail" = "Mulai uji coba gratis";
+"IAP_Continue" = "Lanjutkan";
+"IAP_Monthly" = "Bulanan";
+"IAP_theFirstWeek" = "/minggu pertama";
+"IAP_7_DayFullAccess" = "Akses Penuh 7 Hari";
+"IAP_week_trail_discount" = "Dikenakan biaya %@/minggu otomatis diperbarui setelah 7 hari. Minta pengembalian dana jika Anda tidak puas 100%.";
+"IAP_week_trail_trail" = "Dikenakan biaya %@/minggu, uji coba gratis selama 3 hari. Minta pengembalian dana jika Anda tidak puas 100%.";
+"IAP_week_trail_describe" = "kemudian %@/minggu";
+"IAP_3_DayFreeTria" = "Uji Coba Gratis 3 Hari";

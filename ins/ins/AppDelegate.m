@@ -23,9 +23,11 @@
 #import "DDCaptionViewController.h"
 #import "DDHashTagsViewController.h"
 #import "DDScheduleViewController.h"
+#import <FIRRemoteConfig.h>
 
+#import <CoreTelephony/CTCellularData.h>
 @interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate>
-
+@property(nonatomic, strong) FIRRemoteConfig *remoteConfig;
 @end
 
 @implementation AppDelegate
@@ -46,12 +48,9 @@
     [self initIAP];
     [self initNotification];
     //test
-//    DDVipTool.isVip = YES;
-//    [self initFirebase];
-//    [self initFlurry];
-//    [self initThinkingData];
-    
-    
+    [self initFirebase];
+    [self initFlurry];
+    [self initThinkingData];
     return YES;
 }
 
@@ -165,9 +164,12 @@
     if(isNoFirstInstall){
         
     }else{
+        [self networkStatus];
         //第一次
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:UserDefaultfirstInstall];
         [[NSUserDefaults standardUserDefaults] setObject:[NSString stringWithFormat:@"%ld",(long)[DDDeviceInfoTool applicationLaunchedCurrentTimestamp]] forKey:UserDefaultfirstInstallTime];
+        
+        
     }
 }
 -(void)readPastboard{
@@ -239,6 +241,18 @@
 }
 -(void)initFirebase{
     [FIRApp configure];
+    self.remoteConfig = [FIRRemoteConfig remoteConfig];
+    FIRRemoteConfigSettings *remoteConfigSettings = [[FIRRemoteConfigSettings alloc] init];
+    remoteConfigSettings.minimumFetchInterval = 0;
+    self.remoteConfig.configSettings = remoteConfigSettings;
+    [self.remoteConfig fetchAndActivateWithCompletionHandler:^(FIRRemoteConfigFetchAndActivateStatus status, NSError * _Nullable error) {
+        if (status == FIRRemoteConfigFetchAndActivateStatusSuccessFetchedFromRemote) {
+            FIRRemoteConfigValue *value =   [self.remoteConfig configValueForKey:@"iapType"];
+            if (value.numberValue) {
+                DDVipTool.iapType = value.numberValue;
+            }
+        }
+    }];
 }
 -(void)initFlurry{
         FlurrySessionBuilder* builder = [[[[FlurrySessionBuilder new]
@@ -307,7 +321,6 @@
 
 -(void)initIAP{
     
-    [[DDIAPTool shareInstance] requestProduct];
     [DDIAPTool shareInstance].production = NO;
     NSDate *datenow = [NSDate date];
     NSString *timeSp = [NSString stringWithFormat:@"%ld", (long)[datenow timeIntervalSince1970]*1000];
@@ -375,4 +388,34 @@
         [[ThinkingAnalyticsSDK sharedInstance] track:@"click_home_more"];
     }
 }
+
+
+/*
+ 获取网络权限状态
+ */
+- (void)networkStatus{
+    //2.根据权限执行相应的交互
+    CTCellularData *cellularData = [[CTCellularData alloc] init];
+      
+    /*
+     此函数会在网络权限改变时再次调用
+     */
+    cellularData.cellularDataRestrictionDidUpdateNotifier = ^(CTCellularDataRestrictedState state) {
+        switch (state) {
+            case kCTCellularDataRestricted:
+         
+                break;
+            case kCTCellularDataNotRestricted:
+                [[DDIAPTool shareInstance] requestProduct];
+
+                break;
+            case kCTCellularDataRestrictedStateUnknown:
+                break;
+                  
+            default:
+                break;
+        }
+    };
+}
+
 @end

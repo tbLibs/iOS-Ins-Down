@@ -180,3 +180,18 @@ Paramètres
 "PhotoAuthorization_Pleaseallowaccess" = "Veuillez autoriser l'accès aux photos pour republier";
 "PhotoAuthorization_Allow" = "Autoriser";
 "home_mark_as_active" = "Marquer comme actif";
+
+"IAP_Nowatermark" = "Pas de filigrane";
+"IAP_Removeallads" = "Supprimer toutes les publicités";
+"IAP_Repoststoryandpost" = "Republier histoire et publication";
+"IAP_FullaccesstoAlcaption" = "Accès complet aux sous-titres Al";
+"IAP_Fullaccesstotrendinghashtags" = "Accès ai hashtags complets.";
+"IAP_Startfreetrail" = "Commencer l'essai gratuit";
+"IAP_Continue" = "Continuer";
+"IAP_Monthly" = "Mensuel";
+"IAP_theFirstWeek" = "/la première semaine";
+"IAP_7_DayFullAccess" = "Accès complet pendant 7 jours";
+"IAP_week_trail_discount" = "Facturé %@/semaine renouvellement automatique après 7 jours. Demandez un remboursement si vous n'êtes pas satisfait à 100%.";
+"IAP_week_trail_trail" = "Facturé %@/semaine, essai gratuit pendant 3 jours. Demandez un remboursement si vous n'êtes pas satisfait à 100%.";
+"IAP_week_trail_describe" = "puis %@/semaine";
+"IAP_3_DayFreeTria" = "Essai gratuit de 3 jours";

@@ -180,3 +180,19 @@ AI उपनाम
 "PhotoAuthorization_Pleaseallowaccess" = "कृपया पुनः पोस्ट के लिए फोटो तक पहुँच की अनुमति दें";
 "PhotoAuthorization_Allow" = "अनुमति दें";
 "home_mark_as_active" = "सक्रिय के रूप में चिह्नित करें";
+
+
+"IAP_Nowatermark" = "कोई वॉटरमार्क नहीं";
+"IAP_Removeallads" = "सभी विज्ञापन हटाएं";
+"IAP_Repoststoryandpost" = "कहानी और पोस्ट फिर से डालें";
+"IAP_FullaccesstoAlcaption" = "पूरी तरह से Al कैप्शन का उपयोग करें";
+"IAP_Fullaccesstotrendinghashtags" = "ट्रेंडिंग हैशटैग का पूरी तरह से उपयोग करें";
+"IAP_Startfreetrail" = "मुफ्त परीक्षण शुरू करें";
+"IAP_Continue" = "जारी रखें";
+"IAP_Monthly" = "मासिक";
+"IAP_theFirstWeek" = "/पहला सप्ताह";
+"IAP_7_DayFullAccess" = "7-दिन पूर्ण पहुंच";
+"IAP_week_trail_discount" = "7 दिनों के बाद %@/सप्ताह का स्वचालित पुनरावृत्ति निर्धारित किया जाएगा। यदि आप 100% संतुष्ट नहीं हैं तो एक वापसी का अनुरोध करें।";
+"IAP_week_trail_trail" = "बिल किया जाएगा %@/सप्ताह, 3 दिन का मुफ्त परीक्षण। यदि आप 100% संतुष्ट नहीं हैं तो एक वापसी का अनुरोध करें।";
+"IAP_week_trail_describe" = "फिर %@/सप्ताह";
+"IAP_3_DayFreeTria" = "3-दिन मुफ्त परीक्षण";

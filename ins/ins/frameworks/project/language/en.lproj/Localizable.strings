@@ -208,7 +208,6 @@ Setting
 
 
 //new ipa
-"IAP_Getunlimitedaccessnow" = "Get unlimited\naccess now";
 "IAP_Nowatermark" = "No watermark";
 "IAP_Removeallads" = "Remove all ads";
 "IAP_Repoststoryandpost" = "Repost story and post";
@@ -216,3 +215,12 @@ Setting
 "IAP_Fullaccesstotrendinghashtags" = "Full access to trending hashtags";
 "IAP_Startfreetrail" = "Start free trail";
 "IAP_Continue" = "Continue";
+"IAP_Monthly" = "Monthly";
+"IAP_theFirstWeek" = "/the first week";
+"IAP_7_DayFullAccess" = "7-Day Full Access";
+"IAP_week_trail_discount" = "Billed %@/week auto-renewal after 7 days. Request a refund if you’re not 100% satisfied.";
+"IAP_week_trail_trail" = "Billed %@/week, free trial for 3 days. Request a refund if you're not 100% satisfied. ";
+"IAP_week_trail_describe" = "then%@/week";
+"IAP_3_DayFreeTria" = "3-Day Free Tria";
+
+

@@ -180,3 +180,17 @@ Impostazioni
 
 
 "home_mark_as_active" = "Segna come attivo";
+"IAP_Nowatermark" = "Nessun watermark";
+"IAP_Removeallads" = "Rimuovi tutti gli annunci";
+"IAP_Repoststoryandpost" = "Ripubblica storia e post";
+"IAP_FullaccesstoAlcaption" = "Accesso completo a Al sottotitoli";
+"IAP_Fullaccesstotrendinghashtags" = "Accesso completo ai hashtag di tendenza";
+"IAP_Startfreetrail" = "Inizia la prova gratuita";
+"IAP_Continue" = "Continua";
+"IAP_Monthly" = "Mensile";
+"IAP_theFirstWeek" = "/la prima settimana";
+"IAP_7_DayFullAccess" = "Accesso completo per 7 giorni";
+"IAP_week_trail_discount" = "Addebitato %@/settimana con rinnovo automatico dopo 7 giorni. Richiedi un rimborso se non sei al 100% soddisfatto.";
+"IAP_week_trail_trail" = "Addebitato %@/settimana, prova gratuita per 3 giorni. Richiedi un rimborso se non sei al 100% soddisfatto.";
+"IAP_week_trail_describe" = "poi %@/settimana";
+"IAP_3_DayFreeTria" = "Prova gratuita di 3 giorni";

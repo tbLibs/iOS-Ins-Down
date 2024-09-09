@@ -10,8 +10,8 @@
 #import "DDIAPType2TrialView.h"
 #import "DDIPATipsView.h"
 typedef enum : NSUInteger {
-    IAPStyle_month = 1,
-    IAPStyle_month_trial,
+    IAPStyle_week = 1,
+    IAPStyle_month,
 } IAPStyle;
 @interface DDIAPType2ViewController ()
 @property (nonatomic, strong) UIButton *cancelButton;
@@ -23,11 +23,15 @@ typedef enum : NSUInteger {
 @property(nonatomic, strong) UIButton *continue_button;
 
 
+@property(nonatomic, strong) UIView *priceContentView;
+@property(nonatomic, strong) UIActivityIndicatorView *activityView;
 @property(nonatomic, strong) DDIAPType2TrialView *monthView;
 @property(nonatomic, strong) DDIAPType2TrialView *monthTrialView;
 
 
 @property(nonatomic, assign) IAPStyle iapStyle;
+@property (nonatomic, strong) SKProduct* product;
+@property (nonatomic, strong) NSMutableArray* productArray;
 @end
 
 @implementation DDIAPType2ViewController
@@ -39,8 +43,67 @@ typedef enum : NSUInteger {
     [super viewDidLoad];
     [self configUI];
     self.iapStyle = IAPStyle_month;
+    
+    self.productArray = [[NSMutableArray alloc] init];
+    [[DDIAPTool shareInstance] requestProduct];
+    
+    
+    __weak typeof(self)weakself = self;
+    [DDIAPTool shareInstance].productsRequest = ^{
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [weakself.activityView stopAnimating];
+            weakself.priceContentView.hidden = NO;
+            [weakself reloadProducts];
+        });
+    };
+    [DDIAPTool shareInstance].validateReceipt = ^(NSString * _Nonnull error_string, BOOL success) {
+        if(success){
+            dispatch_async(dispatch_get_main_queue(), ^{
+                   [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+                   [weakself.view makeToast:error_string duration:2.0 position:CSToastPositionCenter];
+                   [weakself back];
+               });
+            if([self.product.productIdentifier isEqualToString:@"APP_product_id_week_trial"]){
+                if ([DDVipTool.iapType  intValue] == 2) {
+                    [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"plan": @"week discount plan" ,@"cost": @"1.99$"}];
+                } else {
+                    [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"plan": @"week trial plan",@"cost": @"1.99$"}];
+                }
+                
+            }else{
+                [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"plan": @"monthly plan",@"cost": @"6.89$"}];
+            }
+        }else{
+            dispatch_async(dispatch_get_main_queue(), ^{
+                   [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+                   [weakself.view makeToast:error_string duration:2.0 position:CSToastPositionCenter];
+               });
+        }
+    };
+    
+    [DDIAPTool shareInstance].restoreCompleted = ^(NSString * _Nonnull error_string, BOOL success) {
+         dispatch_async(dispatch_get_main_queue(), ^{
+               [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+               [weakself.view makeToast:error_string duration:2.0 position:CSToastPositionCenter];
+           });
+    };
+    
+    [DDIAPTool shareInstance].TransactionFailed = ^(NSString * _Nonnull error_string, BOOL success) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+              [MBProgressHUD hideHUDForView:weakself.view animated:YES];
+              [weakself.view makeToast:error_string duration:2.0 position:CSToastPositionCenter];
+          });
+    };
+    
 }
-
+-(void)viewDidDisappear:(BOOL)animated{
+        [super viewDidDisappear:animated];
+        NSLog(@"%s",__func__);
+        [DDIAPTool shareInstance].restoreCompleted = nil;
+        [DDIAPTool shareInstance].validateReceipt = nil;
+        [DDIAPTool shareInstance].productsRequest = nil;
+        [DDIAPTool shareInstance].TransactionFailed = nil;
+}
 - (void)viewDidAppear:(BOOL)animated{
     [super viewDidAppear:animated];
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
@@ -134,21 +197,42 @@ typedef enum : NSUInteger {
     }];
     
     
+    self.priceContentView = [[UIView alloc] init];
+    [self.view addSubview:self.priceContentView];
+    [self.priceContentView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.left.right.equalTo(self.view);
+        make.bottom.equalTo(self.continue_button.mas_top).offset(-24);
+        make.height.mas_equalTo(168);
+    }];
     
-    [self.view addSubview:self.monthView];
+    
+    [self.priceContentView addSubview:self.monthView];
     [self.monthView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.view).offset(20);
         make.right.equalTo(self.view).offset(-20);
         make.bottom.equalTo(self.continue_button.mas_top).offset(-24);
         make.height.equalTo(@64);
     }];
-    [self.view addSubview:self.monthTrialView];
+    [self.priceContentView addSubview:self.monthTrialView];
     [self.monthTrialView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.view).offset(20);
         make.right.equalTo(self.view).offset(-20);
         make.bottom.equalTo(self.monthView.mas_top).offset(-16);
         make.height.equalTo(@64);
     }];
+    
+    
+    self.priceContentView.hidden = YES;
+    
+    
+    self.activityView = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];
+    self.activityView.hidesWhenStopped = YES;
+    [self.view addSubview:self.activityView];
+    [self.activityView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.center.equalTo(self.priceContentView);
+    }];
+    [self.activityView startAnimating];
+    
     
     
     UIScrollView *scrolleView = [[UIScrollView alloc] init];
@@ -205,10 +289,18 @@ typedef enum : NSUInteger {
     
     
     [self.monthTrialView sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
-        weakself.iapStyle = IAPStyle_month_trial;
+        weakself.iapStyle = IAPStyle_week;
+        [weakself buyProduct];
     }];
     [self.monthView sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
         weakself.iapStyle = IAPStyle_month;
+        [weakself buyProduct];
+    }];
+    
+    [self.continue_button addTarget:self action:@selector(buyProduct) forControlEvents:UIControlEventTouchUpInside];
+    [self.cancelButton sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        [[ThinkingAnalyticsSDK sharedInstance] track:@"pro_plan_close"];
+        [weakself back];
     }];
 }
 
@@ -249,6 +341,11 @@ typedef enum : NSUInteger {
         [_continue_button setTitleColor:[UIColor colorWithHexString:@"#512DDE"] forState:UIControlStateNormal];
         _continue_button.titleLabel.font = [UIFont fontWithName:@"Poppins-SemiBold" size:18];
         [_continue_button setImage:[UIImage imageNamed:@"ic_pay_rightarrow"] forState:UIControlStateNormal];
+
+        _continue_button.semanticContentAttribute = UISemanticContentAttributeForceRightToLeft;
+        _continue_button.imageEdgeInsets = UIEdgeInsetsMake(0, 16, 0, 0);
+        _continue_button.titleEdgeInsets = UIEdgeInsetsMake(0,-16, 0, 0 );
+        
     }
     return  _continue_button;
 }
@@ -258,7 +355,7 @@ typedef enum : NSUInteger {
         _cancelButton = [UIButton buttonWithType:UIButtonTypeCustom];
         _cancelButton.hidden = YES;
         [_cancelButton setImage:[UIImage imageNamed:@"ic_pay_close"] forState:UIControlStateNormal];
-        [_cancelButton addTarget:self action:@selector(canccelHandel) forControlEvents:UIControlEventTouchUpInside];
+        [_cancelButton addTarget:self action:@selector(back) forControlEvents:UIControlEventTouchUpInside];
     }
     
     return  _cancelButton;
@@ -278,8 +375,6 @@ typedef enum : NSUInteger {
     if (!_monthView) {
         _monthView = [[DDIAPType2TrialView alloc] init];
         _monthView.title_label.textColor = [UIColor colorWithHexString:@"FFFFFF"];
-        _monthView.title_label.text = @"Monthly";
-        _monthView.price_label.text = @"$6.98/month";
     }
     return _monthView;
 }
@@ -288,8 +383,6 @@ typedef enum : NSUInteger {
     if (!_monthTrialView) {
         _monthTrialView = [[DDIAPType2TrialView alloc] init];
         _monthTrialView.title_label.textColor = [UIColor colorWithHexString:@"FFF85A"];
-        _monthTrialView.title_label.text = @"3-Day Free Trial";
-        _monthTrialView.price_label.text = @"then $1.99/week";
     }
     return _monthTrialView;
 }
@@ -299,9 +392,10 @@ typedef enum : NSUInteger {
 
 
 #pragma mark -- function
--(void)canccelHandel{
+-(void)back{
     [super back];
     [self dismissViewControllerAnimated:YES completion:^{}];
+    [[NSNotificationCenter defaultCenter] postNotificationName:USER_IAP_Success object:nil];
 }
 
 -(void)setIapStyle:(IAPStyle)iapStyle{
@@ -314,6 +408,13 @@ typedef enum : NSUInteger {
         [self.continue_button setTitle:STRING(@"IAP_Continue") forState:UIControlStateNormal];
         
         self.explainLabel.hidden = YES;
+        
+        for (NSDictionary *dict in self.productArray) {
+            if([dict[@"IAPStyle"] intValue] ==  IAPStyle_month){
+                self.product = dict[@"product"];
+            }
+        }
+        
     }else{
         self.monthTrialView.sui_borderColor = [UIColor colorWithHexString:@"#FFF85A"];
         self.monthTrialView.icon_imageView.image = [UIImage imageNamed:@"ic_pay_card_selected"];
@@ -322,9 +423,93 @@ typedef enum : NSUInteger {
         [self.continue_button setTitle:STRING(@"IAP_Startfreetrail") forState:UIControlStateNormal];
         
         self.explainLabel.hidden = NO;
+        
+        for (NSDictionary *dict in self.productArray) {
+            if([dict[@"IAPStyle"] intValue] ==  IAPStyle_week){
+                self.product = dict[@"product"];
+            }
+        }
+        
+        
+        NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+        [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+        [priceFormatter setLocale:self.product.priceLocale];
+        NSString *formattedPrice = [priceFormatter stringFromNumber:self.product.price];
+        
+        if ([DDVipTool.iapType integerValue] == 2) {
+            self.explainLabel.text = [NSString stringWithFormat:STRING(@"IAP_week_trail_discount"),formattedPrice] ;
+        } else {
+            self.explainLabel.text =[NSString stringWithFormat:STRING(@"IAP_week_trail_trail"),formattedPrice] ;
+        }
     }
     
     
+}
+
+
+-(void)reloadProducts{
+    NSLog(@"%@",[DDIAPTool shareInstance].products);
+    for (SKProduct* product in [DDIAPTool shareInstance].products) {
+        
+        if ([product.productIdentifier isEqualToString:APP_product_id_week_trial]) {
+            if(self.iapStyle == IAPStyle_week){
+                self.product = product;
+               
+            }
+            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+            [priceFormatter setLocale:product.priceLocale];
+            NSString *formattedPrice = [priceFormatter stringFromNumber:product.price];
+            self.monthTrialView.price_label.text = [NSString stringWithFormat:STRING(@"IAP_week_trail_describe"), formattedPrice];
+            self.monthTrialView.title_label.text =STRING(@"IAP_3_DayFreeTria");
+            NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
+            [self.productArray addObject:dict];
+        }else if ([product.productIdentifier isEqualToString:APP_product_id_month]){
+            if(self.iapStyle == IAPStyle_month){
+                self.product = product;
+               
+            }
+            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+            [priceFormatter setLocale:product.priceLocale];
+            NSString *formattedPrice = [priceFormatter stringFromNumber:product.price];
+            self.monthView.price_label.text = [NSString stringWithFormat:@"%@%@", formattedPrice,STRING(@"IAP_month")];
+            self.monthView.title_label.text = STRING(@"IAP_Monthly");
+            NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_month),@"IAPStyle", nil];
+            [self.productArray addObject:dict];
+            
+           
+            
+        } else if ([product.productIdentifier isEqualToString:APP_product_id_week_discount]) {
+            if(self.iapStyle == IAPStyle_week){
+                self.product = product;
+            }
+            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+            SKProductDiscount *discount = product.introductoryPrice;
+            if (product.discounts.count > 0) {
+                discount = [product.discounts lastObject];
+            }
+            [priceFormatter setLocale:discount.priceLocale];
+            NSString *formattedPrice = [priceFormatter stringFromNumber:discount.price];
+            if (formattedPrice != nil) {
+                self.monthTrialView.price_label.text = [NSString stringWithFormat:@"%@%@", formattedPrice,STRING(@"IAP_theFirstWeek")];
+            }else {
+                self.monthTrialView.price_label.text = [NSString stringWithFormat:@"%@%@", @"$0.29",STRING(@"IAP_theFirstWeek")];
+            }
+            
+            self.monthTrialView.title_label.text = STRING(@"IAP_7_DayFullAccess");
+            NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
+            [self.productArray addObject:dict];
+        }
+    }
+}
+-(void)buyProduct{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+    });
+    SKPayment *payment = [SKPayment paymentWithProduct:self.product];
+    [[DDIAPTool shareInstance] buyPaymen:payment];
 }
 @end
 

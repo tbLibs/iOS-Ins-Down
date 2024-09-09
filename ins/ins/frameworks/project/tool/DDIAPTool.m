@@ -33,7 +33,16 @@
     }
 }
 -(void)requestProduct{
-    NSSet *productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week,APP_product_id_week_trial ,nil];
+    
+    NSSet *productIdentifiers = [NSSet new];
+    
+    if ([DDVipTool.iapType  intValue] == 2) {
+        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_discount,APP_product_id_month ,nil]; 
+    } else {
+        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_trial,APP_product_id_month ,nil];
+    }
+    
+   
     SKProductsRequest *productsRequest = [[SKProductsRequest alloc] initWithProductIdentifiers:productIdentifiers];
     productsRequest.delegate = self;
     [productsRequest start];
@@ -59,6 +68,10 @@
             self.productsRequest();
         }
     }
+}
+- (void)request:(SKRequest *)request didFailWithError:(NSError *)error {
+    
+    
 }
 #pragma mark - SKPaymentTransactionObserver
 -(void)paymentQueueRestoreCompletedTransactionsFinished:(SKPaymentQueue *)queue{

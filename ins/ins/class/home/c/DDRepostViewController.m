@@ -1690,8 +1690,6 @@ typedef void(^DownloadCompletionBlock)(void);
                                 model.display_resources = dispaly_resources;
                                 tempArray = [[NSArray alloc] initWithObjects:[NSDictionary dictionaryWithObjectsAndKeys:image_urlString,@"src", nil], nil];
                             }
-                            
-                            
                         }
                         if(url_video_tempArray.count > 0){
                             [weakself downloadVideos:url_video_tempArray WithURL:URL completion:^{

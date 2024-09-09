@@ -24,4 +24,14 @@
 +(NSString *)expires_date_ms{
     return [[NSUserDefaults standardUserDefaults] objectForKey:@"expires_date_ms"];
 }
+
+
++(void)setIapType:(NSNumber *)iapType {
+    
+    [[NSUserDefaults standardUserDefaults] setObject:iapType forKey:@"Defaults_iapType"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
++ (NSNumber *)iapType {
+    return [[NSUserDefaults standardUserDefaults] objectForKey:@"Defaults_iapType"] ?:@1;
+}
 @end

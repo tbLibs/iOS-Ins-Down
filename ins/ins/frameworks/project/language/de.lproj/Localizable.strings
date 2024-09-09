@@ -182,3 +182,19 @@ Einstellungen
 "PhotoAuthorization_Pleaseallowaccess" = "Bitte erlauben Sie den Zugriff auf Fotos, um erneut zu posten";
 "PhotoAuthorization_Allow" = "Erlauben";
 "home_mark_as_active" = "Als aktiv markieren";
+
+"IAP_Nowatermark" = "Kein Wasserzeichen";
+"IAP_Removeallads" = "Alle Anzeigen entfernen";
+
+"IAP_Repoststoryandpost" = "Story erneut posten und posten";
+"IAP_FullaccesstoAlcaption" = "Voller Zugriff auf Al-Untertitel";
+"IAP_Fullaccesstotrendinghashtags" = "Voller Zugriff auf Trend-Hashtags";
+"IAP_Startfreetrail" = "Kostenlose Testversion starten";
+"IAP_Continue" = "Weiter";
+"IAP_Monthly" = "Monatlich";
+"IAP_theFirstWeek" = "/die erste Woche";
+"IAP_7_DayFullAccess" = "Voller Zugriff für 7 Tage";
+"IAP_week_trail_discount" = "Abgerechnet mit %@/Woche, automatische Verlängerung nach 7 Tagen. Fordern Sie eine Rückerstattung an, wenn Sie nicht zu 100% zufrieden sind.";
+"IAP_week_trail_trail" = "Abgerechnet mit %@/Woche, kostenlose Testversion für 3 Tage. Fordern Sie eine Rückerstattung an, wenn Sie nicht zu 100% zufrieden sind.";
+"IAP_week_trail_describe" = "dann %@/Woche";
+"IAP_3_DayFreeTria" = "3-Tage-Gratisprobe";
