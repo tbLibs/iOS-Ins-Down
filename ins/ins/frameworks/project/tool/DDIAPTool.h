@@ -18,9 +18,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property(nonatomic,copy,nullable) void(^restoreCompleted)(NSString *error_string,BOOL success);
 @property(nonatomic,copy,nullable) void(^productsRequest)(void);
 //@property(nonatomic,copy,nullable) void(^productsRequest)(void);
-
+- (NSString *)sharedSecretKey;
 -(void)requestProduct;
-
+-(void)checkPurchaseStatus;
 -(void)buyPaymen:(SKPayment *)payment;
 -(void)restorePaymen;
 @end

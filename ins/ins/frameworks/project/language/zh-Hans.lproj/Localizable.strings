@@ -187,7 +187,7 @@ Setting
 "IAP_Removewatermark" = "移除水印";
 "IAP_100%Noads" = "100% 无广告";
 "IAP_Getunlimitedaccessnow" = "立即获取\n无限访问";
-"IAP_Restore" = "恢复";
+"IAP_Restore" = "恢复购买";
 "IAP_Nosubscriptiondatayet" = "尚无订阅数据";
 "IAP_verificationfailed" = "验证失败";
 "IAP_unknownmistake" = "未知错误";

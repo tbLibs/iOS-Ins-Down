@@ -8,7 +8,7 @@
 #import "AppDelegate.h"
 #import "DDNavigationController.h"
 #import "DDRepostViewController.h"
-
+#import "InsGuideIntroVC.h"
 
 #import "DDTabbarControllerConfig.h"
 #import <UserNotifications/UserNotifications.h>
@@ -36,10 +36,13 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     
+    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
+        [self setNormalRootVC];
+    }else{
+        self.window.rootViewController=[[InsGuideIntroVC alloc]init];
+    }
     
-    DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
-    config.tabBarController.delegate = self;
-    self.window.rootViewController =config.tabBarController;
+    
     [self.window makeKeyAndVisible];
     [self customizeInterface];
     [self firstInstall];
@@ -47,11 +50,27 @@
     [self installData];
     [self initIAP];
     [self initNotification];
+    [self setPayInfo];
     //test
     [self initFirebase];
     [self initFlurry];
     [self initThinkingData];
     return YES;
+}
+
+-(void)setPayInfo{
+    // 在此设置内购的票据校验，防止掉单问题的发生
+    [[XYStore defaultStore] registerReceiptVerifier:[XYStoreiTunesReceiptVerifier shareInstance]];
+    // 在此设置内购的票据校验，防止掉单问题的发生
+    [[XYStore defaultStore] registerTransactionPersistor:[XYStoreUserDefaultsPersistence shareInstance]];
+    //设置共享密钥，判断是否已购买产品
+    [XYStoreiTunesReceiptVerifier shareInstance].sharedSecretKey=[DDIAPTool shareInstance].sharedSecretKey;
+}
+
+-(void)setNormalRootVC{
+    DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
+    config.tabBarController.delegate = self;
+    self.window.rootViewController =config.tabBarController;
 }
 
 - (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray * _Nullable))restorationHandler {
@@ -329,7 +348,7 @@
     }else{
         DDVipTool.isVip = NO;
     }
-    
+    [[DDIAPTool shareInstance] checkPurchaseStatus];
 }
 
 //通知

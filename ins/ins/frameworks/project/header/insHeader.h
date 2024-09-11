@@ -38,5 +38,8 @@
 #import "DDUserDeafultTool.h"
 #import "DDVipTool.h"
 #import "DDIAPTool.h"
-
+#import "DYFStoreManager.h"
+#import "XYStore.h"
+#import "XYStoreiTunesReceiptVerifier.h"
+#import "XYStoreUserDefaultsPersistence.h"
 #endif /* insHeader_h */

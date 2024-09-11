@@ -32,6 +32,38 @@
         [[SKPaymentQueue defaultQueue] removeTransactionObserver:self];
     }
 }
+
+- (NSString *)sharedSecretKey {
+    if (IS_Real_APP) {
+        // 生产环境
+        return @"8f062b66f69047dfb9f53039d331c846";
+    } else {
+        // 测试环境
+        return @"4d09466b40264791bf1e249dd568dd9f";
+    }
+}
+
+-(void)checkPurchaseStatus{
+    NSSet *productIdentifiers = [NSSet new];
+    
+    if ([DDVipTool.iapType  intValue] == 2) {
+        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_discount,APP_product_id_month ,nil];
+    } else {
+        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_trial,APP_product_id_month ,nil];
+    }
+    for (NSString *productId in productIdentifiers) {
+        NSLog(@"内购状态:%d---%d---%@", [XYStoreiTunesReceiptVerifier.shareInstance isSubscribedWithAutoRenewProduct:productId],[XYStoreiTunesReceiptVerifier.shareInstance isValidWithPersistentProductId:productId],productId);
+        if ([XYStoreiTunesReceiptVerifier.shareInstance isSubscribedWithAutoRenewProduct:productId] ||
+            [XYStoreiTunesReceiptVerifier.shareInstance isValidWithPersistentProductId:productId]) {
+            
+            DDVipTool.isVip=YES;
+            return;
+        }
+    }
+
+    DDVipTool.isVip=NO;
+}
+
 -(void)requestProduct{
     
     NSSet *productIdentifiers = [NSSet new];
@@ -70,7 +102,6 @@
     }
 }
 - (void)request:(SKRequest *)request didFailWithError:(NSError *)error {
-    
     
 }
 #pragma mark - SKPaymentTransactionObserver

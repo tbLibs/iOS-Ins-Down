@@ -1,13 +1,34 @@
 # Uncomment the next line to define a global platform for your project
-platform :ios, '10.0'
+platform :ios, '12.0'
 use_modular_headers!
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '11.0'
+      xcconfig_path = config.base_configuration_reference.real_path
+      xcconfig = File.read(xcconfig_path)
+      xcconfig_mod = xcconfig.gsub(/DT_TOOLCHAIN_DIR/, "TOOLCHAIN_DIR")
+      File.open(xcconfig_path, "w") { |file| file << xcconfig_mod }
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', 'DD_LEGACY_MACROS=1']
+    end
+  end
+  
+  installer.pods_project.build_configurations.each do |config|
+      config.build_settings['ONLY_ACTIVE_ARCH'] = 'NO'
+      config.build_settings['VALID_ARCHS'] = 'arm64 arm64e armv7 armv7s x86_64 i386'
+      config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
+      end
+
+end
+
 target 'ins' do
 	pod 'AFNetworking'
 	pod 'Masonry'
 	pod 'SDWebImage'
 	pod 'MJExtension'
 	pod 'YYText'
-	pod 'Toast', '~> 4.0.0'
+	pod 'Toast', '~> 4.1.1'
 	pod 'FMDB'
 	pod 'FCUUID'
 	pod 'MBProgressHUD'
@@ -15,7 +36,14 @@ target 'ins' do
 	pod 'CYLTabBarController'
   pod 'Flurry-iOS-SDK/FlurrySDK'
 	pod 'ThinkingSDK'  #ThinkingSDK
-  pod 'FirebaseAnalytics', '~> 8.15.0'
+  pod 'FirebaseAnalytics'
   pod 'FirebaseCrashlytics'
   pod 'FirebasePerformance'
+  pod 'DYFRuntimeProvider'
+  pod 'DYFStoreReceiptVerifier'
+  pod 'XYIAPKit'
+  pod 'XYIAPKit/Core'
+  pod 'XYIAPKit/iTunesReceiptVerify'
+  pod 'XYIAPKit/UserDefaultPersistence'
+  pod 'XYIAPKit/KeychainPersistence'
 end

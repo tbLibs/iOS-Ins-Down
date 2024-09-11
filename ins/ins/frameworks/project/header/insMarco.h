@@ -21,6 +21,7 @@
 //#define APP_product_id_week_discount @"weekly_pro"
 //#define APP_product_id_month @"repost_week_one"
 
+#define IS_Real_APP ([[[NSBundle mainBundle] bundleIdentifier] isEqualToString:@"com.seamobitech.repost"])
 
 #define USER_VIP_Statue_Change @"USER_VIP_Statue_Change"
 #define USER_IAP_Success @"USER_IAP_Success"

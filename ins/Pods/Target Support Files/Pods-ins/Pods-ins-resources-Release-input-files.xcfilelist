@@ -1,3 +1,2 @@
 ${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources.sh
-${PODS_ROOT}/SJBaseVideoPlayer/SJBaseVideoPlayer/ResourceLoader/SJBaseVideoPlayerResources.bundle
-${PODS_ROOT}/SJVideoPlayer/SJVideoPlayer/ResourceLoader/SJVideoPlayer.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.bundle

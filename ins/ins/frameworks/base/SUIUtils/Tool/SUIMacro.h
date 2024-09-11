@@ -85,7 +85,8 @@ SUIAssert(kNilOrNull(param) == NO, format, ##__VA_ARGS__)
 #define kScreenWidth [UIScreen mainScreen].bounds.size.width
 #define kScreenHeight [UIScreen mainScreen].bounds.size.height
 #define kScreenFrame [UIScreen mainScreen].bounds
-
+#define kScaleWidth kScreenWidth/375
+#define kScaleHeight kScreenHeight/812
 // iOS7 @"zh-Hans", @"zh-Hant", ...
 // iOS8 @"zh-Hans", @"zh-Hant", @"zh-HK", ...
 // iOS9 @"zh-Hans-CN", @"zh-Hant-CN", @"zh-HK", @"zh-TW", ...

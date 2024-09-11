@@ -132,12 +132,16 @@ typedef void(^DownloadCompletionBlock)(void);
      内购
      */
     if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
-        [self presentIAP];
+        if([[NSUserDefaults standardUserDefaults] boolForKey:@"noFirstLaunch"]){
+            [self presentIAP];
+        }else{//首次安装不显示弹窗
+            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"noFirstLaunch"];
+            [[NSUserDefaults standardUserDefaults] synchronize];
+        }
+        
     }else{
         
     }
-    
-    
 }
 
 -(void)presentIAP{
@@ -195,12 +199,14 @@ typedef void(^DownloadCompletionBlock)(void);
             break;
     }
 }
+
 -(void)initData{
     self.ins_url_trackType = @"other";
     self.login_repostModel = [[DDRepostModel alloc] init];
     self.is_ins_login = NO;
     self.recieveTimes = 0;
 }
+
 -(void)initUI{
     self.noData_View = [[DDRepostView_noData alloc] initWithFrame:CGRectMake(0, 0, SCREENW, SCREENH-Navigation_Height)];
     [self.view addSubview:self.noData_View];

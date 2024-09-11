@@ -132,6 +132,12 @@ typedef enum : NSUInteger {
         make.right.equalTo(self.view).offset(-15);
         make.size.mas_equalTo(CGSizeMake(73, 37));
     }];
+    [self.restoreBtn sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            [MBProgressHUD showHUDAddedTo:self.view animated:YES];
+        });
+        [[DDIAPTool shareInstance] restorePaymen];
+    }];
     
     self.titleLabel.text = STRING(@"IAP_Getunlimitedaccessnow");
     
