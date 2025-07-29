@@ -52,9 +52,8 @@
         productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_trial,APP_product_id_month ,nil];
     }
     for (NSString *productId in productIdentifiers) {
-        NSLog(@"内购状态:%d---%d---%@", [XYStoreiTunesReceiptVerifier.shareInstance isSubscribedWithAutoRenewProduct:productId],[XYStoreiTunesReceiptVerifier.shareInstance isValidWithPersistentProductId:productId],productId);
-        if ([XYStoreiTunesReceiptVerifier.shareInstance isSubscribedWithAutoRenewProduct:productId] ||
-            [XYStoreiTunesReceiptVerifier.shareInstance isValidWithPersistentProductId:productId]) {
+        NSLog(@"内购状态:%d---%@", [XYStoreiTunesReceiptVerifier.shareInstance isSubscribedWithAutoRenewProduct:productId],productId);
+        if ([XYStoreiTunesReceiptVerifier.shareInstance isSubscribedWithAutoRenewProduct:productId]) {
             
             DDVipTool.isVip=YES;
             return;

@@ -17,6 +17,8 @@ PODS:
   - CYLTabBarController (1.29.2):
     - CYLTabBarController/Core (= 1.29.2)
   - CYLTabBarController/Core (1.29.2)
+  - DYFRuntimeProvider (2.1.1)
+  - DYFStoreReceiptVerifier (1.2.1)
   - FCUUID (1.3.1):
     - UICKeyChainStore (~> 2.1.0)
   - FirebaseABTesting (8.15.0):
@@ -154,15 +156,28 @@ PODS:
     - ThinkingSDK/OSX
   - ThinkingSDK/Util (2.8.3.2):
     - ThinkingSDK/Core
-  - Toast (4.0.0)
+  - Toast (4.1.1)
   - UICKeyChainStore (2.1.2)
+  - XYIAPKit (1.0.1):
+    - XYIAPKit/Core (= 1.0.1)
+  - XYIAPKit/Core (1.0.1)
+  - XYIAPKit/iTunesReceiptVerify (1.0.1):
+    - XYIAPKit/Core
+    - YYModel (~> 1.0.4)
+  - XYIAPKit/KeychainPersistence (1.0.1):
+    - XYIAPKit/Core
+  - XYIAPKit/UserDefaultPersistence (1.0.1):
+    - XYIAPKit/Core
+  - YYModel (1.0.4)
   - YYText (1.0.7)
 
 DEPENDENCIES:
   - AFNetworking
   - CYLTabBarController
+  - DYFRuntimeProvider
+  - DYFStoreReceiptVerifier
   - FCUUID
-  - FirebaseAnalytics (~> 8.15.0)
+  - FirebaseAnalytics
   - FirebaseCrashlytics
   - FirebasePerformance
   - Flurry-iOS-SDK/FlurrySDK
@@ -173,13 +188,20 @@ DEPENDENCIES:
   - MJExtension
   - SDWebImage
   - ThinkingSDK
-  - Toast (~> 4.0.0)
+  - Toast (~> 4.1.1)
+  - XYIAPKit
+  - XYIAPKit/Core
+  - XYIAPKit/iTunesReceiptVerify
+  - XYIAPKit/KeychainPersistence
+  - XYIAPKit/UserDefaultPersistence
   - YYText
 
 SPEC REPOS:
   trunk:
     - AFNetworking
     - CYLTabBarController
+    - DYFRuntimeProvider
+    - DYFStoreReceiptVerifier
     - FCUUID
     - FirebaseABTesting
     - FirebaseAnalytics
@@ -204,11 +226,15 @@ SPEC REPOS:
     - ThinkingSDK
     - Toast
     - UICKeyChainStore
+    - XYIAPKit
+    - YYModel
     - YYText
 
 SPEC CHECKSUMS:
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
   CYLTabBarController: db44b5901a28693a8a4279e4721b3aafdd36c178
+  DYFRuntimeProvider: a60889afcd5d7a84bbc68ef8cb663e4fc05b8634
+  DYFStoreReceiptVerifier: 59ce1e4676d04a898495a5aac444069670e0e428
   FCUUID: bb054fc90cd7cd99320f9f6ff8e130fe607fba05
   FirebaseABTesting: 10cbce8db9985ae2e3847ea44e9947dd18f94e10
   FirebaseAnalytics: 7761cbadb00a717d8d0939363eb46041526474fa
@@ -231,10 +257,12 @@ SPEC CHECKSUMS:
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
   SDWebImage: cb032eba469c54e0000e78bcb0a13cdde0a52798
   ThinkingSDK: 9ab775360006d73e87a1a760b087e44d19a8b2e8
-  Toast: 91b396c56ee72a5790816f40d3a94dd357abc196
+  Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   UICKeyChainStore: 85db518bb1d294366d15ec9b92a416c4e670518f
+  XYIAPKit: 639c88d24659e2aab61fcf9f88d6d0034f8b9204
+  YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
   YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
 
-PODFILE CHECKSUM: c8a2090390481cd0cfe038f33645a20e42602bbf
+PODFILE CHECKSUM: c3c15d484dc619d33dbd1fca4c60be2e0cee5f17
 
-COCOAPODS: 1.12.1
+COCOAPODS: 1.15.2

@@ -28,7 +28,7 @@ target 'ins' do
 	pod 'SDWebImage'
 	pod 'MJExtension'
 	pod 'YYText'
-	pod 'Toast', '~> 4.1.1'
+	pod 'Toast'
 	pod 'FMDB'
 	pod 'FCUUID'
 	pod 'MBProgressHUD'
