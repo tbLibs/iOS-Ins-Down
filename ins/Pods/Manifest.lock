@@ -14,6 +14,32 @@ PODS:
   - AFNetworking/Serialization (4.0.1)
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
+  - BRPickerView (2.9.7):
+    - BRPickerView/All (= 2.9.7)
+  - BRPickerView/All (2.9.7):
+    - BRPickerView/Default
+    - BRPickerView/Deprecated
+  - BRPickerView/Core (2.9.7)
+  - BRPickerView/DatePicker (2.9.7):
+    - BRPickerView/Core
+  - BRPickerView/Default (2.9.7):
+    - BRPickerView/DatePicker
+    - BRPickerView/TextPicker
+  - BRPickerView/Deprecated (2.9.7):
+    - BRPickerView/Core
+    - BRPickerView/Deprecated/AddressPickerView (= 2.9.7)
+    - BRPickerView/Deprecated/Base (= 2.9.7)
+    - BRPickerView/Deprecated/StringPickerView (= 2.9.7)
+  - BRPickerView/Deprecated/AddressPickerView (2.9.7):
+    - BRPickerView/Core
+    - BRPickerView/Deprecated/Base
+  - BRPickerView/Deprecated/Base (2.9.7):
+    - BRPickerView/Core
+  - BRPickerView/Deprecated/StringPickerView (2.9.7):
+    - BRPickerView/Core
+    - BRPickerView/Deprecated/Base
+  - BRPickerView/TextPicker (2.9.7):
+    - BRPickerView/Core
   - CYLTabBarController (1.29.2):
     - CYLTabBarController/Core (= 1.29.2)
   - CYLTabBarController/Core (1.29.2)
@@ -173,6 +199,7 @@ PODS:
 
 DEPENDENCIES:
   - AFNetworking
+  - BRPickerView
   - CYLTabBarController
   - DYFRuntimeProvider
   - DYFStoreReceiptVerifier
@@ -188,7 +215,7 @@ DEPENDENCIES:
   - MJExtension
   - SDWebImage
   - ThinkingSDK
-  - Toast (~> 4.1.1)
+  - Toast
   - XYIAPKit
   - XYIAPKit/Core
   - XYIAPKit/iTunesReceiptVerify
@@ -199,6 +226,7 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - AFNetworking
+    - BRPickerView
     - CYLTabBarController
     - DYFRuntimeProvider
     - DYFStoreReceiptVerifier
@@ -232,6 +260,7 @@ SPEC REPOS:
 
 SPEC CHECKSUMS:
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
+  BRPickerView: 6548c8fbe21c0f29e72ab2fae177d196edc83f09
   CYLTabBarController: db44b5901a28693a8a4279e4721b3aafdd36c178
   DYFRuntimeProvider: a60889afcd5d7a84bbc68ef8cb663e4fc05b8634
   DYFStoreReceiptVerifier: 59ce1e4676d04a898495a5aac444069670e0e428
@@ -263,6 +292,6 @@ SPEC CHECKSUMS:
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
   YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
 
-PODFILE CHECKSUM: c3c15d484dc619d33dbd1fca4c60be2e0cee5f17
+PODFILE CHECKSUM: 81862fc0dc6dbfc8278e83cdd6e79f718c8f4865
 
-COCOAPODS: 1.15.2
+COCOAPODS: 1.16.2

@@ -97,9 +97,15 @@ EOM
   esac
 }
 if [[ "$CONFIGURATION" == "Debug" ]]; then
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/BRPickerView/BRPickerView.Privacy.bundle"
+  install_resource "${PODS_ROOT}/BRPickerView/BRPickerView/Core/BRPickerView.bundle"
+  install_resource "${PODS_ROOT}/BRPickerView/BRPickerView/Deprecated/AddressPickerView/BRAddressPickerView.bundle"
   install_resource "${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.bundle"
 fi
 if [[ "$CONFIGURATION" == "Release" ]]; then
+  install_resource "${PODS_CONFIGURATION_BUILD_DIR}/BRPickerView/BRPickerView.Privacy.bundle"
+  install_resource "${PODS_ROOT}/BRPickerView/BRPickerView/Core/BRPickerView.bundle"
+  install_resource "${PODS_ROOT}/BRPickerView/BRPickerView/Deprecated/AddressPickerView/BRAddressPickerView.bundle"
   install_resource "${PODS_CONFIGURATION_BUILD_DIR}/Toast/Toast.bundle"
 fi
 

@@ -21,18 +21,6 @@
 		8554403C2A89DAB500413B3D /* DDHasTagsDetailHead.m in Sources */ = {isa = PBXBuildFile; fileRef = 8554403B2A89DAB400413B3D /* DDHasTagsDetailHead.m */; };
 		8554403F2A8A027E00413B3D /* DDCaptionTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 8554403E2A8A027E00413B3D /* DDCaptionTableViewCell.m */; };
 		855440472A8A2E4C00413B3D /* DDshceduleTimeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 855440462A8A2E4C00413B3D /* DDshceduleTimeViewController.m */; };
-		855440662A8A392E00413B3D /* BRResultModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 8554404B2A8A392E00413B3D /* BRResultModel.m */; };
-		855440672A8A392E00413B3D /* BRStringPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 8554404E2A8A392E00413B3D /* BRStringPickerView.m */; };
-		855440682A8A392E00413B3D /* BRDatePickerView+BR.m in Sources */ = {isa = PBXBuildFile; fileRef = 855440512A8A392E00413B3D /* BRDatePickerView+BR.m */; };
-		855440692A8A392E00413B3D /* NSDate+BRPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 855440532A8A392E00413B3D /* NSDate+BRPickerView.m */; };
-		8554406A2A8A392E00413B3D /* BRDatePickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 855440542A8A392E00413B3D /* BRDatePickerView.m */; };
-		8554406B2A8A392E00413B3D /* BRPickerView.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 8554405A2A8A392E00413B3D /* BRPickerView.bundle */; };
-		8554406C2A8A392E00413B3D /* BRPickerStyle.m in Sources */ = {isa = PBXBuildFile; fileRef = 8554405B2A8A392E00413B3D /* BRPickerStyle.m */; };
-		8554406D2A8A392E00413B3D /* BRBaseView.m in Sources */ = {isa = PBXBuildFile; fileRef = 8554405C2A8A392E00413B3D /* BRBaseView.m */; };
-		8554406E2A8A392E00413B3D /* NSBundle+BRPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 8554405D2A8A392E00413B3D /* NSBundle+BRPickerView.m */; };
-		8554406F2A8A392E00413B3D /* BRAddressModel.m in Sources */ = {isa = PBXBuildFile; fileRef = 855440612A8A392E00413B3D /* BRAddressModel.m */; };
-		855440702A8A392E00413B3D /* BRAddressPickerView.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 855440642A8A392E00413B3D /* BRAddressPickerView.bundle */; };
-		855440712A8A392E00413B3D /* BRAddressPickerView.m in Sources */ = {isa = PBXBuildFile; fileRef = 855440652A8A392E00413B3D /* BRAddressPickerView.m */; };
 		8566F58C2A774A03001FF6BA /* DDDataBaseTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8566F58B2A774A03001FF6BA /* DDDataBaseTool.m */; };
 		8566F5932A776413001FF6BA /* DDRepostDetailViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8566F5922A776413001FF6BA /* DDRepostDetailViewController.m */; };
 		8566F5962A776DEA001FF6BA /* DDRepostDetailHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = 8566F5952A776DEA001FF6BA /* DDRepostDetailHeader.m */; };
@@ -239,30 +227,6 @@
 		8554403E2A8A027E00413B3D /* DDCaptionTableViewCell.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDCaptionTableViewCell.m; sourceTree = "<group>"; };
 		855440452A8A2E4C00413B3D /* DDshceduleTimeViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDshceduleTimeViewController.h; sourceTree = "<group>"; };
 		855440462A8A2E4C00413B3D /* DDshceduleTimeViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDshceduleTimeViewController.m; sourceTree = "<group>"; };
-		8554404B2A8A392E00413B3D /* BRResultModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BRResultModel.m; sourceTree = "<group>"; };
-		8554404C2A8A392E00413B3D /* BRStringPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRStringPickerView.h; sourceTree = "<group>"; };
-		8554404D2A8A392E00413B3D /* BRResultModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRResultModel.h; sourceTree = "<group>"; };
-		8554404E2A8A392E00413B3D /* BRStringPickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BRStringPickerView.m; sourceTree = "<group>"; };
-		8554404F2A8A392E00413B3D /* BRPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRPickerView.h; sourceTree = "<group>"; };
-		855440512A8A392E00413B3D /* BRDatePickerView+BR.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "BRDatePickerView+BR.m"; sourceTree = "<group>"; };
-		855440522A8A392E00413B3D /* BRDatePickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRDatePickerView.h; sourceTree = "<group>"; };
-		855440532A8A392E00413B3D /* NSDate+BRPickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSDate+BRPickerView.m"; sourceTree = "<group>"; };
-		855440542A8A392E00413B3D /* BRDatePickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BRDatePickerView.m; sourceTree = "<group>"; };
-		855440552A8A392E00413B3D /* BRDatePickerView+BR.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "BRDatePickerView+BR.h"; sourceTree = "<group>"; };
-		855440562A8A392E00413B3D /* NSDate+BRPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSDate+BRPickerView.h"; sourceTree = "<group>"; };
-		855440582A8A392E00413B3D /* NSBundle+BRPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "NSBundle+BRPickerView.h"; sourceTree = "<group>"; };
-		855440592A8A392E00413B3D /* BRPickerViewMacro.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRPickerViewMacro.h; sourceTree = "<group>"; };
-		8554405A2A8A392E00413B3D /* BRPickerView.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = BRPickerView.bundle; sourceTree = "<group>"; };
-		8554405B2A8A392E00413B3D /* BRPickerStyle.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BRPickerStyle.m; sourceTree = "<group>"; };
-		8554405C2A8A392E00413B3D /* BRBaseView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BRBaseView.m; sourceTree = "<group>"; };
-		8554405D2A8A392E00413B3D /* NSBundle+BRPickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSBundle+BRPickerView.m"; sourceTree = "<group>"; };
-		8554405E2A8A392E00413B3D /* BRBaseView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRBaseView.h; sourceTree = "<group>"; };
-		8554405F2A8A392E00413B3D /* BRPickerStyle.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRPickerStyle.h; sourceTree = "<group>"; };
-		855440612A8A392E00413B3D /* BRAddressModel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BRAddressModel.m; sourceTree = "<group>"; };
-		855440622A8A392E00413B3D /* BRAddressPickerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRAddressPickerView.h; sourceTree = "<group>"; };
-		855440632A8A392E00413B3D /* BRAddressModel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BRAddressModel.h; sourceTree = "<group>"; };
-		855440642A8A392E00413B3D /* BRAddressPickerView.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = BRAddressPickerView.bundle; sourceTree = "<group>"; };
-		855440652A8A392E00413B3D /* BRAddressPickerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BRAddressPickerView.m; sourceTree = "<group>"; };
 		8566F58A2A774A03001FF6BA /* DDDataBaseTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDDataBaseTool.h; sourceTree = "<group>"; };
 		8566F58B2A774A03001FF6BA /* DDDataBaseTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDDataBaseTool.m; sourceTree = "<group>"; };
 		8566F5912A776413001FF6BA /* DDRepostDetailViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDRepostDetailViewController.h; sourceTree = "<group>"; };
@@ -662,72 +626,8 @@
 		855440482A8A391C00413B3D /* framework */ = {
 			isa = PBXGroup;
 			children = (
-				855440492A8A392E00413B3D /* BRPickerView */,
 			);
 			path = framework;
-			sourceTree = "<group>";
-		};
-		855440492A8A392E00413B3D /* BRPickerView */ = {
-			isa = PBXGroup;
-			children = (
-				8554404A2A8A392E00413B3D /* StringPickerView */,
-				8554404F2A8A392E00413B3D /* BRPickerView.h */,
-				855440502A8A392E00413B3D /* DatePickerView */,
-				855440572A8A392E00413B3D /* Base */,
-				855440602A8A392E00413B3D /* AddressPickerView */,
-			);
-			path = BRPickerView;
-			sourceTree = "<group>";
-		};
-		8554404A2A8A392E00413B3D /* StringPickerView */ = {
-			isa = PBXGroup;
-			children = (
-				8554404B2A8A392E00413B3D /* BRResultModel.m */,
-				8554404C2A8A392E00413B3D /* BRStringPickerView.h */,
-				8554404D2A8A392E00413B3D /* BRResultModel.h */,
-				8554404E2A8A392E00413B3D /* BRStringPickerView.m */,
-			);
-			path = StringPickerView;
-			sourceTree = "<group>";
-		};
-		855440502A8A392E00413B3D /* DatePickerView */ = {
-			isa = PBXGroup;
-			children = (
-				855440512A8A392E00413B3D /* BRDatePickerView+BR.m */,
-				855440522A8A392E00413B3D /* BRDatePickerView.h */,
-				855440532A8A392E00413B3D /* NSDate+BRPickerView.m */,
-				855440542A8A392E00413B3D /* BRDatePickerView.m */,
-				855440552A8A392E00413B3D /* BRDatePickerView+BR.h */,
-				855440562A8A392E00413B3D /* NSDate+BRPickerView.h */,
-			);
-			path = DatePickerView;
-			sourceTree = "<group>";
-		};
-		855440572A8A392E00413B3D /* Base */ = {
-			isa = PBXGroup;
-			children = (
-				855440582A8A392E00413B3D /* NSBundle+BRPickerView.h */,
-				855440592A8A392E00413B3D /* BRPickerViewMacro.h */,
-				8554405A2A8A392E00413B3D /* BRPickerView.bundle */,
-				8554405B2A8A392E00413B3D /* BRPickerStyle.m */,
-				8554405C2A8A392E00413B3D /* BRBaseView.m */,
-				8554405D2A8A392E00413B3D /* NSBundle+BRPickerView.m */,
-				8554405E2A8A392E00413B3D /* BRBaseView.h */,
-				8554405F2A8A392E00413B3D /* BRPickerStyle.h */,
-			);
-			path = Base;
-			sourceTree = "<group>";
-		};
-		855440602A8A392E00413B3D /* AddressPickerView */ = {
-			isa = PBXGroup;
-			children = (
-				855440612A8A392E00413B3D /* BRAddressModel.m */,
-				855440622A8A392E00413B3D /* BRAddressPickerView.h */,
-				855440632A8A392E00413B3D /* BRAddressModel.h */,
-				855440642A8A392E00413B3D /* BRAddressPickerView.bundle */,
-				855440652A8A392E00413B3D /* BRAddressPickerView.m */,
-			);
-			path = AddressPickerView;
 			sourceTree = "<group>";
 		};
 		8566F5862A7749C3001FF6BA /* DataBase */ = {
@@ -1547,7 +1447,6 @@
 				8586862E2A725A67007BCDBB /* Poppins-SemiBold.ttf in Resources */,
 				BFBEE13F2C8EA97F007CD355 /* OpenSans_Condensed-BoldItalic.ttf in Resources */,
 				858685952A72419C007BCDBB /* LaunchScreen.storyboard in Resources */,
-				8554406B2A8A392E00413B3D /* BRPickerView.bundle in Resources */,
 				BFBEE1202C8EA97F007CD355 /* OpenSans_Condensed-LightItalic.ttf in Resources */,
 				BFBEE1212C8EA97F007CD355 /* OpenSans_SemiCondensed-Italic.ttf in Resources */,
 				BFBEE1272C8EA97F007CD355 /* OpenSans-Italic.ttf in Resources */,
@@ -1568,7 +1467,6 @@
 				BFBEE1362C8EA97F007CD355 /* OpenSans_SemiCondensed-ExtraBoldItalic.ttf in Resources */,
 				858685922A72419C007BCDBB /* Assets.xcassets in Resources */,
 				BFBEE12E2C8EA97F007CD355 /* OpenSans_Condensed-Bold.ttf in Resources */,
-				855440702A8A392E00413B3D /* BRAddressPickerView.bundle in Resources */,
 				BFBEE1412C8EA97F007CD355 /* OpenSans-SemiBoldItalic.ttf in Resources */,
 				BFBEE1332C8EA97F007CD355 /* OpenSans_Condensed-Italic.ttf in Resources */,
 				8577D4662A9D84F6003E811B /* page_on_ready.js in Resources */,
@@ -1622,13 +1520,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1642,8 +1536,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				855440662A8A392E00413B3D /* BRResultModel.m in Sources */,
-				855440692A8A392E00413B3D /* NSDate+BRPickerView.m in Sources */,
 				85AC3E1E2A9492D000DCC3A2 /* DDLangueViewController.m in Sources */,
 				8591C4152A78B6DA00330B0B /* DDRepostDetailMoreSetView.m in Sources */,
 				85B172062A8211E70073FBDC /* DDIAPViewController.m in Sources */,
@@ -1663,12 +1555,10 @@
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
 				858686052A724715007BCDBB /* UITextField+SUIAdditions.m in Sources */,
 				85B912632AD3B3C400D41B7F /* DDMoreTableViewCell_Style0_iconView.m in Sources */,
-				855440712A8A392E00413B3D /* BRAddressPickerView.m in Sources */,
 				BFBEE1602C8EE558007CD355 /* DYFStoreTransaction.m in Sources */,
 				8566F58C2A774A03001FF6BA /* DDDataBaseTool.m in Sources */,
 				8586860C2A724715007BCDBB /* NSDictionary+SUISafeAccess.m in Sources */,
 				8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */,
-				8554406D2A8A392E00413B3D /* BRBaseView.m in Sources */,
 				858686152A724715007BCDBB /* NSNumber+SUIAdditions.m in Sources */,
 				BFBEE1612C8EE558007CD355 /* DYFStoreUserDefaultsPersistence.m in Sources */,
 				85B126F42BBD3AC600577C8C /* DDIPATipsView.m in Sources */,
@@ -1692,12 +1582,9 @@
 				BFBEE0F52C8EA5D5007CD355 /* InsGuideIntroVC.m in Sources */,
 				85B172092A8214810073FBDC /* DDTool.m in Sources */,
 				BFBEE1592C8EE558007CD355 /* DYFIndefiniteAnimatedSpinner.m in Sources */,
-				8554406A2A8A392E00413B3D /* BRDatePickerView.m in Sources */,
 				BFBEE15D2C8EE558007CD355 /* DYFStoreKeychainPersistence.m in Sources */,
 				858686112A724715007BCDBB /* NSArray+SUISafeAccess.m in Sources */,
-				8554406C2A8A392E00413B3D /* BRPickerStyle.m in Sources */,
 				8583F2B22A8E083A0081428F /* DDRepostAnalyzeWrong.m in Sources */,
-				8554406E2A8A392E00413B3D /* NSBundle+BRPickerView.m in Sources */,
 				85ACA6792A7378EB00E80791 /* DDRepostModel.m in Sources */,
 				858686162A724715007BCDBB /* NSString+SUIRegex.m in Sources */,
 				8586858D2A72419B007BCDBB /* ViewController.m in Sources */,
@@ -1727,7 +1614,6 @@
 				85ACA6762A7371D000E80791 /* DDRepostSectionView.m in Sources */,
 				855440472A8A2E4C00413B3D /* DDshceduleTimeViewController.m in Sources */,
 				8566F5A52A778FF8001FF6BA /* DDRepostDetai_style_1_CollectionViewCell.m in Sources */,
-				8554406F2A8A392E00413B3D /* BRAddressModel.m in Sources */,
 				85FC22B72AD4FF29001EB79F /* DDINSServerAnalyzeTool.m in Sources */,
 				85B6395F2A8B8FBD004A5A19 /* DDScheduleTableViewCell.m in Sources */,
 				85FC22BD2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m in Sources */,
@@ -1779,7 +1665,6 @@
 				8591C4122A78B09D00330B0B /* DDRepostDetailMoreSetHeadView.m in Sources */,
 				859620B92A85DD950066A13C /* DDTabbarControllerConfig.m in Sources */,
 				85CCC8172BC38F4E00BEBD1E /* DDDownLoadMediaTool.m in Sources */,
-				855440682A8A392E00413B3D /* BRDatePickerView+BR.m in Sources */,
 				85BE4EEA2A7CE36000331A96 /* DDDeviceInfoTool.m in Sources */,
 				858686132A724715007BCDBB /* NSString+SUICrypto.m in Sources */,
 				853C3AB52A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.m in Sources */,
@@ -1790,7 +1675,6 @@
 				858685FE2A724715007BCDBB /* UITextView+SUIAdditions.m in Sources */,
 				858686032A724715007BCDBB /* UIViewController+SUIAdditions.m in Sources */,
 				8566F59C2A778AD5001FF6BA /* DDRepostDetailTableViewCell_style_0.m in Sources */,
-				855440672A8A392E00413B3D /* BRStringPickerView.m in Sources */,
 				BFBEE0F82C8EA5E3007CD355 /* InsGuidePurchaseVC.m in Sources */,
 				85AC3E2F2A94BCDB00DCC3A2 /* NSBundle+DDBundle.m in Sources */,
 				85BE4EDD2A7CDFED00331A96 /* DDLanguageTool.m in Sources */,

@@ -46,4 +46,5 @@ target 'ins' do
   pod 'XYIAPKit/iTunesReceiptVerify'
   pod 'XYIAPKit/UserDefaultPersistence'
   pod 'XYIAPKit/KeychainPersistence'
+  pod 'BRPickerView'
 end
