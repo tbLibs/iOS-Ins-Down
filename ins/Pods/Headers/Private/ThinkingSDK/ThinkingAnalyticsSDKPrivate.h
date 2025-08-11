@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/main/ThinkingAnalyticsSDKPrivate.h

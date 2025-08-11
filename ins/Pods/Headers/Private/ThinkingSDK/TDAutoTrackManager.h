@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/AutoTrack/TDAutoTrackManager.h

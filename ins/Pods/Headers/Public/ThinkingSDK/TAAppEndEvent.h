@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/AutoTrack/Event/TAAppEndEvent.h

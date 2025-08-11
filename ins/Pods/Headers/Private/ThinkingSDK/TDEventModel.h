@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/EventTracker/EventModel/TDEventModel.h

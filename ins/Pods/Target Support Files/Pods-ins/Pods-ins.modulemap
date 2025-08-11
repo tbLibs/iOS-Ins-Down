@@ -1,6 +1,0 @@
-module Pods_ins {
-  umbrella header "Pods-ins-umbrella.h"
-
-  export *
-  module * { export * }
-}

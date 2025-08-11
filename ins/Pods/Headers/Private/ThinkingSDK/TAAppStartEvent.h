@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/AutoTrack/Event/TAAppStartEvent.h

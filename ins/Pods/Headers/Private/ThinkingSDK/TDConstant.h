@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/Core/TDConstant.h

@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/Util/TDWeakProxy.h

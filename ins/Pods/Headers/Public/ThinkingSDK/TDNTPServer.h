@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/Core/CalibratedTime/TDNTPServer.h

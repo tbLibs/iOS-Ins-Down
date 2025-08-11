@@ -1,1 +1,0 @@
-../../../ThinkingSDK/ThinkingSDK/Source/Util/Category/NSString+TDString.h
