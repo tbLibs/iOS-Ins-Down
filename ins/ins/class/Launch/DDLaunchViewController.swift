@@ -72,33 +72,14 @@ import RxSwift
         DDCommon.shared.themeType = ThemeType(rawValue: self.remoteConfig["OBType"].numberValue.intValue) ?? .def
         debugPrint("获取到的themeType=\(DDCommon.shared.themeType)")
 //        DDCommon.shared.themeType = .def
-        setRootVC()
+        DDRoute.shared.setRootVC()
     }
     
     
-    /// 去引导页
-    func setRootVC() {
-        // 判断window.rootViewController
-        let isShowGuide = DDUserDefaults.getValue(forKey: firstInstall) as? Bool ?? false
-        if isShowGuide {
-            DDRoute.shared.toGuideVC()
-        } else {
-            setNormalRootVC()
-        }
-    }
     
-    func setNormalRootVC() {
-        let config = DDTabbarControllerConfig()
-        config.tabBarController.delegate = self
-        KWindow?.rootViewController = config.tabBarController
-    }
+    
+    
     
 }
 
-extension DDLaunchViewController: UITabBarControllerDelegate {
-    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        if tabBarController.selectedIndex == 1 {
-            ThinkingAnalyticsSDK.sharedInstance()?.track("click_home_more")
-        }
-    }
-}
+

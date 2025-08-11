@@ -36,13 +36,6 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     
-//    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
-//        [self setNormalRootVC];
-//    }else{
-//        self.window.rootViewController=[[InsGuideIntroVC alloc]init];
-//    }
-    
-    
     [self customizeInterface];
     [self firstInstall];
     [self Getipinfo];
@@ -54,6 +47,7 @@
     [self initFirebase];
     [self initFlurry];
     [self initThinkingData];
+    [self configRealm];
     self.window.rootViewController = [[DDLaunchViewController alloc] init];
     [self.window makeKeyAndVisible];
     return YES;

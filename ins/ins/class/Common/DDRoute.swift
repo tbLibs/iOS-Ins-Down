@@ -24,4 +24,32 @@ class DDRoute: NSObject {
             break
         }
     }
+    
+    /// 跳转主页面
+    func setNormalRootVC() {
+        let config = DDTabbarControllerConfig()
+        config.tabBarController.delegate = self
+        KWindow?.rootViewController = config.tabBarController
+    }
+    
+    /// 去引导页
+    func setRootVC() {
+        // 判断window.rootViewController
+        let isShowGuide = DDUserDefaults.getValue(forKey: firstInstall) as? Bool ?? false
+        if isShowGuide {
+            DDRoute.shared.toGuideVC()
+        } else {
+            setNormalRootVC()
+        }
+    }
+    
+}
+
+
+extension DDRoute: UITabBarControllerDelegate {
+    func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
+        if tabBarController.selectedIndex == 1 {
+            ThinkingAnalyticsSDK.sharedInstance()?.track("click_home_more")
+        }
+    }
 }

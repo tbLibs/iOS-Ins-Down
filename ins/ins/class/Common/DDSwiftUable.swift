@@ -8,13 +8,15 @@
 import Foundation
 import SwiftUI
 
-protocol DDSwiftUIable: UIViewController {
+protocol SwiftUIable {
     
+    /// 为UIKit的VC设置swiftUI页面
+    /// - Parameter swiftUIView: swiftUI的页面
     func setSwiftUIView<Content: View>(swiftUIView: Content)
     
 }
 
-extension DDSwiftUIable {
+extension SwiftUIable where Self: UIViewController {
     
     func setSwiftUIView<Content: View>(swiftUIView: Content) {
         let hostingController = UIHostingController(rootView: swiftUIView)

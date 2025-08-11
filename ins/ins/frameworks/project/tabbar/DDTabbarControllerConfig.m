@@ -41,76 +41,63 @@
     return _tabBarController;
 }
 - (NSArray *)viewControllers {
+    
+    DDAnalyticsViewController * analyticsVC = [[DDAnalyticsViewController alloc] init];
+    DDNavigationController * analytics_nav = [[DDNavigationController alloc] initWithRootViewController:analyticsVC];
+    
+    DDStoriesViewController * storiesVC = [[DDStoriesViewController alloc] init];
+    DDNavigationController * storiesVC_nav = [[DDNavigationController alloc] initWithRootViewController:storiesVC];
+    
     DDRepostViewController *Repost_vc = [[DDRepostViewController alloc] init];
     DDNavigationController *Repost_nav = [[DDNavigationController alloc] initWithRootViewController:Repost_vc];
-    
-    
-    DDHashTagsViewController *hashTags_vc = [[DDHashTagsViewController alloc] init];
-    DDNavigationController *hashTags_nav = [[DDNavigationController alloc] initWithRootViewController:hashTags_vc];
-    
-    DDScheduleViewController *Schedule_vc = [[DDScheduleViewController alloc] init];
-    DDNavigationController *Schedule_nav = [[DDNavigationController alloc] initWithRootViewController:Schedule_vc];
-    
-    DDCaptionViewController *caption_vc = [[DDCaptionViewController alloc] init];
-    DDNavigationController *caption_nav = [[DDNavigationController alloc] initWithRootViewController:caption_vc];
-    
     
     DDMoreViewController *more_vc = [[DDMoreViewController alloc] init];
     DDNavigationController *more_nav = [[DDNavigationController alloc] initWithRootViewController:more_vc];
     
   
     NSArray *viewControllers = @[
-                                    Repost_nav,
-//                                    caption_nav,
-//                                    Schedule_nav,
-//                                    hashTags_nav,
-                                    more_nav,
-                                 ];
+        analytics_nav,
+        storiesVC_nav,
+        Repost_nav,
+        more_nav,
+    ];
     
 
     return viewControllers;
 }
 
 - (NSArray *)tabBarItemsAttributesForController {
-
+    
+    NSDictionary * analyticsTabBarItemsAttributes = @{
+        CYLTabBarItemTitle : @"Analytics",
+        CYLTabBarItemImage : @"tabbar_Repost_unselect",
+        CYLTabBarItemSelectedImage : @"tabbar_Repost_select"
+    };
+    
+    NSDictionary * storiesTabBarItemsAttributes = @{
+        CYLTabBarItemTitle : @"Stories",
+        CYLTabBarItemImage : @"tabbar_Repost_unselect",
+        CYLTabBarItemSelectedImage : @"tabbar_Repost_select"
+    };
     
     NSDictionary *firstTabBarItemsAttributes = @{
-                                                    CYLTabBarItemTitle :STRING(@"RepostVideo_RepostVideo"),
-                                                    CYLTabBarItemImage : @"tabbar_Repost_unselect",
-                                                    CYLTabBarItemSelectedImage : @"tabbar_Repost_select"
-                                                };
-    NSDictionary *secondTabBarItemsAttributes = @{
-                                                    CYLTabBarItemTitle :STRING(@"Hashtags_Hashtags"),
-                                                    CYLTabBarItemImage : @"tabbar_Hastags_unselect",
-                                                    CYLTabBarItemSelectedImage : @"tabbar_Hastags_select"
-                                                  };
+        CYLTabBarItemTitle :STRING(@"RepostVideo_RepostVideo"),
+        CYLTabBarItemImage : @"tabbar_Repost_unselect",
+        CYLTabBarItemSelectedImage : @"tabbar_Repost_select"
+    };
     
-    
-    NSDictionary *thirdTabBarItemsAttributes = @{
-                                                    CYLTabBarItemTitle :STRING(@"Schedule_Schedule"),
-                                                    CYLTabBarItemImage : @"tabbar_Schedule_unselect",
-                                                    CYLTabBarItemSelectedImage : @"tabbar_Schedule_select"
-                                                  };
-    NSDictionary *fourTabBarItemsAttributes  = @{
-                                                    CYLTabBarItemTitle : STRING(@"AICaption_AICaption"),
-                                                    CYLTabBarItemImage : @"tabbar_caption_unselect",
-                                                    CYLTabBarItemSelectedImage : @"tabbar_caption_select"
-                                                  };
     NSDictionary *fiveTabBarItemsAttributes = @{
-                                                    CYLTabBarItemTitle : STRING(@"More_More"),
-                                                    CYLTabBarItemImage : @"home_more_unselete",
-                                                    CYLTabBarItemSelectedImage : @"home_more_seleted",
-                                                  };
+        CYLTabBarItemTitle : STRING(@"More_More"),
+        CYLTabBarItemImage : @"home_more_unselete",
+        CYLTabBarItemSelectedImage : @"home_more_seleted",
+    };
     
     NSArray *tabBarItemsAttributes = @[
-                                        firstTabBarItemsAttributes,
-//                                        fourTabBarItemsAttributes,
-//                                        thirdTabBarItemsAttributes,
-//                                        secondTabBarItemsAttributes,
-                                        
-                                        
-                                        fiveTabBarItemsAttributes,
-                                       ];
+        analyticsTabBarItemsAttributes,
+        storiesTabBarItemsAttributes,
+        firstTabBarItemsAttributes,
+        fiveTabBarItemsAttributes,
+    ];
     return tabBarItemsAttributes;
 }
 

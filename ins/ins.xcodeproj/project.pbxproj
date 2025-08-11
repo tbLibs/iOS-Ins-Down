@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		48D84D31AD0774800D6C919E /* libPods-ins.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D542B0048D59EE12BCA20578 /* libPods-ins.a */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* TRCUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */; };
@@ -18,8 +17,18 @@
 		4B4728352E45CE71005FF675 /* banner1.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728322E45CE71005FF675 /* banner1.mp4 */; };
 		4B4728362E45CE71005FF675 /* banner3.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728342E45CE71005FF675 /* banner3.mp4 */; };
 		4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728332E45CE71005FF675 /* banner2.mp4 */; };
-		4B47283C2E498A76005FF675 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4B47283B2E498A76005FF675 /* RealmSwift */; };
-		4B47283F2E498B0A005FF675 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4B47283E2E498B0A005FF675 /* RealmSwift */; };
+		4B4728412E4990B8005FF675 /* AppDelegate+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */; };
+		4B91FB3C2E49A02100F04749 /* DDApiManage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB352E49A02100F04749 /* DDApiManage.swift */; };
+		4B91FB3D2E49A02100F04749 /* DDApiHandle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB342E49A02100F04749 /* DDApiHandle.swift */; };
+		4B91FB3F2E49A02100F04749 /* DDApiResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB372E49A02100F04749 /* DDApiResponse.swift */; };
+		4B91FB402E49A02100F04749 /* DDRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB322E49A02100F04749 /* DDRequest.swift */; };
+		4B91FB412E49A02100F04749 /* DDApiRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB362E49A02100F04749 /* DDApiRequest.swift */; };
+		4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 4B91FB462E49BD1A00F04749 /* SwiftUIX */; };
+		4BA4A3662E49BDB50063E73F /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = 4BA4A3652E49BDB50063E73F /* SwiftUIIntrospect */; };
+		4BA4A3692E49C4D80063E73F /* DDAnalyticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */; };
+		4BA4A36B2E49C57D0063E73F /* DDAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */; };
+		4BA4A36E2E49C7820063E73F /* DDStoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A36D2E49C7820063E73F /* DDStoriesViewController.swift */; };
+		4BA4A3702E49C7B80063E73F /* DDStoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A36F2E49C7B80063E73F /* DDStoriesView.swift */; };
 		4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */; };
 		4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */; };
 		4BA8CC742E459D8D00A6186B /* remote_config_defaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */; };
@@ -212,9 +221,11 @@
 		BFBEE1612C8EE558007CD355 /* DYFStoreUserDefaultsPersistence.m in Sources */ = {isa = PBXBuildFile; fileRef = BFBEE1532C8EE558007CD355 /* DYFStoreUserDefaultsPersistence.m */; };
 		BFBEE1622C8EE558007CD355 /* NSObject+DYFAdd.m in Sources */ = {isa = PBXBuildFile; fileRef = BFBEE1552C8EE558007CD355 /* NSObject+DYFAdd.m */; };
 		BFBEE1632C8EE558007CD355 /* UIView+DYFAdd.m in Sources */ = {isa = PBXBuildFile; fileRef = BFBEE1572C8EE558007CD355 /* UIView+DYFAdd.m */; };
+		C6BB6C197A1E2F7F57A5DD7E /* Pods_ins.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4AAF13D13669A1B7F22FC140 /* Pods_ins.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		4AAF13D13669A1B7F22FC140 /* Pods_ins.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ins.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRCUserDefaults.swift; sourceTree = "<group>"; };
@@ -225,7 +236,17 @@
 		4B4728322E45CE71005FF675 /* banner1.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner1.mp4; sourceTree = "<group>"; };
 		4B4728332E45CE71005FF675 /* banner2.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner2.mp4; sourceTree = "<group>"; };
 		4B4728342E45CE71005FF675 /* banner3.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner3.mp4; sourceTree = "<group>"; };
+		4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate+Ex.swift"; sourceTree = "<group>"; };
 		4B6277C62E4450CD00ADE69C /* ins-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ins-Bridging-Header.h"; sourceTree = "<group>"; };
+		4B91FB322E49A02100F04749 /* DDRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDRequest.swift; sourceTree = "<group>"; };
+		4B91FB342E49A02100F04749 /* DDApiHandle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiHandle.swift; sourceTree = "<group>"; };
+		4B91FB352E49A02100F04749 /* DDApiManage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiManage.swift; sourceTree = "<group>"; };
+		4B91FB362E49A02100F04749 /* DDApiRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiRequest.swift; sourceTree = "<group>"; };
+		4B91FB372E49A02100F04749 /* DDApiResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiResponse.swift; sourceTree = "<group>"; };
+		4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsViewController.swift; sourceTree = "<group>"; };
+		4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsView.swift; sourceTree = "<group>"; };
+		4BA4A36D2E49C7820063E73F /* DDStoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesViewController.swift; sourceTree = "<group>"; };
+		4BA4A36F2E49C7B80063E73F /* DDStoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesView.swift; sourceTree = "<group>"; };
 		4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLaunchViewController.swift; sourceTree = "<group>"; };
 		4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Ex.swift"; sourceTree = "<group>"; };
 		4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = remote_config_defaults.plist; sourceTree = "<group>"; };
@@ -594,7 +615,6 @@
 		BFBEE1552C8EE558007CD355 /* NSObject+DYFAdd.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+DYFAdd.m"; sourceTree = "<group>"; };
 		BFBEE1562C8EE558007CD355 /* UIView+DYFAdd.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIView+DYFAdd.h"; sourceTree = "<group>"; };
 		BFBEE1572C8EE558007CD355 /* UIView+DYFAdd.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIView+DYFAdd.m"; sourceTree = "<group>"; };
-		D542B0048D59EE12BCA20578 /* libPods-ins.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ins.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		E85D4616DE2038E1E581A7BD /* Pods-ins.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.debug.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -603,10 +623,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4B47283C2E498A76005FF675 /* RealmSwift in Frameworks */,
+				4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */,
 				4BF3515D2E447F8B00B45EFE /* UIAdapter in Frameworks */,
-				4B47283F2E498B0A005FF675 /* RealmSwift in Frameworks */,
-				48D84D31AD0774800D6C919E /* libPods-ins.a in Frameworks */,
+				C6BB6C197A1E2F7F57A5DD7E /* Pods_ins.framework in Frameworks */,
+				4BA4A3662E49BDB50063E73F /* SwiftUIIntrospect in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -633,6 +653,52 @@
 				4B4728342E45CE71005FF675 /* banner3.mp4 */,
 			);
 			path = video;
+			sourceTree = "<group>";
+		};
+		4B91FB332E49A02100F04749 /* Request */ = {
+			isa = PBXGroup;
+			children = (
+				4B91FB322E49A02100F04749 /* DDRequest.swift */,
+			);
+			path = Request;
+			sourceTree = "<group>";
+		};
+		4B91FB382E49A02100F04749 /* Moya */ = {
+			isa = PBXGroup;
+			children = (
+				4B91FB332E49A02100F04749 /* Request */,
+				4B91FB342E49A02100F04749 /* DDApiHandle.swift */,
+				4B91FB352E49A02100F04749 /* DDApiManage.swift */,
+				4B91FB362E49A02100F04749 /* DDApiRequest.swift */,
+				4B91FB372E49A02100F04749 /* DDApiResponse.swift */,
+			);
+			path = Moya;
+			sourceTree = "<group>";
+		};
+		4B91FB3A2E49A02100F04749 /* NetWork */ = {
+			isa = PBXGroup;
+			children = (
+				4B91FB382E49A02100F04749 /* Moya */,
+			);
+			path = NetWork;
+			sourceTree = "<group>";
+		};
+		4BA4A3672E49C4A90063E73F /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */,
+				4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */,
+			);
+			path = Analytics;
+			sourceTree = "<group>";
+		};
+		4BA4A36C2E49C75C0063E73F /* Stories */ = {
+			isa = PBXGroup;
+			children = (
+				4BA4A36D2E49C7820063E73F /* DDStoriesViewController.swift */,
+				4BA4A36F2E49C7B80063E73F /* DDStoriesView.swift */,
+			);
+			path = Stories;
 			sourceTree = "<group>";
 		};
 		4BA8CC6B2E459AD300A6186B /* OB */ = {
@@ -664,6 +730,7 @@
 			isa = PBXGroup;
 			children = (
 				4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */,
+				4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -831,6 +898,9 @@
 		8586859E2A7243E2007BCDBB /* class */ = {
 			isa = PBXGroup;
 			children = (
+				4BA4A36C2E49C75C0063E73F /* Stories */,
+				4BA4A3672E49C4A90063E73F /* Analytics */,
+				4B91FB3A2E49A02100F04749 /* NetWork */,
 				4B4726C02E45A4F6005FF675 /* Common */,
 				4BA8CC6D2E459B5400A6186B /* Launch */,
 				4BA8CC6B2E459AD300A6186B /* OB */,
@@ -1376,7 +1446,7 @@
 			isa = PBXGroup;
 			children = (
 				85CCC8182BC3C3CC00BEBD1E /* CoreTelephony.framework */,
-				D542B0048D59EE12BCA20578 /* libPods-ins.a */,
+				4AAF13D13669A1B7F22FC140 /* Pods_ins.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1475,7 +1545,6 @@
 				8586857E2A72419B007BCDBB /* Sources */,
 				8586857F2A72419B007BCDBB /* Frameworks */,
 				858685802A72419B007BCDBB /* Resources */,
-				A8DBB572BB86B38B3149E3A1 /* [CP] Copy Pods Resources */,
 				14945ED7186838E286A9A721 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
@@ -1526,7 +1595,8 @@
 			mainGroup = 858685792A72419B007BCDBB;
 			packageReferences = (
 				4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */,
-				4B47283D2E498B0A005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */,
+				4B91FB452E49BD1A00F04749 /* XCRemoteSwiftPackageReference "SwiftUIX" */,
+				4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */,
 			);
 			productRefGroup = 858685832A72419B007BCDBB /* Products */;
 			projectDirPath = "";
@@ -1640,27 +1710,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		A8DBB572BB86B38B3149E3A1 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -1727,6 +1776,7 @@
 				4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */,
 				8586858D2A72419B007BCDBB /* ViewController.m in Sources */,
 				8554403C2A89DAB500413B3D /* DDHasTagsDetailHead.m in Sources */,
+				4BA4A36B2E49C57D0063E73F /* DDAnalyticsView.swift in Sources */,
 				8566F5962A776DEA001FF6BA /* DDRepostDetailHeader.m in Sources */,
 				85ACA6702A73611900E80791 /* DDRepostLoadingTableViewCell.m in Sources */,
 				85BE4EDA2A7CAEE900331A96 /* DDNetParameterModel.m in Sources */,
@@ -1737,10 +1787,12 @@
 				858686022A724715007BCDBB /* UIView+SUIAdditions.m in Sources */,
 				858686142A724715007BCDBB /* NSArray+SUIAdditions.m in Sources */,
 				8586861B2A724715007BCDBB /* SUITool.m in Sources */,
+				4BA4A3692E49C4D80063E73F /* DDAnalyticsViewController.swift in Sources */,
 				85B6395C2A8B2BE5004A5A19 /* DDEditCaptionViewController.m in Sources */,
 				8554403F2A8A027E00413B3D /* DDCaptionTableViewCell.m in Sources */,
 				858685FF2A724715007BCDBB /* UITableViewCell+SUIAdditions.m in Sources */,
 				BFBEE15B2C8EE558007CD355 /* DYFStore.m in Sources */,
+				4B4728412E4990B8005FF675 /* AppDelegate+Ex.swift in Sources */,
 				85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */,
 				8542BA6D2AA7611000BFB5E4 /* DDMyAcountTableViewCell.m in Sources */,
 				BFBEE15F2C8EE558007CD355 /* DYFStoreProduct.m in Sources */,
@@ -1750,6 +1802,11 @@
 				8566F5932A776413001FF6BA /* DDRepostDetailViewController.m in Sources */,
 				8591C4252A78DDE500330B0B /* DDRepostDetailProcessingViewController.m in Sources */,
 				859300A72A7BA4F500CD17E7 /* DDMenuViewController.m in Sources */,
+				4B91FB3C2E49A02100F04749 /* DDApiManage.swift in Sources */,
+				4B91FB3D2E49A02100F04749 /* DDApiHandle.swift in Sources */,
+				4B91FB3F2E49A02100F04749 /* DDApiResponse.swift in Sources */,
+				4B91FB402E49A02100F04749 /* DDRequest.swift in Sources */,
+				4B91FB412E49A02100F04749 /* DDApiRequest.swift in Sources */,
 				85B126F12BBD2D6500577C8C /* DDIAPType2TrialView.m in Sources */,
 				85ACA6762A7371D000E80791 /* DDRepostSectionView.m in Sources */,
 				855440472A8A2E4C00413B3D /* DDshceduleTimeViewController.m in Sources */,
@@ -1762,6 +1819,7 @@
 				8566F5A82A77A3E4001FF6BA /* DDRepostDetaiMedialModel.m in Sources */,
 				859620C52A85E14E0066A13C /* DDCaptionViewController.m in Sources */,
 				858685872A72419B007BCDBB /* AppDelegate.m in Sources */,
+				4BA4A3702E49C7B80063E73F /* DDStoriesView.swift in Sources */,
 				BFBEE15A2C8EE558007CD355 /* DYFLoadingView.m in Sources */,
 				8586863A2A726912007BCDBB /* DDRepostView_noData.m in Sources */,
 				85AC3E1B2A94626700DCC3A2 /* DDAnalyzeTool.m in Sources */,
@@ -1812,6 +1870,7 @@
 				853C3AB52A79F19E003A2954 /* DDRepostDetailHeaderCollectionViewCell_vedio.m in Sources */,
 				859620C12A85E0C40066A13C /* DDScheduleViewController.m in Sources */,
 				85BB282C2A988677006F229C /* DDWebViewInsLoginViewController.m in Sources */,
+				4BA4A36E2E49C7820063E73F /* DDStoriesViewController.swift in Sources */,
 				85BE4EF02A7CEB5400331A96 /* Reachability.m in Sources */,
 				858685A72A724463007BCDBB /* DDNavigationController.m in Sources */,
 				858685FE2A724715007BCDBB /* UITextView+SUIAdditions.m in Sources */,
@@ -2089,20 +2148,20 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		4B4728382E498A76005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+		4B91FB452E49BD1A00F04749 /* XCRemoteSwiftPackageReference "SwiftUIX" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/realm/realm-swift.git";
+			repositoryURL = "https://github.com/SwiftUIX/SwiftUIX.git";
 			requirement = {
-				branch = master;
-				kind = branch;
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.4;
 			};
 		};
-		4B47283D2E498B0A005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+		4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/realm/realm-swift.git";
+			repositoryURL = "https://github.com/siteline/swiftui-introspect";
 			requirement = {
-				branch = master;
-				kind = branch;
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.0;
 			};
 		};
 		4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */ = {
@@ -2116,15 +2175,15 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		4B47283B2E498A76005FF675 /* RealmSwift */ = {
+		4B91FB462E49BD1A00F04749 /* SwiftUIX */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4B4728382E498A76005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = RealmSwift;
+			package = 4B91FB452E49BD1A00F04749 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
+			productName = SwiftUIX;
 		};
-		4B47283E2E498B0A005FF675 /* RealmSwift */ = {
+		4BA4A3652E49BDB50063E73F /* SwiftUIIntrospect */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4B47283D2E498B0A005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */;
-			productName = RealmSwift;
+			package = 4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */;
+			productName = SwiftUIIntrospect;
 		};
 		4BF3515C2E447F8B00B45EFE /* UIAdapter */ = {
 			isa = XCSwiftPackageProductDependency;

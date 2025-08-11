@@ -1,6 +1,7 @@
 # Uncomment the next line to define a global platform for your project
 platform :ios, '12.0'
 use_modular_headers!
+use_frameworks!
 
 post_install do |installer|
   installer.pods_project.targets.each do |target|
@@ -11,6 +12,11 @@ post_install do |installer|
       xcconfig_mod = xcconfig.gsub(/DT_TOOLCHAIN_DIR/, "TOOLCHAIN_DIR")
       File.open(xcconfig_path, "w") { |file| file << xcconfig_mod }
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', 'DD_LEGACY_MACROS=1']
+      
+      if target.name == 'HandyJSON'
+        config.build_settings['SWIFT_COMPILATION_MODE'] = 'incremental'
+      end
+      
     end
   end
   
@@ -21,6 +27,9 @@ post_install do |installer|
       end
 
 end
+
+
+
 
 target 'ins' do
 	pod 'AFNetworking'
@@ -56,7 +65,12 @@ target 'ins' do
   pod 'RxSwift'
   pod 'RxCocoa'
   pod "RxGesture"
+  pod 'RealmSwift', '~>10'
+#  解析数据
+  pod 'HandyJSON'
   #  自适应尺寸
 #  pod 'UIAdapter'
   
 end
+
+

@@ -9,3 +9,4 @@
 #import <ThinkingSDK.h>
 #import "InsGuideIntroVC.h"
 #import "DDNavigationController.h"
+#import "AppDelegate.h"

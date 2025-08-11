@@ -10,7 +10,7 @@ import SwiftUI
 import AVKit
 
 
-class DDOB1ViewController: DDViewController, DDSwiftUIable {
+class DDOB1ViewController: DDViewController, SwiftUIable {
     
     var ob1VM = DDOB1ViewModel()
     
@@ -30,11 +30,17 @@ class DDOB1ViewController: DDViewController, DDSwiftUIable {
         // 加载swiftUI
         let ob1View = DDOB1View(vm: ob1VM)
         setSwiftUIView(swiftUIView: ob1View)
+        
+        ob1VM.clickNext = {
+            debugPrint("pushNext-vc")
+            DDRoute.shared.setNormalRootVC()
+        }
+        
     }
 
 }
 
-class OB1DataModel: Identifiable {
+struct OB1DataModel: Identifiable {
     var id = UUID()
     var videoName = ""
     var title = ""
@@ -48,14 +54,19 @@ class DDOB1ViewModel: ObservableObject {
     /// 视频播放器的player
     @Published var player: AVPlayer = AVPlayer()
     
+    var clickNext: (() -> Void)?
+    
+    
     init() {
         dataArr = [
-            OB1DataModel()
+            OB1DataModel(videoName: "banner1", title: "Who Unfollowed, Visited, Blocked & More"),
+            OB1DataModel(videoName: "banner2", title: "Switch between accounts"),
+            OB1DataModel(videoName: "banner3", title: "Boost Your Profile"),
         ]
     }
     
     /// 开始播放
-    func startPlay() {
+    func startPlay(model: OB1DataModel) {
         NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime,
                                                object: nil,
                                                queue: .main) { [weak self] _ in
@@ -63,7 +74,7 @@ class DDOB1ViewModel: ObservableObject {
             player.seek(to: .zero)
             player.play()
         }
-        setPlayItem(videoName: "banner1")
+        setPlayItem(videoName: model.videoName)
     }
     
     /// 设置视频的url
@@ -76,6 +87,7 @@ class DDOB1ViewModel: ObservableObject {
             } else {
                 player.replaceCurrentItem(with: playerItem)
             }
+            player.seek(to: .zero)
             player.play()
         }
     }
@@ -84,6 +96,10 @@ class DDOB1ViewModel: ObservableObject {
     func removeObserver() {
         player.pause()
         NotificationCenter.default.removeObserver(self)
+    }
+    
+    func pushNext() {
+        clickNext?()
     }
     
 }
