@@ -36,14 +36,13 @@
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
     
-    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
-        [self setNormalRootVC];
-    }else{
-        self.window.rootViewController=[[InsGuideIntroVC alloc]init];
-    }
+//    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
+//        [self setNormalRootVC];
+//    }else{
+//        self.window.rootViewController=[[InsGuideIntroVC alloc]init];
+//    }
     
     
-    [self.window makeKeyAndVisible];
     [self customizeInterface];
     [self firstInstall];
     [self Getipinfo];
@@ -55,6 +54,8 @@
     [self initFirebase];
     [self initFlurry];
     [self initThinkingData];
+    self.window.rootViewController = [[DDLaunchViewController alloc] init];
+    [self.window makeKeyAndVisible];
     return YES;
 }
 
@@ -260,18 +261,18 @@
 }
 -(void)initFirebase{
     [FIRApp configure];
-    self.remoteConfig = [FIRRemoteConfig remoteConfig];
-    FIRRemoteConfigSettings *remoteConfigSettings = [[FIRRemoteConfigSettings alloc] init];
-    remoteConfigSettings.minimumFetchInterval = 0;
-    self.remoteConfig.configSettings = remoteConfigSettings;
-    [self.remoteConfig fetchAndActivateWithCompletionHandler:^(FIRRemoteConfigFetchAndActivateStatus status, NSError * _Nullable error) {
-        if (status == FIRRemoteConfigFetchAndActivateStatusSuccessFetchedFromRemote) {
-            FIRRemoteConfigValue *value =   [self.remoteConfig configValueForKey:@"iapType"];
-            if (value.numberValue) {
-                DDVipTool.iapType = value.numberValue;
-            }
-        }
-    }];
+//    self.remoteConfig = [FIRRemoteConfig remoteConfig];
+//    FIRRemoteConfigSettings *remoteConfigSettings = [[FIRRemoteConfigSettings alloc] init];
+//    remoteConfigSettings.minimumFetchInterval = 0;
+//    self.remoteConfig.configSettings = remoteConfigSettings;
+//    [self.remoteConfig fetchAndActivateWithCompletionHandler:^(FIRRemoteConfigFetchAndActivateStatus status, NSError * _Nullable error) {
+//        if (status == FIRRemoteConfigFetchAndActivateStatusSuccessFetchedFromRemote) {
+//            FIRRemoteConfigValue *value =   [self.remoteConfig configValueForKey:@"iapType"];
+//            if (value.numberValue) {
+//                DDVipTool.iapType = value.numberValue;
+//            }
+//        }
+//    }];
 }
 -(void)initFlurry{
         FlurrySessionBuilder* builder = [[[[FlurrySessionBuilder new]

@@ -7,6 +7,24 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		48D84D31AD0774800D6C919E /* libPods-ins.a in Frameworks */ = {isa = PBXBuildFile; fileRef = D542B0048D59EE12BCA20578 /* libPods-ins.a */; };
+		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
+		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
+		4B4726C62E45A733005FF675 /* TRCUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */; };
+		4B4726C82E45A88B005FF675 /* DDRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C72E45A88B005FF675 /* DDRoute.swift */; };
+		4B4726CA2E45AC16005FF675 /* DDOB1ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */; };
+		4B4726CC2E45AFE2005FF675 /* DDOB1View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */; };
+		4B4726CE2E45B118005FF675 /* DDSwiftUable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CD2E45B118005FF675 /* DDSwiftUable.swift */; };
+		4B4728352E45CE71005FF675 /* banner1.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728322E45CE71005FF675 /* banner1.mp4 */; };
+		4B4728362E45CE71005FF675 /* banner3.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728342E45CE71005FF675 /* banner3.mp4 */; };
+		4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728332E45CE71005FF675 /* banner2.mp4 */; };
+		4B47283C2E498A76005FF675 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4B47283B2E498A76005FF675 /* RealmSwift */; };
+		4B47283F2E498B0A005FF675 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4B47283E2E498B0A005FF675 /* RealmSwift */; };
+		4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */; };
+		4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */; };
+		4BA8CC742E459D8D00A6186B /* remote_config_defaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */; };
+		4BF3515A2E447D8600B45EFE /* DDFansMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF351592E447D8600B45EFE /* DDFansMain.swift */; };
+		4BF3515D2E447F8B00B45EFE /* UIAdapter in Frameworks */ = {isa = PBXBuildFile; productRef = 4BF3515C2E447F8B00B45EFE /* UIAdapter */; };
 		8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852582992AA56B3300CB83BB /* DDRepostViewController.m */; };
 		8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */; };
 		85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */; };
@@ -194,12 +212,25 @@
 		BFBEE1612C8EE558007CD355 /* DYFStoreUserDefaultsPersistence.m in Sources */ = {isa = PBXBuildFile; fileRef = BFBEE1532C8EE558007CD355 /* DYFStoreUserDefaultsPersistence.m */; };
 		BFBEE1622C8EE558007CD355 /* NSObject+DYFAdd.m in Sources */ = {isa = PBXBuildFile; fileRef = BFBEE1552C8EE558007CD355 /* NSObject+DYFAdd.m */; };
 		BFBEE1632C8EE558007CD355 /* UIView+DYFAdd.m in Sources */ = {isa = PBXBuildFile; fileRef = BFBEE1572C8EE558007CD355 /* UIView+DYFAdd.m */; };
-		F6FD18DD7B8E54C5B23CFACE /* libPods-ins.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 771CEF94FFFA8E0EB5D3565C /* libPods-ins.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		49B8592E32DAF957B18C6B49 /* Pods-ins.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.release.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.release.xcconfig"; sourceTree = "<group>"; };
-		771CEF94FFFA8E0EB5D3565C /* libPods-ins.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ins.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
+		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
+		4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRCUserDefaults.swift; sourceTree = "<group>"; };
+		4B4726C72E45A88B005FF675 /* DDRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDRoute.swift; sourceTree = "<group>"; };
+		4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOB1ViewController.swift; sourceTree = "<group>"; };
+		4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOB1View.swift; sourceTree = "<group>"; };
+		4B4726CD2E45B118005FF675 /* DDSwiftUable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSwiftUable.swift; sourceTree = "<group>"; };
+		4B4728322E45CE71005FF675 /* banner1.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner1.mp4; sourceTree = "<group>"; };
+		4B4728332E45CE71005FF675 /* banner2.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner2.mp4; sourceTree = "<group>"; };
+		4B4728342E45CE71005FF675 /* banner3.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner3.mp4; sourceTree = "<group>"; };
+		4B6277C62E4450CD00ADE69C /* ins-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ins-Bridging-Header.h"; sourceTree = "<group>"; };
+		4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLaunchViewController.swift; sourceTree = "<group>"; };
+		4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Ex.swift"; sourceTree = "<group>"; };
+		4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = remote_config_defaults.plist; sourceTree = "<group>"; };
+		4BF351592E447D8600B45EFE /* DDFansMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDFansMain.swift; sourceTree = "<group>"; };
+		6ABC011DD7EA787CEAF54D52 /* Pods-ins.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.release.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.release.xcconfig"; sourceTree = "<group>"; };
 		852582992AA56B3300CB83BB /* DDRepostViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDRepostViewController.m; sourceTree = "<group>"; };
 		8525829D2AA5745B00CB83BB /* DDUserDeafultTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDUserDeafultTool.h; sourceTree = "<group>"; };
 		8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDUserDeafultTool.m; sourceTree = "<group>"; };
@@ -563,7 +594,8 @@
 		BFBEE1552C8EE558007CD355 /* NSObject+DYFAdd.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "NSObject+DYFAdd.m"; sourceTree = "<group>"; };
 		BFBEE1562C8EE558007CD355 /* UIView+DYFAdd.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIView+DYFAdd.h"; sourceTree = "<group>"; };
 		BFBEE1572C8EE558007CD355 /* UIView+DYFAdd.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIView+DYFAdd.m"; sourceTree = "<group>"; };
-		C035D0C30182544ED8EADB34 /* Pods-ins.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.debug.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.debug.xcconfig"; sourceTree = "<group>"; };
+		D542B0048D59EE12BCA20578 /* libPods-ins.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-ins.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		E85D4616DE2038E1E581A7BD /* Pods-ins.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.debug.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -571,18 +603,84 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F6FD18DD7B8E54C5B23CFACE /* libPods-ins.a in Frameworks */,
+				4B47283C2E498A76005FF675 /* RealmSwift in Frameworks */,
+				4BF3515D2E447F8B00B45EFE /* UIAdapter in Frameworks */,
+				4B47283F2E498B0A005FF675 /* RealmSwift in Frameworks */,
+				48D84D31AD0774800D6C919E /* libPods-ins.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4B4726C02E45A4F6005FF675 /* Common */ = {
+			isa = PBXGroup;
+			children = (
+				4B4726C12E45A508005FF675 /* DDCommon.swift */,
+				4B4726C32E45A591005FF675 /* DDConst.swift */,
+				4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */,
+				4B4726C72E45A88B005FF675 /* DDRoute.swift */,
+				4B4726CD2E45B118005FF675 /* DDSwiftUable.swift */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		4B4728312E45CE47005FF675 /* video */ = {
+			isa = PBXGroup;
+			children = (
+				4B4728322E45CE71005FF675 /* banner1.mp4 */,
+				4B4728332E45CE71005FF675 /* banner2.mp4 */,
+				4B4728342E45CE71005FF675 /* banner3.mp4 */,
+			);
+			path = video;
+			sourceTree = "<group>";
+		};
+		4BA8CC6B2E459AD300A6186B /* OB */ = {
+			isa = PBXGroup;
+			children = (
+				4BA8CC6C2E459ADC00A6186B /* OB1 */,
+			);
+			path = OB;
+			sourceTree = "<group>";
+		};
+		4BA8CC6C2E459ADC00A6186B /* OB1 */ = {
+			isa = PBXGroup;
+			children = (
+				4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */,
+				4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */,
+			);
+			path = OB1;
+			sourceTree = "<group>";
+		};
+		4BA8CC6D2E459B5400A6186B /* Launch */ = {
+			isa = PBXGroup;
+			children = (
+				4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */,
+			);
+			path = Launch;
+			sourceTree = "<group>";
+		};
+		4BA8CC702E459C7800A6186B /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		4BF351582E447D7400B45EFE /* Fans */ = {
+			isa = PBXGroup;
+			children = (
+				4BF351592E447D8600B45EFE /* DDFansMain.swift */,
+			);
+			path = Fans;
+			sourceTree = "<group>";
+		};
 		83D2C0A51448E61433A1C70A /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				C035D0C30182544ED8EADB34 /* Pods-ins.debug.xcconfig */,
-				49B8592E32DAF957B18C6B49 /* Pods-ins.release.xcconfig */,
+				E85D4616DE2038E1E581A7BD /* Pods-ins.debug.xcconfig */,
+				6ABC011DD7EA787CEAF54D52 /* Pods-ins.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -621,13 +719,6 @@
 				855440462A8A2E4C00413B3D /* DDshceduleTimeViewController.m */,
 			);
 			path = schedule;
-			sourceTree = "<group>";
-		};
-		855440482A8A391C00413B3D /* framework */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = framework;
 			sourceTree = "<group>";
 		};
 		8566F5862A7749C3001FF6BA /* DataBase */ = {
@@ -732,6 +823,7 @@
 				858685932A72419C007BCDBB /* LaunchScreen.storyboard */,
 				858685962A72419C007BCDBB /* Info.plist */,
 				858685972A72419C007BCDBB /* main.m */,
+				4B6277C62E4450CD00ADE69C /* ins-Bridging-Header.h */,
 			);
 			path = ins;
 			sourceTree = "<group>";
@@ -739,6 +831,10 @@
 		8586859E2A7243E2007BCDBB /* class */ = {
 			isa = PBXGroup;
 			children = (
+				4B4726C02E45A4F6005FF675 /* Common */,
+				4BA8CC6D2E459B5400A6186B /* Launch */,
+				4BA8CC6B2E459AD300A6186B /* OB */,
+				4BF351582E447D7400B45EFE /* Fans */,
 				BFBEE0F22C8EA567007CD355 /* Guide */,
 				85293E8A2AD3A6AA00643E34 /* more */,
 				859620C92A85E3B60066A13C /* comment */,
@@ -763,10 +859,10 @@
 		858685A02A7243F9007BCDBB /* project */ = {
 			isa = PBXGroup;
 			children = (
+				4BA8CC702E459C7800A6186B /* Extension */,
 				BFBEE1582C8EE558007CD355 /* DYFStoreKit */,
 				BFBEE0F92C8EA964007CD355 /* Font */,
 				85AC3E252A949C3200DCC3A2 /* language */,
-				855440482A8A391C00413B3D /* framework */,
 				859620B62A85DD950066A13C /* tabbar */,
 				85BE4EF12A7CFA7300331A96 /* tool */,
 				853C3AB62A7A5B6A003A2954 /* category */,
@@ -985,6 +1081,8 @@
 		8586862A2A725A54007BCDBB /* Resource */ = {
 			isa = PBXGroup;
 			children = (
+				4B4728312E45CE47005FF675 /* video */,
+				4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */,
 				854B05EF2BC664BB00D594BE /* GoogleService-Info.plist */,
 				8586862D2A725A67007BCDBB /* Poppins-Medium.ttf */,
 				8586862C2A725A67007BCDBB /* Poppins-Regular.ttf */,
@@ -1278,7 +1376,7 @@
 			isa = PBXGroup;
 			children = (
 				85CCC8182BC3C3CC00BEBD1E /* CoreTelephony.framework */,
-				771CEF94FFFA8E0EB5D3565C /* libPods-ins.a */,
+				D542B0048D59EE12BCA20578 /* libPods-ins.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -1373,11 +1471,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 8586859B2A72419C007BCDBB /* Build configuration list for PBXNativeTarget "ins" */;
 			buildPhases = (
-				1C5FFB6521EF29F541AA5DE6 /* [CP] Check Pods Manifest.lock */,
+				10DA8925D6F4A5C1AE0EB57D /* [CP] Check Pods Manifest.lock */,
 				8586857E2A72419B007BCDBB /* Sources */,
 				8586857F2A72419B007BCDBB /* Frameworks */,
 				858685802A72419B007BCDBB /* Resources */,
-				6AFA42E86E5A19EFDE3FBBAD /* [CP] Copy Pods Resources */,
+				A8DBB572BB86B38B3149E3A1 /* [CP] Copy Pods Resources */,
+				14945ED7186838E286A9A721 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1400,7 +1499,7 @@
 				TargetAttributes = {
 					858685812A72419B007BCDBB = {
 						CreatedOnToolsVersion = 14.3;
-						LastSwiftMigration = 1430;
+						LastSwiftMigration = 1640;
 					};
 				};
 			};
@@ -1425,6 +1524,10 @@
 				th,
 			);
 			mainGroup = 858685792A72419B007BCDBB;
+			packageReferences = (
+				4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */,
+				4B47283D2E498B0A005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */,
+			);
 			productRefGroup = 858685832A72419B007BCDBB /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -1443,6 +1546,7 @@
 				BFBEE1342C8EA97F007CD355 /* OpenSans-SemiBold.ttf in Resources */,
 				853963812AA19C5800FBC0E1 /* ins.js in Resources */,
 				BFBEE13B2C8EA97F007CD355 /* OpenSans-ExtraBold.ttf in Resources */,
+				4BA8CC742E459D8D00A6186B /* remote_config_defaults.plist in Resources */,
 				BFBEE1382C8EA97F007CD355 /* OpenSans-MediumItalic.ttf in Resources */,
 				8586862E2A725A67007BCDBB /* Poppins-SemiBold.ttf in Resources */,
 				BFBEE13F2C8EA97F007CD355 /* OpenSans_Condensed-BoldItalic.ttf in Resources */,
@@ -1478,6 +1582,9 @@
 				BFBEE12F2C8EA97F007CD355 /* OpenSans_Condensed-ExtraBoldItalic.ttf in Resources */,
 				BFBEE12C2C8EA97F007CD355 /* OpenSans_SemiCondensed-Bold.ttf in Resources */,
 				BFBEE1242C8EA97F007CD355 /* OpenSans-Bold.ttf in Resources */,
+				4B4728352E45CE71005FF675 /* banner1.mp4 in Resources */,
+				4B4728362E45CE71005FF675 /* banner3.mp4 in Resources */,
+				4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */,
 				854B05F02BC664BC00D594BE /* GoogleService-Info.plist in Resources */,
 				8586862F2A725A67007BCDBB /* Poppins-Regular.ttf in Resources */,
 				BFBEE12B2C8EA97F007CD355 /* OpenSans-Light.ttf in Resources */,
@@ -1490,7 +1597,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		1C5FFB6521EF29F541AA5DE6 /* [CP] Check Pods Manifest.lock */ = {
+		10DA8925D6F4A5C1AE0EB57D /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1512,7 +1619,28 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		6AFA42E86E5A19EFDE3FBBAD /* [CP] Copy Pods Resources */ = {
+		14945ED7186838E286A9A721 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A8DBB572BB86B38B3149E3A1 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -1520,9 +1648,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1536,6 +1668,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4B4726C62E45A733005FF675 /* TRCUserDefaults.swift in Sources */,
 				85AC3E1E2A9492D000DCC3A2 /* DDLangueViewController.m in Sources */,
 				8591C4152A78B6DA00330B0B /* DDRepostDetailMoreSetView.m in Sources */,
 				85B172062A8211E70073FBDC /* DDIAPViewController.m in Sources */,
@@ -1552,9 +1685,11 @@
 				85FC22BA2AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m in Sources */,
 				8542BA6A2AA7606000BFB5E4 /* DDMyAccountViewController.m in Sources */,
 				8591C4212A78DDAF00330B0B /* ZZCountingLabel.m in Sources */,
+				4B4726C42E45A591005FF675 /* DDConst.swift in Sources */,
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
 				858686052A724715007BCDBB /* UITextField+SUIAdditions.m in Sources */,
 				85B912632AD3B3C400D41B7F /* DDMoreTableViewCell_Style0_iconView.m in Sources */,
+				4B4726CE2E45B118005FF675 /* DDSwiftUable.swift in Sources */,
 				BFBEE1602C8EE558007CD355 /* DYFStoreTransaction.m in Sources */,
 				8566F58C2A774A03001FF6BA /* DDDataBaseTool.m in Sources */,
 				8586860C2A724715007BCDBB /* NSDictionary+SUISafeAccess.m in Sources */,
@@ -1568,6 +1703,7 @@
 				85BE4EF42A7CFA8100331A96 /* ASDESTools.m in Sources */,
 				858686012A724715007BCDBB /* UIButton+SUIAdditions.m in Sources */,
 				8586860F2A724715007BCDBB /* NSData+SUIAdditions.m in Sources */,
+				4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */,
 				859620D02A8612790066A13C /* DDHasTagsDetailTableViewCell.m in Sources */,
 				85FAD2462A837BAE00F6C4EA /* DDHowToRepostViewController.m in Sources */,
 				8566F5AB2A77B405001FF6BA /* DDRepostDetailHeaderCollectionViewCell.m in Sources */,
@@ -1577,6 +1713,7 @@
 				85917C732A970BD600885DDA /* DDCationNoData_Cell.m in Sources */,
 				85FAD2492A83957200F6C4EA /* DDVipTool.m in Sources */,
 				8591C4222A78DDAF00330B0B /* ZZCircleProgress.m in Sources */,
+				4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */,
 				858686082A724715007BCDBB /* UIControl+SUIAdditions.m in Sources */,
 				858686182A724715007BCDBB /* SUITool+Delay.m in Sources */,
 				BFBEE0F52C8EA5D5007CD355 /* InsGuideIntroVC.m in Sources */,
@@ -1587,6 +1724,7 @@
 				8583F2B22A8E083A0081428F /* DDRepostAnalyzeWrong.m in Sources */,
 				85ACA6792A7378EB00E80791 /* DDRepostModel.m in Sources */,
 				858686162A724715007BCDBB /* NSString+SUIRegex.m in Sources */,
+				4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */,
 				8586858D2A72419B007BCDBB /* ViewController.m in Sources */,
 				8554403C2A89DAB500413B3D /* DDHasTagsDetailHead.m in Sources */,
 				8566F5962A776DEA001FF6BA /* DDRepostDetailHeader.m in Sources */,
@@ -1595,6 +1733,7 @@
 				859300AA2A7BA7C500CD17E7 /* DDMenuTableViewCell.m in Sources */,
 				85917C852A97626500885DDA /* DDHashtagsFlowlayout.m in Sources */,
 				85B912602AD3AFA000D41B7F /* DDMoreTableViewCell_Style1.m in Sources */,
+				4B4726CC2E45AFE2005FF675 /* DDOB1View.swift in Sources */,
 				858686022A724715007BCDBB /* UIView+SUIAdditions.m in Sources */,
 				858686142A724715007BCDBB /* NSArray+SUIAdditions.m in Sources */,
 				8586861B2A724715007BCDBB /* SUITool.m in Sources */,
@@ -1606,6 +1745,7 @@
 				8542BA6D2AA7611000BFB5E4 /* DDMyAcountTableViewCell.m in Sources */,
 				BFBEE15F2C8EE558007CD355 /* DYFStoreProduct.m in Sources */,
 				858685B42A7246CC007BCDBB /* UITextView+Placeholder.m in Sources */,
+				4BF3515A2E447D8600B45EFE /* DDFansMain.swift in Sources */,
 				858686092A724715007BCDBB /* UIImage+SUIAdditions.m in Sources */,
 				8566F5932A776413001FF6BA /* DDRepostDetailViewController.m in Sources */,
 				8591C4252A78DDE500330B0B /* DDRepostDetailProcessingViewController.m in Sources */,
@@ -1641,12 +1781,14 @@
 				8586860E2A724715007BCDBB /* NSIndexPath+SUIAdditions.m in Sources */,
 				858686122A724715007BCDBB /* NSDictionary+SUIAdditions.m in Sources */,
 				859300A12A7B7E0E00CD17E7 /* DDPhotoAuthorizationViewController.m in Sources */,
+				4B4726CA2E45AC16005FF675 /* DDOB1ViewController.swift in Sources */,
 				85B1720F2A824EC50073FBDC /* DDIAPTrialView.m in Sources */,
 				85D301092AC2FA290020428D /* DDIAPModel.m in Sources */,
 				859620CD2A85E3D50066A13C /* DDSearchView.m in Sources */,
 				8591C40B2A78A4AC00330B0B /* DDRepostDetailModal.m in Sources */,
 				8586860A2A724715007BCDBB /* UIScrollView+SUIAdditions.m in Sources */,
 				858686262A72563D007BCDBB /* DDThemColorTool.m in Sources */,
+				4B4726C82E45A88B005FF675 /* DDRoute.swift in Sources */,
 				859620BD2A85DF760066A13C /* DDHashTagsViewController.m in Sources */,
 				853C3AB92A7A5B94003A2954 /* UIImage+DDWaterMark.m in Sources */,
 				85C2FD122A8CA07F003CA574 /* DDscheduleNoDataView.m in Sources */,
@@ -1841,7 +1983,7 @@
 		};
 		8586859C2A72419C007BCDBB /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C035D0C30182544ED8EADB34 /* Pods-ins.debug.xcconfig */;
+			baseConfigurationReference = E85D4616DE2038E1E581A7BD /* Pods-ins.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1875,6 +2017,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -1883,7 +2026,7 @@
 		};
 		8586859D2A72419C007BCDBB /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 49B8592E32DAF957B18C6B49 /* Pods-ins.release.xcconfig */;
+			baseConfigurationReference = 6ABC011DD7EA787CEAF54D52 /* Pods-ins.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -1916,6 +2059,7 @@
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -1943,6 +2087,51 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4B4728382E498A76005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+		4B47283D2E498B0A005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/realm/realm-swift.git";
+			requirement = {
+				branch = master;
+				kind = branch;
+			};
+		};
+		4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/lixiang1994/UIAdapter.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.4.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4B47283B2E498A76005FF675 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4B4728382E498A76005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+		4B47283E2E498B0A005FF675 /* RealmSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4B47283D2E498B0A005FF675 /* XCRemoteSwiftPackageReference "realm-swift" */;
+			productName = RealmSwift;
+		};
+		4BF3515C2E447F8B00B45EFE /* UIAdapter */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */;
+			productName = UIAdapter;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8586857A2A72419B007BCDBB /* Project object */;
 }

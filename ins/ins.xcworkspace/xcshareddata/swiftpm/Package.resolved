@@ -1,0 +1,33 @@
+{
+  "originHash" : "b26f41d8e867daf6351d7dc7d7e6af4a19caa9d8705677dfb63ade571e948648",
+  "pins" : [
+    {
+      "identity" : "realm-core",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/realm/realm-core.git",
+      "state" : {
+        "revision" : "cccb3ca9e26ec452a29f2f0d4050d1e38b8a3d43",
+        "version" : "14.14.0"
+      }
+    },
+    {
+      "identity" : "realm-swift",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/realm/realm-swift.git",
+      "state" : {
+        "branch" : "master",
+        "revision" : "5fcba6408c99eb3596bf5ae148bfc1a33b5adebd"
+      }
+    },
+    {
+      "identity" : "uiadapter",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/lixiang1994/UIAdapter.git",
+      "state" : {
+        "revision" : "3b1a441b0c33128a003faacca438e91b27888a61",
+        "version" : "1.4.0"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -39,6 +39,7 @@ target 'ins' do
   pod 'FirebaseAnalytics'
   pod 'FirebaseCrashlytics'
   pod 'FirebasePerformance'
+  pod 'FirebaseRemoteConfig'
   pod 'DYFRuntimeProvider'
   pod 'DYFStoreReceiptVerifier'
   pod 'XYIAPKit'
@@ -47,4 +48,15 @@ target 'ins' do
   pod 'XYIAPKit/UserDefaultPersistence'
   pod 'XYIAPKit/KeychainPersistence'
   pod 'BRPickerView'
+#  pod 'LookinServer', :configurations => ['Debug']
+  #  可视化App数据
+  pod 'WoodPeckeriOS', :configurations => 'Debug'
+
+  pod 'Moya/RxSwift', '~> 15.0'
+  pod 'RxSwift'
+  pod 'RxCocoa'
+  pod "RxGesture"
+  #  自适应尺寸
+#  pod 'UIAdapter'
+  
 end

@@ -136,7 +136,18 @@
 
     NSHTTPURLResponse *response = (NSHTTPURLResponse *)navigationResponse.response;
     WKHTTPCookieStore *cookirStore = webView.configuration.websiteDataStore.httpCookieStore;
+    
     [cookirStore getAllCookies:^(NSArray<NSHTTPCookie *> * _Nonnull cookies) {
+        [cookies enumerateObjectsUsingBlock:^(NSHTTPCookie * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
+            NSHTTPCookieStorage * storage = [NSHTTPCookieStorage sharedHTTPCookieStorage];
+            [storage setCookie:obj];
+        }];
+    }];
+    
+    NSLog(@"%@", [NSHTTPCookieStorage sharedHTTPCookieStorage]);
+    
+    [cookirStore getAllCookies:^(NSArray<NSHTTPCookie *> * _Nonnull cookies) {
+        
         [cookies enumerateObjectsUsingBlock:^(NSHTTPCookie * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
             if([obj.name isEqualToString:@"sessionid"]){
                 [[ThinkingAnalyticsSDK sharedInstance] track:@"ins_login_s"];

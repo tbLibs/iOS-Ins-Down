@@ -42,4 +42,6 @@
 #import "XYStore.h"
 #import "XYStoreiTunesReceiptVerifier.h"
 #import "XYStoreUserDefaultsPersistence.h"
+#import "ins-Swift.h"
+
 #endif /* insHeader_h */
