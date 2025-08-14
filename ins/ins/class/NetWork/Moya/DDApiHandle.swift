@@ -8,7 +8,6 @@
 import Foundation
 import Moya
 import RxSwift
-import HandyJSON
 import Alamofire
 
 //class CustomSessionDelegate: SessionDelegate, @unchecked Sendable {
@@ -45,10 +44,44 @@ class DDApiTool {
     /// - Returns: dict
     func headers() -> [String: String] {
         var dic:[String: String] = [String: String]()
-        dic = ["Content-Type": "application/json;charset=utf8"]
-        dic["Accept"] = "application/json"
+        dic["x-ig-app-id"] = "936619743392459"
+        dic["Cookie"] = getCookie()
+        dic["User-Agent"] = "Instagram 321.0.0.13.117 (iPhone14,5; iOS 16_6; en_US; scale=3.00; 1170x2532; 461478123)"
         return dic
     }
+    
+    /// 获取Cookie
+    func getCookie() -> String {
+        let stor = HTTPCookieStorage.shared
+        guard let cookies = stor.cookies else { return "" }
+        // 过滤出APP端需要的Cookie
+        let arr = cookies.filter {
+            $0.name == "ig_did" ||
+            $0.name == "mid" ||
+            $0.name == "ds_user_id" ||
+            $0.name == "csrftoken" ||
+            $0.name == "sessionid"
+        }
+        // 拼接Cookies字符串
+        let cookieString = arr.map { "\($0.name)=\($0.value)" }.joined(separator: "; ")
+        return cookieString
+    }
+    
+    /// 获取用户的id
+    var userId: String {
+        let stor = HTTPCookieStorage.shared
+        guard let cookies = stor.cookies else { return "" }
+        if let id = cookies.first(where: { $0.name == "ds_user_id" })?.value {
+            return id
+        } else {
+            return ""
+        }
+    }
+    
+    
+    /// instagram的baseurl
+    var baseUrl: URL = URL(string: "https://i.instagram.com")!
+    
 }
 
 class DDApiHandle: PluginType {
@@ -79,21 +112,6 @@ class DDApiHandle: PluginType {
     
 }
 
-// MARK: - - 对RXSwift的ObservableType进行扩展
-extension ObservableType where Element == Response {
-    func mapModel<T: HandyJSON>(_ type: T.Type) -> Observable<T> {
-        return flatMap { response -> Observable<T> in
-            return Observable.just(response.mapModel(T.self))
-        }
-    }
-}
-// MARK: - - 对Response扩展
-extension Response {
-    func mapModel<T: HandyJSON>(_ type: T.Type) -> T {
-        let jsonString = String.init(data: data, encoding: .utf8)
-        return JSONDeserializer<T>.deserializeFrom(json: jsonString) ?? T.init()
-    }
-}
 
 class DisposeBagHelper {
     public static let share = DisposeBagHelper()

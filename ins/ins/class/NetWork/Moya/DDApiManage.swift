@@ -7,25 +7,24 @@
 
 import Foundation
 import RxSwift
-import HandyJSON
 import RxCocoa
 import Moya
 import Alamofire
 
-// 创建一个带有自定义 SessionDelegate 的 Session
-//let session = Session(
-//    delegate: CustomSessionDelegate(),
-//    serverTrustManager: nil
-//)
 
- var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])
-// swiftlint:disable identifier_name
-//var ApiRequest = MoyaProvider<ApiType>(session: session, plugins: [TRCApiHandle()])
-// swiftlint:enable identifier_name
+//var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])
+
+var ApiRequest = MoyaProvider<ApiType>(stubClosure: MoyaProvider.immediatelyStub, plugins: [DDApiHandle()])
 
 enum ApiType {
-    ///  通过用户名查询用户详情
+    /// 通过用户id查询用户详情
     case getUserInfo
+    /// 获取用户的关注列表
+    case getUserFollowing
+    /// 获取用户的粉丝列表
+    case getUserFollowers
+    /// 获取用户的帖子列表
+    case getUserPosts
     
 }
 
@@ -33,31 +32,34 @@ extension ApiType: TargetType {
     
     
     var baseURL: URL {
-        switch self {
-            
-        case .getUserInfo:
-            return URL(string: "http://:8060")!
-        }
-        
+        DDApiTool.share.baseUrl
     }
     
     var path: String {
+        let userId = DDApiTool.share.userId
+        
         switch self {
         case .getUserInfo:
-            return "/launch/"
+            return "/api/v1/users/\(userId)/info/"
+        case .getUserFollowing:
+            return "/api/v1/friendships/\(userId)/following/"
+        case .getUserFollowers:
+            return "/api/v1/friendships/\(userId)/followers/"
+        case .getUserPosts:
+            return "/api/v1/feed/user/\(userId)/"
         }
     }
     
     var method: Moya.Method {
         switch self {
-        case .getUserInfo:
-                .post
+        case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts:
+                .get
         }
     }
     
     var task: Moya.Task {
         var parmerDic = [String: Any]()
-        var encoding: ParameterEncoding
+        let encoding: ParameterEncoding
         switch self.method {
         case .post, .put:
             encoding = JSONEncoding.default
@@ -67,17 +69,50 @@ extension ApiType: TargetType {
         
         switch self {
         case .getUserInfo:
-            break
+            return .requestPlain
+        case .getUserFollowing:
+            parmerDic["count"] = 50
+        case .getUserFollowers:
+            parmerDic["count"] = 50
+            parmerDic["search_surface"] = "follow_list_page"
+        case .getUserPosts:
+            parmerDic["count"] = 50
         }
         return .requestParameters(parameters: parmerDic, encoding: encoding)
         
     }
     
     var headers: [String : String]? {
+        return DDApiTool.share.headers()
+    }
+    
+    var sampleData: Data {
+        var mockData = Data()
+        
         switch self {
         case .getUserInfo:
-            return DDApiTool.share.headers()
+            mockData = loadLocalJSON("getUserInfo")?.data(using: .utf8) ?? Data()
+        case .getUserPosts:
+            mockData = loadLocalJSON("getUserPosts")?.data(using: .utf8) ?? Data()
+        case .getUserFollowers:
+            mockData = loadLocalJSON("getUserfollowers")?.data(using: .utf8) ?? Data()
+        case .getUserFollowing:
+            mockData = loadLocalJSON("getUserfollowing")?.data(using: .utf8) ?? Data()
+        default:
+            break
         }
+        return mockData
+    }
+    
+    
+    /// 读取本地json文件
+    func loadLocalJSON(_ jsonName: String) -> String? {
+        guard let path = Bundle.main.path(forResource: jsonName, ofType: "json"),
+              let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
+              let jsonString = String(data: data, encoding: .utf8) else {
+            return nil
+        }
+        return jsonString
     }
     
 }

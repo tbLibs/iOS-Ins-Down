@@ -43,6 +43,17 @@ class DDRoute: NSObject {
         }
     }
     
+    /// 跳转登录页面
+    func toLogin(_ callBack: (()->Void)? = nil) {
+        let vc = DDWebViewInsLoginViewController()
+        vc.callBack = {
+            callBack?()
+        }
+        let nav = DDNavigationController(rootViewController: vc)
+        nav.modalPresentationStyle = .fullScreen
+        UIViewController.getCurrentViewController()?.present(nav, animated: true)
+    }
+    
 }
 
 

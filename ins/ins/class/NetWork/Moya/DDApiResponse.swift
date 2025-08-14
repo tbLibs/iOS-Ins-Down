@@ -6,16 +6,47 @@
 //
 
 import Foundation
-import HandyJSON
+import RealmSwift
+import ObjectMapper
 
-class DDApiResponse<T>: HandyJSON {
-    var Code = 0
-    var Message = ""
-    var Data: T?
+class DDApiResponse: Mappable {
+    required init?(map: ObjectMapper.Map) {
+        
+    }
+    
+    func mapping(map: ObjectMapper.Map) {
+        status <- map["status"]
+    }
+    
     required init() {}
     
-//    lazy var isSuccess: Bool = {
-//        Code == 1
-//    }()
+    var status = ""
+    
+    lazy var isSuccess: Bool = {
+        status == "ok"
+    }()
     
 }
+
+class DDCommonUserResponse<T: Mappable>: DDApiResponse {
+    
+    /// 用户信息
+    var user: T?
+    
+    /// 关注和粉丝列表
+    var users: [T]?
+    
+    /// posts列表
+    var items: [T]?
+    
+    override func mapping(map: ObjectMapper.Map) {
+        super.mapping(map: map)
+        user  <- map["user"]
+        users <- map["users"]
+        items <- map["items"]
+    }
+}
+
+
+
+

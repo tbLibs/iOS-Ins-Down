@@ -12,7 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface DDViewController : UIViewController
 -(void)back;
-
+-(void)GoIapVC;
 @end
 
 NS_ASSUME_NONNULL_END

@@ -26,7 +26,11 @@
 #import <FIRRemoteConfig.h>
 
 #import <CoreTelephony/CTCellularData.h>
-@interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate>
+#import <GCDWebServer/GCDWebServer.h>
+
+@interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate> {
+    GCDWebServer* _webServer;
+}
 @property(nonatomic, strong) FIRRemoteConfig *remoteConfig;
 @end
 
@@ -50,6 +54,13 @@
     [self configRealm];
     self.window.rootViewController = [[DDLaunchViewController alloc] init];
     [self.window makeKeyAndVisible];
+    
+    
+    GCDWebServer* webServer = [[GCDWebServer alloc] init];
+    [webServer addGETHandlerForBasePath:@"/" directoryPath:NSHomeDirectory() indexFilename:nil cacheAge:3600 allowRangeRequests:YES];
+    [webServer startWithOptions:@{GCDWebServerOption_Port: @(8080)} error:nil];
+    NSLog(@"Visit %@ in your web browser", webServer.serverURL.absoluteString);
+    
     return YES;
 }
 

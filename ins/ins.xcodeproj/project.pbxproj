@@ -9,11 +9,11 @@
 /* Begin PBXBuildFile section */
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
-		4B4726C62E45A733005FF675 /* TRCUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */; };
+		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
 		4B4726C82E45A88B005FF675 /* DDRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C72E45A88B005FF675 /* DDRoute.swift */; };
 		4B4726CA2E45AC16005FF675 /* DDOB1ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */; };
 		4B4726CC2E45AFE2005FF675 /* DDOB1View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */; };
-		4B4726CE2E45B118005FF675 /* DDSwiftUable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CD2E45B118005FF675 /* DDSwiftUable.swift */; };
+		4B4726CE2E45B118005FF675 /* SwiftUable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CD2E45B118005FF675 /* SwiftUable.swift */; };
 		4B4728352E45CE71005FF675 /* banner1.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728322E45CE71005FF675 /* banner1.mp4 */; };
 		4B4728362E45CE71005FF675 /* banner3.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728342E45CE71005FF675 /* banner3.mp4 */; };
 		4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728332E45CE71005FF675 /* banner2.mp4 */; };
@@ -29,6 +29,16 @@
 		4BA4A36B2E49C57D0063E73F /* DDAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */; };
 		4BA4A36E2E49C7820063E73F /* DDStoriesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A36D2E49C7820063E73F /* DDStoriesViewController.swift */; };
 		4BA4A3702E49C7B80063E73F /* DDStoriesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A36F2E49C7B80063E73F /* DDStoriesView.swift */; };
+		4BA4A3732E49EC380063E73F /* RealmDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A3722E49EC380063E73F /* RealmDB.swift */; };
+		4BA4A3C92E4AF5A50063E73F /* DDInsDataTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A3C82E4AF5A50063E73F /* DDInsDataTool.swift */; };
+		4BA4A5302E4B44010063E73F /* UIViewController+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A52F2E4B44010063E73F /* UIViewController+Ex.swift */; };
+		4BA4A5372E4D93EB0063E73F /* Response+ObjectMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A5322E4D93EB0063E73F /* Response+ObjectMapper.swift */; };
+		4BA4A5382E4D93EB0063E73F /* ObservableType+ObjectMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A5342E4D93EB0063E73F /* ObservableType+ObjectMapper.swift */; };
+		4BA4A5392E4D93EB0063E73F /* Single+ObjectMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A5352E4D93EB0063E73F /* Single+ObjectMapper.swift */; };
+		4BA4A5442E4DC2160063E73F /* getUserPosts.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5432E4DC2160063E73F /* getUserPosts.json */; };
+		4BA4A5462E4DCC490063E73F /* getUserInfo.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5452E4DCC490063E73F /* getUserInfo.json */; };
+		4BA4A54A2E4DE0B50063E73F /* getUserfollowers.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */; };
+		4BA4A54C2E4DE7570063E73F /* getUserfollowing.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */; };
 		4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */; };
 		4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */; };
 		4BA8CC742E459D8D00A6186B /* remote_config_defaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */; };
@@ -228,11 +238,11 @@
 		4AAF13D13669A1B7F22FC140 /* Pods_ins.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ins.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
-		4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TRCUserDefaults.swift; sourceTree = "<group>"; };
+		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
 		4B4726C72E45A88B005FF675 /* DDRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDRoute.swift; sourceTree = "<group>"; };
 		4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOB1ViewController.swift; sourceTree = "<group>"; };
 		4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOB1View.swift; sourceTree = "<group>"; };
-		4B4726CD2E45B118005FF675 /* DDSwiftUable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSwiftUable.swift; sourceTree = "<group>"; };
+		4B4726CD2E45B118005FF675 /* SwiftUable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUable.swift; sourceTree = "<group>"; };
 		4B4728322E45CE71005FF675 /* banner1.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner1.mp4; sourceTree = "<group>"; };
 		4B4728332E45CE71005FF675 /* banner2.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner2.mp4; sourceTree = "<group>"; };
 		4B4728342E45CE71005FF675 /* banner3.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner3.mp4; sourceTree = "<group>"; };
@@ -247,6 +257,16 @@
 		4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsView.swift; sourceTree = "<group>"; };
 		4BA4A36D2E49C7820063E73F /* DDStoriesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesViewController.swift; sourceTree = "<group>"; };
 		4BA4A36F2E49C7B80063E73F /* DDStoriesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesView.swift; sourceTree = "<group>"; };
+		4BA4A3722E49EC380063E73F /* RealmDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealmDB.swift; sourceTree = "<group>"; };
+		4BA4A3C82E4AF5A50063E73F /* DDInsDataTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDInsDataTool.swift; sourceTree = "<group>"; };
+		4BA4A52F2E4B44010063E73F /* UIViewController+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+Ex.swift"; sourceTree = "<group>"; };
+		4BA4A5322E4D93EB0063E73F /* Response+ObjectMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Response+ObjectMapper.swift"; sourceTree = "<group>"; };
+		4BA4A5342E4D93EB0063E73F /* ObservableType+ObjectMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ObservableType+ObjectMapper.swift"; sourceTree = "<group>"; };
+		4BA4A5352E4D93EB0063E73F /* Single+ObjectMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Single+ObjectMapper.swift"; sourceTree = "<group>"; };
+		4BA4A5432E4DC2160063E73F /* getUserPosts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserPosts.json; sourceTree = "<group>"; };
+		4BA4A5452E4DCC490063E73F /* getUserInfo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserInfo.json; sourceTree = "<group>"; };
+		4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowers.json; sourceTree = "<group>"; };
+		4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowing.json; sourceTree = "<group>"; };
 		4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLaunchViewController.swift; sourceTree = "<group>"; };
 		4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Ex.swift"; sourceTree = "<group>"; };
 		4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = remote_config_defaults.plist; sourceTree = "<group>"; };
@@ -638,9 +658,10 @@
 			children = (
 				4B4726C12E45A508005FF675 /* DDCommon.swift */,
 				4B4726C32E45A591005FF675 /* DDConst.swift */,
-				4B4726C52E45A733005FF675 /* TRCUserDefaults.swift */,
+				4B4726C52E45A733005FF675 /* DDUserDefaults.swift */,
 				4B4726C72E45A88B005FF675 /* DDRoute.swift */,
-				4B4726CD2E45B118005FF675 /* DDSwiftUable.swift */,
+				4B4726CD2E45B118005FF675 /* SwiftUable.swift */,
+				4BA4A3C82E4AF5A50063E73F /* DDInsDataTool.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -678,6 +699,8 @@
 		4B91FB3A2E49A02100F04749 /* NetWork */ = {
 			isa = PBXGroup;
 			children = (
+				4BA4A53A2E4D997C0063E73F /* Mock */,
+				4BA4A5312E4D93470063E73F /* Moya-ObjectMapper */,
 				4B91FB382E49A02100F04749 /* Moya */,
 			);
 			path = NetWork;
@@ -699,6 +722,51 @@
 				4BA4A36F2E49C7B80063E73F /* DDStoriesView.swift */,
 			);
 			path = Stories;
+			sourceTree = "<group>";
+		};
+		4BA4A3712E49EC250063E73F /* RealmDB */ = {
+			isa = PBXGroup;
+			children = (
+				4BA4A3722E49EC380063E73F /* RealmDB.swift */,
+			);
+			path = RealmDB;
+			sourceTree = "<group>";
+		};
+		4BA4A5312E4D93470063E73F /* Moya-ObjectMapper */ = {
+			isa = PBXGroup;
+			children = (
+				4BA4A5332E4D93EB0063E73F /* Core */,
+				4BA4A5362E4D93EB0063E73F /* RxSwift */,
+			);
+			path = "Moya-ObjectMapper";
+			sourceTree = "<group>";
+		};
+		4BA4A5332E4D93EB0063E73F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				4BA4A5322E4D93EB0063E73F /* Response+ObjectMapper.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		4BA4A5362E4D93EB0063E73F /* RxSwift */ = {
+			isa = PBXGroup;
+			children = (
+				4BA4A5342E4D93EB0063E73F /* ObservableType+ObjectMapper.swift */,
+				4BA4A5352E4D93EB0063E73F /* Single+ObjectMapper.swift */,
+			);
+			path = RxSwift;
+			sourceTree = "<group>";
+		};
+		4BA4A53A2E4D997C0063E73F /* Mock */ = {
+			isa = PBXGroup;
+			children = (
+				4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */,
+				4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */,
+				4BA4A5432E4DC2160063E73F /* getUserPosts.json */,
+				4BA4A5452E4DCC490063E73F /* getUserInfo.json */,
+			);
+			path = Mock;
 			sourceTree = "<group>";
 		};
 		4BA8CC6B2E459AD300A6186B /* OB */ = {
@@ -729,6 +797,7 @@
 		4BA8CC702E459C7800A6186B /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				4BA4A52F2E4B44010063E73F /* UIViewController+Ex.swift */,
 				4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */,
 				4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */,
 			);
@@ -898,6 +967,7 @@
 		8586859E2A7243E2007BCDBB /* class */ = {
 			isa = PBXGroup;
 			children = (
+				4BA4A3712E49EC250063E73F /* RealmDB */,
 				4BA4A36C2E49C75C0063E73F /* Stories */,
 				4BA4A3672E49C4A90063E73F /* Analytics */,
 				4B91FB3A2E49A02100F04749 /* NetWork */,
@@ -1627,6 +1697,7 @@
 				BFBEE1222C8EA97F007CD355 /* OpenSans_Condensed-Light.ttf in Resources */,
 				BFBEE13A2C8EA97F007CD355 /* OpenSans_SemiCondensed-SemiBold.ttf in Resources */,
 				BFBEE1262C8EA97F007CD355 /* OpenSans-ExtraBoldItalic.ttf in Resources */,
+				4BA4A54C2E4DE7570063E73F /* getUserfollowing.json in Resources */,
 				BFBEE12A2C8EA97F007CD355 /* OpenSans_SemiCondensed-ExtraBold.ttf in Resources */,
 				BFBEE1232C8EA97F007CD355 /* OpenSans_Condensed-SemiBold.ttf in Resources */,
 				BFBEE1252C8EA97F007CD355 /* OpenSans-BoldItalic.ttf in Resources */,
@@ -1634,6 +1705,7 @@
 				BFBEE1322C8EA97F007CD355 /* OpenSans_SemiCondensed-BoldItalic.ttf in Resources */,
 				BFBEE11E2C8EA97F007CD355 /* OpenSans_Condensed-Medium.ttf in Resources */,
 				BFBEE1282C8EA97F007CD355 /* OpenSans_SemiCondensed-SemiBoldItalic.ttf in Resources */,
+				4BA4A5462E4DCC490063E73F /* getUserInfo.json in Resources */,
 				BFBEE12D2C8EA97F007CD355 /* OpenSans_SemiCondensed-Regular.ttf in Resources */,
 				BFBEE11F2C8EA97F007CD355 /* OpenSans-Medium.ttf in Resources */,
 				BFBEE1302C8EA97F007CD355 /* OpenSans_Condensed-ExtraBold.ttf in Resources */,
@@ -1647,7 +1719,9 @@
 				BFBEE13E2C8EA97F007CD355 /* OpenSans_SemiCondensed-Medium.ttf in Resources */,
 				BFBEE13D2C8EA97F007CD355 /* OpenSans-LightItalic.ttf in Resources */,
 				BFBEE13C2C8EA97F007CD355 /* OpenSans_Condensed-MediumItalic.ttf in Resources */,
+				4BA4A5442E4DC2160063E73F /* getUserPosts.json in Resources */,
 				BFBEE1292C8EA97F007CD355 /* OpenSans_SemiCondensed-MediumItalic.ttf in Resources */,
+				4BA4A54A2E4DE0B50063E73F /* getUserfollowers.json in Resources */,
 				BFBEE1312C8EA97F007CD355 /* OpenSans_Condensed-Regular.ttf in Resources */,
 				BFBEE12F2C8EA97F007CD355 /* OpenSans_Condensed-ExtraBoldItalic.ttf in Resources */,
 				BFBEE12C2C8EA97F007CD355 /* OpenSans_SemiCondensed-Bold.ttf in Resources */,
@@ -1717,7 +1791,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4B4726C62E45A733005FF675 /* TRCUserDefaults.swift in Sources */,
+				4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */,
 				85AC3E1E2A9492D000DCC3A2 /* DDLangueViewController.m in Sources */,
 				8591C4152A78B6DA00330B0B /* DDRepostDetailMoreSetView.m in Sources */,
 				85B172062A8211E70073FBDC /* DDIAPViewController.m in Sources */,
@@ -1738,7 +1812,7 @@
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
 				858686052A724715007BCDBB /* UITextField+SUIAdditions.m in Sources */,
 				85B912632AD3B3C400D41B7F /* DDMoreTableViewCell_Style0_iconView.m in Sources */,
-				4B4726CE2E45B118005FF675 /* DDSwiftUable.swift in Sources */,
+				4B4726CE2E45B118005FF675 /* SwiftUable.swift in Sources */,
 				BFBEE1602C8EE558007CD355 /* DYFStoreTransaction.m in Sources */,
 				8566F58C2A774A03001FF6BA /* DDDataBaseTool.m in Sources */,
 				8586860C2A724715007BCDBB /* NSDictionary+SUISafeAccess.m in Sources */,
@@ -1763,6 +1837,7 @@
 				85FAD2492A83957200F6C4EA /* DDVipTool.m in Sources */,
 				8591C4222A78DDAF00330B0B /* ZZCircleProgress.m in Sources */,
 				4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */,
+				4BA4A5302E4B44010063E73F /* UIViewController+Ex.swift in Sources */,
 				858686082A724715007BCDBB /* UIControl+SUIAdditions.m in Sources */,
 				858686182A724715007BCDBB /* SUITool+Delay.m in Sources */,
 				BFBEE0F52C8EA5D5007CD355 /* InsGuideIntroVC.m in Sources */,
@@ -1773,6 +1848,7 @@
 				8583F2B22A8E083A0081428F /* DDRepostAnalyzeWrong.m in Sources */,
 				85ACA6792A7378EB00E80791 /* DDRepostModel.m in Sources */,
 				858686162A724715007BCDBB /* NSString+SUIRegex.m in Sources */,
+				4BA4A3C92E4AF5A50063E73F /* DDInsDataTool.swift in Sources */,
 				4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */,
 				8586858D2A72419B007BCDBB /* ViewController.m in Sources */,
 				8554403C2A89DAB500413B3D /* DDHasTagsDetailHead.m in Sources */,
@@ -1800,6 +1876,9 @@
 				4BF3515A2E447D8600B45EFE /* DDFansMain.swift in Sources */,
 				858686092A724715007BCDBB /* UIImage+SUIAdditions.m in Sources */,
 				8566F5932A776413001FF6BA /* DDRepostDetailViewController.m in Sources */,
+				4BA4A5372E4D93EB0063E73F /* Response+ObjectMapper.swift in Sources */,
+				4BA4A5382E4D93EB0063E73F /* ObservableType+ObjectMapper.swift in Sources */,
+				4BA4A5392E4D93EB0063E73F /* Single+ObjectMapper.swift in Sources */,
 				8591C4252A78DDE500330B0B /* DDRepostDetailProcessingViewController.m in Sources */,
 				859300A72A7BA4F500CD17E7 /* DDMenuViewController.m in Sources */,
 				4B91FB3C2E49A02100F04749 /* DDApiManage.swift in Sources */,
@@ -1808,6 +1887,7 @@
 				4B91FB402E49A02100F04749 /* DDRequest.swift in Sources */,
 				4B91FB412E49A02100F04749 /* DDApiRequest.swift in Sources */,
 				85B126F12BBD2D6500577C8C /* DDIAPType2TrialView.m in Sources */,
+				4BA4A3732E49EC380063E73F /* RealmDB.swift in Sources */,
 				85ACA6762A7371D000E80791 /* DDRepostSectionView.m in Sources */,
 				855440472A8A2E4C00413B3D /* DDshceduleTimeViewController.m in Sources */,
 				8566F5A52A778FF8001FF6BA /* DDRepostDetai_style_1_CollectionViewCell.m in Sources */,

@@ -1,5 +1,5 @@
 //
-//  DDSwiftUIable.swift
+//  SwiftUIable.swift
 //  ins
 //
 //  Created by 陶博 on 2025/8/8.
