@@ -70,14 +70,14 @@
     
     NSDictionary * analyticsTabBarItemsAttributes = @{
         CYLTabBarItemTitle : @"Analytics",
-        CYLTabBarItemImage : @"tabbar_Repost_unselect",
-        CYLTabBarItemSelectedImage : @"tabbar_Repost_select"
+        CYLTabBarItemImage : @"tabbar_analytics_nom",
+        CYLTabBarItemSelectedImage : @"tabbar_analytics_select"
     };
     
     NSDictionary * storiesTabBarItemsAttributes = @{
         CYLTabBarItemTitle : @"Stories",
-        CYLTabBarItemImage : @"tabbar_Repost_unselect",
-        CYLTabBarItemSelectedImage : @"tabbar_Repost_select"
+        CYLTabBarItemImage : @"tabbar_stories_nom",
+        CYLTabBarItemSelectedImage : @"tabbar_stories_select"
     };
     
     NSDictionary *firstTabBarItemsAttributes = @{

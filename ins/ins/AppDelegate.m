@@ -55,11 +55,16 @@
     self.window.rootViewController = [[DDLaunchViewController alloc] init];
     [self.window makeKeyAndVisible];
     
+    UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
+    [appearance configureWithTransparentBackground];
+    [UINavigationBar appearance].standardAppearance = appearance;
+    [UINavigationBar appearance].scrollEdgeAppearance = appearance;
     
-    GCDWebServer* webServer = [[GCDWebServer alloc] init];
-    [webServer addGETHandlerForBasePath:@"/" directoryPath:NSHomeDirectory() indexFilename:nil cacheAge:3600 allowRangeRequests:YES];
-    [webServer startWithOptions:@{GCDWebServerOption_Port: @(8080)} error:nil];
-    NSLog(@"Visit %@ in your web browser", webServer.serverURL.absoluteString);
+    
+//    GCDWebServer* webServer = [[GCDWebServer alloc] init];
+//    [webServer addGETHandlerForBasePath:@"/" directoryPath:NSHomeDirectory() indexFilename:nil cacheAge:3600 allowRangeRequests:YES];
+//    [webServer startWithOptions:@{GCDWebServerOption_Port: @(8080)} error:nil];
+//    NSLog(@"Visit %@ in your web browser", webServer.serverURL.absoluteString);
     
     return YES;
 }

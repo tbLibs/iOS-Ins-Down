@@ -47,9 +47,9 @@
     NSSet *productIdentifiers = [NSSet new];
     
     if ([DDVipTool.iapType  intValue] == 2) {
-        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_discount,APP_product_id_month ,nil];
+        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_discount,APP_product_id_month, @"weekly2.99" ,nil];
     } else {
-        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_trial,APP_product_id_month ,nil];
+        productIdentifiers = [[NSSet alloc] initWithObjects:APP_product_id_week_trial,APP_product_id_month, @"weekly2.99" ,nil];
     }
     for (NSString *productId in productIdentifiers) {
         NSLog(@"内购状态:%d---%@", [XYStoreiTunesReceiptVerifier.shareInstance isSubscribedWithAutoRenewProduct:productId],productId);

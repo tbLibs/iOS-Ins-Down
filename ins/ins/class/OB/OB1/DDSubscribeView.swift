@@ -1,0 +1,133 @@
+//
+//  DDSubscribeView.swift
+//  ins
+//
+//  Created by 陶博 on 2025/8/15.
+//
+
+import SwiftUI
+import UIAdapter
+
+
+struct DDSubscribeView: View {
+    
+    @ObservedObject var vm: DDSubscribeViewModel
+    
+    var body: some View {
+        
+        NavigationView {
+            ZStack {
+                VStack {
+                    Color.black
+                }
+                .ignoresSafeArea()
+                VStack {
+                    
+                    ScrollView {
+                        Text("How Your Trial Period Works")
+                            .foregroundStyle(.white)
+                            .font(.system(size: 24.zoom(), weight: .bold))
+                            .frame(width: 180.zoom())
+                            .padding(EdgeInsets(top: 40.zoom(), leading: 0, bottom: 60.zoom(), trailing: 0))
+                        VStack(alignment: .leading, spacing: 0) {
+                            ForEach(Array(vm.streamArr.enumerated()), id: \.element.id) { index, model in
+                                HStack(alignment: .top ,spacing: 12) {
+                                    VStack(spacing: 0) {
+                                        Image(model.imageName)
+                                        if index != 2 {
+                                            Rectangle()
+                                                .fill(
+                                                    LinearGradient(colors: [Color(hex: "#00326A"),
+                                                                            Color(hex: "#000810")],
+                                                                   startPoint: .top,
+                                                                   endPoint: .bottom)
+                                                )
+                                                .frame(width: 6.zoom(), height: 78.zoom())
+                                        }
+                                    }
+                                    VStack(alignment: .leading) {
+                                        Text(model.title)
+                                            .font(.system(size: 16.zoom(), weight: .bold))
+                                        Text(model.content)
+                                            .font(.system(size: 11.zoom()))
+                                    }
+                                    .foregroundStyle(.white)
+                                }
+                                .padding(.leading, 24.zoom())
+                            }
+                        }
+                    }
+                    
+                    HStack(spacing: 4) {
+                        Text("Try 3 days for free. Then $2.99/week")
+                    }
+                    .foregroundStyle(.white)
+                    .font(.system(size: 14.zoom()))
+                    .padding(.top, 10.zoom())
+                    
+                    Button {
+                        vm.clickSubscribe?()
+                    } label: {
+                        Text("Get it Now!")
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .foregroundStyle(.white)
+                            .font(.system(size: 16, weight: .semibold))
+                            .background(Color(hex: "#0984FF"))
+                            .cornerRadius(16)
+                    }
+                    .frame(width: KWidth-40.zoom(), height: 54.zoom())
+                    .padding(.top, 14.zoom())
+                    
+                    HStack(spacing: 42.zoom()) {
+                        Button {
+                            vm.clickTermsofUse?()
+                        } label: {
+                            Text("Terms of Use")
+                        }
+                        Button {
+                            vm.clickPrivacyPolicy?()
+                        } label: {
+                            Text("Privacy Policy")
+                        }
+                    }
+                    .foregroundStyle(Color(hex: "#7A7A7A"))
+                    .font(.system(size: 10))
+                    .padding(.top, 26.zoom())
+                    
+                    Spacer()
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        DDRoute.shared.setNormalRootVC()
+                    } label: {
+                        Text("Not Now")
+                            .foregroundStyle(Color(hex: "#8D8D93"))
+                            .font(.system(size: 14.zoom(), weight: .regular))
+                    }
+
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        vm.clickRestore()
+                    } label: {
+                        Text("Restore")
+                            .foregroundStyle(Color(hex: "#8D8D93"))
+                            .font(.system(size: 14.zoom(), weight: .regular))
+                    }
+                }
+            }
+        }
+        .onAppear {
+            // 获取产品信息
+            
+        }
+        
+        
+    }
+}
+
+#Preview {
+    DDSubscribeView(vm: DDSubscribeViewModel())
+}

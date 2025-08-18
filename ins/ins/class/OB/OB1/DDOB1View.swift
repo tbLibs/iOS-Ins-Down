@@ -19,31 +19,39 @@ struct DDOB1View: View {
     @State private var selectedIndex = 0  // 当前页索引
     
     var body: some View {
-        VStack {
+        ZStack {
+            Image("bg_guidepage1")
+                .resizable()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .ignoresSafeArea()
             
-            ZStack {
+            
+            VStack {
+                VideoPlayer(player: vm.player)
+                    .frame(width: KWidth, height: KWidth/1090*1540)
+                    .onAppear {
+                        vm.startPlay(model: vm.dataArr.first!)
+                    }
+                    .onDisappear {
+                        vm.removeObserver()
+                    }
+                Spacer()
                 
-                VStack {
-                    VideoPlayer(player: vm.player)
-                        .frame(width: KWidth, height: KWidth/1090*1540)
-                        .onAppear {
-                            vm.startPlay(model: vm.dataArr.first!)
-                        }
-                        .onDisappear {
-                            vm.removeObserver()
-                        }
-                    Spacer()
-                    
-                }
-                
+            }
+            .ignoresSafeArea()
+            
+            VStack {
                 TabView(selection: $selectedIndex) {
-                    
                     ForEach(Array(vm.dataArr.enumerated()), id: \.element.id) { index, model in
                         VStack {
                             Spacer()
                             Text("\(model.title)")
+                                .multilineTextAlignment(.center)
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 20.zoom())
+                                .font(.system(size: 20.zoom(), weight: .semibold))
                         }
-                        .padding(.bottom, 40.zoom())
+                        .padding(.bottom, 45.zoom())
                         .tag(index)
                     }
                 }
@@ -54,25 +62,27 @@ struct DDOB1View: View {
                     vm.startPlay(model: model)
                 }
                 
-            }
-            .background(.blue)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            
-            Button {
-                if selectedIndex >= 2 {
-                    vm.pushNext()
-                } else {
-                    selectedIndex+=1
+                Button {
+                    if selectedIndex >= 2 {
+                        vm.pushNext()
+                    } else {
+                        selectedIndex+=1
+                    }
+                } label: {
+                    Text("Contiue")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .foregroundStyle(.white)
+                        .font(.system(size: 16, weight: .semibold))
+                        .background(Color(hex: "#0984FF"))
+                        .cornerRadius(16)
                 }
-            } label: {
-                Text("Contiue")
-                    
+                .frame(width: KWidth-40.zoom(), height: 54.zoom())
+                .padding(.bottom, 60.zoom())
+                
             }
-            .padding(.bottom, 60.zoom())
             
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.red)
     }
 }
 

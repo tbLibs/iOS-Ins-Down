@@ -16,9 +16,8 @@ class DDOB1ViewController: DDViewController, SwiftUIable {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
         commonInit()
-        
+        addObservable()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -31,11 +30,14 @@ class DDOB1ViewController: DDViewController, SwiftUIable {
         let ob1View = DDOB1View(vm: ob1VM)
         setSwiftUIView(swiftUIView: ob1View)
         
-        ob1VM.clickNext = {
-            debugPrint("pushNext-vc")
-            DDRoute.shared.setNormalRootVC()
+    }
+    
+    /// 添加监听
+    func addObservable() {
+        ob1VM.clickNext = { [weak self] in
+            let vc = DDSubscribePreviewController()
+            self?.navigationController?.pushViewController(vc, animated: true)
         }
-        
     }
 
 }
@@ -55,7 +57,6 @@ class DDOB1ViewModel: ObservableObject {
     @Published var player: AVPlayer = AVPlayer()
     
     var clickNext: (() -> Void)?
-    
     
     init() {
         dataArr = [

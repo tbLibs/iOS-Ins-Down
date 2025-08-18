@@ -39,11 +39,17 @@
 		4BA4A5462E4DCC490063E73F /* getUserInfo.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5452E4DCC490063E73F /* getUserInfo.json */; };
 		4BA4A54A2E4DE0B50063E73F /* getUserfollowers.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */; };
 		4BA4A54C2E4DE7570063E73F /* getUserfollowing.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */; };
+		4BA4AB1D2E4EEF420063E73F /* Color+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4AB1C2E4EEF420063E73F /* Color+Ex.swift */; };
 		4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */; };
 		4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */; };
 		4BA8CC742E459D8D00A6186B /* remote_config_defaults.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */; };
+		4BDF32B72E4EF671001AFE5D /* TBBasicLib in Frameworks */ = {isa = PBXBuildFile; productRef = 4BDF32B62E4EF671001AFE5D /* TBBasicLib */; };
+		4BDF32B92E4F0111001AFE5D /* DDSubscribePreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32B82E4F0111001AFE5D /* DDSubscribePreviewController.swift */; };
+		4BDF32BB2E4F0129001AFE5D /* DDSubscribePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32BA2E4F0129001AFE5D /* DDSubscribePreview.swift */; };
+		4BDF32BD2E4F2B61001AFE5D /* DDSubscribeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32BC2E4F2B61001AFE5D /* DDSubscribeViewController.swift */; };
+		4BDF32BF2E4F2BC0001AFE5D /* DDSubscribeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32BE2E4F2BC0001AFE5D /* DDSubscribeView.swift */; };
+		4BDF32C22E52CE47001AFE5D /* AlertToast in Frameworks */ = {isa = PBXBuildFile; productRef = 4BDF32C12E52CE47001AFE5D /* AlertToast */; };
 		4BF3515A2E447D8600B45EFE /* DDFansMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF351592E447D8600B45EFE /* DDFansMain.swift */; };
-		4BF3515D2E447F8B00B45EFE /* UIAdapter in Frameworks */ = {isa = PBXBuildFile; productRef = 4BF3515C2E447F8B00B45EFE /* UIAdapter */; };
 		8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852582992AA56B3300CB83BB /* DDRepostViewController.m */; };
 		8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */; };
 		85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */; };
@@ -267,9 +273,14 @@
 		4BA4A5452E4DCC490063E73F /* getUserInfo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserInfo.json; sourceTree = "<group>"; };
 		4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowers.json; sourceTree = "<group>"; };
 		4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowing.json; sourceTree = "<group>"; };
+		4BA4AB1C2E4EEF420063E73F /* Color+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Ex.swift"; sourceTree = "<group>"; };
 		4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLaunchViewController.swift; sourceTree = "<group>"; };
 		4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Ex.swift"; sourceTree = "<group>"; };
 		4BA8CC732E459D8D00A6186B /* remote_config_defaults.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = remote_config_defaults.plist; sourceTree = "<group>"; };
+		4BDF32B82E4F0111001AFE5D /* DDSubscribePreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribePreviewController.swift; sourceTree = "<group>"; };
+		4BDF32BA2E4F0129001AFE5D /* DDSubscribePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribePreview.swift; sourceTree = "<group>"; };
+		4BDF32BC2E4F2B61001AFE5D /* DDSubscribeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribeViewController.swift; sourceTree = "<group>"; };
+		4BDF32BE2E4F2BC0001AFE5D /* DDSubscribeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribeView.swift; sourceTree = "<group>"; };
 		4BF351592E447D8600B45EFE /* DDFansMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDFansMain.swift; sourceTree = "<group>"; };
 		6ABC011DD7EA787CEAF54D52 /* Pods-ins.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.release.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.release.xcconfig"; sourceTree = "<group>"; };
 		852582992AA56B3300CB83BB /* DDRepostViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDRepostViewController.m; sourceTree = "<group>"; };
@@ -644,8 +655,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */,
-				4BF3515D2E447F8B00B45EFE /* UIAdapter in Frameworks */,
 				C6BB6C197A1E2F7F57A5DD7E /* Pods_ins.framework in Frameworks */,
+				4BDF32B72E4EF671001AFE5D /* TBBasicLib in Frameworks */,
+				4BDF32C22E52CE47001AFE5D /* AlertToast in Frameworks */,
 				4BA4A3662E49BDB50063E73F /* SwiftUIIntrospect in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -782,6 +794,10 @@
 			children = (
 				4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */,
 				4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */,
+				4BDF32B82E4F0111001AFE5D /* DDSubscribePreviewController.swift */,
+				4BDF32BA2E4F0129001AFE5D /* DDSubscribePreview.swift */,
+				4BDF32BC2E4F2B61001AFE5D /* DDSubscribeViewController.swift */,
+				4BDF32BE2E4F2BC0001AFE5D /* DDSubscribeView.swift */,
 			);
 			path = OB1;
 			sourceTree = "<group>";
@@ -797,6 +813,7 @@
 		4BA8CC702E459C7800A6186B /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				4BA4AB1C2E4EEF420063E73F /* Color+Ex.swift */,
 				4BA4A52F2E4B44010063E73F /* UIViewController+Ex.swift */,
 				4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */,
 				4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */,
@@ -1664,9 +1681,10 @@
 			);
 			mainGroup = 858685792A72419B007BCDBB;
 			packageReferences = (
-				4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */,
 				4B91FB452E49BD1A00F04749 /* XCRemoteSwiftPackageReference "SwiftUIX" */,
 				4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */,
+				4BDF32B52E4EF671001AFE5D /* XCRemoteSwiftPackageReference "TBBasicLib" */,
+				4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */,
 			);
 			productRefGroup = 858685832A72419B007BCDBB /* Products */;
 			projectDirPath = "";
@@ -1771,13 +1789,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1802,6 +1816,7 @@
 				8566F5992A778AB7001FF6BA /* DDRepostDetailCell_style_0.m in Sources */,
 				85B126EE2BBD0CD200577C8C /* DDIAPType2ViewController.m in Sources */,
 				858686072A724715007BCDBB /* UINavigationController+SUIAdditions.m in Sources */,
+				4BDF32BB2E4F0129001AFE5D /* DDSubscribePreview.swift in Sources */,
 				85AC3E242A9495F600DCC3A2 /* DDlanguageTableViewCell.m in Sources */,
 				858686002A724715007BCDBB /* UIView+ddcategory.m in Sources */,
 				8566F59F2A778AE1001FF6BA /* DDRepostDetailTableViewCell_style_1.m in Sources */,
@@ -1826,6 +1841,7 @@
 				85BE4EF42A7CFA8100331A96 /* ASDESTools.m in Sources */,
 				858686012A724715007BCDBB /* UIButton+SUIAdditions.m in Sources */,
 				8586860F2A724715007BCDBB /* NSData+SUIAdditions.m in Sources */,
+				4BDF32BD2E4F2B61001AFE5D /* DDSubscribeViewController.swift in Sources */,
 				4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */,
 				859620D02A8612790066A13C /* DDHasTagsDetailTableViewCell.m in Sources */,
 				85FAD2462A837BAE00F6C4EA /* DDHowToRepostViewController.m in Sources */,
@@ -1915,6 +1931,7 @@
 				85C2FD152A8CB3E3003CA574 /* DDCaptionNodata_view.m in Sources */,
 				8566F5AE2A77C135001FF6BA /* DDWaterMark_view.m in Sources */,
 				85B9125D2AD3AE4700D41B7F /* DDMoreTableViewCell_Style0.m in Sources */,
+				4BDF32BF2E4F2BC0001AFE5D /* DDSubscribeView.swift in Sources */,
 				85293E8E2AD3A6C800643E34 /* DDMoreViewController.m in Sources */,
 				8586860E2A724715007BCDBB /* NSIndexPath+SUIAdditions.m in Sources */,
 				858686122A724715007BCDBB /* NSDictionary+SUIAdditions.m in Sources */,
@@ -1922,6 +1939,7 @@
 				4B4726CA2E45AC16005FF675 /* DDOB1ViewController.swift in Sources */,
 				85B1720F2A824EC50073FBDC /* DDIAPTrialView.m in Sources */,
 				85D301092AC2FA290020428D /* DDIAPModel.m in Sources */,
+				4BDF32B92E4F0111001AFE5D /* DDSubscribePreviewController.swift in Sources */,
 				859620CD2A85E3D50066A13C /* DDSearchView.m in Sources */,
 				8591C40B2A78A4AC00330B0B /* DDRepostDetailModal.m in Sources */,
 				8586860A2A724715007BCDBB /* UIScrollView+SUIAdditions.m in Sources */,
@@ -1929,6 +1947,7 @@
 				4B4726C82E45A88B005FF675 /* DDRoute.swift in Sources */,
 				859620BD2A85DF760066A13C /* DDHashTagsViewController.m in Sources */,
 				853C3AB92A7A5B94003A2954 /* UIImage+DDWaterMark.m in Sources */,
+				4BA4AB1D2E4EEF420063E73F /* Color+Ex.swift in Sources */,
 				85C2FD122A8CA07F003CA574 /* DDscheduleNoDataView.m in Sources */,
 				855440392A89CD6900413B3D /* DDHashTagsCollectionViewCell.m in Sources */,
 				858685A82A724463007BCDBB /* DDViewController.m in Sources */,
@@ -2132,6 +2151,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2174,6 +2194,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
@@ -2244,12 +2265,20 @@
 				minimumVersion = 1.3.0;
 			};
 		};
-		4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */ = {
+		4BDF32B52E4EF671001AFE5D /* XCRemoteSwiftPackageReference "TBBasicLib" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/lixiang1994/UIAdapter.git";
+			repositoryURL = "https://github.com/tbLibs/TBBasicLib.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.4.0;
+				minimumVersion = 0.1.7;
+			};
+		};
+		4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/elai950/AlertToast.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.9;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -2265,10 +2294,15 @@
 			package = 4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */;
 			productName = SwiftUIIntrospect;
 		};
-		4BF3515C2E447F8B00B45EFE /* UIAdapter */ = {
+		4BDF32B62E4EF671001AFE5D /* TBBasicLib */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 4BF3515B2E447F8B00B45EFE /* XCRemoteSwiftPackageReference "UIAdapter" */;
-			productName = UIAdapter;
+			package = 4BDF32B52E4EF671001AFE5D /* XCRemoteSwiftPackageReference "TBBasicLib" */;
+			productName = TBBasicLib;
+		};
+		4BDF32C12E52CE47001AFE5D /* AlertToast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */;
+			productName = AlertToast;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

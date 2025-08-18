@@ -210,6 +210,9 @@ PODS:
   - ThinkingSDK/Util (2.8.3.2):
     - ThinkingSDK/Core
   - Toast (4.1.1)
+  - UIAdapter (1.4.0):
+    - UIAdapter/Privacy (= 1.4.0)
+  - UIAdapter/Privacy (1.4.0)
   - UICKeyChainStore (2.1.2)
   - WoodPeckeriOS (1.4.3)
   - XYIAPKit (1.0.1):
@@ -252,6 +255,7 @@ DEPENDENCIES:
   - SDWebImage
   - ThinkingSDK
   - Toast
+  - UIAdapter
   - WoodPeckeriOS
   - XYIAPKit
   - XYIAPKit/Core
@@ -301,6 +305,7 @@ SPEC REPOS:
     - SDWebImage
     - ThinkingSDK
     - Toast
+    - UIAdapter
     - UICKeyChainStore
     - WoodPeckeriOS
     - XYIAPKit
@@ -347,12 +352,13 @@ SPEC CHECKSUMS:
   SDWebImage: cb032eba469c54e0000e78bcb0a13cdde0a52798
   ThinkingSDK: 9ab775360006d73e87a1a760b087e44d19a8b2e8
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
+  UIAdapter: 81dd1efbab6c0d092ac0d02e12a3c6b84e3c3c99
   UICKeyChainStore: 85db518bb1d294366d15ec9b92a416c4e670518f
   WoodPeckeriOS: d76940519d27513155959a659f0d1142b5ccc081
   XYIAPKit: 639c88d24659e2aab61fcf9f88d6d0034f8b9204
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
   YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
 
-PODFILE CHECKSUM: 5b4feeab4270899a2ad49a7b33b8348b1a49f517
+PODFILE CHECKSUM: 7959ce98a61ed881cb299c6e04dc98e41145a031
 
 COCOAPODS: 1.16.2

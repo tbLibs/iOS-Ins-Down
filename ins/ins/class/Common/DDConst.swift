@@ -39,3 +39,9 @@ let KBottomHeight = (UIApplication.shared
 /// 是否是第一次启动
 let firstInstall = "UserDefaultfirstInstall"
 
+/// 是否是生产环境
+let isRelese = Bundle.main.bundleIdentifier?.contains("com.seamobitech.repost") ?? false
+
+/// 内购id
+var weekly2_99 = isRelese ? "" : "weekly2.99"
+

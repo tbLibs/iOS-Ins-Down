@@ -11,3 +11,7 @@
 #import "DDNavigationController.h"
 #import "AppDelegate.h"
 #import "DDWebViewInsLoginViewController.h"
+#import "DYFStore.h"
+#import "XYStore.h"
+#import "DDIAPTool.h"
+#import "DDVipTool.h"

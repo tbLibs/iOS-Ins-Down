@@ -64,6 +64,7 @@ target 'ins' do
 #  解析数据
   pod "GCDWebServer", "~> 3.0"
   pod "ObjectMapper+Realm"
+  pod "UIAdapter"
   
 end
 
