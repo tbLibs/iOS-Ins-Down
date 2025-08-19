@@ -27,9 +27,6 @@ class DDSubscribeViewController: DDViewController, SwiftUIable {
     
     /// 添加监听
     func addObservable() {
-        vm.clickSubscribe = { [weak self] in
-            
-        }
         vm.clickTermsofUse = { [weak self] in
             let url = URL(string: "https://www.seamobitech.com/about/repost_tos.html")
             let safariViewController = SFSafariViewController(url: url!)
@@ -45,12 +42,9 @@ class DDSubscribeViewController: DDViewController, SwiftUIable {
 
 }
 
-class DDSubscribeViewModel: ObservableObject {
+class DDSubscribeViewModel: DDSubscribeBasicViewModel {
     
     var streamArr = [DDSubscribeStreamModel]()
-    
-    /// 点击Continue
-    var clickSubscribe: (() -> Void)?
     
     /// 点击Terms of Use
     var clickTermsofUse: (() -> Void)?
@@ -58,7 +52,7 @@ class DDSubscribeViewModel: ObservableObject {
     /// 点击Privacy Policy
     var clickPrivacyPolicy: (() -> Void)?
     
-    init() {
+    override init() {
         streamArr = [
             DDSubscribeStreamModel(title: "Today", content: "Begin exploring all tools and features with unlimited access.", imageName: "sub_stream_0"),
             DDSubscribeStreamModel(title: "Day 3", content: "You will receive a reminder before your trial comes to an end.", imageName: "sub_stream_1"),
@@ -66,9 +60,26 @@ class DDSubscribeViewModel: ObservableObject {
         ]
     }
     
-    /// 点击Restore
-    func clickRestore() {
-        
+    /// 点击内购
+    func clickPurchase() {
+        self.isLaoding = true
+        XYStore.default().addPayment(weekly2_99) { [weak self] transaction in
+            DDIAPTool.shareInstance().checkPurchaseStatus()
+            DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                DispatchQueue.main.async {
+                    if DDVipTool.isVip {
+                        DDRoute.shared.setNormalRootVC()
+                    } else {
+                        self?.showError = true
+                    }
+                    self?.isLaoding = false
+                }
+            }
+        } failure: { [weak self] transaction, error in
+            self?.isLaoding = false
+            self?.showError = true
+        }
+
     }
     
 }

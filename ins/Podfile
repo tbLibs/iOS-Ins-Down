@@ -13,6 +13,17 @@ post_install do |installer|
       File.open(xcconfig_path, "w") { |file| file << xcconfig_mod }
       config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', 'DD_LEGACY_MACROS=1']
     end
+    
+    if target.name == 'Armchair'
+      target.build_configurations.each do |config|
+        if config.name == 'Debug'
+          config.build_settings['OTHER_SWIFT_FLAGS'] = '-DDebug'
+        else
+          config.build_settings['OTHER_SWIFT_FLAGS'] = ''
+        end
+      end
+    end
+    
   end
   
   installer.pods_project.build_configurations.each do |config|
@@ -65,6 +76,8 @@ target 'ins' do
   pod "GCDWebServer", "~> 3.0"
   pod "ObjectMapper+Realm"
   pod "UIAdapter"
+#  评分
+  pod 'Armchair', :git => "https://github.com/tbLibs/Armchair.git"
   
 end
 

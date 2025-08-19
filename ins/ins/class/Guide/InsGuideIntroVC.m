@@ -52,6 +52,11 @@
     // Do any additional setup after loading the view.
 }
 
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    [self.navigationController setNavigationBarHidden:YES animated:YES];
+}
+
 -(UILabel *)introLab{
     if(!_introLab){
         _introLab=[[UILabel alloc]init];
@@ -87,7 +92,10 @@
 -(NSArray *)titleArr{
     if(!_titleArr){
         _titleArr=[NSArray array];
-        _titleArr=@[STRING(@"Repost\nVideos, Stories\nAnd Reels"),STRING(@"Share\nAnd Save\nWhat You Like"),STRING(@"Boost Your Likes\nWith\nAl Captions")];
+//        _titleArr=@[STRING(@"Repost\nVideos, Stories\nAnd Reels"),STRING(@"Share\nAnd Save\nWhat You Like"),STRING(@"Boost Your Likes\nWith\nAl Captions")];
+        _titleArr=@[@"Who Unfollowed,\nVisited,\nBlocked & More",
+                    @"Save And Repost\nVideos, Stories\nAnd Reels",
+                    @"Get More Likes\nWith Smart\nAI Captions"];
     }
     return _titleArr;
 }
@@ -101,15 +109,17 @@
 }
 
 -(void)toContinue{
-    
-    if(self.currentIndex==2){
+    if (self.currentIndex == 1) {
+        // 弹出好评弹窗
+        [[ArmchairTool shared] showArmchair];
+    } else if(self.currentIndex>=2){
         InsGuidePurchaseVC *vc=[[InsGuidePurchaseVC alloc]init];
         vc.modalPresentationStyle=UIModalPresentationFullScreen;
         [self presentViewController:vc animated:YES completion:nil];
-    }else{
-        self.currentIndex+=1;
-        [self refreshViewByIndex];
+        return;
     }
+    self.currentIndex+=1;
+    [self refreshViewByIndex];
 }
 
 -(void)refreshViewByIndex{

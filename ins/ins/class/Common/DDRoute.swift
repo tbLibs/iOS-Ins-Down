@@ -36,7 +36,7 @@ class DDRoute: NSObject {
     func setRootVC() {
         // 判断window.rootViewController
         let isShowGuide = DDUserDefaults.getValue(forKey: firstInstall) as? Bool ?? false
-        if isShowGuide {
+        if !isShowGuide {
             DDRoute.shared.toGuideVC()
         } else {
             setNormalRootVC()

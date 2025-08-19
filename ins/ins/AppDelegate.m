@@ -27,6 +27,7 @@
 
 #import <CoreTelephony/CTCellularData.h>
 #import <GCDWebServer/GCDWebServer.h>
+#import "Armchair.h"
 
 @interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate> {
     GCDWebServer* _webServer;
@@ -52,6 +53,7 @@
     [self initFlurry];
     [self initThinkingData];
     [self configRealm];
+    [self initArmchair];
     self.window.rootViewController = [[DDLaunchViewController alloc] init];
     [self.window makeKeyAndVisible];
     
@@ -67,6 +69,11 @@
 //    NSLog(@"Visit %@ in your web browser", webServer.serverURL.absoluteString);
     
     return YES;
+}
+
+/// 初始化Armchair
+- (void)initArmchair {
+    [[ArmchairTool shared] configArmchair];
 }
 
 -(void)setPayInfo{

@@ -49,6 +49,10 @@
 		4BDF32BD2E4F2B61001AFE5D /* DDSubscribeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32BC2E4F2B61001AFE5D /* DDSubscribeViewController.swift */; };
 		4BDF32BF2E4F2BC0001AFE5D /* DDSubscribeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32BE2E4F2BC0001AFE5D /* DDSubscribeView.swift */; };
 		4BDF32C22E52CE47001AFE5D /* AlertToast in Frameworks */ = {isa = PBXBuildFile; productRef = 4BDF32C12E52CE47001AFE5D /* AlertToast */; };
+		4BDF32C42E52F2FB001AFE5D /* DDSubscribeBasicViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32C32E52F2FB001AFE5D /* DDSubscribeBasicViewModel.swift */; };
+		4BDF32C62E530010001AFE5D /* ArmchairTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32C52E530010001AFE5D /* ArmchairTool.swift */; };
+		4BDF32C82E53201C001AFE5D /* SwiftUI+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */; };
+		4BDF32CB2E54211F001AFE5D /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 4BDF32CA2E54211F001AFE5D /* Kingfisher */; };
 		4BF3515A2E447D8600B45EFE /* DDFansMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF351592E447D8600B45EFE /* DDFansMain.swift */; };
 		8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852582992AA56B3300CB83BB /* DDRepostViewController.m */; };
 		8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */; };
@@ -281,6 +285,9 @@
 		4BDF32BA2E4F0129001AFE5D /* DDSubscribePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribePreview.swift; sourceTree = "<group>"; };
 		4BDF32BC2E4F2B61001AFE5D /* DDSubscribeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribeViewController.swift; sourceTree = "<group>"; };
 		4BDF32BE2E4F2BC0001AFE5D /* DDSubscribeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribeView.swift; sourceTree = "<group>"; };
+		4BDF32C32E52F2FB001AFE5D /* DDSubscribeBasicViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribeBasicViewModel.swift; sourceTree = "<group>"; };
+		4BDF32C52E530010001AFE5D /* ArmchairTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmchairTool.swift; sourceTree = "<group>"; };
+		4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI+Ex.swift"; sourceTree = "<group>"; };
 		4BF351592E447D8600B45EFE /* DDFansMain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDFansMain.swift; sourceTree = "<group>"; };
 		6ABC011DD7EA787CEAF54D52 /* Pods-ins.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.release.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.release.xcconfig"; sourceTree = "<group>"; };
 		852582992AA56B3300CB83BB /* DDRepostViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDRepostViewController.m; sourceTree = "<group>"; };
@@ -654,6 +661,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				4BDF32CB2E54211F001AFE5D /* Kingfisher in Frameworks */,
 				4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */,
 				C6BB6C197A1E2F7F57A5DD7E /* Pods_ins.framework in Frameworks */,
 				4BDF32B72E4EF671001AFE5D /* TBBasicLib in Frameworks */,
@@ -674,6 +682,8 @@
 				4B4726C72E45A88B005FF675 /* DDRoute.swift */,
 				4B4726CD2E45B118005FF675 /* SwiftUable.swift */,
 				4BA4A3C82E4AF5A50063E73F /* DDInsDataTool.swift */,
+				4BDF32C52E530010001AFE5D /* ArmchairTool.swift */,
+				4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -798,6 +808,7 @@
 				4BDF32BA2E4F0129001AFE5D /* DDSubscribePreview.swift */,
 				4BDF32BC2E4F2B61001AFE5D /* DDSubscribeViewController.swift */,
 				4BDF32BE2E4F2BC0001AFE5D /* DDSubscribeView.swift */,
+				4BDF32C32E52F2FB001AFE5D /* DDSubscribeBasicViewModel.swift */,
 			);
 			path = OB1;
 			sourceTree = "<group>";
@@ -1685,6 +1696,7 @@
 				4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */,
 				4BDF32B52E4EF671001AFE5D /* XCRemoteSwiftPackageReference "TBBasicLib" */,
 				4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */,
+				4BDF32C92E54211F001AFE5D /* XCRemoteSwiftPackageReference "Kingfisher" */,
 			);
 			productRefGroup = 858685832A72419B007BCDBB /* Products */;
 			projectDirPath = "";
@@ -1789,9 +1801,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -1877,11 +1893,13 @@
 				85B912602AD3AFA000D41B7F /* DDMoreTableViewCell_Style1.m in Sources */,
 				4B4726CC2E45AFE2005FF675 /* DDOB1View.swift in Sources */,
 				858686022A724715007BCDBB /* UIView+SUIAdditions.m in Sources */,
+				4BDF32C42E52F2FB001AFE5D /* DDSubscribeBasicViewModel.swift in Sources */,
 				858686142A724715007BCDBB /* NSArray+SUIAdditions.m in Sources */,
 				8586861B2A724715007BCDBB /* SUITool.m in Sources */,
 				4BA4A3692E49C4D80063E73F /* DDAnalyticsViewController.swift in Sources */,
 				85B6395C2A8B2BE5004A5A19 /* DDEditCaptionViewController.m in Sources */,
 				8554403F2A8A027E00413B3D /* DDCaptionTableViewCell.m in Sources */,
+				4BDF32C62E530010001AFE5D /* ArmchairTool.swift in Sources */,
 				858685FF2A724715007BCDBB /* UITableViewCell+SUIAdditions.m in Sources */,
 				BFBEE15B2C8EE558007CD355 /* DYFStore.m in Sources */,
 				4B4728412E4990B8005FF675 /* AppDelegate+Ex.swift in Sources */,
@@ -1897,6 +1915,7 @@
 				4BA4A5392E4D93EB0063E73F /* Single+ObjectMapper.swift in Sources */,
 				8591C4252A78DDE500330B0B /* DDRepostDetailProcessingViewController.m in Sources */,
 				859300A72A7BA4F500CD17E7 /* DDMenuViewController.m in Sources */,
+				4BDF32C82E53201C001AFE5D /* SwiftUI+Ex.swift in Sources */,
 				4B91FB3C2E49A02100F04749 /* DDApiManage.swift in Sources */,
 				4B91FB3D2E49A02100F04749 /* DDApiHandle.swift in Sources */,
 				4B91FB3F2E49A02100F04749 /* DDApiResponse.swift in Sources */,
@@ -2261,8 +2280,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/siteline/swiftui-introspect";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.3.0;
+				branch = main;
+				kind = branch;
 			};
 		};
 		4BDF32B52E4EF671001AFE5D /* XCRemoteSwiftPackageReference "TBBasicLib" */ = {
@@ -2279,6 +2298,14 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 1.3.9;
+			};
+		};
+		4BDF32C92E54211F001AFE5D /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.5.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -2303,6 +2330,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */;
 			productName = AlertToast;
+		};
+		4BDF32CA2E54211F001AFE5D /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4BDF32C92E54211F001AFE5D /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

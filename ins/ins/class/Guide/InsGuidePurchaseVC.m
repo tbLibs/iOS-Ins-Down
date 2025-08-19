@@ -91,7 +91,7 @@
         _introLab.numberOfLines=0;
         _introLab.textAlignment=NSTextAlignmentLeft;
         _introLab.font=[UIFont fontWithName:@"OpenSans-ExtraBold" size:32*kScaleHeight];
-        _introLab.text=STRING(@"Repost\nWithout\nLimits");
+        _introLab.text=STRING(@"Boost Your\nInfluence\nWithout Limits");
     }
     return _introLab;
 }

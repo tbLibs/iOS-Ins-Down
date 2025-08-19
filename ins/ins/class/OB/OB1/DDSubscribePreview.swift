@@ -143,7 +143,7 @@ struct DDSubscribePreview: View {
             AlertToast(type: .loading)
         })
         .toast(isPresenting: $vm.showError, alert: {
-            AlertToast(type: .regular, title: "restore faile")
+            AlertToast(type: .regular, title: "restore fail")
         })
         .onAppear {
             vm.getProductPrice()

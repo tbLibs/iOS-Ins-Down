@@ -15,6 +15,7 @@ PODS:
   - AFNetworking/UIKit (4.0.1):
     - AFNetworking/NSURLSession
   - Alamofire (5.10.2)
+  - Armchair (0.3.7)
   - BRPickerView (2.9.7):
     - BRPickerView/All (= 2.9.7)
   - BRPickerView/All (2.9.7):
@@ -230,6 +231,7 @@ PODS:
 
 DEPENDENCIES:
   - AFNetworking
+  - Armchair (from `https://github.com/tbLibs/Armchair.git`)
   - BRPickerView
   - CYLTabBarController
   - DYFRuntimeProvider
@@ -312,9 +314,19 @@ SPEC REPOS:
     - YYModel
     - YYText
 
+EXTERNAL SOURCES:
+  Armchair:
+    :git: https://github.com/tbLibs/Armchair.git
+
+CHECKOUT OPTIONS:
+  Armchair:
+    :commit: ec2f6417c187e3584421c28db64b6b49a7dd2a8f
+    :git: https://github.com/tbLibs/Armchair.git
+
 SPEC CHECKSUMS:
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
   Alamofire: 7193b3b92c74a07f85569e1a6c4f4237291e7496
+  Armchair: ea2da13f78515da627bd63d9540bd58a50e71562
   BRPickerView: 6548c8fbe21c0f29e72ab2fae177d196edc83f09
   CYLTabBarController: db44b5901a28693a8a4279e4721b3aafdd36c178
   DYFRuntimeProvider: a60889afcd5d7a84bbc68ef8cb663e4fc05b8634
@@ -359,6 +371,6 @@ SPEC CHECKSUMS:
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
   YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
 
-PODFILE CHECKSUM: 7959ce98a61ed881cb299c6e04dc98e41145a031
+PODFILE CHECKSUM: 2264ad3cbc238af35a77fa8daeaeaf67618e5768
 
 COCOAPODS: 1.16.2

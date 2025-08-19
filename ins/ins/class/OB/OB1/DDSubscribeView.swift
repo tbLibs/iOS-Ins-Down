@@ -7,7 +7,7 @@
 
 import SwiftUI
 import UIAdapter
-
+import AlertToast
 
 struct DDSubscribeView: View {
     
@@ -59,14 +59,14 @@ struct DDSubscribeView: View {
                     }
                     
                     HStack(spacing: 4) {
-                        Text("Try 3 days for free. Then $2.99/week")
+                        Text("Try 3 days for free. Then \(vm.priceStr)/week")
                     }
                     .foregroundStyle(.white)
                     .font(.system(size: 14.zoom()))
                     .padding(.top, 10.zoom())
                     
                     Button {
-                        vm.clickSubscribe?()
+                        vm.clickPurchase()
                     } label: {
                         Text("Get it Now!")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -106,7 +106,6 @@ struct DDSubscribeView: View {
                             .foregroundStyle(Color(hex: "#8D8D93"))
                             .font(.system(size: 14.zoom(), weight: .regular))
                     }
-
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -119,9 +118,14 @@ struct DDSubscribeView: View {
                 }
             }
         }
+        .toast(isPresenting: $vm.isLaoding, alert: {
+            AlertToast(type: .loading)
+        })
+        .toast(isPresenting: $vm.showError, alert: {
+            AlertToast(type: .regular, title: "purchase fail")
+        })
         .onAppear {
-            // 获取产品信息
-            
+            vm.getProductPrice()
         }
         
         

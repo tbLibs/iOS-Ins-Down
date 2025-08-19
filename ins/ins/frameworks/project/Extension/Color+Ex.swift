@@ -44,6 +44,11 @@ extension Color {
             opacity: Double(a) / 255
         )
     }
+    
+    static func hex(_ hex: String) -> Color {
+        Color(hex: hex)
+    }
+    
 }
 
 extension UIColor {

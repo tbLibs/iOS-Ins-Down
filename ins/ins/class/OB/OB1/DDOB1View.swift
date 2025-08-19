@@ -63,11 +63,14 @@ struct DDOB1View: View {
                 }
                 
                 Button {
+                    if selectedIndex == 1 {
+                        // 好评弹窗
+                        ArmchairTool.shared.showArmchair()
+                    }
                     if selectedIndex >= 2 {
                         vm.pushNext()
-                    } else {
-                        selectedIndex+=1
                     }
+                    selectedIndex+=1
                 } label: {
                     Text("Contiue")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
