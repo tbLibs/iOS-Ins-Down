@@ -42,6 +42,25 @@ class RealmDB {
     }
     
 }
+// MARK: 操作数据库的方法（增删改查）
+extension RealmDB {
+    
+    /// 获取上个自然日的用户信息
+    /// - Returns: 信息
+    func getOldUserInfo() -> DDUserInfo? {
+        let realm = try! Realm()
+        let result = realm.objects(DDUserInfo.self)
+        let today = Calendar.current.startOfDay(for: Date())
+        
+        return result.where {
+            // 获取上个自然日的所有数据
+            $0.date < today
+        }
+        // 再过滤出最大日期的数据
+        .sorted(byKeyPath: "date", ascending: false)
+        .first
+    }
+}
 
 
 /// 用户的信息
@@ -69,6 +88,9 @@ class DDUserInfo: Object, Mappable {
     @Persisted var media_count = 0
     
     /// 时间
+//    @Persisted var date = Calendar.current.date(byAdding: .day, value: -2, to: Date()) ?? Date()
+    
+    /// 时间
     @Persisted var date = Date()
     
     /// 用户的帖子
@@ -80,9 +102,7 @@ class DDUserInfo: Object, Mappable {
     /// 用户的关注
     @Persisted var following = List<DDFollowingModel>()
     
-    required override init() {
-        
-    }
+    required override init() { }
     
     required init?(map: ObjectMapper.Map) {
         
@@ -106,6 +126,7 @@ class DDUserInfo: Object, Mappable {
 // MARK: 用户关注/粉丝列表的model
 /// 用户关注列表的model
 class DDFollowingModel: Object, Mappable {
+    @Persisted var uuid = UUID().uuidString
     
     /// id
     @Persisted var id = ""
@@ -116,6 +137,9 @@ class DDFollowingModel: Object, Mappable {
     /// 用户名
     @Persisted var username = ""
     
+    /// full名字
+    @Persisted var full_name = ""
+    
     required init?(map: ObjectMapper.Map) {
         
     }
@@ -124,9 +148,13 @@ class DDFollowingModel: Object, Mappable {
         id <- map["id"]
         profile_pic_url <- map["profile_pic_url"]
         username <- map["username"]
+        full_name <- map["full_name"]
     }
     
     required override init() {}
+    override class func primaryKey() -> String? {
+        return "uuid"
+    }
 }
 
 /// 用户的粉丝列表model
@@ -144,6 +172,8 @@ class DDFollowersModel: DDFollowingModel {
 // MARK: 用户的帖子model
 /// 用户的帖子model
 class DDPostsModel: Object, Mappable {
+    
+    @Persisted var uuid = UUID().uuidString
     
     /// 帖子的id
     @Persisted var id = ""
@@ -163,6 +193,12 @@ class DDPostsModel: Object, Mappable {
     /// 点赞数量
     @Persisted var like_count = 0
     
+    /// 帖子的点赞人列表
+    @Persisted var likesList = List<DDPostsLikesModel>()
+    
+    /// 帖子的评论人列表
+    @Persisted var commentsList = List<DDPostsCommentsModel>()
+    
     let owners = LinkingObjects(fromType: DDUserInfo.self, property: "posts")
     
     required override init() {}
@@ -178,16 +214,20 @@ class DDPostsModel: Object, Mappable {
         carousel_media <- (map["carousel_media"], ListTransform<DDCarouselMedia>())
         video_versions <- (map["video_versions"], ListTransform<DDPostResources>())
         comment_count <- map["comment_count"]
+        like_count <- map["like_count"]
     }
     
     override class func primaryKey() -> String? {
-        return "id"
+        return "uuid"
     }
 }
 
 /// 用户帖子的标题
 class DDPostsCaption: Object, Mappable {
-    
+    @Persisted var uuid = UUID().uuidString
+    override class func primaryKey() -> String? {
+        "uuid"
+    }
     /// 标题
     @Persisted var text = ""
     @Persisted var media_id = ""
@@ -200,10 +240,15 @@ class DDPostsCaption: Object, Mappable {
         text <- map["text"]
         media_id <- map["media_id"]
     }
+    
 }
 
 /// 用户帖子的图片数组
 class DDPostCandidates: Object, Mappable {
+    @Persisted var uuid = UUID().uuidString
+    override class func primaryKey() -> String? {
+        "uuid"
+    }
     
     /// 图片的数组
     @Persisted var candidates = List<DDPostResources>()
@@ -219,6 +264,7 @@ class DDPostCandidates: Object, Mappable {
 
 /// 用户帖子显示的图片数组
 class DDPostResources: Object, Mappable {
+    @Persisted var uuid = UUID().uuidString
     
     /// 资源的url
     @Persisted var url = ""
@@ -234,9 +280,13 @@ class DDPostResources: Object, Mappable {
         height <- map["height"]
         width <- map["width"]
     }
+    override class func primaryKey() -> String? {
+        "uuid"
+    }
 }
 
 class DDCarouselMedia: Object, Mappable {
+    @Persisted var uuid = UUID().uuidString
     
     /// 帖子内容图片
     @Persisted var image_versions2: DDPostCandidates?
@@ -252,8 +302,42 @@ class DDCarouselMedia: Object, Mappable {
     func mapping(map: ObjectMapper.Map) {
         image_versions2 <- map["image_versions2"]
         video_versions <- map["video_versions"]
+        media_type <- map["media_type"]
+    }
+    override class func primaryKey() -> String? {
+        "uuid"
     }
 }
 
+// MARK: 帖子的点赞model
+class DDPostsLikesModel: DDFollowingModel { }
 
+// MARK: 帖子的评论model
+class DDPostsCommentsModel: Object, Mappable {
+    
+    @Persisted var uuid = UUID().uuidString
+    
+    /// 评论的内容
+    @Persisted var text = ""
+    
+    /// 评论人
+    @Persisted var user: DDPostsCommentsPeople?
+    
+    required override init() {}
+    
+    required init?(map: ObjectMapper.Map) { }
+    
+    func mapping(map: ObjectMapper.Map) {
+        text <- map["text"]
+        user <- map["user"]
+    }
+    override class func primaryKey() -> String? {
+        "uuid"
+    }
+}
+
+/// 评论人的信息
+class DDPostsCommentsPeople: DDFollowingModel {
+    
+}
 

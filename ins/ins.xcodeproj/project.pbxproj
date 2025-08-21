@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		4B0F4A9C2E55B35F00F72588 /* BottomSheet in Frameworks */ = {isa = PBXBuildFile; productRef = 4B0F4A9B2E55B35F00F72588 /* BottomSheet */; };
+		4B0F4AA42E56C4E000F72588 /* getLikes.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4AA32E56C4E000F72588 /* getLikes.json */; };
+		4B0F4AA62E56F13700F72588 /* getPostsComments.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4AA52E56F13700F72588 /* getPostsComments.json */; };
+		4B0F4AC42E57177B00F72588 /* Int+ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4AC32E57177B00F72588 /* Int+ex.swift */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
@@ -246,6 +250,9 @@
 
 /* Begin PBXFileReference section */
 		4AAF13D13669A1B7F22FC140 /* Pods_ins.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ins.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4B0F4AA32E56C4E000F72588 /* getLikes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getLikes.json; sourceTree = "<group>"; };
+		4B0F4AA52E56F13700F72588 /* getPostsComments.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getPostsComments.json; sourceTree = "<group>"; };
+		4B0F4AC32E57177B00F72588 /* Int+ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+ex.swift"; sourceTree = "<group>"; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
@@ -663,6 +670,7 @@
 			files = (
 				4BDF32CB2E54211F001AFE5D /* Kingfisher in Frameworks */,
 				4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */,
+				4B0F4A9C2E55B35F00F72588 /* BottomSheet in Frameworks */,
 				C6BB6C197A1E2F7F57A5DD7E /* Pods_ins.framework in Frameworks */,
 				4BDF32B72E4EF671001AFE5D /* TBBasicLib in Frameworks */,
 				4BDF32C22E52CE47001AFE5D /* AlertToast in Frameworks */,
@@ -683,7 +691,6 @@
 				4B4726CD2E45B118005FF675 /* SwiftUable.swift */,
 				4BA4A3C82E4AF5A50063E73F /* DDInsDataTool.swift */,
 				4BDF32C52E530010001AFE5D /* ArmchairTool.swift */,
-				4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -787,6 +794,8 @@
 				4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */,
 				4BA4A5432E4DC2160063E73F /* getUserPosts.json */,
 				4BA4A5452E4DCC490063E73F /* getUserInfo.json */,
+				4B0F4AA32E56C4E000F72588 /* getLikes.json */,
+				4B0F4AA52E56F13700F72588 /* getPostsComments.json */,
 			);
 			path = Mock;
 			sourceTree = "<group>";
@@ -824,10 +833,12 @@
 		4BA8CC702E459C7800A6186B /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */,
 				4BA4AB1C2E4EEF420063E73F /* Color+Ex.swift */,
 				4BA4A52F2E4B44010063E73F /* UIViewController+Ex.swift */,
 				4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */,
 				4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */,
+				4B0F4AC32E57177B00F72588 /* Int+ex.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -1697,6 +1708,7 @@
 				4BDF32B52E4EF671001AFE5D /* XCRemoteSwiftPackageReference "TBBasicLib" */,
 				4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */,
 				4BDF32C92E54211F001AFE5D /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				4B0F4A9A2E55B35F00F72588 /* XCRemoteSwiftPackageReference "BottomSheet" */,
 			);
 			productRefGroup = 858685832A72419B007BCDBB /* Products */;
 			projectDirPath = "";
@@ -1759,7 +1771,9 @@
 				4B4728352E45CE71005FF675 /* banner1.mp4 in Resources */,
 				4B4728362E45CE71005FF675 /* banner3.mp4 in Resources */,
 				4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */,
+				4B0F4AA42E56C4E000F72588 /* getLikes.json in Resources */,
 				854B05F02BC664BC00D594BE /* GoogleService-Info.plist in Resources */,
+				4B0F4AA62E56F13700F72588 /* getPostsComments.json in Resources */,
 				8586862F2A725A67007BCDBB /* Poppins-Regular.ttf in Resources */,
 				BFBEE12B2C8EA97F007CD355 /* OpenSans-Light.ttf in Resources */,
 				BFBEE1372C8EA97F007CD355 /* OpenSans_SemiCondensed-LightItalic.ttf in Resources */,
@@ -1959,6 +1973,7 @@
 				85B1720F2A824EC50073FBDC /* DDIAPTrialView.m in Sources */,
 				85D301092AC2FA290020428D /* DDIAPModel.m in Sources */,
 				4BDF32B92E4F0111001AFE5D /* DDSubscribePreviewController.swift in Sources */,
+				4B0F4AC42E57177B00F72588 /* Int+ex.swift in Sources */,
 				859620CD2A85E3D50066A13C /* DDSearchView.m in Sources */,
 				8591C40B2A78A4AC00330B0B /* DDRepostDetailModal.m in Sources */,
 				8586860A2A724715007BCDBB /* UIScrollView+SUIAdditions.m in Sources */,
@@ -2268,6 +2283,14 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		4B0F4A9A2E55B35F00F72588 /* XCRemoteSwiftPackageReference "BottomSheet" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/lucaszischka/BottomSheet.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.1;
+			};
+		};
 		4B91FB452E49BD1A00F04749 /* XCRemoteSwiftPackageReference "SwiftUIX" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SwiftUIX/SwiftUIX.git";
@@ -2311,6 +2334,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		4B0F4A9B2E55B35F00F72588 /* BottomSheet */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4B0F4A9A2E55B35F00F72588 /* XCRemoteSwiftPackageReference "BottomSheet" */;
+			productName = BottomSheet;
+		};
 		4B91FB462E49BD1A00F04749 /* SwiftUIX */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 4B91FB452E49BD1A00F04749 /* XCRemoteSwiftPackageReference "SwiftUIX" */;

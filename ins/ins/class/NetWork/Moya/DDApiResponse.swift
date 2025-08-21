@@ -39,11 +39,15 @@ class DDCommonUserResponse<T: Mappable>: DDApiResponse {
     /// posts列表
     var items: [T]?
     
+    /// 评论的列表
+    var comments: [T]?
+    
     override func mapping(map: ObjectMapper.Map) {
         super.mapping(map: map)
         user  <- map["user"]
         users <- map["users"]
         items <- map["items"]
+        comments <- map["comments"]
     }
 }
 

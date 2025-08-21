@@ -9,13 +9,14 @@ import SwiftUI
 import UIAdapter
 import SwiftUIIntrospect
 import Kingfisher
-
-let url = "http://gips3.baidu.com/it/u=3886271102,3123389489&fm=3028&app=3028&f=JPEG&fmt=auto?w=1280&h=960"
-
+import BottomSheet
+import SwiftUIX
 
 struct DDAnalyticsView: View {
     
     @ObservedObject var vm: DDAnalyticsViewModel
+    
+    @State var bottomSheetPosition: BottomSheetPosition = .hidden
     
     var body: some View {
         
@@ -25,84 +26,97 @@ struct DDAnalyticsView: View {
                     Image(.analyticsTopBg)
                         .resizable()
                         .frame(maxWidth: .infinity, maxHeight: 280.zoom())
+                        .overlay(alignment: .top) {
+                            if vm.isLoading {
+                                Text("Fetching data...")
+                                    .padding(.top, KStatusBarHeight + 44)
+                                    .foregroundStyle(.white.opacity(0.7))
+                                    .font(.system(size: 12))
+                            } else {
+                                EmptyView()
+                            }
+                        }
                         .overlay {
                             HStack(spacing: 17.zoom()) {
-                                // 帖子总数
+                                // 粉丝数
                                 VStack {
-                                    Text("12")
+                                    Text("\(vm.userInfo.follower_count)")
                                         .foregroundStyle(.white)
                                         .font(.system(size: 32.zoom(), weight: .bold))
                                         
-                                    Text("Total Posts")
+                                    Text("Followers")
                                         .foregroundStyle(.white.opacity(0.7))
                                         .font(.system(size: 14.zoom()))
                                 }
                                 .frame(maxWidth: 118.zoom(), maxHeight: 80.zoom())
                                 .overlay(alignment: .topTrailing) {
-                                    Text("+333")
+                                    Text(vm.userInfo.getFollowersChange().addSymbol())
                                         .padding(.horizontal, 4)
-                                        .background(Color(hex: "#2ECC47"))
+                                        .background(vm.userInfo.getFollowersChange().configBackground())
                                         .foregroundStyle(.white)
                                         .font(.system(size: 11.zoom(), weight: .bold))
                                         .cornerRadius(8)
                                         .frame(height: 16)
+                                        .hidden(vm.userInfo.getFollowersChange() == 0)
                                         
                                 }
                                 // 头像
-                                AsyncImage(url: URL(string: url)) { phase in
-                                    switch phase {
-                                    case .empty:
+                                KFImage(URL(string: vm.userInfo.profile_pic_url))
+                                    .placeholder {
                                         ProgressView()
-                                    case .success(let image):
-                                        image
-                                            .resizable()
-                                            .scaledToFill()
-                                            .clipped()
-                                            .cornerRadius(36.zoom())
-                                    case .failure:
-                                        Color.gray
-                                            .cornerRadius(36.zoom())
-                                    @unknown default:
-                                        EmptyView()
                                     }
-                                }
-                                .frame(width: 72.zoom(), height: 72.zoom())
-                                .overlay(content: {
-                                    RoundedCorner(radius: 36.zoom())
-                                        .stroke(Color.white.opacity(0.7), lineWidth: 2)
-                                })
+                                    .onFailure { error in
+                                        print("加载失败：\(error.localizedDescription)")
+                                    }
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 72.zoom(), height: 72.zoom())
+                                    .overlay(content: {
+                                        RoundedCorner(radius: 36.zoom())
+                                            .stroke(Color.white.opacity(0.7), lineWidth: 5)
+                                    })
+                                    .cornerRadius(36.zoom())
+                                    .onTapGesture {
+                                        // 弹出底部抽屉
+                                        DDCommon.shared.setTabbarHidden(true)
+                                        bottomSheetPosition = .dynamic
+                                    }
                                 
-                                // 评论总数
+                                // 关注数
                                 VStack {
-                                    Text("23")
+                                    Text("\(vm.userInfo.following_count)")
                                         .foregroundStyle(.white)
                                         .font(.system(size: 32.zoom(), weight: .bold))
-                                    Text("Comments")
+                                    Text("Following")
                                         .foregroundStyle(.white.opacity(0.7))
                                         .font(.system(size: 14.zoom()))
                                 }
                                 .frame(maxWidth: 118.zoom(), maxHeight: 80.zoom())
                                 .overlay(alignment: .topTrailing) {
-                                    Text("+3")
+                                    Text(vm.userInfo.getFollowingChange().addSymbol())
                                         .padding(.horizontal, 4)
-                                        .background(Color(hex: "#2ECC47"))
+                                        .background(vm.userInfo.getFollowingChange().configBackground())
                                         .foregroundStyle(.white)
                                         .font(.system(size: 11.zoom(), weight: .bold))
                                         .cornerRadius(8)
                                         .frame(height: 16)
+                                        .hidden(vm.userInfo.getFollowingChange() == 0)
+                                        
+                                        
                                 }
                             }
                             .padding(.top, 40.zoom())
                         }
+                        
                     VStack(spacing: 0) {
                         HStack(spacing: 10) {
-                            // Posts
+                            // Posts帖子数
                             RoundedRectangle(cornerRadius: 12)
                                 .fill(Color(hex: "#1B1B1B"))
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text("27")
+                                        Text("\(vm.userInfo.media_count)")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Posts")
@@ -111,12 +125,13 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text("+3333")
+                                    Text(vm.userInfo.getPostsCountChange().addSymbol())
                                         .padding(.horizontal, 4)
-                                        .foregroundStyle(Color(hex: "#2ECC47"))
+                                        .foregroundStyle(vm.userInfo.getPostsCountChange().configTextColor())
                                         .font(.system(size: 10.zoom(), weight: .medium))
-                                        .background(Color(hex: "#2ECC47").opacity(0.2))
+                                        .background(vm.userInfo.getPostsCountChange().configBackground().opacity(0.2))
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
+                                        .hidden(vm.userInfo.getPostsCountChange() == 0)
                                         
                                 }
                             // Likes
@@ -125,7 +140,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text("1647")
+                                        Text("\(vm.userInfo.getTotalLikeCount())")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Likes")
@@ -134,12 +149,13 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text("3333")
+                                    Text(vm.userInfo.getLikesCountChange().addSymbol())
                                         .padding(.horizontal, 4)
-                                        .foregroundStyle(Color(hex: "#2ECC47"))
+                                        .foregroundStyle(vm.userInfo.getLikesCountChange().configTextColor())
                                         .font(.system(size: 10.zoom(), weight: .medium))
-                                        .background(Color(hex: "#2ECC47").opacity(0.2))
+                                        .background(vm.userInfo.getLikesCountChange().configBackground().opacity(0.2))
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
+                                        .hidden(vm.userInfo.getLikesCountChange() == 0)
                                         
                                 }
                             // Comments
@@ -148,7 +164,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text("46")
+                                        Text("\(vm.userInfo.getTotalCommentCount())")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Comments")
@@ -234,6 +250,7 @@ struct DDAnalyticsView: View {
                             .padding(.top, -30.zoom())
                             .onTapGesture {
                                 debugPrint("点击刷新")
+                                vm.isLoading = true
                             }
                             
                     }
@@ -248,14 +265,72 @@ struct DDAnalyticsView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // 用户名
                 ToolbarItem(placement: .principal) {
-                    Text("taobo0505")
+                    Text(vm.userInfo.username)
                         .foregroundStyle(.white)
                         .font(.system(size: 18.zoom(), weight: .medium))
                 }
             }
+            // 底部抽屉
+            .bottomSheet(bottomSheetPosition: self.$bottomSheetPosition, switchablePositions: [
+                .dynamic
+            ]) {
+                VStack(spacing: 0) {
+                    
+                    Button {
+                        vm.updateAnalytics()
+                        DDCommon.shared.setTabbarHidden(false)
+                        bottomSheetPosition = .hidden
+                    } label: {
+                        Text("Update Analysis")
+                            .foregroundStyle(Color(hex: "#9D9D9D"))
+                            .frame(maxWidth: .infinity ,maxHeight: 56.zoom())
+                    }
+                    
+                    Divider()
+                    
+                    Button {
+                        vm.logout()
+                        DDCommon.shared.setTabbarHidden(false)
+                        bottomSheetPosition = .hidden
+                    } label: {
+                        Text("Log out and delete data")
+                            .foregroundStyle(Color(hex: "#9D9D9D"))
+                            .frame(maxWidth: .infinity ,maxHeight: 56.zoom())
+                    }
+                    
+                    Divider()
+                    
+                    Button {
+                        DDCommon.shared.setTabbarHidden(false)
+                        bottomSheetPosition = .hidden
+                    } label: {
+                        Text("Cancel")
+                            .foregroundStyle(Color(hex: "#0F8FFF"))
+                            .frame(maxWidth: .infinity ,maxHeight: 56.zoom())
+                    }
+                    
+                }
+                .frame(maxWidth: .infinity)
+                .font(.system(size: 16.zoom()))
+                .padding(.bottom, KBottomHeight)
+            }
+            .enableBackgroundBlur(true)
+            .backgroundBlurMaterial(.systemDark)
+            .dragIndicatorColor(Color.hex("#707070"))
+            .showDragIndicator(true)
+            .enableContentDrag()
+            .enableSwipeToDismiss()
+            .enableTapToDismiss()
+            .customBackground(
+                Color(hex: "#232323")
+                    .cornerRadius(12)
+            )
+            .onDismiss {
+                DDCommon.shared.setTabbarHidden(false)
+            }
         }
-        
     }
 }
 

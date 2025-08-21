@@ -71,4 +71,36 @@ extension DDApiRequest {
             }).disposed(by: disposeBag)
     }
     
+    /// 获取帖子的点赞列表
+    /// - Parameter id: 帖子id
+    func getPostsLikes(id: String, success: @escaping RequestSuccessCallBack<[DDPostsLikesModel]>) {
+        ApiRequest.rx
+            .request(.getPostsLikeList(id: id))
+            .asObservable()
+            .mapObject(DDCommonUserResponse<DDPostsLikesModel>.self)
+            .subscribe { resp in
+                if resp.isSuccess {
+                    success(resp.users ?? [])
+                } else {
+//                    DDRoute.shared.toLogin()
+                }
+            }.disposed(by: disposeBag)
+    }
+    
+    /// 获取帖子的评论列表
+    /// - Parameter id: 帖子id
+    func getPostsComments(id: String, success: @escaping RequestSuccessCallBack<[DDPostsCommentsModel]>) {
+        ApiRequest.rx
+            .request(.getPostsCommentsList(id: id))
+            .asObservable()
+            .mapObject(DDCommonUserResponse<DDPostsCommentsModel>.self)
+            .subscribe { resp in
+                if resp.isSuccess {
+                    success(resp.comments ?? [])
+                } else {
+//                    DDRoute.shared.toLogin()
+                }
+            }.disposed(by: disposeBag)
+    }
+    
 }

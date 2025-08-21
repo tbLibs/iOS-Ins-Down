@@ -16,7 +16,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     override func viewDidLoad() {
         super.viewDidLoad()
         commonInit()
-        getUserInfoData()
+        vm.getAnalyticsData()
         
 //        let isLogin: Bool = DDUserDefaults.getValue(forKey: "USER_INS_login") as? Bool ?? false
 //        if isLogin == false {
@@ -39,10 +39,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         setSwiftUIView(swiftUIView: swiftUIView)
     }
     
-    /// 获取用户信息
-    func getUserInfoData() {
-        DDInsDataTool.shared.getAnalyticsData()
-    }
+    
     
     override func goIapVC() {
         vm.login()
@@ -59,6 +56,10 @@ class DDAnalyticsViewModel: ObservableObject {
     /// Analytics的数据arr
     @Published var analyticsArr = [AnalyticsListModel]()
     
+    /// 正在加载
+    @Published var isLoading = false
+    
+    
     init() {
         self.analyticsArr = AnalyticsListType.allCases.map { AnalyticsListModel(analyticsType: $0) }
     }
@@ -68,6 +69,24 @@ class DDAnalyticsViewModel: ObservableObject {
         RealmDB.shared.configRealm()
         RealmDB.shared.addDataToRealmDB(userInfo)
         openDb()
+    }
+    
+    /// 获取用户信息
+    func getAnalyticsData() {
+        DDInsDataTool.shared.getAnalyticsData { [weak self] userInfo in
+            guard let self = self else { return }
+            self.userInfo = userInfo
+        }
+    }
+    
+    /// 更新Analytics
+    func updateAnalytics() {
+        
+    }
+    
+    /// 退出登录
+    func logout() {
+        
     }
     
     func openDb() {

@@ -25,14 +25,23 @@ enum ApiType {
     case getUserFollowers
     /// 获取用户的帖子列表
     case getUserPosts
-    
+    /// 获取帖子的点赞列表（id:帖子id）
+    case getPostsLikeList(id: String)
+    /// 获取帖子的评论列表（id:帖子id）
+    case getPostsCommentsList(id: String)
 }
 
 extension ApiType: TargetType {
     
     
     var baseURL: URL {
-        DDApiTool.share.baseUrl
+        switch self {
+        case .getPostsCommentsList:
+            URL(string: "https://www.instagram.com")!
+        default:
+            DDApiTool.share.baseUrl
+        }
+        
     }
     
     var path: String {
@@ -47,12 +56,16 @@ extension ApiType: TargetType {
             return "/api/v1/friendships/\(userId)/followers/"
         case .getUserPosts:
             return "/api/v1/feed/user/\(userId)/"
+        case .getPostsLikeList(let id):
+            return "/api/v1/media/\(id)/likers/"
+        case .getPostsCommentsList(let id):
+            return "/api/v1/media/\(id)/comments/"
         }
     }
     
     var method: Moya.Method {
         switch self {
-        case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts:
+        case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts, .getPostsLikeList, .getPostsCommentsList:
                 .get
         }
     }
@@ -68,7 +81,7 @@ extension ApiType: TargetType {
         }
         
         switch self {
-        case .getUserInfo:
+        case .getUserInfo, .getPostsLikeList:
             return .requestPlain
         case .getUserFollowing:
             parmerDic["count"] = 50
@@ -77,6 +90,8 @@ extension ApiType: TargetType {
             parmerDic["search_surface"] = "follow_list_page"
         case .getUserPosts:
             parmerDic["count"] = 50
+        case .getPostsCommentsList:
+            parmerDic["can_support_threading"] = true
         }
         return .requestParameters(parameters: parmerDic, encoding: encoding)
         
@@ -98,8 +113,10 @@ extension ApiType: TargetType {
             mockData = loadLocalJSON("getUserfollowers")?.data(using: .utf8) ?? Data()
         case .getUserFollowing:
             mockData = loadLocalJSON("getUserfollowing")?.data(using: .utf8) ?? Data()
-        default:
-            break
+        case .getPostsLikeList:
+            mockData = loadLocalJSON("getLikes")?.data(using: .utf8) ?? Data()
+        case .getPostsCommentsList:
+            mockData = loadLocalJSON("getPostsComments")?.data(using: .utf8) ?? Data()
         }
         return mockData
     }

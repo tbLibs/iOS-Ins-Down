@@ -174,8 +174,8 @@
             "fan_consideration_page_revamp_eligiblity": null
         },
         "follow_friction_type": 0,
-        "follower_count": 2,
-        "following_count": 37,
+        "follower_count": 20,
+        "following_count": 27,
         "has_chaining": true,
         "has_collab_collections": false,
         "has_exclusive_feed_content": false,
@@ -256,7 +256,7 @@
         "is_whatsapp_linked": false,
         "limited_interactions_enabled": false,
         "linked_fb_info": {},
-        "media_count": 8,
+        "media_count": 4,
         "nametag": {
             "available_theme_colors": [
                 -1,
