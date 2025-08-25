@@ -11,6 +11,7 @@
 		4B0F4AA42E56C4E000F72588 /* getLikes.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4AA32E56C4E000F72588 /* getLikes.json */; };
 		4B0F4AA62E56F13700F72588 /* getPostsComments.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4AA52E56F13700F72588 /* getPostsComments.json */; };
 		4B0F4AC42E57177B00F72588 /* Int+ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4AC32E57177B00F72588 /* Int+ex.swift */; };
+		4B0F4AC62E58564400F72588 /* getBlockedList.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4AC52E58564400F72588 /* getBlockedList.json */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
@@ -253,6 +254,7 @@
 		4B0F4AA32E56C4E000F72588 /* getLikes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getLikes.json; sourceTree = "<group>"; };
 		4B0F4AA52E56F13700F72588 /* getPostsComments.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getPostsComments.json; sourceTree = "<group>"; };
 		4B0F4AC32E57177B00F72588 /* Int+ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+ex.swift"; sourceTree = "<group>"; };
+		4B0F4AC52E58564400F72588 /* getBlockedList.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getBlockedList.json; sourceTree = "<group>"; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
@@ -796,6 +798,7 @@
 				4BA4A5452E4DCC490063E73F /* getUserInfo.json */,
 				4B0F4AA32E56C4E000F72588 /* getLikes.json */,
 				4B0F4AA52E56F13700F72588 /* getPostsComments.json */,
+				4B0F4AC52E58564400F72588 /* getBlockedList.json */,
 			);
 			path = Mock;
 			sourceTree = "<group>";
@@ -1743,6 +1746,7 @@
 				BFBEE12A2C8EA97F007CD355 /* OpenSans_SemiCondensed-ExtraBold.ttf in Resources */,
 				BFBEE1232C8EA97F007CD355 /* OpenSans_Condensed-SemiBold.ttf in Resources */,
 				BFBEE1252C8EA97F007CD355 /* OpenSans-BoldItalic.ttf in Resources */,
+				4B0F4AC62E58564400F72588 /* getBlockedList.json in Resources */,
 				BFBEE1352C8EA97F007CD355 /* OpenSans_SemiCondensed-Light.ttf in Resources */,
 				BFBEE1322C8EA97F007CD355 /* OpenSans_SemiCondensed-BoldItalic.ttf in Resources */,
 				BFBEE11E2C8EA97F007CD355 /* OpenSans_Condensed-Medium.ttf in Resources */,

@@ -103,4 +103,19 @@ extension DDApiRequest {
             }.disposed(by: disposeBag)
     }
     
+    /// 获取拉黑的用户列表
+    func getBlockedList(success: @escaping RequestSuccessCallBack<[DDBlockedListModel]>) {
+        ApiRequest.rx
+            .request(.getBlockedList)
+            .asObservable()
+            .mapObject(DDCommonUserResponse<DDBlockedListModel>.self)
+            .subscribe { resp in
+                if resp.isSuccess {
+                    success(resp.blocked_list ?? [])
+                } else {
+//                    DDRoute.shared.toLogin()
+                }
+            }.disposed(by: disposeBag)
+    }
+    
 }

@@ -59,23 +59,60 @@ class DDAnalyticsViewModel: ObservableObject {
     /// 正在加载
     @Published var isLoading = false
     
-    
-    init() {
-        self.analyticsArr = AnalyticsListType.allCases.map { AnalyticsListModel(analyticsType: $0) }
-    }
-    
-    /// 保存信息到数据库中
-    func saveDataToDB() {
-        RealmDB.shared.configRealm()
-        RealmDB.shared.addDataToRealmDB(userInfo)
-        openDb()
-    }
-    
     /// 获取用户信息
     func getAnalyticsData() {
         DDInsDataTool.shared.getAnalyticsData { [weak self] userInfo in
             guard let self = self else { return }
+            DDCommon.shared.userInfo = userInfo // 保存数据
             self.userInfo = userInfo
+            self.setAnalyticsArr(userInfo)
+        }
+    }
+    
+    /// 设置底部的变化数据
+    func setAnalyticsArr(_ userInfo: DDUserInfo) {
+        self.analyticsArr = AnalyticsListType.allCases.map { type in
+            var model = AnalyticsListModel(analyticsType: type)
+            switch type {
+            case .dailyNewFollowers:
+                // 新增粉丝
+                model.curValue = userInfo.getNewFollowers().count
+                model.changeValue = userInfo.getNewFollowers().count
+            case .dailyLostFollowers:
+                // 取关的粉丝
+                model.curValue = userInfo.getLostFollowers().count
+                model.changeValue = userInfo.getLostFollowers().count
+            case .dailyProfileVisitors:
+                // 主页访问量
+                break
+            case .dontFollowMeBack:
+                // 当前账号关注、但未关注当前账号的用户
+                model.curValue = userInfo.getDontFollowMeBack().count
+                model.changeValue = userInfo.getDontFollowMeBackChange()
+            case .iDontFollowBack:
+                // 关注当前账号、但当前账号未关注的用户
+                model.curValue = userInfo.getIdontFollowBack().count
+                model.changeValue = userInfo.getIdontFollowBackChange()
+            case .whoBlockedMe:
+                break
+            case .blockedByMe:
+                // 当前账号屏蔽的用户
+                model.curValue = userInfo.blockedArr.count
+                model.changeValue = userInfo.getBlockedByMeChange()
+            case .secretAdmirers:
+                // 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
+                model.curValue = userInfo.getSecretAdmirers().count
+                model.changeValue = userInfo.getSecretAdmirersChange()
+            case .mutualFollowing:
+                // 当前账号关注的用户中、也关注了当前账号的用户
+                model.curValue = userInfo.getMutualFollowing().count
+                model.changeValue = userInfo.getMutualFollowingChange()
+            case .deletedCommentsLikes:
+                // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
+                model.curValue = userInfo.deletedCommentsLikesList.count
+                model.changeValue = userInfo.getDeletedCommentsLikesChangeValue()
+            }
+            return model
         }
     }
     
@@ -87,14 +124,6 @@ class DDAnalyticsViewModel: ObservableObject {
     /// 退出登录
     func logout() {
         
-    }
-    
-    func openDb() {
-        let realm = try! Realm()
-        let all = realm.objects(DDUserInfo.self)
-        debugPrint(all)
-        let model = all.last
-        userInfo = model ?? DDUserInfo()
     }
     
     func login() {
@@ -111,10 +140,10 @@ struct AnalyticsListModel: Identifiable {
     var analyticsType: AnalyticsListType = .dailyNewFollowers
     
     /// 当前的数据
-    var curData = 0
+    var curValue = 0
     
     /// 改变的数据
-    var changeData = 0
+    var changeValue = 0
     
 }
 

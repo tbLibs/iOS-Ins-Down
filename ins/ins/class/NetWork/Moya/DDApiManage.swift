@@ -29,6 +29,8 @@ enum ApiType {
     case getPostsLikeList(id: String)
     /// 获取帖子的评论列表（id:帖子id）
     case getPostsCommentsList(id: String)
+    /// 获取拉黑用户的列表
+    case getBlockedList
 }
 
 extension ApiType: TargetType {
@@ -60,12 +62,14 @@ extension ApiType: TargetType {
             return "/api/v1/media/\(id)/likers/"
         case .getPostsCommentsList(let id):
             return "/api/v1/media/\(id)/comments/"
+        case .getBlockedList:
+            return "/api/v1/users/blocked_list/"
         }
     }
     
     var method: Moya.Method {
         switch self {
-        case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts, .getPostsLikeList, .getPostsCommentsList:
+        case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts, .getPostsLikeList, .getPostsCommentsList, .getBlockedList:
                 .get
         }
     }
@@ -81,7 +85,7 @@ extension ApiType: TargetType {
         }
         
         switch self {
-        case .getUserInfo, .getPostsLikeList:
+        case .getUserInfo, .getPostsLikeList, .getBlockedList:
             return .requestPlain
         case .getUserFollowing:
             parmerDic["count"] = 50
@@ -117,6 +121,8 @@ extension ApiType: TargetType {
             mockData = loadLocalJSON("getLikes")?.data(using: .utf8) ?? Data()
         case .getPostsCommentsList:
             mockData = loadLocalJSON("getPostsComments")?.data(using: .utf8) ?? Data()
+        case .getBlockedList:
+            mockData = loadLocalJSON("getBlockedList")?.data(using: .utf8) ?? Data()
         }
         return mockData
     }

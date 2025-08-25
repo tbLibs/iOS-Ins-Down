@@ -89,8 +89,6 @@ class DDUserInfo: Object, Mappable {
     
     /// 时间
 //    @Persisted var date = Calendar.current.date(byAdding: .day, value: -2, to: Date()) ?? Date()
-    
-    /// 时间
     @Persisted var date = Date()
     
     /// 用户的帖子
@@ -101,6 +99,13 @@ class DDUserInfo: Object, Mappable {
     
     /// 用户的关注
     @Persisted var following = List<DDFollowingModel>()
+    
+    /// 用户拉黑的列表
+    @Persisted var blockedArr = List<DDBlockedListModel>()
+    
+    /// 取消点赞或删除评论的用户
+    @Persisted var deletedCommentsLikesList = List<DDCommonPeopleModel>()
+    
     
     required override init() { }
     
@@ -341,3 +346,39 @@ class DDPostsCommentsPeople: DDFollowingModel {
     
 }
 
+// MARK: 拉黑用户列表的model
+class DDBlockedListModel: DDFollowingModel {
+    
+    /// 拉黑用户的id
+    @Persisted var user_id = ""
+    
+    override func mapping(map: ObjectMapper.Map) {
+        super.mapping(map: map)
+        user_id <- map["user_id"]
+    }
+}
+
+// MARK: （不存数据库）【原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的人员model】 / 【较高兴趣人的model】
+class DDCommonPeopleModel: Object {
+    
+    /// id
+    @Persisted var id = ""
+    
+    /// 头像
+    @Persisted var profile_pic_url = ""
+    
+    /// 用户名
+    @Persisted var username = ""
+    
+    /// full名字
+    @Persisted var full_name = ""
+    
+    override init() { }
+    
+    init(id: String, profile_pic_url: String, username: String, full_name: String) {
+        self.id = id
+        self.profile_pic_url = profile_pic_url
+        self.username = username
+        self.full_name = full_name
+    }
+}

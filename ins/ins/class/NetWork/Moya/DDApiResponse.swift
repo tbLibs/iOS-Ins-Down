@@ -42,12 +42,16 @@ class DDCommonUserResponse<T: Mappable>: DDApiResponse {
     /// 评论的列表
     var comments: [T]?
     
+    /// 拉黑用户的列表
+    var blocked_list: [T]?
+    
     override func mapping(map: ObjectMapper.Map) {
         super.mapping(map: map)
         user  <- map["user"]
         users <- map["users"]
         items <- map["items"]
         comments <- map["comments"]
+        blocked_list <- map["blocked_list"]
     }
 }
 

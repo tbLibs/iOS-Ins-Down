@@ -26,6 +26,13 @@ struct DDAnalyticsView: View {
                     Image(.analyticsTopBg)
                         .resizable()
                         .frame(maxWidth: .infinity, maxHeight: 280.zoom())
+                        .overlay(alignment: .top, content: {
+                            // 名字
+                            Text(vm.userInfo.username)
+                                .foregroundStyle(.white)
+                                .font(.system(size: 18.zoom(), weight: .medium))
+                                .padding(.top, KStatusBarHeight)
+                        })
                         .overlay(alignment: .top) {
                             if vm.isLoading {
                                 Text("Fetching data...")
@@ -40,9 +47,9 @@ struct DDAnalyticsView: View {
                             HStack(spacing: 17.zoom()) {
                                 // 粉丝数
                                 VStack {
-                                    Text("\(vm.userInfo.follower_count)")
+                                    Text("\(vm.userInfo.follower_count.formattedProfileCount())")
                                         .foregroundStyle(.white)
-                                        .font(.system(size: 32.zoom(), weight: .bold))
+                                        .font(.system(size: 30.zoom(), weight: .bold))
                                         
                                     Text("Followers")
                                         .foregroundStyle(.white.opacity(0.7))
@@ -50,7 +57,7 @@ struct DDAnalyticsView: View {
                                 }
                                 .frame(maxWidth: 118.zoom(), maxHeight: 80.zoom())
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getFollowersChange().addSymbol())
+                                    Text(vm.userInfo.getFollowersChange().formattedProfileCount(addPositive: true))
                                         .padding(.horizontal, 4)
                                         .background(vm.userInfo.getFollowersChange().configBackground())
                                         .foregroundStyle(.white)
@@ -84,16 +91,16 @@ struct DDAnalyticsView: View {
                                 
                                 // 关注数
                                 VStack {
-                                    Text("\(vm.userInfo.following_count)")
+                                    Text(vm.userInfo.following_count.formattedProfileCount())
                                         .foregroundStyle(.white)
-                                        .font(.system(size: 32.zoom(), weight: .bold))
+                                        .font(.system(size: 30.zoom(), weight: .bold))
                                     Text("Following")
                                         .foregroundStyle(.white.opacity(0.7))
                                         .font(.system(size: 14.zoom()))
                                 }
                                 .frame(maxWidth: 118.zoom(), maxHeight: 80.zoom())
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getFollowingChange().addSymbol())
+                                    Text(vm.userInfo.getFollowingChange().formattedProfileCount(addPositive: true))
                                         .padding(.horizontal, 4)
                                         .background(vm.userInfo.getFollowingChange().configBackground())
                                         .foregroundStyle(.white)
@@ -101,8 +108,6 @@ struct DDAnalyticsView: View {
                                         .cornerRadius(8)
                                         .frame(height: 16)
                                         .hidden(vm.userInfo.getFollowingChange() == 0)
-                                        
-                                        
                                 }
                             }
                             .padding(.top, 40.zoom())
@@ -116,7 +121,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text("\(vm.userInfo.media_count)")
+                                        Text(vm.userInfo.media_count.formattedProfileCount())
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Posts")
@@ -125,7 +130,7 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getPostsCountChange().addSymbol())
+                                    Text(vm.userInfo.getPostsCountChange().formattedProfileCount(addPositive: true))
                                         .padding(.horizontal, 4)
                                         .foregroundStyle(vm.userInfo.getPostsCountChange().configTextColor())
                                         .font(.system(size: 10.zoom(), weight: .medium))
@@ -140,7 +145,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text("\(vm.userInfo.getTotalLikeCount())")
+                                        Text(vm.userInfo.getTotalLikeCount().formattedProfileCount())
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Likes")
@@ -149,7 +154,7 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getLikesCountChange().addSymbol())
+                                    Text(vm.userInfo.getLikesCountChange().formattedProfileCount(addPositive: true))
                                         .padding(.horizontal, 4)
                                         .foregroundStyle(vm.userInfo.getLikesCountChange().configTextColor())
                                         .font(.system(size: 10.zoom(), weight: .medium))
@@ -164,7 +169,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text("\(vm.userInfo.getTotalCommentCount())")
+                                        Text(vm.userInfo.getTotalCommentCount().formattedProfileCount())
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Comments")
@@ -173,16 +178,17 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text("3333")
+                                    Text(vm.userInfo.getCommentCountChange().formattedProfileCount(addPositive: true))
                                         .padding(.horizontal, 4)
-                                        .foregroundStyle(Color(hex: "#2ECC47"))
+                                        .foregroundStyle(vm.userInfo.getCommentCountChange().configTextColor())
                                         .font(.system(size: 10.zoom(), weight: .medium))
-                                        .background(Color(hex: "#2ECC47").opacity(0.2))
+                                        .background(vm.userInfo.getCommentCountChange().configBackground().opacity(0.2))
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
-                                        
+                                        .hidden(vm.userInfo.getCommentCountChange() == 0)
                                 }
                         }
                         .padding(.top, 46.zoom())
+                        .padding(.bottom, 20.zoom())
                         
                         ForEach(Array(vm.analyticsArr.enumerated()), id: \.element.id) { index, item in
                             HStack(spacing: 12) {
@@ -190,18 +196,23 @@ struct DDAnalyticsView: View {
                                     .padding(.vertical, 12.zoom())
                                 VStack(alignment: .leading, spacing: 0) {
                                     HStack {
-                                        Text("20")
+                                        // 当前值
+                                        Text(item.curValue.formattedProfileCount())
                                             .foregroundStyle(.white)
                                             .font(.system(size: 20.zoom(), weight: .semibold))
                                         
-                                        Text("+20")
+                                        // 变化值
+                                        Text(item.changeValue.formattedProfileCount(addPositive: true))
                                             .font(.system(size: 11.zoom(), weight: .medium))
                                             .frame(height: 17.zoom())
                                             .padding(.horizontal, 6)
                                             .foregroundStyle(Color(hex: "#2ECC47"))
                                             .background(Color(hex: "#2ECC47").opacity(0.2))
                                             .cornerRadius(5)
+                                            .hidden(item.changeValue == 0)
                                     }
+                                    Spacer()
+                                        .frame(maxHeight: 3.zoom())
                                     Text(item.analyticsType.titleString)
                                         .foregroundStyle(Color(hex: "#9D9D9D"))
                                         .font(.system(size: 12.zoom()))
@@ -263,15 +274,6 @@ struct DDAnalyticsView: View {
             }
             .ignoresSafeArea(edges: .top)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                // 用户名
-                ToolbarItem(placement: .principal) {
-                    Text(vm.userInfo.username)
-                        .foregroundStyle(.white)
-                        .font(.system(size: 18.zoom(), weight: .medium))
-                }
-            }
             // 底部抽屉
             .bottomSheet(bottomSheetPosition: self.$bottomSheetPosition, switchablePositions: [
                 .dynamic

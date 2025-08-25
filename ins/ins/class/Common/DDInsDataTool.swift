@@ -17,8 +17,8 @@ class DDInsDataTool {
     
     /// 请求Analytics数据
     func getAnalyticsData(finsh: ((DDUserInfo)->Void)?) {
-        
-        Observable.zip(getUserInfo(), getUserPosts(), getUserFollowers(), getUserFollowing()).subscribe { userInfo, postsArr, followerArr, followingArr in
+        Observable.zip(getUserInfo(), getUserPosts(), getUserFollowers(), getUserFollowing(), getBlockedList()).subscribe { [weak self] userInfo, postsArr, followerArr, followingArr, blockedArr in
+            guard let self = self else { return }
             RealmDB.shared.configRealm()
             // 把帖子的列表赋值给userInfo
             userInfo.posts.append(objectsIn: postsArr)
@@ -26,14 +26,16 @@ class DDInsDataTool {
             userInfo.followers.append(objectsIn: followerArr)
             // 把粉丝已关注的列表赋值给userInfo
             userInfo.following.append(objectsIn: followingArr)
+            // 把拉黑的列表赋值给userInfo
+            userInfo.blockedArr.append(objectsIn: blockedArr)
+            // 所有的数据都获取完成后 再计算取消点赞或删除评论的用户
+            userInfo.deletedCommentsLikesList.append(objectsIn: getDeletedCommentsLikesList(userInfo))
             debugPrint(userInfo)
-            debugPrint(postsArr)
             debugPrint("结束")
+            // 存入数据库中
             RealmDB.shared.addDataToRealmDB(userInfo)
             finsh?(userInfo)
         }.disposed(by: disposeBag)
-        
-        
     }
     
     /// 获取用户信息
@@ -69,6 +71,19 @@ class DDInsDataTool {
             return Disposables.create()
         }
     }
+    
+    /// 获取用户拉黑的列表
+    func getBlockedList() -> Observable<[DDBlockedListModel]> {
+        return Observable<[DDBlockedListModel]>.create { observer in
+            DDApiRequest.share.getBlockedList { response in
+                observer.onNext(response)
+                observer.onCompleted()
+            }
+            return Disposables.create()
+        }
+    }
+    
+    
     
     /// 获取用户的Posts(帖子)，点赞和评论组合请求
     func getUserPosts() -> Observable<[DDPostsModel]> {
@@ -119,7 +134,10 @@ class DDInsDataTool {
         }
     }
     
-    
+    /// - Returns: 获取到用户数据后 再获取原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
+    func getDeletedCommentsLikesList(_ userInfo: DDUserInfo) -> [DDCommonPeopleModel] {
+        userInfo.getDeletedCommentsLikes()
+    }
 }
 
 
@@ -128,34 +146,22 @@ extension DDUserInfo {
     /// 获取粉丝的变化
     /// - Returns: 变化值
     func getFollowersChange() -> Int {
-        let oldUserInfo = RealmDB.shared.getOldUserInfo()
-        var changeNum = 0
-        if let oldUserInfo {
-            changeNum = self.follower_count - oldUserInfo.follower_count
-        }
-        return changeNum
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        return self.follower_count - oldUserInfo.follower_count
     }
     
     /// 获取我的关注的变化
     /// - Returns: 变化值
     func getFollowingChange() -> Int {
-        let oldUserInfo = RealmDB.shared.getOldUserInfo()
-        var changeNum = 0
-        if let oldUserInfo {
-            changeNum = self.following_count - oldUserInfo.following_count
-        }
-        return changeNum
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        return self.following_count - oldUserInfo.following_count
     }
     
     /// 获取帖子的数量变化
     /// - Returns: 变化值
     func getPostsCountChange() -> Int {
-        let oldUserInfo = RealmDB.shared.getOldUserInfo()
-        var changeNum = 0
-        if let oldUserInfo {
-            changeNum = self.media_count - oldUserInfo.media_count
-        }
-        return changeNum
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        return self.media_count - oldUserInfo.media_count
     }
     
     /// 获取总点赞量
@@ -173,31 +179,201 @@ extension DDUserInfo {
     /// 获取点赞量的变化
     /// - Returns: 变化值
     func getLikesCountChange() -> Int {
-        let oldUserInfo = RealmDB.shared.getOldUserInfo()
-        var changeNum = 0
-        if let oldUserInfo {
-            let newNum = self.getTotalLikeCount()
-            let oldNum = oldUserInfo.getTotalLikeCount()
-            changeNum = newNum - oldNum
-        }
-        return changeNum
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        return self.getTotalLikeCount() - oldUserInfo.getTotalLikeCount()
     }
     
     /// 获取评论量的变化
     /// - Returns: 变化值
     func getCommentCountChange() -> Int {
-        let oldUserInfo = RealmDB.shared.getOldUserInfo()
-        var changeNum = 0
-        if let oldUserInfo {
-            let newNum = self.getTotalCommentCount()
-            let oldNum = oldUserInfo.getTotalCommentCount()
-            changeNum = newNum - oldNum
-        }
-        return changeNum
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        return self.getTotalCommentCount() - oldUserInfo.getTotalCommentCount()
     }
     
+    /// 获取新增的粉丝
+    /// - Returns: 变化值
+    func getNewFollowers() -> [DDFollowersModel] {
+        guard let oldFollowers = RealmDB.shared.getOldUserInfo()?.followers else {
+            return []
+        }
+        let oldIds = oldFollowers.map { $0.id }
+        let newFollowers = self.followers.filter { model in
+            !oldIds.contains(model.id)
+        }
+        return Array(newFollowers)
+    }
     
+    /// 获取取关的粉丝
+    /// - Returns: 变化值
+    func getLostFollowers() -> [DDFollowersModel] {
+        guard let oldFollowers = RealmDB.shared.getOldUserInfo()?.followers else {
+            return []
+        }
+        let newIds = self.followers.map { $0.id }
+        let lostFollowers = oldFollowers.filter { !newIds.contains($0.id) }
+        return Array(lostFollowers)
+    }
     
+    /// 获取 当前账号关注、但未关注当前账号的用户
+    func getDontFollowMeBack() -> [DDFollowingModel] {
+        let followerIds = followers.map { $0.id }
+        let dontFollowMeBack = following.filter { !followerIds.contains($0.id) }
+        return Array(dontFollowMeBack)
+    }
+    
+    /// 获取 当前账号关注、但未关注当前账号的用户的变化值
+    /// - Returns: (数量,人员信息)
+    func getDontFollowMeBackChange() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let oldArr = oldUserInfo.getDontFollowMeBack()
+        let newArr = self.getDontFollowMeBack()
+        let changeValue = newArr.count - oldArr.count
+        return changeValue
+    }
+    
+    /// 获取 关注当前账号、但当前账号未关注的用户
+    func getIdontFollowBack() -> [DDFollowersModel] {
+        let followingIds = following.map { $0.id }
+        let arr = followers.filter { !followingIds.contains($0.id) }
+        return Array(arr)
+    }
+    
+    /// 获取 关注当前账号、但当前账号未关注的用户的变化值
+    func getIdontFollowBackChange() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let oldArr = oldUserInfo.getIdontFollowBack()
+        let newArr = self.getIdontFollowBack()
+        let changeValue = newArr.count - oldArr.count
+        return changeValue
+    }
+    
+    /// 当前账号关注的用户中、也关注了当前账号的用户
+    func getMutualFollowing() -> [DDFollowersModel] {
+        let followingIds = following.map { $0.id }
+        let arr = followers.filter { followingIds.contains($0.id) }
+        return Array(arr)
+    }
+    
+    /// 当前账号关注的用户中、也关注了当前账号的用户的变化值
+    func getMutualFollowingChange() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let oldArr = oldUserInfo.getMutualFollowing()
+        let newArr = self.getMutualFollowing()
+        return newArr.count - oldArr.count
+    }
+    
+    /// 获取 当前账号屏蔽的用户列表的变化值
+    /// - Returns: 变化值
+    func getBlockedByMeChange() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let value = self.blockedArr.count - oldUserInfo.blockedArr.count
+        return value
+    }
+    
+    /// 获取 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
+    /// - Returns: 人员信息
+    func getSecretAdmirers() -> [DDCommonPeopleModel] {
+        // 先获取所有帖子中的点赞人和评论人
+        var allLikes = [DDPostsLikesModel]() // 所有的点赞人
+        var allComments = [DDPostsCommentsModel]() // 所有的评论人
+        posts.forEach { postModel in
+            allLikes.append(contentsOf: postModel.likesList)
+            allComments.append(contentsOf: postModel.commentsList)
+        }
+        // 把 所有的点赞人 和 所有的评论人 转成DDSecretAdmirersModel
+        let secretAdmirers_likes_arr = allLikes.map { likesModel in
+            DDCommonPeopleModel(id: likesModel.id,
+                                profile_pic_url: likesModel.profile_pic_url,
+                                username: likesModel.username,
+                                full_name: likesModel.full_name)
+        }
+        
+        let secretAdmirers_comments_arr = allComments.map { commentModel in
+            DDCommonPeopleModel(id: commentModel.user?.id ?? "",
+                                profile_pic_url: commentModel.user?.profile_pic_url ?? "",
+                                username: commentModel.user?.username ?? "",
+                                full_name: commentModel.user?.full_name ?? "")
+        }
+        // 合并成新的数组
+        var newAllArr = secretAdmirers_likes_arr + secretAdmirers_comments_arr
+        // 粉丝的id数组
+        let followerIds = followers.map { $0.id }
+        newAllArr = newAllArr.reduce(into: [DDCommonPeopleModel]()) { result, secretAdmirersModel in
+            // 根据id去重
+            if !result.contains(where: { $0.id == secretAdmirersModel.id }) {
+                result.append(secretAdmirersModel)
+            }
+        }
+        newAllArr = newAllArr.filter({ model in
+            // 把自己过滤掉  因为点赞和评论里也会包含自身的信息
+            model.id != id
+        })
+        newAllArr = newAllArr.filter({ model in
+            // 再过滤出非粉丝（业务需要）
+            !followerIds.contains(model.id)
+        })
+        return newAllArr
+    }
+    
+    /// 获取 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人的变化值
+    /// - Returns: 变化值
+    func getSecretAdmirersChange() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let oldValue = oldUserInfo.getSecretAdmirers().count
+        let newValue = self.getSecretAdmirers().count
+        return newValue - oldValue
+    }
+    
+    /// 获取 原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
+    /// - Returns: 人员信息
+    func getDeletedCommentsLikes() -> [DDCommonPeopleModel] {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return [] }
+        var allDeletedLike = [DDCommonPeopleModel]() // 所有取消的点赞人
+        var allDeletedComments = [DDCommonPeopleModel]() // 所有取消的评论人
+        // 遍历老数据的帖子
+        oldUserInfo.posts.forEach { oldPost in
+            // 根据老数据帖子的id找到新帖子
+            if let newPost = self.posts.first(where: { $0.id == oldPost.id }) {
+                // 遍历老帖子的点赞
+                oldPost.likesList.forEach { oldLikeModel in
+                    // 在新帖子的点赞列表中找老帖子的点赞人是否存在
+                    if newPost.likesList.first(where: { $0.id == oldLikeModel.id }) == nil {
+                        // 不存在  就是oldLikeModel取消了点赞
+                        let oldLikeCommonModel = DDCommonPeopleModel(id: oldLikeModel.id,
+                                                                     profile_pic_url: oldLikeModel.profile_pic_url,
+                                                                     username: oldLikeModel.username,
+                                                                     full_name: oldLikeModel.full_name)
+                        allDeletedLike.append(oldLikeCommonModel)
+                    }
+                }
+                
+                oldPost.commentsList.forEach { oldCommentModel in
+                    // 在新帖子的评论列表中找老帖子的评论人是否存在
+                    if newPost.commentsList.first(where: { $0.user?.id ?? "" == oldCommentModel.user?.id ?? "" }) == nil {
+                        // 不存在  就是oldCommentModel删除了评论
+                        let oldCommentCommonModel = DDCommonPeopleModel(id: oldCommentModel.user?.id ?? "",
+                                                                        profile_pic_url: oldCommentModel.user?.profile_pic_url ?? "",
+                                                                        username: oldCommentModel.user?.username ?? "",
+                                                                        full_name: oldCommentModel.user?.full_name ?? "")
+                        allDeletedComments.append(oldCommentCommonModel)
+                    }
+                }
+                
+            }
+        }
+        let allModel = allDeletedLike + allDeletedComments
+        return allModel
+    }
+    
+    /// 获取 原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量的变化值
+    /// - Returns: 变化值
+    func getDeletedCommentsLikesChangeValue() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let oldValue = oldUserInfo.deletedCommentsLikesList.count
+        let newValue = self.deletedCommentsLikesList.count
+        let changeValue = newValue - oldValue
+        return changeValue
+    }
     
 }
 
