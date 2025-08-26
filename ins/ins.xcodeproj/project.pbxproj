@@ -12,6 +12,10 @@
 		4B0F4AA62E56F13700F72588 /* getPostsComments.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4AA52E56F13700F72588 /* getPostsComments.json */; };
 		4B0F4AC42E57177B00F72588 /* Int+ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4AC32E57177B00F72588 /* Int+ex.swift */; };
 		4B0F4AC62E58564400F72588 /* getBlockedList.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4AC52E58564400F72588 /* getBlockedList.json */; };
+		4B0F4ACA2E5C3B4500F72588 /* DDAnalyticsPeopleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4AC92E5C3B4500F72588 /* DDAnalyticsPeopleViewController.swift */; };
+		4B0F4ACC2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4ACB2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift */; };
+		4B0F4ACE2E5D618300F72588 /* follow.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4ACD2E5D618300F72588 /* follow.json */; };
+		4B0F4AD02E5D61BB00F72588 /* unFollow.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4ACF2E5D61BB00F72588 /* unFollow.json */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
@@ -255,6 +259,10 @@
 		4B0F4AA52E56F13700F72588 /* getPostsComments.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getPostsComments.json; sourceTree = "<group>"; };
 		4B0F4AC32E57177B00F72588 /* Int+ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Int+ex.swift"; sourceTree = "<group>"; };
 		4B0F4AC52E58564400F72588 /* getBlockedList.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getBlockedList.json; sourceTree = "<group>"; };
+		4B0F4AC92E5C3B4500F72588 /* DDAnalyticsPeopleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsPeopleViewController.swift; sourceTree = "<group>"; };
+		4B0F4ACB2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsPeopleView.swift; sourceTree = "<group>"; };
+		4B0F4ACD2E5D618300F72588 /* follow.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = follow.json; sourceTree = "<group>"; };
+		4B0F4ACF2E5D61BB00F72588 /* unFollow.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = unFollow.json; sourceTree = "<group>"; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
@@ -742,6 +750,8 @@
 			children = (
 				4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */,
 				4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */,
+				4B0F4AC92E5C3B4500F72588 /* DDAnalyticsPeopleViewController.swift */,
+				4B0F4ACB2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift */,
 			);
 			path = Analytics;
 			sourceTree = "<group>";
@@ -799,6 +809,8 @@
 				4B0F4AA32E56C4E000F72588 /* getLikes.json */,
 				4B0F4AA52E56F13700F72588 /* getPostsComments.json */,
 				4B0F4AC52E58564400F72588 /* getBlockedList.json */,
+				4B0F4ACD2E5D618300F72588 /* follow.json */,
+				4B0F4ACF2E5D61BB00F72588 /* unFollow.json */,
 			);
 			path = Mock;
 			sourceTree = "<group>";
@@ -1752,6 +1764,7 @@
 				BFBEE11E2C8EA97F007CD355 /* OpenSans_Condensed-Medium.ttf in Resources */,
 				BFBEE1282C8EA97F007CD355 /* OpenSans_SemiCondensed-SemiBoldItalic.ttf in Resources */,
 				4BA4A5462E4DCC490063E73F /* getUserInfo.json in Resources */,
+				4B0F4AD02E5D61BB00F72588 /* unFollow.json in Resources */,
 				BFBEE12D2C8EA97F007CD355 /* OpenSans_SemiCondensed-Regular.ttf in Resources */,
 				BFBEE11F2C8EA97F007CD355 /* OpenSans-Medium.ttf in Resources */,
 				BFBEE1302C8EA97F007CD355 /* OpenSans_Condensed-ExtraBold.ttf in Resources */,
@@ -1762,6 +1775,7 @@
 				BFBEE1412C8EA97F007CD355 /* OpenSans-SemiBoldItalic.ttf in Resources */,
 				BFBEE1332C8EA97F007CD355 /* OpenSans_Condensed-Italic.ttf in Resources */,
 				8577D4662A9D84F6003E811B /* page_on_ready.js in Resources */,
+				4B0F4ACE2E5D618300F72588 /* follow.json in Resources */,
 				BFBEE13E2C8EA97F007CD355 /* OpenSans_SemiCondensed-Medium.ttf in Resources */,
 				BFBEE13D2C8EA97F007CD355 /* OpenSans-LightItalic.ttf in Resources */,
 				BFBEE13C2C8EA97F007CD355 /* OpenSans_Condensed-MediumItalic.ttf in Resources */,
@@ -1907,6 +1921,7 @@
 				85ACA6702A73611900E80791 /* DDRepostLoadingTableViewCell.m in Sources */,
 				85BE4EDA2A7CAEE900331A96 /* DDNetParameterModel.m in Sources */,
 				859300AA2A7BA7C500CD17E7 /* DDMenuTableViewCell.m in Sources */,
+				4B0F4ACA2E5C3B4500F72588 /* DDAnalyticsPeopleViewController.swift in Sources */,
 				85917C852A97626500885DDA /* DDHashtagsFlowlayout.m in Sources */,
 				85B912602AD3AFA000D41B7F /* DDMoreTableViewCell_Style1.m in Sources */,
 				4B4726CC2E45AFE2005FF675 /* DDOB1View.swift in Sources */,
@@ -1985,6 +2000,7 @@
 				4B4726C82E45A88B005FF675 /* DDRoute.swift in Sources */,
 				859620BD2A85DF760066A13C /* DDHashTagsViewController.m in Sources */,
 				853C3AB92A7A5B94003A2954 /* UIImage+DDWaterMark.m in Sources */,
+				4B0F4ACC2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift in Sources */,
 				4BA4AB1D2E4EEF420063E73F /* Color+Ex.swift in Sources */,
 				85C2FD122A8CA07F003CA574 /* DDscheduleNoDataView.m in Sources */,
 				855440392A89CD6900413B3D /* DDHashTagsCollectionViewCell.m in Sources */,

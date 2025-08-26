@@ -118,4 +118,33 @@ extension DDApiRequest {
             }.disposed(by: disposeBag)
     }
     
+    
+    /// 关注用户
+    /// - Parameters:
+    ///   - id: 用户id
+    func followUser(id: String, success: @escaping RequestSuccessCallBack<Bool>) {
+        ApiRequest.rx
+            .request(.followUser(id: id))
+            .asObservable()
+            .mapObject(DDCommonUserResponse<DDBlockedListModel>.self)
+            .subscribe { resp in
+                success(resp.isSuccess)
+            }
+            .disposed(by: disposeBag)
+    }
+    
+    /// 取消关注用户
+    /// - Parameters:
+    ///   - id: 用户id
+    func unFollowUser(id: String, success: @escaping RequestSuccessCallBack<Bool>) {
+        ApiRequest.rx
+            .request(.unFollowUser(id: id))
+            .asObservable()
+            .mapObject(DDCommonUserResponse<DDBlockedListModel>.self)
+            .subscribe { resp in
+                success(resp.isSuccess)
+            }
+            .disposed(by: disposeBag)
+    }
+    
 }

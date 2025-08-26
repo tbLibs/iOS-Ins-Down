@@ -31,6 +31,10 @@ enum ApiType {
     case getPostsCommentsList(id: String)
     /// 获取拉黑用户的列表
     case getBlockedList
+    /// 关注用户
+    case followUser(id: String)
+    /// 关注用户
+    case unFollowUser(id: String)
 }
 
 extension ApiType: TargetType {
@@ -64,6 +68,10 @@ extension ApiType: TargetType {
             return "/api/v1/media/\(id)/comments/"
         case .getBlockedList:
             return "/api/v1/users/blocked_list/"
+        case .followUser(let id):
+            return "/api/v1/friendships/create/\(id)/"
+        case .unFollowUser(id: let id):
+            return "/api/v1/friendships/destroy/\(id)/"
         }
     }
     
@@ -71,6 +79,8 @@ extension ApiType: TargetType {
         switch self {
         case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts, .getPostsLikeList, .getPostsCommentsList, .getBlockedList:
                 .get
+        case .followUser, .unFollowUser:
+                .post
         }
     }
     
@@ -85,7 +95,7 @@ extension ApiType: TargetType {
         }
         
         switch self {
-        case .getUserInfo, .getPostsLikeList, .getBlockedList:
+        case .getUserInfo, .getPostsLikeList, .getBlockedList, .followUser, .unFollowUser:
             return .requestPlain
         case .getUserFollowing:
             parmerDic["count"] = 50
@@ -123,6 +133,10 @@ extension ApiType: TargetType {
             mockData = loadLocalJSON("getPostsComments")?.data(using: .utf8) ?? Data()
         case .getBlockedList:
             mockData = loadLocalJSON("getBlockedList")?.data(using: .utf8) ?? Data()
+        case .followUser:
+            mockData = loadLocalJSON("follow")?.data(using: .utf8) ?? Data()
+        case .unFollowUser:
+            mockData = loadLocalJSON("unFollow")?.data(using: .utf8) ?? Data()
         }
         return mockData
     }

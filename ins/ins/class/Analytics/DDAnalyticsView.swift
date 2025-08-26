@@ -67,6 +67,9 @@ struct DDAnalyticsView: View {
                                         .hidden(vm.userInfo.getFollowersChange() == 0)
                                         
                                 }
+                                .onTapGesture {
+                                    vm.goFollowersView?()
+                                }
                                 // 头像
                                 KFImage(URL(string: vm.userInfo.profile_pic_url))
                                     .placeholder {
@@ -108,6 +111,9 @@ struct DDAnalyticsView: View {
                                         .cornerRadius(8)
                                         .frame(height: 16)
                                         .hidden(vm.userInfo.getFollowingChange() == 0)
+                                }
+                                .onTapGesture {
+                                    vm.goFollowingView?()
                                 }
                             }
                             .padding(.top, 40.zoom())
@@ -161,7 +167,10 @@ struct DDAnalyticsView: View {
                                         .background(vm.userInfo.getLikesCountChange().configBackground().opacity(0.2))
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
                                         .hidden(vm.userInfo.getLikesCountChange() == 0)
-                                        
+                                    
+                                }
+                                .onTapGesture {
+                                    vm.goLikesView?()
                                 }
                             // Comments
                             RoundedRectangle(cornerRadius: 12)
@@ -185,6 +194,9 @@ struct DDAnalyticsView: View {
                                         .background(vm.userInfo.getCommentCountChange().configBackground().opacity(0.2))
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
                                         .hidden(vm.userInfo.getCommentCountChange() == 0)
+                                }
+                                .onTapGesture {
+                                    vm.goCommentsView?()
                                 }
                         }
                         .padding(.top, 46.zoom())
@@ -222,6 +234,10 @@ struct DDAnalyticsView: View {
                                     .padding(.trailing, 16.zoom())
                             }
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                            .onTapGesture(perform: {
+                                vm.goPeopleView?(item.analyticsType)
+                            })
                             
                         }
                     }

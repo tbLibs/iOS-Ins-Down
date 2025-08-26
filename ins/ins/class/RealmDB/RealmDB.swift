@@ -60,6 +60,22 @@ extension RealmDB {
         .sorted(byKeyPath: "date", ascending: false)
         .first
     }
+    
+    /// 获取最新的用户信息
+    /// - Returns: 信息
+    func getNewUserInfo() -> DDUserInfo? {
+        let realm = try! Realm()
+        let result = realm.objects(DDUserInfo.self)
+        let today = Calendar.current.startOfDay(for: Date())
+        
+        return result.where {
+            // 获取今天的所有数据
+            $0.date > today
+        }
+        // 再过滤出最大日期的数据
+        .sorted(byKeyPath: "date", ascending: false)
+        .first
+    }
 }
 
 
@@ -130,7 +146,8 @@ class DDUserInfo: Object, Mappable {
 
 // MARK: 用户关注/粉丝列表的model
 /// 用户关注列表的model
-class DDFollowingModel: Object, Mappable {
+class DDFollowingModel: Object, Mappable, DDCommonPeopleAble {
+    
     @Persisted var uuid = UUID().uuidString
     
     /// id
@@ -145,6 +162,23 @@ class DDFollowingModel: Object, Mappable {
     /// full名字
     @Persisted var full_name = ""
     
+    @Persisted var user_id: String = ""
+    
+    // 是否是粉丝
+    @Persisted var _isFollowed: Bool = false
+    
+    var isFollowed: Bool {
+        get {
+            _isFollowed
+        }
+        set {
+            let realm = try! Realm()
+            try! realm.write {
+                self._isFollowed = newValue
+            }
+        }
+    }
+    
     required init?(map: ObjectMapper.Map) {
         
     }
@@ -154,6 +188,7 @@ class DDFollowingModel: Object, Mappable {
         profile_pic_url <- map["profile_pic_url"]
         username <- map["username"]
         full_name <- map["full_name"]
+        user_id <- map["user_id"]
     }
     
     required override init() {}
@@ -163,16 +198,7 @@ class DDFollowingModel: Object, Mappable {
 }
 
 /// 用户的粉丝列表model
-class DDFollowersModel: DDFollowingModel {
-    
-    /// 是否互关
-    @Persisted var isMutualFollow = false
-    
-    override func mapping(map: ObjectMapper.Map) {
-        super.mapping(map: map)
-        isMutualFollow <- map["isMutualFollow"]
-    }
-}
+class DDFollowersModel: DDFollowingModel { }
 
 // MARK: 用户的帖子model
 /// 用户的帖子model
@@ -342,24 +368,13 @@ class DDPostsCommentsModel: Object, Mappable {
 }
 
 /// 评论人的信息
-class DDPostsCommentsPeople: DDFollowingModel {
-    
-}
+class DDPostsCommentsPeople: DDFollowingModel { }
 
 // MARK: 拉黑用户列表的model
-class DDBlockedListModel: DDFollowingModel {
-    
-    /// 拉黑用户的id
-    @Persisted var user_id = ""
-    
-    override func mapping(map: ObjectMapper.Map) {
-        super.mapping(map: map)
-        user_id <- map["user_id"]
-    }
-}
+class DDBlockedListModel: DDFollowingModel { }
 
-// MARK: （不存数据库）【原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的人员model】 / 【较高兴趣人的model】
-class DDCommonPeopleModel: Object {
+// MARK: 【原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的人员model】 / 【较高兴趣人的model】
+class DDCommonPeopleModel: Object, DDCommonPeopleAble {
     
     /// id
     @Persisted var id = ""
@@ -373,6 +388,24 @@ class DDCommonPeopleModel: Object {
     /// full名字
     @Persisted var full_name = ""
     
+    @Persisted var user_id: String = ""
+    
+    // 是否是粉丝
+    @Persisted var _isFollowed: Bool = false
+    
+    var isFollowed: Bool {
+        get {
+            _isFollowed
+        }
+        
+        set {
+            let realm = try! Realm()
+            try! realm.write {
+                self._isFollowed = newValue
+            }
+        }
+    }
+    
     override init() { }
     
     init(id: String, profile_pic_url: String, username: String, full_name: String) {
@@ -381,4 +414,24 @@ class DDCommonPeopleModel: Object {
         self.username = username
         self.full_name = full_name
     }
+}
+
+protocol DDCommonPeopleAble: Identifiable {
+    
+    var user_id: String { get }
+    
+    var id: String { get }
+    var profile_pic_url: String { get }
+    var username: String { get }
+    var full_name: String { get }
+//    var _isFollowed: Bool { get }
+    var isFollowed: Bool { get set }
+    
+}
+
+extension DDCommonPeopleAble {
+    var combineId: String {
+        id + user_id
+    }
+    
 }

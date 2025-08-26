@@ -16,6 +16,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     override func viewDidLoad() {
         super.viewDidLoad()
         commonInit()
+        addObservable()
         vm.getAnalyticsData()
         
 //        let isLogin: Bool = DDUserDefaults.getValue(forKey: "USER_INS_login") as? Bool ?? false
@@ -39,6 +40,89 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         setSwiftUIView(swiftUIView: swiftUIView)
     }
     
+    func addObservable() {
+        // 去粉丝页面
+        vm.goFollowersView = { [weak self] in
+            guard let self = self else { return }
+            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
+            let vc = DDAnalyticsPeopleViewController()
+            vc.typeStr = "Followers"
+            vc.peopleArr = userInfo.followers.map({ $0 })
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+        // 去我的关注页面
+        vm.goFollowingView = { [weak self] in
+            guard let self = self else { return }
+            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
+            let vc = DDAnalyticsPeopleViewController()
+            vc.typeStr = "Following"
+            vc.peopleArr = userInfo.following.map({ $0 })
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+        // 去点赞页面
+        vm.goLikesView = { [weak self] in
+            guard let self = self else { return }
+            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
+            let vc = DDAnalyticsPeopleViewController()
+            vc.typeStr = "Likes"
+            vc.peopleArr = userInfo.getTotalLikePeople()
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+        // 去评论页面
+        vm.goCommentsView = { [weak self] in
+            guard let self = self else { return }
+            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
+            let vc = DDAnalyticsPeopleViewController()
+            vc.typeStr = "Comments"
+            vc.peopleArr = userInfo.getTotalCommentsPeople()
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+        // 跳转到人员页面
+        vm.goPeopleView = { [weak self] type in
+            guard let self = self else { return }
+            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
+            
+            let vc = DDAnalyticsPeopleViewController()
+            vc.typeStr = type.titleString
+            switch type {
+            case .dailyNewFollowers:
+                // 新增粉丝
+                vc.peopleArr = userInfo.getNewFollowers()
+            case .dailyLostFollowers:
+                // 取关的粉丝
+                vc.peopleArr = userInfo.getLostFollowers()
+            case .dailyProfileVisitors:
+                // 主页访问量
+                break
+            case .dontFollowMeBack:
+                // 当前账号关注、但未关注当前账号的用户
+                vc.peopleArr = userInfo.getDontFollowMeBack()
+            case .iDontFollowBack:
+                // 关注当前账号、但当前账号未关注的用户
+                vc.peopleArr = userInfo.getIdontFollowBack()
+            case .whoBlockedMe:
+                break
+            case .blockedByMe:
+                // 当前账号屏蔽的用户
+                vc.peopleArr = userInfo.blockedArr.map{ $0 }
+            case .secretAdmirers:
+                // 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
+                vc.peopleArr = userInfo.getSecretAdmirers()
+            case .mutualFollowing:
+                // 当前账号关注的用户中、也关注了当前账号的用户
+                vc.peopleArr = userInfo.getMutualFollowing()
+            case .deletedCommentsLikes:
+                // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
+                vc.peopleArr = userInfo.deletedCommentsLikesList.map{ $0 }
+            }
+            
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+    }
     
     
     override func goIapVC() {
@@ -58,6 +142,21 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 正在加载
     @Published var isLoading = false
+    
+    /// 跳转到人员页面
+    var goPeopleView: ((AnalyticsListType) -> Void)?
+    
+    /// 去粉丝页面
+    var goFollowersView: (() -> Void)?
+    
+    /// 去我的关注页面
+    var goFollowingView: (() -> Void)?
+    
+    /// 去点赞页面
+    var goLikesView: (() -> Void)?
+    
+    /// 去评论页面
+    var goCommentsView: (() -> Void)?
     
     /// 获取用户信息
     func getAnalyticsData() {

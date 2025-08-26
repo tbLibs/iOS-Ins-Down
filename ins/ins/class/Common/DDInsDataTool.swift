@@ -170,10 +170,32 @@ extension DDUserInfo {
         posts.reduce(0) { $0 + ($1.like_count) }
     }
     
+    /// 获取全部点赞的人员信息
+    func getTotalLikePeople() -> [DDPostsLikesModel] {
+        posts.reduce([DDPostsLikesModel]()) { $0 + $1.likesList.map({ $0 }) }
+            .reduce(into: [DDPostsLikesModel]()) { partialResult, model in
+                // 根据id去重
+                if !partialResult.contains(where: { $0.id == model.id }) {
+                    partialResult.append(model)
+                }
+            }
+    }
+    
     /// 获取总评论量
     /// - Returns: 变化值
     func getTotalCommentCount() -> Int {
         posts.reduce(0) { $0 + ($1.comment_count) }
+    }
+    
+    /// 获取全部评论的人员信息
+    func getTotalCommentsPeople() -> [DDPostsCommentsPeople] {
+        posts.reduce([DDPostsCommentsPeople]()) { $0 + $1.commentsList.map({ $0.user ?? DDPostsCommentsPeople() })}
+            .reduce(into: [DDPostsCommentsPeople]()) { partialResult, model in
+                // 根据id去重
+                if !partialResult.contains(where: { $0.id == model.id }) {
+                    partialResult.append(model)
+                }
+            }
     }
     
     /// 获取点赞量的变化
