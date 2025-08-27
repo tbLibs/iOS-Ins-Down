@@ -111,6 +111,7 @@ PODS:
   - FMDB (2.7.5):
     - FMDB/standard (= 2.7.5)
   - FMDB/standard (2.7.5)
+  - FSPagerView (0.8.3)
   - GCDWebServer (3.5.4):
     - GCDWebServer/Core (= 3.5.4)
   - GCDWebServer/Core (3.5.4)
@@ -194,6 +195,8 @@ PODS:
   - SDWebImage (5.15.8):
     - SDWebImage/Core (= 5.15.8)
   - SDWebImage/Core (5.15.8)
+  - SnapKit (5.7.1)
+  - Then (3.0.0)
   - ThinkingSDK (2.8.3.2):
     - ThinkingSDK/Main (= 2.8.3.2)
   - ThinkingSDK/Base (2.8.3.2):
@@ -243,6 +246,7 @@ DEPENDENCIES:
   - FirebaseRemoteConfig
   - Flurry-iOS-SDK/FlurrySDK
   - FMDB
+  - FSPagerView (from `https://github.com/tbLibs/FSPagerView.git`)
   - GCDWebServer (~> 3.0)
   - JDStatusBarNotification
   - Masonry
@@ -255,6 +259,8 @@ DEPENDENCIES:
   - RxGesture
   - RxSwift
   - SDWebImage
+  - SnapKit
+  - Then
   - ThinkingSDK
   - Toast
   - UIAdapter
@@ -305,6 +311,8 @@ SPEC REPOS:
     - RxRelay
     - RxSwift
     - SDWebImage
+    - SnapKit
+    - Then
     - ThinkingSDK
     - Toast
     - UIAdapter
@@ -317,11 +325,16 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   Armchair:
     :git: https://github.com/tbLibs/Armchair.git
+  FSPagerView:
+    :git: https://github.com/tbLibs/FSPagerView.git
 
 CHECKOUT OPTIONS:
   Armchair:
     :commit: ec2f6417c187e3584421c28db64b6b49a7dd2a8f
     :git: https://github.com/tbLibs/Armchair.git
+  FSPagerView:
+    :commit: bde79df6014a5cea8606cbe4ef257f8107cf1b83
+    :git: https://github.com/tbLibs/FSPagerView.git
 
 SPEC CHECKSUMS:
   AFNetworking: 3bd23d814e976cd148d7d44c3ab78017b744cd58
@@ -342,6 +355,7 @@ SPEC CHECKSUMS:
   FirebaseRemoteConfig: 2d6e2cfdb49af79535c8af8a80a4a5009038ec2b
   Flurry-iOS-SDK: 402045d874e9e330d2fbcdf48d82727292ade109
   FMDB: 2ce00b547f966261cd18927a3ddb07cb6f3db82a
+  FSPagerView: c96bcaff1f251d593c91df47f64a3b237568bcd1
   GCDWebServer: 2c156a56c8226e2d5c0c3f208a3621ccffbe3ce4
   GoogleAppMeasurement: 4c19f031220c72464d460c9daa1fb5d1acce958e
   GoogleDataTransport: f0308f5905a745f94fb91fea9c6cbaf3831cb1bd
@@ -362,6 +376,8 @@ SPEC CHECKSUMS:
   RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
   RxSwift: 31649ace6aceeb422e16ff71c60804f9c3281ed9
   SDWebImage: cb032eba469c54e0000e78bcb0a13cdde0a52798
+  SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
+  Then: 844265ae87834bbe1147d91d5d41a404da2ec27d
   ThinkingSDK: 9ab775360006d73e87a1a760b087e44d19a8b2e8
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   UIAdapter: 81dd1efbab6c0d092ac0d02e12a3c6b84e3c3c99
@@ -371,6 +387,6 @@ SPEC CHECKSUMS:
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
   YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
 
-PODFILE CHECKSUM: 2264ad3cbc238af35a77fa8daeaeaf67618e5768
+PODFILE CHECKSUM: ca48d48f112642b32cac2b3be358b0e8156680fa
 
 COCOAPODS: 1.16.2

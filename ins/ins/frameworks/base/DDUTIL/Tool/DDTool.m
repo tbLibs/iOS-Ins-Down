@@ -11,7 +11,7 @@
 
 @implementation DDTool
 +(void)pushIAPViewController{
-    DDIAPType2ViewController *VC = [[DDIAPType2ViewController alloc] init];
+    DDOBSubsciptController *VC = [[DDOBSubsciptController alloc] init];
     VC.modalPresentationStyle = UIModalPresentationFullScreen;
     [[[DDKitTool sharemanager] getCurrentRootViewController] presentViewController:VC animated:YES completion:^{
         

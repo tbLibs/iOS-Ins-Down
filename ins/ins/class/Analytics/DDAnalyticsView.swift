@@ -14,6 +14,8 @@ import SwiftUIX
 
 struct DDAnalyticsView: View {
     
+    @State var progress: CGFloat = 0  // 值范围：0.0 – 1.0
+    
     @ObservedObject var vm: DDAnalyticsViewModel
     
     @State var bottomSheetPosition: BottomSheetPosition = .hidden
@@ -71,26 +73,44 @@ struct DDAnalyticsView: View {
                                     vm.goFollowersView?()
                                 }
                                 // 头像
-                                KFImage(URL(string: vm.userInfo.profile_pic_url))
-                                    .placeholder {
-                                        ProgressView()
-                                    }
-                                    .onFailure { error in
-                                        print("加载失败：\(error.localizedDescription)")
-                                    }
-                                    .resizable()
-                                    .scaledToFill()
-                                    .frame(width: 72.zoom(), height: 72.zoom())
-                                    .overlay(content: {
-                                        RoundedCorner(radius: 36.zoom())
-                                            .stroke(Color.white.opacity(0.7), lineWidth: 5)
-                                    })
-                                    .cornerRadius(36.zoom())
-                                    .onTapGesture {
-                                        // 弹出底部抽屉
-                                        DDCommon.shared.setTabbarHidden(true)
-                                        bottomSheetPosition = .dynamic
-                                    }
+                                
+                                ZStack {
+                                    KFImage(URL(string: vm.userInfo.profile_pic_url))
+                                        .placeholder {
+                                            ProgressView()
+                                        }
+                                        .onFailure { error in
+                                            print("加载失败：\(error.localizedDescription)")
+                                        }
+                                        .resizable()
+                                        .scaledToFill()
+                                        .frame(width: 72.zoom(), height: 72.zoom())
+                                        .overlay(content: {
+                                            RoundedCorner(radius: 36.zoom())
+                                                .stroke(Color.white.opacity(0.7), lineWidth: 5)
+                                        })
+                                        .cornerRadius(36.zoom())
+                                        .onTapGesture {
+                                            // 弹出底部抽屉
+                                            DDCommon.shared.setTabbarHidden(true)
+                                            bottomSheetPosition = .dynamic
+                                        }
+                                    
+                                    Circle()
+                                        .trim(from: 0, to: min(max(progress, 0), 1))  // 动态裁剪显示比例
+                                        .stroke(
+                                            AngularGradient(
+                                                gradient: Gradient(colors: [Color(hex: "#30DFDD"), Color(hex: "#FFF8D4")]),
+                                                center: .center
+                                            ),
+                                            style: StrokeStyle(lineWidth: 3, lineCap: .round)
+                                        )
+                                        .rotationEffect(.degrees(-90))  // 让进度从顶部开始
+                                        .frame(width: 80.zoom(), height: 80.zoom())
+                                        .animation(.easeInOut, value: progress)
+                                }
+                                
+                                
                                 
                                 // 关注数
                                 VStack {
@@ -277,6 +297,7 @@ struct DDAnalyticsView: View {
                             .padding(.top, -30.zoom())
                             .onTapGesture {
                                 debugPrint("点击刷新")
+                                progress += 0.2
                                 vm.isLoading = true
                             }
                             

@@ -78,6 +78,9 @@ target 'ins' do
   pod "UIAdapter"
 #  评分
   pod 'Armchair', :git => "https://github.com/tbLibs/Armchair.git"
+  pod 'FSPagerView', :git => 'https://github.com/tbLibs/FSPagerView.git'
+  pod 'SnapKit'
+  pod 'Then'
   
 end
 

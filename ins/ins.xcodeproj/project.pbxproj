@@ -16,6 +16,9 @@
 		4B0F4ACC2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4ACB2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift */; };
 		4B0F4ACE2E5D618300F72588 /* follow.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4ACD2E5D618300F72588 /* follow.json */; };
 		4B0F4AD02E5D61BB00F72588 /* unFollow.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4ACF2E5D61BB00F72588 /* unFollow.json */; };
+		4B0F4AD22E5DA07A00F72588 /* DDOBSubsciptController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4AD12E5DA07A00F72588 /* DDOBSubsciptController.swift */; };
+		4B0F4DBB2E5DC63C00F72588 /* DDOBPageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DB92E5DC63C00F72588 /* DDOBPageCell.swift */; };
+		4B0F4DBC2E5DC63C00F72588 /* DDOBPageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DBA2E5DC63C00F72588 /* DDOBPageCell.xib */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
@@ -263,6 +266,9 @@
 		4B0F4ACB2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsPeopleView.swift; sourceTree = "<group>"; };
 		4B0F4ACD2E5D618300F72588 /* follow.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = follow.json; sourceTree = "<group>"; };
 		4B0F4ACF2E5D61BB00F72588 /* unFollow.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = unFollow.json; sourceTree = "<group>"; };
+		4B0F4AD12E5DA07A00F72588 /* DDOBSubsciptController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOBSubsciptController.swift; sourceTree = "<group>"; };
+		4B0F4DB92E5DC63C00F72588 /* DDOBPageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOBPageCell.swift; sourceTree = "<group>"; };
+		4B0F4DBA2E5DC63C00F72588 /* DDOBPageCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DDOBPageCell.xib; sourceTree = "<group>"; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
@@ -1524,6 +1530,9 @@
 				85D301082AC2FA290020428D /* DDIAPModel.m */,
 				85B126EC2BBD0CD200577C8C /* DDIAPType2ViewController.h */,
 				85B126ED2BBD0CD200577C8C /* DDIAPType2ViewController.m */,
+				4B0F4AD12E5DA07A00F72588 /* DDOBSubsciptController.swift */,
+				4B0F4DB92E5DC63C00F72588 /* DDOBPageCell.swift */,
+				4B0F4DBA2E5DC63C00F72588 /* DDOBPageCell.xib */,
 				85B126EF2BBD2D6500577C8C /* DDIAPType2TrialView.h */,
 				85B126F02BBD2D6500577C8C /* DDIAPType2TrialView.m */,
 				85B126F22BBD3AC600577C8C /* DDIPATipsView.h */,
@@ -1747,6 +1756,7 @@
 				BFBEE1382C8EA97F007CD355 /* OpenSans-MediumItalic.ttf in Resources */,
 				8586862E2A725A67007BCDBB /* Poppins-SemiBold.ttf in Resources */,
 				BFBEE13F2C8EA97F007CD355 /* OpenSans_Condensed-BoldItalic.ttf in Resources */,
+				4B0F4DBC2E5DC63C00F72588 /* DDOBPageCell.xib in Resources */,
 				858685952A72419C007BCDBB /* LaunchScreen.storyboard in Resources */,
 				BFBEE1202C8EA97F007CD355 /* OpenSans_Condensed-LightItalic.ttf in Resources */,
 				BFBEE1212C8EA97F007CD355 /* OpenSans_SemiCondensed-Italic.ttf in Resources */,
@@ -1915,6 +1925,7 @@
 				4BA4A3C92E4AF5A50063E73F /* DDInsDataTool.swift in Sources */,
 				4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */,
 				8586858D2A72419B007BCDBB /* ViewController.m in Sources */,
+				4B0F4DBB2E5DC63C00F72588 /* DDOBPageCell.swift in Sources */,
 				8554403C2A89DAB500413B3D /* DDHasTagsDetailHead.m in Sources */,
 				4BA4A36B2E49C57D0063E73F /* DDAnalyticsView.swift in Sources */,
 				8566F5962A776DEA001FF6BA /* DDRepostDetailHeader.m in Sources */,
@@ -1990,6 +2001,7 @@
 				859300A12A7B7E0E00CD17E7 /* DDPhotoAuthorizationViewController.m in Sources */,
 				4B4726CA2E45AC16005FF675 /* DDOB1ViewController.swift in Sources */,
 				85B1720F2A824EC50073FBDC /* DDIAPTrialView.m in Sources */,
+				4B0F4AD22E5DA07A00F72588 /* DDOBSubsciptController.swift in Sources */,
 				85D301092AC2FA290020428D /* DDIAPModel.m in Sources */,
 				4BDF32B92E4F0111001AFE5D /* DDSubscribePreviewController.swift in Sources */,
 				4B0F4AC42E57177B00F72588 /* Int+ex.swift in Sources */,
