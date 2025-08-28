@@ -12,6 +12,8 @@ import UIAdapter
 import Then
 import RxGesture
 import RxSwift
+import Toast
+import SafariServices
 
 struct DDOBSubsciptModel {
     
@@ -66,6 +68,8 @@ class DDOBSubsciptController: DDViewController {
     let monthOneLabel = UILabel()
     let monthTwoLabel = UILabel()
     let monthPriceLabel = UILabel()
+    var monthBottomString = ""
+    
     
     /// 周订阅的view
     let weekView = UIView()
@@ -74,6 +78,7 @@ class DDOBSubsciptController: DDViewController {
     let weekTwoLabel = UILabel()
     let weekPriceLabel = UILabel()
     let weekTipLabel = UILabel()
+    var weekBottomString = ""
     
     /// 选中的view
     var selectView: UIView = UIView() {
@@ -86,30 +91,33 @@ class DDOBSubsciptController: DDViewController {
         var banner = FSPagerView()
         banner.delegate = self
         banner.dataSource = self
+        banner.isInfinite = true
+        banner.automaticSlidingInterval = 4
         banner.register(UINib(nibName: "DDOBPageCell", bundle: nil), forCellWithReuseIdentifier: "DDOBPageCell")
         return banner
     }()
-//    
-//    // 懒加载滚动图片浏下标
-//    lazy var pagerControl:FSPageControl = {
-//        let pageControl = FSPageControl()
-//        // 设置下标的个数
-//        pageControl.numberOfPages = 5
-//        // 设置下标位置
-//        pageControl.contentHorizontalAlignment = .center
-//        pageControl.itemSpacing = 15
-//        pageControl.setImage(UIImage(named: "guide_page_normal"), for: .normal)
-//        pageControl.setImage(UIImage(named: "guide_page_select"), for: .selected)
-//        return pageControl
-//        
-//    }()
+    
+    // 懒加载滚动图片浏下标
+    lazy var pagerControl:FSPageControl = {
+        let pageControl = FSPageControl()
+        // 设置下标的个数
+        pageControl.numberOfPages = dataSource.count
+        // 设置下标位置
+        pageControl.contentHorizontalAlignment = .center
+        pageControl.itemSpacing = 8
+        pageControl.interitemSpacing = 10
+        pageControl.setFillColor(.white, for: .selected)
+        pageControl.setFillColor(.white.withAlphaComponent(0.4), for: .normal)
+        return pageControl
+        
+    }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+        initData()
         commonInit()
         addSubscript()
-        initData()
+        getProductPrice()
     }
     
     func commonInit() {
@@ -187,6 +195,7 @@ class DDOBSubsciptController: DDViewController {
         continueBtn.setTitle("Continue", for: .selected)
         continueBtn.setTitleColor(.white, for: .normal)
         continueBtn.setTitleColor(.white, for: .selected)
+        continueBtn.titleLabel?.font = .systemFont(ofSize: 15.zoom(), weight: .semibold)
         continueBtn.backgroundColor = UIColor(hex: "#0A84FF")
         continueBtn.isSelected = false
         continueBtn.snp.makeConstraints { make in
@@ -322,16 +331,27 @@ class DDOBSubsciptController: DDViewController {
             make.bottom.equalTo(weekView.snp.top)
         }
         
+        view.addSubview(pagerControl)
+        pagerControl.snp.makeConstraints { make in
+            make.left.right.equalToSuperview()
+            make.bottom.equalTo(weekView.snp.top).inset(-87.zoom())
+            make.height.equalTo(8)
+        }
+        
         selectView = weekView
         
     }
     
     func initData() {
         dataSource = [
-            DDOBSubsciptModel(imageName: "ob_page_0", titleString: "Profile Visitors", contentString: "Find out who visited your profile"),
-            DDOBSubsciptModel(imageName: "ob_page_0", titleString: "Profile Visitors1", contentString: "Find out who visited your profile1"),
-            DDOBSubsciptModel(imageName: "ob_page_0", titleString: "Profile Visitors2", contentString: "Find out who visited your profile2"),
-            DDOBSubsciptModel(imageName: "ob_page_0", titleString: "Profile Visitors3", contentString: "Find out who visited your profile3"),
+            DDOBSubsciptModel(imageName: "image_pro_1", titleString: "Profile Visitors", contentString: "Find out who visited your profile"),
+            DDOBSubsciptModel(imageName: "image_pro_2", titleString: "Mass Unfollow", contentString: "Quickly unfollow users that don’t follow you back"),
+            DDOBSubsciptModel(imageName: "image_pro_3", titleString: "Watch Stories Secretly", contentString: "Don’t get caught anymore"),
+            DDOBSubsciptModel(imageName: "image_pro_4", titleString: "Engagement Insights", contentString: "See your best and worst followers"),
+            DDOBSubsciptModel(imageName: "image_pro_5", titleString: "Analysis charts", contentString: "Visualize how your audience is changing"),
+            DDOBSubsciptModel(imageName: "image_pro_6", titleString: "Posts and Stories Analysis", contentString: "Analyze and improve your content with us"),
+            DDOBSubsciptModel(imageName: "image_pro_7", titleString: "See Who Blocked You", contentString: "Find out who don’t want to interact with you"),
+            DDOBSubsciptModel(imageName: "image_pro_8", titleString: "No Ads", contentString: "Enjoy the app without ads."),
         ]
     }
     
@@ -353,6 +373,45 @@ class DDOBSubsciptController: DDViewController {
             .subscribe { owner, tap in
                 owner.selectView = owner.weekView
             }.disposed(by: disposeBag)
+        
+        backBtn.rx
+            .tap
+            .withUnretained(self)
+            .subscribe { owner, _ in
+                owner.dismiss()
+            }.disposed(by: disposeBag)
+        // 恢复订阅
+        restoreBtn.rx
+            .tap
+            .withUnretained(self)
+            .subscribe { owner, _ in
+                owner.restore()
+            }.disposed(by: disposeBag)
+        // 开始内购
+        continueBtn.rx
+            .tap
+            .withUnretained(self)
+            .subscribe { owner, _ in
+                owner.startBuy()
+            }.disposed(by: disposeBag)
+        
+        termsBtn.rx
+            .tap
+            .withUnretained(self)
+            .subscribe { owner, _ in
+                let url = URL(string: "https://www.seamobitech.com/about/repost_tos.html")
+                let safariViewController = SFSafariViewController(url: url!)
+                owner.present(safariViewController, animated: true)
+            }.disposed(by: disposeBag)
+        
+        pricacyBtn.rx
+            .tap
+            .withUnretained(self)
+            .subscribe { owner, _ in
+                let url = URL(string: "https://www.seamobitech.com/about/repost_privacy.html")
+                let safariViewController = SFSafariViewController(url: url!)
+                owner.present(safariViewController, animated: true)
+            }.disposed(by: disposeBag)
     }
     
     func setSelectView() {
@@ -367,7 +426,7 @@ class DDOBSubsciptController: DDViewController {
             
             weekTipLabel.isHidden = true
             
-            bottomTipLabel.text = "Get full access for only $7.99/month. Cancel anytime."
+            bottomTipLabel.text = monthBottomString
             continueBtn.isSelected = true
         } else {
             monthView.layer.borderColor = UIColor.clear.cgColor
@@ -380,12 +439,86 @@ class DDOBSubsciptController: DDViewController {
             
             weekTipLabel.isHidden = false
             
-            bottomTipLabel.text = "Billed $1.99/week, free trial for 3 days. Request a refund if you're not 100% satisfied."
+            bottomTipLabel.text = weekBottomString
             continueBtn.isSelected = false
         }
     }
     
-
+    /// 获取产品价格
+    func getProductPrice() {
+        view.makeToastActivity(.center)
+        
+        DDIAPTool.shareInstance().requestProduct()
+        DDIAPTool.shareInstance().productsRequest = {
+            
+            let products = DDIAPTool.shareInstance().products
+            for product in products {
+                DispatchQueue.main.async { [weak self] in
+                    guard let self = self else { return }
+                    self.view.hideToastActivity()
+                    let localePrice = DYFStore.default().localizedPrice(of: product)
+                    if product.productIdentifier == "month_0_49" {
+                        // 周
+                        weekPriceLabel.text = localePrice
+                        weekTwoLabel.text = "then \(localePrice ?? "")/week"
+                        weekBottomString = "Billed \(localePrice ?? "")/week, free trial for 3 days. Request a refund if you're not 100% satisfied. "
+                        bottomTipLabel.text = weekBottomString
+                    } else if product.productIdentifier == "LGTVRemote_yeay_3_99" {
+                        // 月
+                        monthPriceLabel.text = localePrice
+                        monthBottomString = "Get full access for only \(localePrice ?? "")/month. Cancel anytime."
+                    }
+                }
+            }
+        }
+    }
+    
+    /// 恢复订阅
+    func restore() {
+        view.makeToastActivity(.center)
+        XYStore.default().restoreTransactions { transactions in
+            DDIAPTool.shareInstance().checkPurchaseStatus()
+            DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                DispatchQueue.main.async {  [weak self] in
+                    guard let self = self else { return }
+                    self.view.hideToastActivity()
+                    if DDVipTool.isVip {
+                        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "USER_IAP_Success"), object: nil)
+                        self.dismiss()
+                    }
+                }
+            }
+        } failure: { [weak self] _ in
+            self?.view.hideToastActivity()
+        }
+    }
+    
+    /// 开始内购
+    func startBuy() {
+        var productId = ""
+        if selectView == monthView {
+            productId = "LGTVRemote_yeay_3_99"
+        } else {
+            productId = "month_0_49"
+        }
+        view.makeToastActivity(.center)
+        XYStore.default().addPayment(productId) { [weak self] transaction in
+            guard let self = self else { return }
+            DDIAPTool.shareInstance().checkPurchaseStatus()
+            DispatchQueue.main.asyncAfter(deadline: .now()+2) {
+                DispatchQueue.main.async {
+                    self.view.hideToastActivity()
+                    if DDVipTool.isVip {
+                        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "USER_IAP_Success"), object: nil)
+                        self.dismiss()
+                    }
+                }
+            }
+        } failure: { [weak self] transaction, error in
+            self?.view.hideToastActivity()
+        }
+        
+    }
 }
 
 
@@ -400,6 +533,9 @@ extension DDOBSubsciptController: FSPagerViewDelegate, FSPagerViewDataSource {
         cell?.titleLb.text = model.titleString
         cell?.contentLb.text = model.contentString
         return cell ?? FSPagerViewCell()
+    }
+    func pagerView(_ pagerView: FSPagerView, willDisplay cell: FSPagerViewCell, forItemAt index: Int) {
+        pagerControl.currentPage = index
     }
 }
 

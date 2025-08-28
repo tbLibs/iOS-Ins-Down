@@ -17,31 +17,22 @@
                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                 <subviews>
                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="gqW-Ac-6Vb">
-                        <rect key="frame" x="61.666666666666657" y="89" width="190" height="89"/>
+                        <rect key="frame" x="56.666666666666657" y="44" width="199.99999999999997" height="170"/>
                         <constraints>
-                            <constraint firstAttribute="width" constant="190" id="NrB-GE-tz5">
+                            <constraint firstAttribute="width" constant="200" id="NrB-GE-tz5">
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="boolean" keyPath="zoomConstant" value="YES"/>
                                 </userDefinedRuntimeAttributes>
                             </constraint>
-                            <constraint firstAttribute="height" constant="89" id="fMu-T1-mQ3">
+                            <constraint firstAttribute="height" constant="170" id="fMu-T1-mQ3">
                                 <userDefinedRuntimeAttributes>
                                     <userDefinedRuntimeAttribute type="boolean" keyPath="zoomConstant" value="YES"/>
                                 </userDefinedRuntimeAttributes>
                             </constraint>
                         </constraints>
                     </imageView>
-                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Profile Visitors" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zRG-Vn-foM">
-                        <rect key="frame" x="0.0" y="178" width="313" height="27"/>
-                        <constraints>
-                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="27" id="ALX-jM-2Zm"/>
-                        </constraints>
-                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
-                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                        <nil key="highlightedColor"/>
-                    </label>
                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Find out who visited your profile" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0Yz-51-qob">
-                        <rect key="frame" x="0.0" y="205" width="313" height="21"/>
+                        <rect key="frame" x="0.0" y="207" width="313" height="21"/>
                         <constraints>
                             <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="21" id="ZLz-Kg-hqf"/>
                         </constraints>
@@ -49,25 +40,37 @@
                         <color key="textColor" red="0.54509803921568623" green="0.54509803921568623" blue="0.54509803921568623" alpha="1" colorSpace="calibratedRGB"/>
                         <nil key="highlightedColor"/>
                     </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Profile Visitors" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zRG-Vn-foM">
+                        <rect key="frame" x="0.0" y="180" width="313" height="27"/>
+                        <constraints>
+                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="27" id="ALX-jM-2Zm"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                        <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
                 </subviews>
             </view>
             <constraints>
-                <constraint firstItem="gqW-Ac-6Vb" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="89" id="2uR-cx-Nh3">
+                <constraint firstItem="gqW-Ac-6Vb" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" constant="44" id="2uR-cx-Nh3">
                     <userDefinedRuntimeAttributes>
                         <userDefinedRuntimeAttribute type="boolean" keyPath="zoomConstant" value="YES"/>
                     </userDefinedRuntimeAttributes>
                 </constraint>
+                <constraint firstItem="zRG-Vn-foM" firstAttribute="top" secondItem="gqW-Ac-6Vb" secondAttribute="bottom" constant="-34" id="7zZ-6f-HgR"/>
                 <constraint firstItem="zRG-Vn-foM" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="EYg-7r-SIx"/>
                 <constraint firstItem="0Yz-51-qob" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="KsO-eb-os3"/>
+                <constraint firstItem="0Yz-51-qob" firstAttribute="top" secondItem="zRG-Vn-foM" secondAttribute="bottom" id="LcE-6Y-uWY"/>
                 <constraint firstItem="gqW-Ac-6Vb" firstAttribute="centerX" secondItem="gTV-IL-0wX" secondAttribute="centerX" id="hLW-3B-x6O"/>
-                <constraint firstItem="zRG-Vn-foM" firstAttribute="top" secondItem="gqW-Ac-6Vb" secondAttribute="bottom" id="uFa-Iu-5e0"/>
                 <constraint firstAttribute="trailing" secondItem="zRG-Vn-foM" secondAttribute="trailing" id="uto-tC-0Ag"/>
-                <constraint firstItem="0Yz-51-qob" firstAttribute="top" secondItem="zRG-Vn-foM" secondAttribute="bottom" id="wJQ-dF-kdt"/>
                 <constraint firstAttribute="trailing" secondItem="0Yz-51-qob" secondAttribute="trailing" id="yk8-9s-VTQ"/>
             </constraints>
             <size key="customSize" width="313" height="327"/>
             <connections>
                 <outlet property="contentLb" destination="0Yz-51-qob" id="KPi-cb-YDo"/>
+                <outlet property="imageHeight" destination="fMu-T1-mQ3" id="2TJ-bb-Q6x"/>
+                <outlet property="imageTop" destination="2uR-cx-Nh3" id="J7T-iW-12n"/>
+                <outlet property="imageWidth" destination="NrB-GE-tz5" id="uv7-A6-ifR"/>
                 <outlet property="mainImageView" destination="gqW-Ac-6Vb" id="DJe-rB-D1z"/>
                 <outlet property="titleLb" destination="zRG-Vn-foM" id="ZGz-tb-vJz"/>
             </connections>

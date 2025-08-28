@@ -29,6 +29,9 @@ class DDRoute: NSObject {
     func setNormalRootVC() {
         let config = DDTabbarControllerConfig()
         config.tabBarController.delegate = self
+#if DEBUG
+//        config.tabBarController.selectedIndex = 1
+#endif
         DDCommon.shared.ddTabBarController = config.tabBarController
         KWindow?.rootViewController = config.tabBarController
     }

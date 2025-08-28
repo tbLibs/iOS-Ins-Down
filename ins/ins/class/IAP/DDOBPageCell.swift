@@ -7,6 +7,7 @@
 
 import UIKit
 import FSPagerView
+import UIAdapter
 
 class DDOBPageCell: FSPagerViewCell {
     
@@ -16,9 +17,19 @@ class DDOBPageCell: FSPagerViewCell {
     
     @IBOutlet weak var contentLb: UILabel!
     
+    @IBOutlet weak var imageWidth: NSLayoutConstraint!
+    
+    @IBOutlet weak var imageHeight: NSLayoutConstraint!
+    
+    @IBOutlet weak var imageTop: NSLayoutConstraint!
+    
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
+        
+        imageWidth.constant = 200.zoom()
+        imageHeight.constant = 170.zoom()
+        imageTop.constant = 44.zoom()
     }
 
 }

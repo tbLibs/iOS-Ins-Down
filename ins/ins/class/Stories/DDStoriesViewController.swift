@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import RealmSwift
 
 class DDStoriesViewController: DDViewController, SwiftUIable {
 
@@ -16,10 +17,14 @@ class DDStoriesViewController: DDViewController, SwiftUIable {
         
         commonInit()
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.navigationController?.setNavigationBarHidden(true, animated: false)
+    }
     
     func commonInit() {
+        vm = DDStoriesViewModel()
         let swiftUIView = DDStoriesView(vm: vm)
-        
         setSwiftUIView(swiftUIView: swiftUIView)
     }
 
@@ -28,4 +33,175 @@ class DDStoriesViewController: DDViewController, SwiftUIable {
 /// Stories的ViewModel
 class DDStoriesViewModel: ObservableObject {
     
+    /// 帖子的数据源
+    @Published var postsDataSource = [DDPostsModel]()
+    
+    /// posts选中的筛选时间
+    @Published var postsSelectRecent: DDRecentType = .oneWeek
+    
+    /// posts选中的排序规则
+    @Published var postsSelectSort: DDSortType = .date
+    
+    /// posts点击的排序类型（recent/sort）
+    @Published var postsScreeningType: DDScreeningType = .Recent
+    
+    /// stories的数据源
+    @Published var storiesDataSource = [Any]()
+    
+    init() {
+//        if let newUserInfo = RealmDB.shared.getNewUserInfo() {
+//            postsDataSource = newUserInfo.posts.map { $0 }
+//        }
+        refreshPostsData()
+    }
+    
+    /// 刷新帖子的数据源
+    func refreshPostsData() {
+        // 先筛选 后排序
+        getPostsRecentPosts()
+        getPostsSortPosts()
+    }
+    
+    /// 获取时间段筛选后的帖子
+    func getPostsRecentPosts() {
+        // 先取全量posts数据
+        guard let posts = RealmDB.shared.getNewUserInfo()?.posts else {
+            postsDataSource = []
+            return
+        }
+        let now = Date().timeIntervalSince1970 * 1000 // 当前毫秒时间戳
+        let ago = now - postsSelectRecent.timestamp
+        let filterArr = posts
+            .filter { model in
+                // 按时间筛选
+                model.device_timestamp >= ago
+            }
+        postsDataSource = filterArr.map{ $0 }
+        debugPrint("筛选")
+    }
+    
+    /// 获取排序后的帖子
+    func getPostsSortPosts() {
+        guard !postsDataSource.isEmpty else {
+            postsDataSource = []
+            return
+        }
+        switch postsSelectSort {
+        case .date:
+            // 按时间排序
+            postsDataSource = postsDataSource.sorted { $0.device_timestamp > $1.device_timestamp }
+        case .mostLiked:
+            // 按点赞排序  高->低
+            postsDataSource = postsDataSource.sorted { $0.like_count > $1.like_count }
+        case .leastLiked:
+            // 按点赞排序  低->高
+            postsDataSource = postsDataSource.sorted { $0.like_count < $1.like_count }
+        case .mostComments:
+            // 按评论排序  高->低
+            postsDataSource = postsDataSource.sorted { $0.comment_count > $1.comment_count }
+        case .leastComments:
+            // 按评论排序  低->高
+            postsDataSource = postsDataSource.sorted { $0.comment_count < $1.comment_count }
+        }
+        debugPrint("排序")
+    }
+    
+    
+    /// 获取图片的url
+    /// - Parameter post: post
+    /// - Returns: 图片
+    func getImageUrl(_ post: DDPostsModel) -> String {
+        post.image_versions2?.candidates.first?.url ?? ""
+    }
+    
+    /// 是否有视频
+    func isHaveVideo(_ post: DDPostsModel) -> Bool {
+        post.carousel_media.first { $0.media_type == 2 } != nil
+    }
+    
+    /// 获取帖子点赞的总数量
+    func getPostsLikesCount() -> Int {
+        postsDataSource.reduce(0) { $0 + $1.like_count }
+    }
+    
+    func getPostsCommentsCount() -> Int {
+        postsDataSource.reduce(0) { $0 + $1.comment_count }
+    }
+    
+}
+
+/// 点击的排序类型
+enum DDScreeningType: String {
+    //  时间排序   排序规则
+    case Recent, Sort
+}
+
+/// 筛选的时间类型
+enum DDRecentType: CaseIterable {
+    case oneWeek,
+         oneMonth,
+         threeMonth,
+         sixMonth,
+         oneYear
+    
+    var title: String {
+        switch self {
+        case .oneWeek:
+            "1 week"
+        case .oneMonth:
+            "1 month"
+        case .threeMonth:
+            "3 months"
+        case .sixMonth:
+            "6 months"
+        case .oneYear:
+            "1 year"
+        }
+    }
+    
+    /// 获取对应时长的总毫秒数
+    var timestamp: TimeInterval {
+        switch self {
+        case .oneWeek:
+            7 * 24 * 60 * 60 * 1000
+        case .oneMonth:
+            30 * 24 * 60 * 60 * 1000
+        case .threeMonth:
+            3 * 30 * 24 * 60 * 60 * 1000
+        case .sixMonth:
+            6 * 30 * 24 * 60 * 60 * 1000
+        case .oneYear:
+            365 * 24 * 60 * 60 * 1000
+        }
+    }
+    
+}
+
+/// 排序的类型
+enum DDSortType: CaseIterable {
+    //  时间倒序
+    case date,
+         //点赞高-低排序
+         mostLiked,
+         //点赞低-高排序
+         leastLiked,
+         //评论高-低排序
+         mostComments,
+         //评论低-高排序
+         leastComments
+    
+    var title: String {
+        switch self {
+        case .date:
+            "Date"
+        case .mostLiked:
+            "Most Liked"
+        case .leastLiked:
+            "Least Liked"
+        case .mostComments:
+            "Most Comments"
+        case .leastComments:
+            "Least Comments"
+        }
+    }
 }

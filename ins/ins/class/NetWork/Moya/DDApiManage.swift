@@ -33,7 +33,7 @@ enum ApiType {
     case getBlockedList
     /// 关注用户
     case followUser(id: String)
-    /// 关注用户
+    /// 取消关注用户
     case unFollowUser(id: String)
 }
 

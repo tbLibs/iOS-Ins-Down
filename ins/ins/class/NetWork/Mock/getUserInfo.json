@@ -50,7 +50,6 @@
         "last_seen_timezone": "",
         "profile_type": 0,
         "reel_auto_archive": "on",
-        "show_account_transparency_details": true,
         "show_insights_terms": false,
         "show_post_insights_entry_point": true,
         "show_wa_link_on_profile": false,
@@ -121,7 +120,7 @@
         "is_verified": false,
         "profile_pic_id": "3379154365455177475_67021931854",
         "has_anonymous_profile_picture": false,
-        "profile_pic_url": "https://scontent-hkg4-1.cdninstagram.com/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_e0_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ&_nc_ht=scontent-hkg4-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2QE09-mDY7D_OzPGwJNw2l3S9hsraNUmTQHLVmW-r9A--jXgmeSo2OGrXAScx6OQasaD82XBQ7qemFRBfTLogsAc&_nc_ohc=Qip9UgShZasQ7kNvwGm5toF&_nc_gid=jao6lX4CjcYVLzMEswdEKA&edm=AEF8tYYBAAAA&ccb=7-5&oh=00_AfWLsh6uy81cLOrhtieP2U1akfle2s0iycq-nWMXH6wKlg&oe=68A357DB&_nc_sid=1e20d2",
+        "profile_pic_url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_e0_s150x150_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfXBKYpcpHcjUhOD5V9CJCqfDUgxusDms2uHtZHxYizL6Q\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
         "username": "lan.yuanqi",
         "biography": "hello world",
         "biography_with_entities": {
@@ -174,8 +173,8 @@
             "fan_consideration_page_revamp_eligiblity": null
         },
         "follow_friction_type": 0,
-        "follower_count": 20,
-        "following_count": 27,
+        "follower_count": 3,
+        "following_count": 34,
         "has_chaining": true,
         "has_collab_collections": false,
         "has_exclusive_feed_content": false,
@@ -193,18 +192,18 @@
         "has_views_fetching": true,
         "hd_profile_pic_url_info": {
             "height": 720,
-            "url": "https://scontent-hkg4-1.cdninstagram.com/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ&_nc_ht=scontent-hkg4-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2QE09-mDY7D_OzPGwJNw2l3S9hsraNUmTQHLVmW-r9A--jXgmeSo2OGrXAScx6OQasaD82XBQ7qemFRBfTLogsAc&_nc_ohc=Qip9UgShZasQ7kNvwGm5toF&_nc_gid=jao6lX4CjcYVLzMEswdEKA&edm=AEF8tYYBAAAA&ccb=7-5&oh=00_AfX3KEvTs21ETlGzxRAmNofeuNaW81ODVSYaBd6pnhCUkA&oe=68A357DB&_nc_sid=1e20d2",
+            "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfU5N3nvGxRt_8nMRpaWErgsvKtxRDfqaKWLvQFSPM9s8g\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
             "width": 720
         },
         "hd_profile_pic_versions": [
             {
                 "height": 320,
-                "url": "https://scontent-hkg4-1.cdninstagram.com/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s320x320_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ&_nc_ht=scontent-hkg4-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2QE09-mDY7D_OzPGwJNw2l3S9hsraNUmTQHLVmW-r9A--jXgmeSo2OGrXAScx6OQasaD82XBQ7qemFRBfTLogsAc&_nc_ohc=Qip9UgShZasQ7kNvwGm5toF&_nc_gid=jao6lX4CjcYVLzMEswdEKA&edm=AEF8tYYBAAAA&ccb=7-5&oh=00_AfXUvpW1xqEK176qUDUXk7tceeQB36vQp8pZB8AoFeM4Rw&oe=68A357DB&_nc_sid=1e20d2",
+                "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s320x320_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfVrLqbWipvci6e-7L-mUGwQaoFjuCI3LljumGfq7vj8cQ\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
                 "width": 320
             },
             {
                 "height": 640,
-                "url": "https://scontent-hkg4-1.cdninstagram.com/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s640x640_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ&_nc_ht=scontent-hkg4-1.cdninstagram.com&_nc_cat=110&_nc_oc=Q6cZ2QE09-mDY7D_OzPGwJNw2l3S9hsraNUmTQHLVmW-r9A--jXgmeSo2OGrXAScx6OQasaD82XBQ7qemFRBfTLogsAc&_nc_ohc=Qip9UgShZasQ7kNvwGm5toF&_nc_gid=jao6lX4CjcYVLzMEswdEKA&edm=AEF8tYYBAAAA&ccb=7-5&oh=00_AfVR67DaFxDz2vcntiQkeGYuSxFi--WNM7km6cQF6Ab3Jw&oe=68A357DB&_nc_sid=1e20d2",
+                "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s640x640_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfWbCjXINI3uesB71FYLGDYXI6tMMDsSvW97q8B40ChKbg\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
                 "width": 640
             }
         ],
@@ -245,7 +244,6 @@
         "is_profile_action_needed": false,
         "is_quiet_mode_enabled": false,
         "is_regulated_c18": false,
-        "is_age_gated": false,
         "profile_overlay_info": {
             "overlay_format": "MEDIA_GRID",
             "bloks_payload": null
@@ -256,7 +254,7 @@
         "is_whatsapp_linked": false,
         "limited_interactions_enabled": false,
         "linked_fb_info": {},
-        "media_count": 4,
+        "media_count": 8,
         "nametag": {
             "available_theme_colors": [
                 -1,
@@ -320,6 +318,7 @@
         "profile_pic_genai_tool_info": [],
         "pronouns": [],
         "relevant_news_regulation_locations": [],
+        "show_account_transparency_details": true,
         "show_besties_badge": false,
         "show_blue_badge_on_main_profile": false,
         "show_schools_badge": null,
@@ -417,7 +416,7 @@
             }
         ],
         "is_force_migrated_h2g": false,
-        "profile_reels_sorting_eligibility": "CHECK_VIEWER_QE",
+        "profile_reels_sorting_eligibility": "DISABLED",
         "is_active_on_text_post_app": false,
         "nonpro_can_maybe_see_profile_hypercard": false,
         "should_show_tagged_tab": true,

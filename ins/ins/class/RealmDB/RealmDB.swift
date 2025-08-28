@@ -68,13 +68,14 @@ extension RealmDB {
         let result = realm.objects(DDUserInfo.self)
         let today = Calendar.current.startOfDay(for: Date())
         
-        return result.where {
+        let data = result.where {
             // 获取今天的所有数据
             $0.date > today
         }
         // 再过滤出最大日期的数据
         .sorted(byKeyPath: "date", ascending: false)
         .first
+        return data
     }
 }
 
@@ -209,6 +210,8 @@ class DDPostsModel: Object, Mappable {
     /// 帖子的id
     @Persisted var id = ""
     @Persisted var pk = ""
+    /// 帖子的发布时间
+    @Persisted var device_timestamp: TimeInterval = 0
     /// 显示的图片
     @Persisted var display_uri = ""
     /// 帖子的标题
@@ -239,6 +242,7 @@ class DDPostsModel: Object, Mappable {
     func mapping(map: ObjectMapper.Map) {
         id <- map["id"]
         pk <- map["pk"]
+        device_timestamp <- map["device_timestamp"]
         display_uri <- map["display_uri"]
         caption <- map["caption"]
         image_versions2 <- map["image_versions2"]

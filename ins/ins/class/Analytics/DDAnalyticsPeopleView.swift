@@ -44,6 +44,7 @@ struct DDAnalyticsPeopleView: View {
                             // 跳转用户主页
                             DDRoute.shared.toInstagramFor(username: item.username)
                         }
+                        .blur(radius: 0) // 模糊度
                         Spacer()
                         Button {
                             // 关注和取消关注

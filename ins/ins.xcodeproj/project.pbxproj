@@ -19,6 +19,12 @@
 		4B0F4AD22E5DA07A00F72588 /* DDOBSubsciptController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4AD12E5DA07A00F72588 /* DDOBSubsciptController.swift */; };
 		4B0F4DBB2E5DC63C00F72588 /* DDOBPageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DB92E5DC63C00F72588 /* DDOBPageCell.swift */; };
 		4B0F4DBC2E5DC63C00F72588 /* DDOBPageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DBA2E5DC63C00F72588 /* DDOBPageCell.xib */; };
+		4B0F4DBE2E5ED57100F72588 /* getUserfollowing.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DBD2E5ED57100F72588 /* getUserfollowing.json */; };
+		4B0F4DC02E5ED60D00F72588 /* getUserInfo.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DBF2E5ED60D00F72588 /* getUserInfo.json */; };
+		4B0F4DC22E5EE70A00F72588 /* DDStoriesTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DC12E5EE70A00F72588 /* DDStoriesTabView.swift */; };
+		4B0F4DC82E5FEBFC00F72588 /* DDStoriesStatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DC72E5FEBFC00F72588 /* DDStoriesStatisticsView.swift */; };
+		4B0F4DCA2E5FFAFB00F72588 /* DDStoriesGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DC92E5FFAFB00F72588 /* DDStoriesGridView.swift */; };
+		4B0F4DCE2E604AFC00F72588 /* getUserPosts.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DCD2E604AFC00F72588 /* getUserPosts.json */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
@@ -47,10 +53,7 @@
 		4BA4A5372E4D93EB0063E73F /* Response+ObjectMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A5322E4D93EB0063E73F /* Response+ObjectMapper.swift */; };
 		4BA4A5382E4D93EB0063E73F /* ObservableType+ObjectMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A5342E4D93EB0063E73F /* ObservableType+ObjectMapper.swift */; };
 		4BA4A5392E4D93EB0063E73F /* Single+ObjectMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A5352E4D93EB0063E73F /* Single+ObjectMapper.swift */; };
-		4BA4A5442E4DC2160063E73F /* getUserPosts.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5432E4DC2160063E73F /* getUserPosts.json */; };
-		4BA4A5462E4DCC490063E73F /* getUserInfo.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5452E4DCC490063E73F /* getUserInfo.json */; };
 		4BA4A54A2E4DE0B50063E73F /* getUserfollowers.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */; };
-		4BA4A54C2E4DE7570063E73F /* getUserfollowing.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */; };
 		4BA4AB1D2E4EEF420063E73F /* Color+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4AB1C2E4EEF420063E73F /* Color+Ex.swift */; };
 		4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */; };
 		4BA8CC722E459CA000A6186B /* UIColor+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */; };
@@ -269,6 +272,12 @@
 		4B0F4AD12E5DA07A00F72588 /* DDOBSubsciptController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOBSubsciptController.swift; sourceTree = "<group>"; };
 		4B0F4DB92E5DC63C00F72588 /* DDOBPageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOBPageCell.swift; sourceTree = "<group>"; };
 		4B0F4DBA2E5DC63C00F72588 /* DDOBPageCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DDOBPageCell.xib; sourceTree = "<group>"; };
+		4B0F4DBD2E5ED57100F72588 /* getUserfollowing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowing.json; sourceTree = "<group>"; };
+		4B0F4DBF2E5ED60D00F72588 /* getUserInfo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserInfo.json; sourceTree = "<group>"; };
+		4B0F4DC12E5EE70A00F72588 /* DDStoriesTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesTabView.swift; sourceTree = "<group>"; };
+		4B0F4DC72E5FEBFC00F72588 /* DDStoriesStatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesStatisticsView.swift; sourceTree = "<group>"; };
+		4B0F4DC92E5FFAFB00F72588 /* DDStoriesGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesGridView.swift; sourceTree = "<group>"; };
+		4B0F4DCD2E604AFC00F72588 /* getUserPosts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserPosts.json; sourceTree = "<group>"; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
@@ -296,10 +305,7 @@
 		4BA4A5322E4D93EB0063E73F /* Response+ObjectMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Response+ObjectMapper.swift"; sourceTree = "<group>"; };
 		4BA4A5342E4D93EB0063E73F /* ObservableType+ObjectMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ObservableType+ObjectMapper.swift"; sourceTree = "<group>"; };
 		4BA4A5352E4D93EB0063E73F /* Single+ObjectMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Single+ObjectMapper.swift"; sourceTree = "<group>"; };
-		4BA4A5432E4DC2160063E73F /* getUserPosts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserPosts.json; sourceTree = "<group>"; };
-		4BA4A5452E4DCC490063E73F /* getUserInfo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserInfo.json; sourceTree = "<group>"; };
 		4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowers.json; sourceTree = "<group>"; };
-		4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowing.json; sourceTree = "<group>"; };
 		4BA4AB1C2E4EEF420063E73F /* Color+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Ex.swift"; sourceTree = "<group>"; };
 		4BA8CC6E2E459B9C00A6186B /* DDLaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLaunchViewController.swift; sourceTree = "<group>"; };
 		4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIColor+Ex.swift"; sourceTree = "<group>"; };
@@ -767,6 +773,9 @@
 			children = (
 				4BA4A36D2E49C7820063E73F /* DDStoriesViewController.swift */,
 				4BA4A36F2E49C7B80063E73F /* DDStoriesView.swift */,
+				4B0F4DC12E5EE70A00F72588 /* DDStoriesTabView.swift */,
+				4B0F4DC72E5FEBFC00F72588 /* DDStoriesStatisticsView.swift */,
+				4B0F4DC92E5FFAFB00F72588 /* DDStoriesGridView.swift */,
 			);
 			path = Stories;
 			sourceTree = "<group>";
@@ -808,10 +817,10 @@
 		4BA4A53A2E4D997C0063E73F /* Mock */ = {
 			isa = PBXGroup;
 			children = (
-				4BA4A54B2E4DE7570063E73F /* getUserfollowing.json */,
+				4B0F4DBD2E5ED57100F72588 /* getUserfollowing.json */,
+				4B0F4DCD2E604AFC00F72588 /* getUserPosts.json */,
 				4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */,
-				4BA4A5432E4DC2160063E73F /* getUserPosts.json */,
-				4BA4A5452E4DCC490063E73F /* getUserInfo.json */,
+				4B0F4DBF2E5ED60D00F72588 /* getUserInfo.json */,
 				4B0F4AA32E56C4E000F72588 /* getLikes.json */,
 				4B0F4AA52E56F13700F72588 /* getPostsComments.json */,
 				4B0F4AC52E58564400F72588 /* getBlockedList.json */,
@@ -1764,7 +1773,6 @@
 				BFBEE1222C8EA97F007CD355 /* OpenSans_Condensed-Light.ttf in Resources */,
 				BFBEE13A2C8EA97F007CD355 /* OpenSans_SemiCondensed-SemiBold.ttf in Resources */,
 				BFBEE1262C8EA97F007CD355 /* OpenSans-ExtraBoldItalic.ttf in Resources */,
-				4BA4A54C2E4DE7570063E73F /* getUserfollowing.json in Resources */,
 				BFBEE12A2C8EA97F007CD355 /* OpenSans_SemiCondensed-ExtraBold.ttf in Resources */,
 				BFBEE1232C8EA97F007CD355 /* OpenSans_Condensed-SemiBold.ttf in Resources */,
 				BFBEE1252C8EA97F007CD355 /* OpenSans-BoldItalic.ttf in Resources */,
@@ -1773,7 +1781,6 @@
 				BFBEE1322C8EA97F007CD355 /* OpenSans_SemiCondensed-BoldItalic.ttf in Resources */,
 				BFBEE11E2C8EA97F007CD355 /* OpenSans_Condensed-Medium.ttf in Resources */,
 				BFBEE1282C8EA97F007CD355 /* OpenSans_SemiCondensed-SemiBoldItalic.ttf in Resources */,
-				4BA4A5462E4DCC490063E73F /* getUserInfo.json in Resources */,
 				4B0F4AD02E5D61BB00F72588 /* unFollow.json in Resources */,
 				BFBEE12D2C8EA97F007CD355 /* OpenSans_SemiCondensed-Regular.ttf in Resources */,
 				BFBEE11F2C8EA97F007CD355 /* OpenSans-Medium.ttf in Resources */,
@@ -1789,10 +1796,10 @@
 				BFBEE13E2C8EA97F007CD355 /* OpenSans_SemiCondensed-Medium.ttf in Resources */,
 				BFBEE13D2C8EA97F007CD355 /* OpenSans-LightItalic.ttf in Resources */,
 				BFBEE13C2C8EA97F007CD355 /* OpenSans_Condensed-MediumItalic.ttf in Resources */,
-				4BA4A5442E4DC2160063E73F /* getUserPosts.json in Resources */,
 				BFBEE1292C8EA97F007CD355 /* OpenSans_SemiCondensed-MediumItalic.ttf in Resources */,
 				4BA4A54A2E4DE0B50063E73F /* getUserfollowers.json in Resources */,
 				BFBEE1312C8EA97F007CD355 /* OpenSans_Condensed-Regular.ttf in Resources */,
+				4B0F4DCE2E604AFC00F72588 /* getUserPosts.json in Resources */,
 				BFBEE12F2C8EA97F007CD355 /* OpenSans_Condensed-ExtraBoldItalic.ttf in Resources */,
 				BFBEE12C2C8EA97F007CD355 /* OpenSans_SemiCondensed-Bold.ttf in Resources */,
 				BFBEE1242C8EA97F007CD355 /* OpenSans-Bold.ttf in Resources */,
@@ -1801,12 +1808,14 @@
 				4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */,
 				4B0F4AA42E56C4E000F72588 /* getLikes.json in Resources */,
 				854B05F02BC664BC00D594BE /* GoogleService-Info.plist in Resources */,
+				4B0F4DBE2E5ED57100F72588 /* getUserfollowing.json in Resources */,
 				4B0F4AA62E56F13700F72588 /* getPostsComments.json in Resources */,
 				8586862F2A725A67007BCDBB /* Poppins-Regular.ttf in Resources */,
 				BFBEE12B2C8EA97F007CD355 /* OpenSans-Light.ttf in Resources */,
 				BFBEE1372C8EA97F007CD355 /* OpenSans_SemiCondensed-LightItalic.ttf in Resources */,
 				BFBEE1392C8EA97F007CD355 /* OpenSans-Regular.ttf in Resources */,
 				858686302A725A67007BCDBB /* Poppins-Medium.ttf in Resources */,
+				4B0F4DC02E5ED60D00F72588 /* getUserInfo.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1937,6 +1946,7 @@
 				85B912602AD3AFA000D41B7F /* DDMoreTableViewCell_Style1.m in Sources */,
 				4B4726CC2E45AFE2005FF675 /* DDOB1View.swift in Sources */,
 				858686022A724715007BCDBB /* UIView+SUIAdditions.m in Sources */,
+				4B0F4DC82E5FEBFC00F72588 /* DDStoriesStatisticsView.swift in Sources */,
 				4BDF32C42E52F2FB001AFE5D /* DDSubscribeBasicViewModel.swift in Sources */,
 				858686142A724715007BCDBB /* NSArray+SUIAdditions.m in Sources */,
 				8586861B2A724715007BCDBB /* SUITool.m in Sources */,
@@ -1971,6 +1981,7 @@
 				855440472A8A2E4C00413B3D /* DDshceduleTimeViewController.m in Sources */,
 				8566F5A52A778FF8001FF6BA /* DDRepostDetai_style_1_CollectionViewCell.m in Sources */,
 				85FC22B72AD4FF29001EB79F /* DDINSServerAnalyzeTool.m in Sources */,
+				4B0F4DC22E5EE70A00F72588 /* DDStoriesTabView.swift in Sources */,
 				85B6395F2A8B8FBD004A5A19 /* DDScheduleTableViewCell.m in Sources */,
 				85FC22BD2AD4FF7F001EB79F /* DDWebViewAnalyzelTool_Login.m in Sources */,
 				8586860B2A724715007BCDBB /* NSObject+SUIAdditions.m in Sources */,
@@ -1994,6 +2005,7 @@
 				85C2FD152A8CB3E3003CA574 /* DDCaptionNodata_view.m in Sources */,
 				8566F5AE2A77C135001FF6BA /* DDWaterMark_view.m in Sources */,
 				85B9125D2AD3AE4700D41B7F /* DDMoreTableViewCell_Style0.m in Sources */,
+				4B0F4DCA2E5FFAFB00F72588 /* DDStoriesGridView.swift in Sources */,
 				4BDF32BF2E4F2BC0001AFE5D /* DDSubscribeView.swift in Sources */,
 				85293E8E2AD3A6C800643E34 /* DDMoreViewController.m in Sources */,
 				8586860E2A724715007BCDBB /* NSIndexPath+SUIAdditions.m in Sources */,
@@ -2234,13 +2246,15 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.5;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zhijian.LGTVRemoteTest;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS[arch=*]" = "DEBUG $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -2277,13 +2291,14 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.1.5;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.zhijian.LGTVRemoteTest;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = ins;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

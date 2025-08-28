@@ -72,8 +72,8 @@ struct DDAnalyticsView: View {
                                 .onTapGesture {
                                     vm.goFollowersView?()
                                 }
-                                // 头像
                                 
+                                // 头像
                                 ZStack {
                                     KFImage(URL(string: vm.userInfo.profile_pic_url))
                                         .placeholder {
@@ -164,6 +164,9 @@ struct DDAnalyticsView: View {
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
                                         .hidden(vm.userInfo.getPostsCountChange() == 0)
                                         
+                                }
+                                .onTapGesture {
+                                    DDCommon.shared.ddTabBarController.selectedIndex = 1
                                 }
                             // Likes
                             RoundedRectangle(cornerRadius: 12)
