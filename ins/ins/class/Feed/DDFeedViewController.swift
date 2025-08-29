@@ -1,5 +1,5 @@
 //
-//  DDStoriesViewController.swift
+//  DDFeedViewController.swift
 //  ins
 //
 //  Created by 陶博 on 2025/8/11.
@@ -8,14 +8,15 @@
 import UIKit
 import RealmSwift
 
-class DDStoriesViewController: DDViewController, SwiftUIable {
+class DDFeedViewController: DDViewController, SwiftUIable {
 
-    var vm = DDStoriesViewModel()
+    var vm = DDFeedViewModel()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
         commonInit()
+        addObservable()
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -23,15 +24,24 @@ class DDStoriesViewController: DDViewController, SwiftUIable {
     }
     
     func commonInit() {
-        vm = DDStoriesViewModel()
-        let swiftUIView = DDStoriesView(vm: vm)
+        vm = DDFeedViewModel()
+        let swiftUIView = DDFeedView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
+    }
+    
+    func addObservable() {
+        vm.clickPostsItem = { [weak self] post in
+            guard let self = self else { return }
+            let vc = DDFeedInfoViewController()
+            vc.feedInfo = post
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
     }
 
 }
 
 /// Stories的ViewModel
-class DDStoriesViewModel: ObservableObject {
+class DDFeedViewModel: ObservableObject {
     
     /// 帖子的数据源
     @Published var postsDataSource = [DDPostsModel]()
@@ -48,10 +58,10 @@ class DDStoriesViewModel: ObservableObject {
     /// stories的数据源
     @Published var storiesDataSource = [Any]()
     
+    /// 点击帖子的回调
+    var clickPostsItem: ((DDPostsModel) -> Void)?
+    
     init() {
-//        if let newUserInfo = RealmDB.shared.getNewUserInfo() {
-//            postsDataSource = newUserInfo.posts.map { $0 }
-//        }
         refreshPostsData()
     }
     
@@ -69,15 +79,14 @@ class DDStoriesViewModel: ObservableObject {
             postsDataSource = []
             return
         }
-        let now = Date().timeIntervalSince1970 * 1000 // 当前毫秒时间戳
+        let now = Date().timeIntervalSince1970 // 当前毫秒时间戳
         let ago = now - postsSelectRecent.timestamp
         let filterArr = posts
             .filter { model in
                 // 按时间筛选
-                model.device_timestamp >= ago
+                model.taken_at >= ago
             }
         postsDataSource = filterArr.map{ $0 }
-        debugPrint("筛选")
     }
     
     /// 获取排序后的帖子
@@ -89,7 +98,7 @@ class DDStoriesViewModel: ObservableObject {
         switch postsSelectSort {
         case .date:
             // 按时间排序
-            postsDataSource = postsDataSource.sorted { $0.device_timestamp > $1.device_timestamp }
+            postsDataSource = postsDataSource.sorted { $0.taken_at > $1.taken_at }
         case .mostLiked:
             // 按点赞排序  高->低
             postsDataSource = postsDataSource.sorted { $0.like_count > $1.like_count }
@@ -103,7 +112,6 @@ class DDStoriesViewModel: ObservableObject {
             // 按评论排序  低->高
             postsDataSource = postsDataSource.sorted { $0.comment_count < $1.comment_count }
         }
-        debugPrint("排序")
     }
     
     
@@ -163,15 +171,15 @@ enum DDRecentType: CaseIterable {
     var timestamp: TimeInterval {
         switch self {
         case .oneWeek:
-            7 * 24 * 60 * 60 * 1000
+            7 * 24 * 60 * 60
         case .oneMonth:
-            30 * 24 * 60 * 60 * 1000
+            30 * 24 * 60 * 60
         case .threeMonth:
-            3 * 30 * 24 * 60 * 60 * 1000
+            3 * 30 * 24 * 60 * 60
         case .sixMonth:
-            6 * 30 * 24 * 60 * 60 * 1000
+            6 * 30 * 24 * 60 * 60
         case .oneYear:
-            365 * 24 * 60 * 60 * 1000
+            365 * 24 * 60 * 60
         }
     }
     

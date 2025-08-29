@@ -45,7 +45,7 @@
     DDAnalyticsViewController * analyticsVC = [[DDAnalyticsViewController alloc] init];
     DDNavigationController * analytics_nav = [[DDNavigationController alloc] initWithRootViewController:analyticsVC];
     
-    DDStoriesViewController * storiesVC = [[DDStoriesViewController alloc] init];
+    DDFeedViewController * storiesVC = [[DDFeedViewController alloc] init];
     DDNavigationController * storiesVC_nav = [[DDNavigationController alloc] initWithRootViewController:storiesVC];
     
     DDRepostViewController *Repost_vc = [[DDRepostViewController alloc] init];
@@ -74,7 +74,7 @@
         CYLTabBarItemSelectedImage : @"tabbar_analytics_select"
     };
     
-    NSDictionary * storiesTabBarItemsAttributes = @{
+    NSDictionary * feedTabBarItemsAttributes = @{
         CYLTabBarItemTitle : @"Stories",
         CYLTabBarItemImage : @"tabbar_stories_nom",
         CYLTabBarItemSelectedImage : @"tabbar_stories_select"
@@ -94,7 +94,7 @@
     
     NSArray *tabBarItemsAttributes = @[
         analyticsTabBarItemsAttributes,
-        storiesTabBarItemsAttributes,
+        feedTabBarItemsAttributes,
         firstTabBarItemsAttributes,
         fiveTabBarItemsAttributes,
     ];

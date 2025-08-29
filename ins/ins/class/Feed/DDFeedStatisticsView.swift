@@ -1,5 +1,5 @@
 //
-//  DDStoriesStatisticsView.swift
+//  DDFeedStatisticsView.swift
 //  ins
 //
 //  Created by 陶博 on 2025/8/28.
@@ -8,9 +8,9 @@
 import SwiftUI
 import UIAdapter
 
-struct DDStoriesStatisticsView: View {
+struct DDFeedStatisticsView: View {
     
-    @ObservedObject var vm: DDStoriesViewModel
+    @ObservedObject var vm: DDFeedViewModel
     
     var body: some View {
         HStack(spacing: 0) {
@@ -47,5 +47,5 @@ struct DDStoriesStatisticsView: View {
 }
 
 #Preview {
-    DDStoriesStatisticsView(vm: DDStoriesViewModel())
+    DDFeedStatisticsView(vm: DDFeedViewModel())
 }

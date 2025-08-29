@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import TBBasicLib
 
 class DDRoute: NSObject {
     static let shared = DDRoute()
@@ -62,6 +63,21 @@ class DDRoute: NSObject {
     /// - Parameter username: username
     func toInstagramFor(username: String) {
         if let url = URL(string: "instagram://user?username=\(username)") {
+            if UIApplication.shared.canOpenURL(url) {
+                UIApplication.shared.open(url)
+            } else {
+                // App 未安装，跳转网页版
+                if let webURL = URL(string: "https://www.instagram.com/instagram/") {
+                    UIApplication.shared.open(webURL)
+                }
+            }
+        }
+    }
+    
+    /// 跳转到指定帖子的页面
+    /// - Parameter username: username
+    func toInstagramFeedFor(mediaId: String) {
+        if let url = URL(string: "instagram://media?id=\(mediaId)") {
             if UIApplication.shared.canOpenURL(url) {
                 UIApplication.shared.open(url)
             } else {

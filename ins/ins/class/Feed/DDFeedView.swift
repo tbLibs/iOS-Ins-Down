@@ -1,5 +1,5 @@
 //
-//  DDStoriesView.swift
+//  DDFeedView.swift
 //  ins
 //
 //  Created by 陶博 on 2025/8/11.
@@ -9,32 +9,30 @@ import SwiftUI
 import UIAdapter
 import Kingfisher
 import BottomSheet
+import TBBasicLib
 
-enum StoriesTabType: String, CaseIterable {
+enum FeedTabType: String, CaseIterable {
     case Posts, Stories
 }
 
-struct DDStoriesView: View {
+struct DDFeedView: View {
     
-    @ObservedObject var vm: DDStoriesViewModel
+    @ObservedObject var vm: DDFeedViewModel
     
     /// 选中的是posts/stories
-    @State var selectStatus: StoriesTabType = .Posts
+    @State var selectStatus: FeedTabType = .Posts
     
     /// 帖子的抽屉
     @State var bottomSheetPosition: BottomSheetPosition = .hidden
     
-    /// stories的抽屉
-//    @State var storiesBottomSheetPosition: BottomSheetPosition = .hidden
-    
     var body: some View {
         VStack(spacing: 0) {
             // 切换标签
-            DDStoriesTabView(status: $selectStatus)
+            DDFeedTabView(status: $selectStatus)
                 .padding(.top, KStatusBarHeight)
             
             TabView(selection: $selectStatus) {
-                ForEach(StoriesTabType.allCases, id: \.self) { storiesTabType in
+                ForEach(FeedTabType.allCases, id: \.self) { feedTabType in
                     VStack(spacing: 0) {
                         // 筛选
                         HStack {
@@ -76,13 +74,14 @@ struct DDStoriesView: View {
                         .padding(.top, 8.zoom())
                         
                         // 统计数据
-                        DDStoriesStatisticsView(vm: vm)
+                        DDFeedStatisticsView(vm: vm)
                             .padding(.top, 12)
                             .padding(.bottom, 24)
                         // 数据
-                        DDStoriesGridView(vm: vm)
+                        DDFeedGridView(vm: vm)
+                        
                     }
-                    .tag(storiesTabType)
+                    .tag(feedTabType)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
@@ -173,5 +172,5 @@ struct DDStoriesView: View {
 }
 
 #Preview {
-    DDStoriesView(vm: DDStoriesViewModel())
+    DDFeedView(vm: DDFeedViewModel())
 }

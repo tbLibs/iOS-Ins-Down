@@ -211,16 +211,23 @@ class DDPostsModel: Object, Mappable {
     @Persisted var id = ""
     @Persisted var pk = ""
     /// 帖子的发布时间
-    @Persisted var device_timestamp: TimeInterval = 0
+    @Persisted var taken_at: TimeInterval = 0
     /// 显示的图片
     @Persisted var display_uri = ""
     /// 帖子的标题
     @Persisted var caption: DDPostsCaption?
+    
+    /// 帖子资源的类型
+    /// 1：是单图片  资源在 image_versions2 中
+    /// 2：是单视频  资源在 video_versions 中
+    /// 8：是多条资源（多图/多视频/图视频混） 资源在 carousel_media 中
+    @Persisted var media_type = 1
+    
     /// 封面图
     @Persisted var image_versions2: DDPostCandidates?
     /// 帖子内容的媒体资源
     @Persisted var carousel_media = List<DDCarouselMedia>()
-    /// 帖子视频的资源（只有视频）
+    /// 帖子视频的资源（帖子只有视频才会有这个值）
     @Persisted var video_versions = List<DDPostResources>()
     /// 评论数量
     @Persisted var comment_count = 0
@@ -242,7 +249,7 @@ class DDPostsModel: Object, Mappable {
     func mapping(map: ObjectMapper.Map) {
         id <- map["id"]
         pk <- map["pk"]
-        device_timestamp <- map["device_timestamp"]
+        taken_at <- map["taken_at"]
         display_uri <- map["display_uri"]
         caption <- map["caption"]
         image_versions2 <- map["image_versions2"]
@@ -250,6 +257,7 @@ class DDPostsModel: Object, Mappable {
         video_versions <- (map["video_versions"], ListTransform<DDPostResources>())
         comment_count <- map["comment_count"]
         like_count <- map["like_count"]
+        media_type <- map["media_type"]
     }
     
     override class func primaryKey() -> String? {
@@ -326,7 +334,7 @@ class DDCarouselMedia: Object, Mappable {
     /// 帖子内容图片
     @Persisted var image_versions2: DDPostCandidates?
     /// 视频的资源
-    @Persisted var video_versions: DDPostResources?
+    @Persisted var video_versions = List<DDPostResources>()
     /// 1是图片  2是视频
     @Persisted var media_type = 1
     
@@ -336,7 +344,7 @@ class DDCarouselMedia: Object, Mappable {
     
     func mapping(map: ObjectMapper.Map) {
         image_versions2 <- map["image_versions2"]
-        video_versions <- map["video_versions"]
+        video_versions <- (map["video_versions"], ListTransform<DDPostResources>())
         media_type <- map["media_type"]
     }
     override class func primaryKey() -> String? {

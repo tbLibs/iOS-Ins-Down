@@ -1,5 +1,5 @@
 //
-//  DDStoriesTabView.swift
+//  DDFeedTabView.swift
 //  ins
 //
 //  Created by 陶博 on 2025/8/27.
@@ -9,14 +9,14 @@ import SwiftUI
 import UIAdapter
 
 
-struct DDStoriesTabView: View {
+struct DDFeedTabView: View {
     
-    @Binding var status: StoriesTabType
+    @Binding var status: FeedTabType
     
     var body: some View {
         
         HStack(spacing: 0) {
-            ForEach(StoriesTabType.allCases, id: \.self) { type in
+            ForEach(FeedTabType.allCases, id: \.self) { type in
                 VStack(spacing: 0) {
                     Text(type.rawValue)
                         .foregroundStyle(status == type ? .white : Color(hex: "#9D9D9D"))
@@ -53,5 +53,5 @@ struct DDStoriesTabView: View {
 }
 
 #Preview {
-    DDStoriesTabView(status: .constant(.Posts))
+    DDFeedTabView(status: .constant(.Posts))
 }

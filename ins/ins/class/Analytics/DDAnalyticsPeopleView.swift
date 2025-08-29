@@ -8,6 +8,7 @@
 import SwiftUI
 import Kingfisher
 import UIAdapter
+import TBBasicLib
 
 struct DDAnalyticsPeopleView: View {
     
@@ -89,7 +90,6 @@ struct DDAnalyticsPeopleView: View {
                     } label: {
                         Image(.icTopnavigationBack)
                     }
-                    
                 }
             }
         }
