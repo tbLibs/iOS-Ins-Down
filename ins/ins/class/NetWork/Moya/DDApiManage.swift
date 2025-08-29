@@ -25,6 +25,8 @@ enum ApiType {
     case getUserFollowers
     /// 获取用户的帖子列表
     case getUserPosts
+    /// 获取用户的Stories
+    case getUserStories
     /// 获取帖子的点赞列表（id:帖子id）
     case getPostsLikeList(id: String)
     /// 获取帖子的评论列表（id:帖子id）
@@ -72,12 +74,14 @@ extension ApiType: TargetType {
             return "/api/v1/friendships/create/\(id)/"
         case .unFollowUser(id: let id):
             return "/api/v1/friendships/destroy/\(id)/"
+        case .getUserStories:
+            return "/api/v1/feed/user/\(userId)/reel_media"
         }
     }
     
     var method: Moya.Method {
         switch self {
-        case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts, .getPostsLikeList, .getPostsCommentsList, .getBlockedList:
+        case .getUserInfo, .getUserFollowing, .getUserFollowers, .getUserPosts, .getPostsLikeList, .getPostsCommentsList, .getBlockedList, .getUserStories:
                 .get
         case .followUser, .unFollowUser:
                 .post
@@ -95,7 +99,7 @@ extension ApiType: TargetType {
         }
         
         switch self {
-        case .getUserInfo, .getPostsLikeList, .getBlockedList, .followUser, .unFollowUser:
+        case .getUserInfo, .getPostsLikeList, .getBlockedList, .followUser, .unFollowUser, .getUserStories:
             return .requestPlain
         case .getUserFollowing:
             parmerDic["count"] = 50
@@ -137,6 +141,8 @@ extension ApiType: TargetType {
             mockData = loadLocalJSON("follow")?.data(using: .utf8) ?? Data()
         case .unFollowUser:
             mockData = loadLocalJSON("unFollow")?.data(using: .utf8) ?? Data()
+        case .getUserStories:
+            mockData = loadLocalJSON("getUserStories")?.data(using: .utf8) ?? Data()
         }
         return mockData
     }

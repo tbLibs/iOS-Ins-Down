@@ -32,7 +32,7 @@
 		4B4726C82E45A88B005FF675 /* DDRoute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C72E45A88B005FF675 /* DDRoute.swift */; };
 		4B4726CA2E45AC16005FF675 /* DDOB1ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */; };
 		4B4726CC2E45AFE2005FF675 /* DDOB1View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */; };
-		4B4726CE2E45B118005FF675 /* SwiftUable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CD2E45B118005FF675 /* SwiftUable.swift */; };
+		4B4726CE2E45B118005FF675 /* SwiftUIable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726CD2E45B118005FF675 /* SwiftUIable.swift */; };
 		4B4728352E45CE71005FF675 /* banner1.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728322E45CE71005FF675 /* banner1.mp4 */; };
 		4B4728362E45CE71005FF675 /* banner3.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728342E45CE71005FF675 /* banner3.mp4 */; };
 		4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728332E45CE71005FF675 /* banner2.mp4 */; };
@@ -44,6 +44,7 @@
 		4B91FB412E49A02100F04749 /* DDApiRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB362E49A02100F04749 /* DDApiRequest.swift */; };
 		4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 4B91FB462E49BD1A00F04749 /* SwiftUIX */; };
 		4BA3B6632E61794400896168 /* getUserPosts.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA3B6622E61794400896168 /* getUserPosts.json */; };
+		4BA3B6652E61B00500896168 /* getUserStories.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA3B6642E61B00500896168 /* getUserStories.json */; };
 		4BA4A3662E49BDB50063E73F /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = 4BA4A3652E49BDB50063E73F /* SwiftUIIntrospect */; };
 		4BA4A3692E49C4D80063E73F /* DDAnalyticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */; };
 		4BA4A36B2E49C57D0063E73F /* DDAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */; };
@@ -286,7 +287,7 @@
 		4B4726C72E45A88B005FF675 /* DDRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDRoute.swift; sourceTree = "<group>"; };
 		4B4726C92E45AC16005FF675 /* DDOB1ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOB1ViewController.swift; sourceTree = "<group>"; };
 		4B4726CB2E45AFE2005FF675 /* DDOB1View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOB1View.swift; sourceTree = "<group>"; };
-		4B4726CD2E45B118005FF675 /* SwiftUable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUable.swift; sourceTree = "<group>"; };
+		4B4726CD2E45B118005FF675 /* SwiftUIable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIable.swift; sourceTree = "<group>"; };
 		4B4728322E45CE71005FF675 /* banner1.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner1.mp4; sourceTree = "<group>"; };
 		4B4728332E45CE71005FF675 /* banner2.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner2.mp4; sourceTree = "<group>"; };
 		4B4728342E45CE71005FF675 /* banner3.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner3.mp4; sourceTree = "<group>"; };
@@ -298,6 +299,7 @@
 		4B91FB362E49A02100F04749 /* DDApiRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiRequest.swift; sourceTree = "<group>"; };
 		4B91FB372E49A02100F04749 /* DDApiResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiResponse.swift; sourceTree = "<group>"; };
 		4BA3B6622E61794400896168 /* getUserPosts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserPosts.json; sourceTree = "<group>"; };
+		4BA3B6642E61B00500896168 /* getUserStories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserStories.json; sourceTree = "<group>"; };
 		4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsViewController.swift; sourceTree = "<group>"; };
 		4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsView.swift; sourceTree = "<group>"; };
 		4BA4A36D2E49C7820063E73F /* DDFeedViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDFeedViewController.swift; sourceTree = "<group>"; };
@@ -721,7 +723,7 @@
 				4B4726C32E45A591005FF675 /* DDConst.swift */,
 				4B4726C52E45A733005FF675 /* DDUserDefaults.swift */,
 				4B4726C72E45A88B005FF675 /* DDRoute.swift */,
-				4B4726CD2E45B118005FF675 /* SwiftUable.swift */,
+				4B4726CD2E45B118005FF675 /* SwiftUIable.swift */,
 				4BA4A3C82E4AF5A50063E73F /* DDInsDataTool.swift */,
 				4BDF32C52E530010001AFE5D /* ArmchairTool.swift */,
 			);
@@ -836,6 +838,7 @@
 				4B0F4AA32E56C4E000F72588 /* getLikes.json */,
 				4B0F4AA52E56F13700F72588 /* getPostsComments.json */,
 				4B0F4AC52E58564400F72588 /* getBlockedList.json */,
+				4BA3B6642E61B00500896168 /* getUserStories.json */,
 				4B0F4ACD2E5D618300F72588 /* follow.json */,
 				4B0F4ACF2E5D61BB00F72588 /* unFollow.json */,
 			);
@@ -1771,6 +1774,7 @@
 				4B0F4DBC2E5DC63C00F72588 /* DDOBPageCell.xib in Resources */,
 				858685952A72419C007BCDBB /* LaunchScreen.storyboard in Resources */,
 				BFBEE1202C8EA97F007CD355 /* OpenSans_Condensed-LightItalic.ttf in Resources */,
+				4BA3B6652E61B00500896168 /* getUserStories.json in Resources */,
 				BFBEE1212C8EA97F007CD355 /* OpenSans_SemiCondensed-Italic.ttf in Resources */,
 				BFBEE1272C8EA97F007CD355 /* OpenSans-Italic.ttf in Resources */,
 				BFBEE1222C8EA97F007CD355 /* OpenSans_Condensed-Light.ttf in Resources */,
@@ -1898,7 +1902,7 @@
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
 				858686052A724715007BCDBB /* UITextField+SUIAdditions.m in Sources */,
 				85B912632AD3B3C400D41B7F /* DDMoreTableViewCell_Style0_iconView.m in Sources */,
-				4B4726CE2E45B118005FF675 /* SwiftUable.swift in Sources */,
+				4B4726CE2E45B118005FF675 /* SwiftUIable.swift in Sources */,
 				BFBEE1602C8EE558007CD355 /* DYFStoreTransaction.m in Sources */,
 				8566F58C2A774A03001FF6BA /* DDDataBaseTool.m in Sources */,
 				8586860C2A724715007BCDBB /* NSDictionary+SUISafeAccess.m in Sources */,

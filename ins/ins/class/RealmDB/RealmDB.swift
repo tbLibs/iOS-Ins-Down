@@ -111,6 +111,9 @@ class DDUserInfo: Object, Mappable {
     /// 用户的帖子
     @Persisted var posts = List<DDPostsModel>()
     
+    /// 用户的stories
+    @Persisted var stories = List<DDStoriesModel>()
+    
     /// 用户的粉丝
     @Persisted var followers = List<DDFollowersModel>()
     
@@ -227,13 +230,13 @@ class DDPostsModel: Object, Mappable {
     @Persisted var image_versions2: DDPostCandidates?
     /// 帖子内容的媒体资源
     @Persisted var carousel_media = List<DDCarouselMedia>()
-    /// 帖子视频的资源（帖子只有视频才会有这个值）
+    /// 帖子视频的资源（帖子只有视频才会有这个值， stories的视频有值）
     @Persisted var video_versions = List<DDPostResources>()
     /// 评论数量
     @Persisted var comment_count = 0
     /// 点赞数量
     @Persisted var like_count = 0
-    
+
     /// 帖子的点赞人列表
     @Persisted var likesList = List<DDPostsLikesModel>()
     
@@ -385,6 +388,26 @@ class DDPostsCommentsPeople: DDFollowingModel { }
 // MARK: 拉黑用户列表的model
 class DDBlockedListModel: DDFollowingModel { }
 
+// MARK: Stories的model
+class DDStoriesModel: DDPostsModel {
+    
+    /// 总预览数量
+    @Persisted var total_viewer_count = 0
+    
+    required init() {
+        super.init()
+    }
+    
+    required init?(map: ObjectMapper.Map) {
+        super.init(map: map)
+    }
+    
+    override func mapping(map: ObjectMapper.Map) {
+        super.mapping(map: map)
+        total_viewer_count <- map["total_viewer_count"]
+    }
+}
+
 // MARK: 【原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的人员model】 / 【较高兴趣人的model】
 class DDCommonPeopleModel: Object, DDCommonPeopleAble {
     
@@ -428,6 +451,7 @@ class DDCommonPeopleModel: Object, DDCommonPeopleAble {
     }
 }
 
+// MARK: 人员信息的协议
 protocol DDCommonPeopleAble: Identifiable {
     
     var user_id: String { get }
@@ -436,7 +460,6 @@ protocol DDCommonPeopleAble: Identifiable {
     var profile_pic_url: String { get }
     var username: String { get }
     var full_name: String { get }
-//    var _isFollowed: Bool { get }
     var isFollowed: Bool { get set }
     
 }

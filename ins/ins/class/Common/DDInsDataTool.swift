@@ -17,11 +17,19 @@ class DDInsDataTool {
     
     /// 请求Analytics数据
     func getAnalyticsData(finsh: ((DDUserInfo)->Void)?) {
-        Observable.zip(getUserInfo(), getUserPosts(), getUserFollowers(), getUserFollowing(), getBlockedList()).subscribe { [weak self] userInfo, postsArr, followerArr, followingArr, blockedArr in
+        Observable.zip(getUserInfo(),
+                       getUserPosts(),
+                       getUserFollowers(),
+                       getUserFollowing(),
+                       getBlockedList(),
+                       getUserStoriesList())
+        .subscribe { [weak self] userInfo, postsArr, followerArr, followingArr, blockedArr, storiesArr in
             guard let self = self else { return }
             RealmDB.shared.configRealm()
             // 把帖子的列表赋值给userInfo
             userInfo.posts.append(objectsIn: postsArr)
+            // 把Stories的列表赋值给userInfo
+            userInfo.stories.append(objectsIn: storiesArr)
             // 把粉丝的列表赋值给userInfo
             userInfo.followers.append(objectsIn: followerArr)
             // 把粉丝已关注的列表赋值给userInfo
@@ -83,7 +91,16 @@ class DDInsDataTool {
         }
     }
     
-    
+    /// 获取用户Stories列表
+    func getUserStoriesList() -> Observable<[DDStoriesModel]> {
+        return Observable<[DDStoriesModel]>.create { observer in
+            DDApiRequest.share.getUserStoriesList { response in
+                observer.onNext(response)
+                observer.onCompleted()
+            }
+            return Disposables.create()
+        }
+    }
     
     /// 获取用户的Posts(帖子)，点赞和评论组合请求
     func getUserPosts() -> Observable<[DDPostsModel]> {

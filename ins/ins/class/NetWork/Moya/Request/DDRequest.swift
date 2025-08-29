@@ -71,6 +71,22 @@ extension DDApiRequest {
             }).disposed(by: disposeBag)
     }
     
+    /// 获取用户的Stories列表
+    /// - Parameter id: 帖子id
+    func getUserStoriesList(success: @escaping RequestSuccessCallBack<[DDStoriesModel]>) {
+        ApiRequest.rx
+            .request(.getUserStories)
+            .asObservable()
+            .mapObject(DDCommonUserResponse<DDStoriesModel>.self)
+            .subscribe { resp in
+                if resp.isSuccess {
+                    success(resp.items ?? [])
+                } else {
+//                    DDRoute.shared.toLogin()
+                }
+            }.disposed(by: disposeBag)
+    }
+    
     /// 获取帖子的点赞列表
     /// - Parameter id: 帖子id
     func getPostsLikes(id: String, success: @escaping RequestSuccessCallBack<[DDPostsLikesModel]>) {
@@ -146,5 +162,6 @@ extension DDApiRequest {
             }
             .disposed(by: disposeBag)
     }
+    
     
 }
