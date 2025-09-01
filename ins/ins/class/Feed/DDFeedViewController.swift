@@ -32,8 +32,14 @@ class DDFeedViewController: DDViewController, SwiftUIable {
     func addObservable() {
         vm.clickPostsItem = { [weak self] post in
             guard let self = self else { return }
-            let vc = DDFeedInfoViewController()
-            vc.feedInfo = post
+            let vc = DDPostsInfoViewController()
+            vc.postInfo = post
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        vm.clickStoriesItem = { [weak self] stories in
+            guard let self = self else { return }
+            let vc = DDStoriesInfoViewController()
+            vc.storiesInfo = stories
             self.navigationController?.pushViewController(vc, animated: true)
         }
     }
@@ -46,23 +52,30 @@ class DDFeedViewModel: ObservableObject {
     /// 帖子的数据源
     @Published var postsDataSource = [DDPostsModel]()
     
+    /// stories的数据源
+    @Published var storiesDataSource = [DDStoriesModel]()
+    
     /// posts选中的筛选时间
     @Published var postsSelectRecent: DDRecentType = .oneWeek
     
     /// posts选中的排序规则
-    @Published var postsSelectSort: DDSortType = .date
+    @Published var postsSelectSort: DDPostsSortType = .date
     
     /// posts点击的排序类型（recent/sort）
     @Published var postsScreeningType: DDScreeningType = .Recent
     
-    /// stories的数据源
-    @Published var storiesDataSource = [Any]()
+    /// stories选中的排序规则
+    @Published var storiesSelectSort: DDStoriesSortType = .date
     
     /// 点击帖子的回调
     var clickPostsItem: ((DDPostsModel) -> Void)?
     
+    /// 点击stories的回调
+    var clickStoriesItem: ((DDStoriesModel) -> Void)?
+    
     init() {
         refreshPostsData()
+        refreshStoriesData()
     }
     
     /// 刷新帖子的数据源
@@ -114,11 +127,30 @@ class DDFeedViewModel: ObservableObject {
         }
     }
     
+    /// 刷新Stories的数据源
+    func refreshStoriesData() {
+        // 先取全量Stories数据
+        guard let stories = RealmDB.shared.getNewUserInfo()?.stories else {
+            storiesDataSource = []
+            return
+        }
+        switch storiesSelectSort {
+        case .date:
+            storiesDataSource = stories.sorted { $0.taken_at > $1.taken_at }
+        case .mostViewed:
+            // 按点赞排序  高->低
+            storiesDataSource = stories.sorted { $0.total_viewer_count > $1.total_viewer_count }
+        case .leastViewed:
+            // 按点赞排序  低->高
+            storiesDataSource = stories.sorted { $0.total_viewer_count < $1.total_viewer_count }
+        }
+    }
     
-    /// 获取图片的url
+    
+    /// 获取posts图片的url
     /// - Parameter post: post
     /// - Returns: 图片
-    func getImageUrl(_ post: DDPostsModel) -> String {
+    func getPostImageUrl(_ post: DDPostsModel) -> String {
         post.image_versions2?.candidates.first?.url ?? ""
     }
     
@@ -132,10 +164,40 @@ class DDFeedViewModel: ObservableObject {
         postsDataSource.reduce(0) { $0 + $1.like_count }
     }
     
+    /// 获取帖子的所有评论数量
     func getPostsCommentsCount() -> Int {
         postsDataSource.reduce(0) { $0 + $1.comment_count }
     }
     
+    /// 获取Stories图片的url
+    /// - Parameter storie: storie
+    /// - Returns: 图片
+    func getStorieImageUrl(_ storie: DDStoriesModel) -> String {
+        storie.image_versions2?.candidates.first?.url ?? ""
+    }
+    
+    /// 获取单个Stories的预览量
+    /// - Parameter post: storie
+    /// - Returns: 图片
+    func getStorieViewCount(_ storie: DDStoriesModel) -> Int {
+        storie.total_viewer_count
+    }
+    
+    /// 获取Stories总数量
+    func getStoriesCount() -> Int {
+        storiesDataSource.count
+    }
+    
+    /// 获取Stories的总预览量
+    func getStoriesTotalViewsCount() -> Int {
+        storiesDataSource.reduce(0) { $0 + $1.total_viewer_count }
+    }
+    
+}
+
+// Feed类型
+enum FeedTabType: String, CaseIterable {
+    case Posts, Stories
 }
 
 /// 点击的排序类型
@@ -185,8 +247,8 @@ enum DDRecentType: CaseIterable {
     
 }
 
-/// 排序的类型
-enum DDSortType: CaseIterable {
+/// posts排序的类型
+enum DDPostsSortType: CaseIterable {
     //  时间倒序
     case date,
          //点赞高-低排序
@@ -210,6 +272,27 @@ enum DDSortType: CaseIterable {
             "Most Comments"
         case .leastComments:
             "Least Comments"
+        }
+    }
+}
+
+/// stories排序的类型
+enum DDStoriesSortType: CaseIterable {
+    //  时间倒序
+    case date,
+         //预览高-低排序
+         mostViewed,
+         //预览低-高排序
+         leastViewed
+    
+    var title: String {
+        switch self {
+        case .date:
+            "Date"
+        case .mostViewed:
+            "Most Viewed"
+        case .leastViewed:
+            "Least Viewed"
         }
     }
 }

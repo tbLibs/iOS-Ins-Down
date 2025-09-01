@@ -1,21 +1,19 @@
 //
-//  DDFeedInfoViewController.swift
+//  DDStoriesInfoViewController.swift
 //  ins
 //
-//  Created by 陶博 on 2025/8/28.
+//  Created by 陶博 on 2025/9/1.
 //
 
 import UIKit
 import AVFoundation
-import AVKit
 
-class DDFeedInfoViewController: DDViewController, SwiftUIable {
+class DDStoriesInfoViewController: DDViewController, SwiftUIable {
 
-    var vm = DDFeedInfoViewModel()
+    var vm = DDStoriesInfoViewModel()
     
-    /// feed的数据
-    var feedInfo = DDPostsModel()
-    
+    /// stories的数据
+    var storiesInfo = DDStoriesModel()
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -30,9 +28,9 @@ class DDFeedInfoViewController: DDViewController, SwiftUIable {
     }
     
     func commonInit() {
-        vm = DDFeedInfoViewModel()
-        vm.feedInfo = self.feedInfo
-        let swiftUIView = DDFeedInfoView(vm: vm)
+        vm = DDStoriesInfoViewModel()
+        vm.storiesInfo = self.storiesInfo
+        let swiftUIView = DDStoriesInfoView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
     }
     
@@ -41,28 +39,19 @@ class DDFeedInfoViewController: DDViewController, SwiftUIable {
             self?.navigationController?.popViewController(animated: true)
         }
     }
+
 }
 
-class DDFeedInfoViewModel: ObservableObject {
-    
-    @Published var feedInfo = DDPostsModel()
+
+class DDStoriesInfoViewModel: ObservableObject {
+    /// stories的数据
+    @Published var storiesInfo = DDStoriesModel()
     
     @Published var player: AVPlayer?
     
     /// 返回
     var goBack: (() -> Void)?
     
-    
-    func getTimeString() -> String {
-        // taken_at 是秒级时间戳 (10 位)
-        let timestamp = feedInfo.taken_at
-        let date = Date(timeIntervalSince1970: TimeInterval(timestamp))
-        // 格式化输出
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        formatter.timeZone = .current // 本地时间
-        return formatter.string(from: date)
-    }
     
     /// 开始播放
     func startPlay(url: String) {
@@ -94,33 +83,28 @@ class DDFeedInfoViewModel: ObservableObject {
 //        NotificationCenter.default.removeObserver(self)
     }
     
+    func getTimeString() -> String {
+        // taken_at 是秒级时间戳 (10 位)
+        let timestamp = storiesInfo.taken_at
+        let date = Date(timeIntervalSince1970: TimeInterval(timestamp))
+        // 格式化输出
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd"
+        formatter.timeZone = .current // 本地时间
+        return formatter.string(from: date)
+    }
+    
     /// 获取单图片的url
     /// - Parameter feedMedia: 资源
     /// - Returns: url
     func getSingleImageUrl() -> String? {
-        feedInfo.image_versions2?.candidates.first?.url
+        storiesInfo.image_versions2?.candidates.first?.url
     }
     
     /// 获取单视频的url
     /// - Parameter feedMedia: 资源
     /// - Returns: url
     func getSingleVideoUrl() -> String? {
-        feedInfo.video_versions.first?.url
+        storiesInfo.video_versions.first?.url
     }
-    
-    /// 获取多资源中的视频url
-    /// - Parameter feedMedia: 资源
-    /// - Returns: url
-    func getMultipleVideoUrl(_ feedMedia: DDCarouselMedia) -> String? {
-        feedMedia.video_versions.first?.url
-    }
-    
-    /// 获取多资源中的图片url
-    /// - Parameter feedMedia: 资源
-    /// - Returns: url
-    func getMultipleImageUrl(_ feedMedia: DDCarouselMedia) -> String? {
-        feedMedia.image_versions2?.candidates.first?.url
-    }
-    
 }
-

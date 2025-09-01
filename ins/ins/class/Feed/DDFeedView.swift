@@ -11,9 +11,7 @@ import Kingfisher
 import BottomSheet
 import TBBasicLib
 
-enum FeedTabType: String, CaseIterable {
-    case Posts, Stories
-}
+
 
 struct DDFeedView: View {
     
@@ -34,51 +32,27 @@ struct DDFeedView: View {
             TabView(selection: $selectStatus) {
                 ForEach(FeedTabType.allCases, id: \.self) { feedTabType in
                     VStack(spacing: 0) {
-                        // 筛选
-                        HStack {
-                            HStack {
-                                Text("Recent:")
-                                    .foregroundStyle(Color(hex: "#9D9D9D"))
-                                    .font(.system(size: 14.zoom()))
-                                Text(vm.postsSelectRecent.title)
-                                    .foregroundStyle(Color(hex: "#0F8FFF"))
-                                    .font(.system(size: 14.zoom()))
-                                Image(.icCommonDowntarrow)
-                            }
-                            .padding(.leading, 16.zoom())
-                            .onTapGesture {
-                                // 弹出底部抽屉
-                                DDCommon.shared.setTabbarHidden(true)
-                                vm.postsScreeningType = .Recent
-                                bottomSheetPosition = .dynamic
-                            }
-                            Spacer()
-                            HStack {
-                                Text("Sort:")
-                                    .foregroundStyle(Color(hex: "#9D9D9D"))
-                                    .font(.system(size: 14.zoom()))
-                                Text(vm.postsSelectSort.title)
-                                    .foregroundStyle(Color(hex: "#0F8FFF"))
-                                    .font(.system(size: 14.zoom()))
-                                Image(.icCommonDowntarrow)
-                            }
-                            .padding(.trailing, 16.zoom())
-                            .onTapGesture {
-                                // 弹出底部抽屉
-                                DDCommon.shared.setTabbarHidden(true)
-                                vm.postsScreeningType = .Sort
-                                bottomSheetPosition = .dynamic
-                            }
-                        }
-                        .frame(height: 44.zoom())
-                        .padding(.top, 8.zoom())
                         
-                        // 统计数据
-                        DDFeedStatisticsView(vm: vm)
-                            .padding(.top, 12)
-                            .padding(.bottom, 24)
-                        // 数据
-                        DDFeedGridView(vm: vm)
+                        if feedTabType == .Posts {
+                            // 筛选的view
+                            DDPostsFilterView(vm: vm, bottomSheetPosition: $bottomSheetPosition)
+                            
+                            // 统计数据
+                            DDPostsStatisticsView(vm: vm)
+                                .padding(.top, 12)
+                                .padding(.bottom, 24)
+                            // 数据
+                            DDPostsGridView(vm: vm)
+                        } else {
+                            // 筛选的view
+                            DDStoriesFilterView(vm: vm, bottomSheetPosition: $bottomSheetPosition)
+                            // 统计数据
+                            DDStoriesStatisticsView(vm: vm)
+                                .padding(.top, 12)
+                                .padding(.bottom, 24)
+                            // 数据
+                            DDStoriesGridView(vm: vm)
+                        }
                         
                     }
                     .tag(feedTabType)
@@ -115,41 +89,64 @@ struct DDFeedView: View {
             
         }, mainContent: {
             VStack(spacing: 0) {
-                if vm.postsScreeningType == .Recent {
-                    ForEach(DDRecentType.allCases, id: \.self) { item in
-                        Button {
-                            vm.postsSelectRecent = item
-                            bottomSheetPosition = .hidden
-                            DDCommon.shared.setTabbarHidden(false)
-                            vm.refreshPostsData()
-                        } label: {
-                            Text(item.title)
-                                .foregroundStyle(item == vm.postsSelectRecent ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
-                                .frame(height: 56.zoom())
-                                .frame(maxWidth: .infinity)
+                if selectStatus == .Posts {
+                    if vm.postsScreeningType == .Recent {
+                        ForEach(DDRecentType.allCases, id: \.self) { item in
+                            Button {
+                                vm.postsSelectRecent = item
+                                bottomSheetPosition = .hidden
+                                DDCommon.shared.setTabbarHidden(false)
+                                vm.refreshPostsData()
+                            } label: {
+                                Text(item.title)
+                                    .foregroundStyle(item == vm.postsSelectRecent ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
+                                    .frame(height: 56.zoom())
+                                    .frame(maxWidth: .infinity)
+                            }
+                            if DDRecentType.allCases.last != item {
+                                Divider()
+                            }
                         }
-                        if DDRecentType.allCases.last != item {
-                            Divider()
+                    } else {
+                        ForEach(DDPostsSortType.allCases, id: \.self) { item in
+                            Button {
+                                vm.postsSelectSort = item
+                                bottomSheetPosition = .hidden
+                                DDCommon.shared.setTabbarHidden(false)
+                                vm.refreshPostsData()
+                            } label: {
+                                Text(item.title)
+                                    .foregroundStyle(item == vm.postsSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
+                                    .frame(height: 56.zoom())
+                                    .frame(maxWidth: .infinity)
+                            }
+                            if DDPostsSortType.allCases.last != item {
+                                Divider()
+                            }
                         }
                     }
-                } else {
-                    ForEach(DDSortType.allCases, id: \.self) { item in
+                }
+                else {
+                    ForEach(DDStoriesSortType.allCases, id: \.self) { item in
                         Button {
-                            vm.postsSelectSort = item
+                            vm.storiesSelectSort = item
                             bottomSheetPosition = .hidden
                             DDCommon.shared.setTabbarHidden(false)
-                            vm.refreshPostsData()
+                            vm.refreshStoriesData()
                         } label: {
                             Text(item.title)
-                                .foregroundStyle(item == vm.postsSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
+                                .foregroundStyle(item == vm.storiesSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
                                 .frame(height: 56.zoom())
                                 .frame(maxWidth: .infinity)
                         }
-                        if DDSortType.allCases.last != item {
+                        if DDStoriesSortType.allCases.last != item {
                             Divider()
                         }
                     }
                 }
+                
+                
+                
             }
             .frame(maxWidth: .infinity)
             .padding(.bottom, KBottomHeight)

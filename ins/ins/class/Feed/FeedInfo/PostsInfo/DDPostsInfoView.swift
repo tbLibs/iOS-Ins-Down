@@ -1,5 +1,5 @@
 //
-//  DDFeedInfoView.swift
+//  DDPostsInfoView.swift
 //  ins
 //
 //  Created by 陶博 on 2025/8/28.
@@ -12,9 +12,9 @@ import AVFoundation
 import AVKit
 import TBBasicLib
 
-struct DDFeedInfoView: View {
+struct DDPostsInfoView: View {
     
-    @ObservedObject var vm: DDFeedInfoViewModel
+    @ObservedObject var vm: DDPostsInfoViewModel
     
     @State private var intrinsicSize: CGSize = .zero
     @State private var truncatedSize: CGSize = .zero
@@ -27,13 +27,13 @@ struct DDFeedInfoView: View {
                 Color(hex: "010101")
                     .ignoresSafeArea()
                 
-                if vm.feedInfo.media_type == 1 {
+                if vm.postInfo.media_type == 1 {
                     // 单图片
                     KFImage(URL(string: vm.getSingleImageUrl() ?? ""))
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
-                } else if vm.feedInfo.media_type == 2 {
+                } else if vm.postInfo.media_type == 2 {
                     // 单视频
                     VideoPlayer(player: vm.player)
                         .disabled(true)
@@ -46,7 +46,7 @@ struct DDFeedInfoView: View {
                         }
                 } else {
                     TabView(selection: $tabviewSelectIndex) {
-                        ForEach(Array(vm.feedInfo.carousel_media.enumerated()), id: \.element.uuid) { index, feed in
+                        ForEach(Array(vm.postInfo.carousel_media.enumerated()), id: \.element.uuid) { index, feed in
                             Group {
                                 if feed.media_type == 1 {
                                     // 图片
@@ -72,7 +72,7 @@ struct DDFeedInfoView: View {
                     .tabViewStyle(.page(indexDisplayMode: .never))
                     .overlay(alignment: .bottom) {
                         PageControl(currentPage: $tabviewSelectIndex,
-                                    numberOfPages: vm.feedInfo.carousel_media.count)
+                                    numberOfPages: vm.postInfo.carousel_media.count)
                             .padding(.bottom, 154.zoom())
                         
                     }
@@ -81,7 +81,7 @@ struct DDFeedInfoView: View {
                 VStack(alignment: .leading) {
                     Spacer()
                     
-                    Text(vm.feedInfo.caption?.text ?? "")
+                    Text(vm.postInfo.caption?.text ?? "")
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .foregroundStyle(Color(hex: "#D9D9D9"))
                         .font(.system(size: 14.zoom()))
@@ -95,7 +95,7 @@ struct DDFeedInfoView: View {
                         .hidden()
                     VStack(alignment: .leading) {
                         // 标题
-                        Text(vm.feedInfo.caption?.text ?? "")
+                        Text(vm.postInfo.caption?.text ?? "")
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .foregroundStyle(Color(hex: "#D9D9D9"))
                             .font(.system(size: 14.zoom()))
@@ -118,12 +118,12 @@ struct DDFeedInfoView: View {
                             // 点赞数
                             HStack(spacing: 4) {
                                 Image(.icCastListHeart)
-                                Text("\(vm.feedInfo.like_count) likes")
+                                Text("\(vm.postInfo.like_count) likes")
                             }
                             // 评论数
                             HStack(spacing: 4) {
                                 Image(.icCastListComments)
-                                Text("\(vm.feedInfo.comment_count) comments")
+                                Text("\(vm.postInfo.comment_count) comments")
                             }
                         }
                         .foregroundStyle(Color(hex: "#9D9D9D"))
@@ -135,7 +135,7 @@ struct DDFeedInfoView: View {
                                                endPoint: .bottom))
                 }
                 .onTapGesture {
-                    DDRoute.shared.toInstagramFeedFor(mediaId: vm.feedInfo.id)
+                    DDRoute.shared.toInstagramPostFor(mediaId: vm.postInfo.id)
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
@@ -160,5 +160,5 @@ struct DDFeedInfoView: View {
 
 
 #Preview {
-    DDFeedInfoView(vm: DDFeedInfoViewModel())
+    DDPostsInfoView(vm: DDPostsInfoViewModel())
 }

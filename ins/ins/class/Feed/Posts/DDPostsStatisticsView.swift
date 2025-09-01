@@ -8,7 +8,7 @@
 import SwiftUI
 import UIAdapter
 
-struct DDFeedStatisticsView: View {
+struct DDPostsStatisticsView: View {
     
     @ObservedObject var vm: DDFeedViewModel
     
@@ -47,5 +47,5 @@ struct DDFeedStatisticsView: View {
 }
 
 #Preview {
-    DDFeedStatisticsView(vm: DDFeedViewModel())
+    DDPostsStatisticsView(vm: DDFeedViewModel())
 }

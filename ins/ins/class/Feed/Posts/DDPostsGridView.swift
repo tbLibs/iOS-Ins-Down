@@ -10,7 +10,7 @@ import Kingfisher
 import TBBasicLib
 
 
-struct DDFeedGridView: View {
+struct DDPostsGridView: View {
     
     @ObservedObject var vm: DDFeedViewModel
     
@@ -33,7 +33,7 @@ struct DDFeedGridView: View {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 10.zoom()) {
                     ForEach(vm.postsDataSource, id: \.uuid) { post in
-                        KFImage(URL(string: vm.getImageUrl(post)))
+                        KFImage(URL(string: vm.getPostImageUrl(post)))
                             .resizable()
                             .placeholder {
                                 Image(.icItemsPhoto)
@@ -90,5 +90,5 @@ struct DDFeedGridView: View {
 }
 
 #Preview {
-    DDFeedGridView(vm: DDFeedViewModel())
+    DDPostsGridView(vm: DDFeedViewModel())
 }

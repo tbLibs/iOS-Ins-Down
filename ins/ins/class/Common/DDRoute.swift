@@ -76,7 +76,7 @@ class DDRoute: NSObject {
     
     /// 跳转到指定帖子的页面
     /// - Parameter username: username
-    func toInstagramFeedFor(mediaId: String) {
+    func toInstagramPostFor(mediaId: String) {
         if let url = URL(string: "instagram://media?id=\(mediaId)") {
             if UIApplication.shared.canOpenURL(url) {
                 UIApplication.shared.open(url)
