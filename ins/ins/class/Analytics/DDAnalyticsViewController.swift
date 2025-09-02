@@ -17,7 +17,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
-        vm.getAnalyticsData()
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -29,15 +29,13 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         let swiftUIView = DDAnalyticsView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
         
-        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-        if isLogin == false {
-            // 没有登录  跳登录引导页
+//        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+//        if isLogin == false {
+//            // 没有登录  跳登录引导页
 //            DDRoute.shared.toLoginGuide()
-        } else {
-            // 已登录 判断是否是VIP  不是就跳订阅页
-            
-        }
-        
+//        } else {
+//            vm.getAnalyticsData()
+//        }
     }
     
     func addObservable() {
@@ -131,9 +129,20 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
-        vm.goSubscribeVC = {
-            DDTool.pushIAPViewController()
+        // 弹出订阅页面
+        vm.goSubscribeVC = { [weak self] in
+            guard let self = self else { return }
+            vm.isShowVipPop = false
+            DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
+                DDTool.pushIAPViewController()
+            }
         }
+        // ins 登录成功
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLoginSuccess), object: nil, queue: .main) { [weak self] _ in
+            guard let self = self else { return }
+            vm.getAnalyticsData()
+        }
+        
     }
     
     
@@ -156,7 +165,7 @@ class DDAnalyticsViewModel: ObservableObject {
     @Published var isLoading = false
     
     /// 是否展示购买vip页面
-    @State var isShowVipPop: Bool = false
+    @Published var isShowVipPop: Bool = false
     
     /// 跳转到人员页面
     var goPeopleView: ((AnalyticsListType) -> Void)?
@@ -175,6 +184,10 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 去订阅页面
     var goSubscribeVC : (() -> Void)?
+    
+    init() {
+        self.setAnalyticsArr(userInfo)
+    }
     
     /// 获取用户信息
     func getAnalyticsData() {

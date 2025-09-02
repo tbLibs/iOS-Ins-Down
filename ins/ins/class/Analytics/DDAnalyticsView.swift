@@ -303,6 +303,7 @@ struct DDAnalyticsView: View {
                                 debugPrint("点击刷新")
                                 progress += 0.2
                                 vm.isLoading = true
+                                DDLocalNotice.shared.setLocalNoticeFor14Days(enumType: DDLoginNoticeType.self)
                             }
                             
                     }
@@ -316,6 +317,7 @@ struct DDAnalyticsView: View {
             .ignoresSafeArea(edges: .top)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .fullScreenCover(isPresented: $vm.isShowVipPop, content: {
+                // 订阅弹框
                 ZStack {
                     BackgroundColorView(color: Color.black.opacity(0.7))
                         .onTapGesture {
@@ -337,7 +339,7 @@ struct DDAnalyticsView: View {
                             .padding(.horizontal, 16.zoom())
                         
                         Button {
-                            
+                            vm.goSubscribeVC?()
                         } label: {
                             Text("Discover who it is")
                                 .foregroundStyle(.white)
@@ -437,6 +439,20 @@ struct DDAnalyticsView: View {
             )
             .onDismiss {
                 DDCommon.shared.setTabbarHidden(false)
+            }
+        }
+        .onAppear {
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录引导页
+                DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
+                    DDRoute.shared.toLoginGuide()
+                }
+            } else {
+                vm.getAnalyticsData()
+                if !DDVipTool.isVip {
+                    vm.isShowVipPop = true
+                }
             }
         }
     }

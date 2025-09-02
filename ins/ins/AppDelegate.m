@@ -54,9 +54,9 @@
     [self initThinkingData];
     [self configRealm];
     [self initArmchair];
+    [self initLocalNotice];
     self.window.rootViewController = [[DDLaunchViewController alloc] init];
     [self.window makeKeyAndVisible];
-    
     UINavigationBarAppearance *appearance = [[UINavigationBarAppearance alloc] init];
     [appearance configureWithTransparentBackground];
     [UINavigationBar appearance].standardAppearance = appearance;
@@ -69,6 +69,11 @@
 //    NSLog(@"Visit %@ in your web browser", webServer.serverURL.absoluteString);
     
     return YES;
+}
+
+/// 初始化本地通知
+- (void)initLocalNotice {
+    [[DDLocalNotice shared] addObserver];
 }
 
 /// 初始化Armchair
@@ -371,24 +376,20 @@
 
 //通知
 -(void)initNotification{
-     UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
-     center.delegate = self;
-     [center requestAuthorizationWithOptions:UNAuthorizationOptionAlert|UNAuthorizationOptionSound completionHandler:^(BOOL granted, NSError * _Nullable error) {
-         if (granted) {
-                 // 用户同意通知授权
-             } else {
-                 // 用户拒绝通知授权
-             }
-     }];
+    UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
+    center.delegate = self;
+    [center requestAuthorizationWithOptions:UNAuthorizationOptionAlert|UNAuthorizationOptionSound completionHandler:^(BOOL granted, NSError * _Nullable error) {
+        if (granted) {
+            // 用户同意通知授权
+        } else {
+            // 用户拒绝通知授权
+        }
+    }];
 }
 
 //// The method will be called on the delegate only if the application is in the foreground. If the method is not implemented or the handler is not called in a timely manner then the notification will not be presented. The application can choose to have the notification presented as a sound, badge, alert and/or in the notification list. This decision should be based on whether the information in the notification is otherwise visible to the user.
 - (void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler{
-    if (@available(iOS 14.0, *)) {
-        completionHandler(UNNotificationPresentationOptionBanner|UNNotificationPresentationOptionList|UNNotificationPresentationOptionSound);
-    } else {
-        completionHandler(UNNotificationPresentationOptionAlert|UNNotificationPresentationOptionSound);
-    }
+    completionHandler(UNNotificationPresentationOptionList | UNNotificationPresentationOptionBanner|UNNotificationPresentationOptionSound);
 }
 
 // The method will be called on the delegate when the user responded to the notification by opening the application, dismissing the notification or choosing a UNNotificationAction. The delegate must be set before the application returns from application:didFinishLaunchingWithOptions:.
@@ -396,10 +397,17 @@
     
     [[ThinkingAnalyticsSDK sharedInstance] track:@"click_notify_scheduie"];
     NSDictionary *dict = response.notification.request.content.userInfo;
-    DDRepostDetailViewController *VC = [[DDRepostDetailViewController alloc] init];
-    VC.repostType = 1;
-    VC.repostModel = [DDRepostModel mj_objectWithKeyValues:dict];
-    [[[DDKitTool sharemanager] getCurrentRootViewController].navigationController pushViewController:VC animated:YES];
+    NSString * flag = dict[@"flag"];
+    if ([flag isEqualToString:@"login/logout"]) {
+        // 点击登录相关的通知
+        
+        
+    } else {
+        DDRepostDetailViewController *VC = [[DDRepostDetailViewController alloc] init];
+        VC.repostType = 1;
+        VC.repostModel = [DDRepostModel mj_objectWithKeyValues:dict];
+        [[[DDKitTool sharemanager] getCurrentRootViewController].navigationController pushViewController:VC animated:YES];
+    }
 }
 //
 - (void)updateTabbarByLogin:(NSInteger)selectIndex controllers:(NSMutableArray *)controllers {

@@ -136,7 +136,7 @@
 
     NSHTTPURLResponse *response = (NSHTTPURLResponse *)navigationResponse.response;
     WKHTTPCookieStore *cookirStore = webView.configuration.websiteDataStore.httpCookieStore;
-    
+    // 保存Cookies
     [cookirStore getAllCookies:^(NSArray<NSHTTPCookie *> * _Nonnull cookies) {
         [cookies enumerateObjectsUsingBlock:^(NSHTTPCookie * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
             NSHTTPCookieStorage * storage = [NSHTTPCookieStorage sharedHTTPCookieStorage];
@@ -155,6 +155,8 @@
                 [[NSUserDefaults standardUserDefaults] setObject:obj.value forKey:USER_INS_login_SessionID];
                 *stop = YES;
                 [self dismissViewControllerAnimated:YES completion:^{
+                    // 发送通知
+                    [[NSNotificationCenter defaultCenter] postNotificationName:@"Ins_Login_Success" object:nil];
                     if(self.callBack){
                         self.callBack();
                     }

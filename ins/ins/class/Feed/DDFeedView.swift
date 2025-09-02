@@ -62,6 +62,69 @@ struct DDFeedView: View {
         }
         .background(.hex("#010101"))
         .ignoresSafeArea()
+        .onAppear(perform: {
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录提示页
+                vm.isShowoLoginPop = true
+            }
+        })
+        .fullScreenCover(isPresented: $vm.isShowoLoginPop, content: {
+            // 订阅弹框
+            ZStack {
+                BackgroundColorView(color: Color.black.opacity(0.7))
+                VStack(spacing: 0) {
+                    Image(.icLoginTop)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 120.zoom(), height: 120.zoom())
+                        .padding(.top, 24.zoom())
+                    
+                    Text("Log in to get detailed account analysis and boost your fans growth!")
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(.white)
+                        .font(.system(size: 18.zoom(), weight: .medium))
+                        .padding(.top, 16.zoom())
+                        .padding(.horizontal, 16.zoom())
+                    
+                    Button {
+                        // 去首页登录
+                        vm.isShowoLoginPop = false
+                        DDCommon.shared.ddTabBarController.selectedIndex = 0
+                    } label: {
+                        Text("Log in with instagram")
+                            .foregroundStyle(.white)
+                            .font(.system(size: 16.zoom(), weight: .medium))
+                            .frame(maxWidth: 287.zoom(), maxHeight: 54.zoom())
+                            .background(LinearGradient(colors: [Color(hex: "#4053D1"),
+                                                                Color(hex: "#DF3051"),
+                                                                Color(hex: "#FDC858")],
+                                                       startPoint: .leading,
+                                                       endPoint: .trailing))
+                            .cornerRadius(16)
+                    }
+                    .padding(.top, 28.zoom())
+                    .padding(.bottom, 24.zoom())
+                }
+                .frame(maxWidth: 327.zoom())
+                .background(Color(hex: "#232323"))
+                .cornerRadius(24)
+                .overlay(alignment: .top) {
+                    Image(.icPopupBg)
+                        .resizable()
+                        .frame(maxWidth: .infinity, maxHeight: 200.zoom())
+                }
+                .overlay {
+                    RoundedCorner(radius: 24)
+                        .stroke(Color(hex: "#9D9D9D").opacity(0.2), lineWidth: 1)
+                }
+            }
+            .transition(.opacity)
+        })
+        .transaction({ transaction in
+            transaction.disablesAnimations = true
+        })
+        
         // 底部抽屉
         .bottomSheet(bottomSheetPosition: $bottomSheetPosition, switchablePositions: [.dynamic], headerContent: {
             VStack(spacing: 0) {

@@ -27,6 +27,12 @@ class DDFeedViewController: DDViewController, SwiftUIable {
         vm = DDFeedViewModel()
         let swiftUIView = DDFeedView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
+        
+//        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+//        if isLogin == false {
+//            // 没有登录  跳登录提示页
+//            vm.isShowoLoginPop = true
+//        }
     }
     
     func addObservable() {
@@ -66,6 +72,9 @@ class DDFeedViewModel: ObservableObject {
     
     /// stories选中的排序规则
     @Published var storiesSelectSort: DDStoriesSortType = .date
+    
+    /// 是否展示登录的提示框
+    @Published var isShowoLoginPop: Bool = true
     
     /// 点击帖子的回调
     var clickPostsItem: ((DDPostsModel) -> Void)?

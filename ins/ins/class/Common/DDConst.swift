@@ -8,10 +8,6 @@
 import Foundation
 
 
-/// 是否是生产环境（根据BundleID判断）
-//let isDebug = !Bundle.main.isAppStore
-
-
 /// 是否是第一次启动
 let firstInstall = "UserDefaultfirstInstall"
 
@@ -23,4 +19,10 @@ var weekly2_99 = isRelese ? "" : "weekly2.99"
 
 /// ins是否登录的key
 let kUserInsLogin = "USER_INS_login"
+
+/// ins登录成功的通知
+let kInsLoginSuccess = "Ins_Login_Success"
+
+/// ins退出登录的通知
+let kInsLogout = "Ins_Logout"
 

@@ -46,6 +46,7 @@
 		4B4728362E45CE71005FF675 /* banner3.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728342E45CE71005FF675 /* banner3.mp4 */; };
 		4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728332E45CE71005FF675 /* banner2.mp4 */; };
 		4B4728412E4990B8005FF675 /* AppDelegate+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */; };
+		4B4C9FAC2E66D10F004B8DDC /* DDLocalNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4C9FAB2E66D10F004B8DDC /* DDLocalNotice.swift */; };
 		4B91FB3C2E49A02100F04749 /* DDApiManage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB352E49A02100F04749 /* DDApiManage.swift */; };
 		4B91FB3D2E49A02100F04749 /* DDApiHandle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB342E49A02100F04749 /* DDApiHandle.swift */; };
 		4B91FB3F2E49A02100F04749 /* DDApiResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB372E49A02100F04749 /* DDApiResponse.swift */; };
@@ -309,6 +310,7 @@
 		4B4728332E45CE71005FF675 /* banner2.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner2.mp4; sourceTree = "<group>"; };
 		4B4728342E45CE71005FF675 /* banner3.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner3.mp4; sourceTree = "<group>"; };
 		4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate+Ex.swift"; sourceTree = "<group>"; };
+		4B4C9FAB2E66D10F004B8DDC /* DDLocalNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLocalNotice.swift; sourceTree = "<group>"; };
 		4B6277C62E4450CD00ADE69C /* ins-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ins-Bridging-Header.h"; sourceTree = "<group>"; };
 		4B91FB322E49A02100F04749 /* DDRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDRequest.swift; sourceTree = "<group>"; };
 		4B91FB342E49A02100F04749 /* DDApiHandle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiHandle.swift; sourceTree = "<group>"; };
@@ -769,6 +771,7 @@
 				4B4726CD2E45B118005FF675 /* SwiftUIable.swift */,
 				4BA4A3C82E4AF5A50063E73F /* DDInsDataTool.swift */,
 				4BDF32C52E530010001AFE5D /* ArmchairTool.swift */,
+				4B4C9FAB2E66D10F004B8DDC /* DDLocalNotice.swift */,
 			);
 			path = Common;
 			sourceTree = "<group>";
@@ -2102,6 +2105,7 @@
 				4B0F4ACC2E5C3B9200F72588 /* DDAnalyticsPeopleView.swift in Sources */,
 				4BA4AB1D2E4EEF420063E73F /* Color+Ex.swift in Sources */,
 				85C2FD122A8CA07F003CA574 /* DDscheduleNoDataView.m in Sources */,
+				4B4C9FAC2E66D10F004B8DDC /* DDLocalNotice.swift in Sources */,
 				855440392A89CD6900413B3D /* DDHashTagsCollectionViewCell.m in Sources */,
 				4B1349632E654ADA00B5F788 /* DDStoriesInfoView.swift in Sources */,
 				858685A82A724463007BCDBB /* DDViewController.m in Sources */,
