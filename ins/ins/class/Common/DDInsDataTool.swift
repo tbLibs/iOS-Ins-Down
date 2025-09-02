@@ -38,6 +38,10 @@ class DDInsDataTool {
             userInfo.blockedArr.append(objectsIn: blockedArr)
             // 所有的数据都获取完成后 再计算取消点赞或删除评论的用户
             userInfo.deletedCommentsLikesList.append(objectsIn: getDeletedCommentsLikesList(userInfo))
+            // 所有的数据都获取完成后 再计算谁拉黑我
+            userInfo.whoBlockedMeList.append(objectsIn: getWhoBlockedMeList(userInfo))
+            // 所有的数据都获取完成后 再计算主页访问量
+            userInfo.dailyProfileVisitorsList.append(objectsIn: getDailyProfileVisitorsList(userInfo))
             debugPrint(userInfo)
             debugPrint("结束")
             // 存入数据库中
@@ -154,6 +158,16 @@ class DDInsDataTool {
     /// - Returns: 获取到用户数据后 再获取原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
     func getDeletedCommentsLikesList(_ userInfo: DDUserInfo) -> [DDCommonPeopleModel] {
         userInfo.getDeletedCommentsLikes()
+    }
+    
+    /// - Returns: 获取到用户数据后 计算谁拉黑了我
+    func getWhoBlockedMeList(_ userInfo: DDUserInfo) -> [DDFollowersModel] {
+        userInfo.getWhoBlockedMe()
+    }
+    
+    /// - Returns: 获取主页访问量
+    func getDailyProfileVisitorsList(_ userInfo: DDUserInfo) -> [DDCommonPeopleModel] {
+        userInfo.getDailyProfileVisitors()
     }
 }
 
@@ -411,6 +425,126 @@ extension DDUserInfo {
         let oldValue = oldUserInfo.deletedCommentsLikesList.count
         let newValue = self.deletedCommentsLikesList.count
         let changeValue = newValue - oldValue
+        return changeValue
+    }
+    
+    /// 获取 谁拉黑了我
+    /// 特殊说明：接口抓取不到以下项数据，调研了几个竞品应该都是假数据（竞品接口实际无该项数据）；
+    /// 1、Who Blocked Me：
+    ///     1）候选用户池：从当天的「Lost Followers」里挑选（取关者 = 最合理的怀疑对象）；
+    ///     2）筛选逻辑：
+    ///         ① 当天的「Lost Followers」如果为0，该数据项为0；
+    ///         ② 当天的「Lost Followers」如果不为0，随机选择「Lost Followers」中40%的用户（四舍五入、最小为1）显示；
+    func getWhoBlockedMe() -> [DDFollowersModel] {
+        let lostFollowers = getLostFollowers()
+        guard !lostFollowers.isEmpty else { return [] }
+        
+        var result: [DDFollowersModel] = [DDFollowersModel]()
+        let total = lostFollowers.count
+        // 计算 40% 并四舍五入，至少取 1
+        let desired = max(1, Int((Double(total) * 0.4).rounded()))
+        // 先随机打乱数组，然后取前 [desired] 个元素
+        result = Array(lostFollowers.shuffled().prefix(desired))
+        return result
+    }
+    
+    /// 获取 谁拉黑了我的变化值
+    /// 变化值
+    func getWhoBlockedMeChange() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let changeValue = getWhoBlockedMe().count - oldUserInfo.getWhoBlockedMe().count
+        return changeValue
+    }
+    
+    /// 获取 主页访问量
+    /// 特殊说明：接口抓取不到以下项数据，调研了几个竞品应该都是假数据（竞品接口实际无该项数据）； 2、Daily Profile Visitors：
+    ///    1）当天所有「Likes」 + 「Comments」+「Followers」列表中随机选取20%，整体去重显示；
+    func getDailyProfileVisitors() -> [DDCommonPeopleModel] {
+        
+        var newFollowers = [DDCommonPeopleModel]()
+        var newCommentsPeoples = [DDCommonPeopleModel]()
+        var newLikePeoples = [DDCommonPeopleModel]()
+        
+        if let oldUserInfo = RealmDB.shared.getOldUserInfo() {
+            
+            let oldTotalLikePeoples = oldUserInfo.getTotalLikePeople() // 老数据的点赞人
+            let oldTotalLikePeoplesIds = oldTotalLikePeoples.map { $0.id } // 老数据的点赞人的ids
+            let totalLikePeoples = getTotalLikePeople() // 新数据的点赞人
+            newLikePeoples = totalLikePeoples
+                .filter { !oldTotalLikePeoplesIds.contains($0.id) }
+                .map {
+                    DDCommonPeopleModel(id: $0.id,
+                                        profile_pic_url: $0.profile_pic_url,
+                                        username: $0.username,
+                                        full_name: $0.full_name)
+                }
+            
+            let oldTotalCommentsPeoples = oldUserInfo.getTotalCommentsPeople() // 老数据的评论人
+            let oldTotalCommentsPeoplesIds = oldTotalCommentsPeoples.map { $0.id } // 老数据的评论人的ids
+            let totalCommentsPeoples = getTotalLikePeople() // 新数据的评论人
+            newCommentsPeoples = totalCommentsPeoples
+                .filter { !oldTotalCommentsPeoplesIds.contains($0.id) }
+                .map {
+                    DDCommonPeopleModel(id: $0.id,
+                                        profile_pic_url: $0.profile_pic_url,
+                                        username: $0.username,
+                                        full_name: $0.full_name)
+                }
+            // 今天新增的粉丝
+            newFollowers = getNewFollowers().map {
+                DDCommonPeopleModel(id: $0.id,
+                                    profile_pic_url: $0.profile_pic_url,
+                                    username: $0.username,
+                                    full_name: $0.full_name)
+            }
+            
+        } else {
+            // 所有点赞人
+            newLikePeoples = getTotalLikePeople().map {
+                DDCommonPeopleModel(id: $0.id,
+                                    profile_pic_url: $0.profile_pic_url,
+                                    username: $0.username,
+                                    full_name: $0.full_name)
+            }
+            // 所有评论人
+            newCommentsPeoples = getTotalLikePeople().map {
+                DDCommonPeopleModel(id: $0.id,
+                                    profile_pic_url: $0.profile_pic_url,
+                                    username: $0.username,
+                                    full_name: $0.full_name)
+            }
+            // 所有的粉丝
+            newFollowers = followers.map {
+                DDCommonPeopleModel(id: $0.id,
+                                    profile_pic_url: $0.profile_pic_url,
+                                    username: $0.username,
+                                    full_name: $0.full_name)
+            }
+            
+            
+        }
+        
+        // 合并数组并去重
+        var allArr = newFollowers + newCommentsPeoples + newLikePeoples
+        allArr = allArr.reduce(into: [DDCommonPeopleModel]()) { partialResult, model in
+            // 根据id去重
+            if !partialResult.contains(where: { $0.id == model.id }) {
+                partialResult.append(model)
+            }
+        }
+        guard !allArr.isEmpty else { return [] }
+        // 计算 40% 并四舍五入，至少取 1
+        let desired = max(1, Int((Double(allArr.count) * 0.4).rounded()))
+        // 先随机打乱数组，然后取前 [desired] 个元素
+        let result = Array(allArr.shuffled().prefix(desired))
+        return result
+    }
+    
+    /// 获取主页访问量的变化值
+    /// - Returns: 变化值
+    func getDailyProfileVisitorsChange() -> Int {
+        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
+        let changeValue = getDailyProfileVisitors().count - oldUserInfo.getDailyProfileVisitors().count
         return changeValue
     }
     

@@ -59,7 +59,7 @@ struct DDStoriesInfoView: View {
                                                endPoint: .bottom))
                 }
                 .onTapGesture {
-//                    DDRoute.shared.toInstagramPostFor(mediaId: vm.postInfo.id)
+                    DDRoute.shared.toInstagramFor(username: DDCommon.shared.userInfo.username)
                 }
             }
             .navigationBarTitleDisplayMode(.inline)

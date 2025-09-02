@@ -18,16 +18,6 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         commonInit()
         addObservable()
         vm.getAnalyticsData()
-        
-//        let isLogin: Bool = DDUserDefaults.getValue(forKey: "USER_INS_login") as? Bool ?? false
-//        if isLogin == false {
-//            DDRoute.shared.toLogin { [weak self] in
-//                self?.getUserInfoData()
-//            }
-//        } else {
-//            getUserInfoData()
-//        }
-        
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -38,6 +28,16 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     func commonInit() {
         let swiftUIView = DDAnalyticsView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
+        
+        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+        if isLogin == false {
+            // 没有登录  跳登录引导页
+//            DDRoute.shared.toLoginGuide()
+        } else {
+            // 已登录 判断是否是VIP  不是就跳订阅页
+            
+        }
+        
     }
     
     func addObservable() {
@@ -48,6 +48,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Followers"
             vc.peopleArr = userInfo.followers.map({ $0 })
+            guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
@@ -58,6 +59,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Following"
             vc.peopleArr = userInfo.following.map({ $0 })
+            guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
@@ -68,6 +70,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Likes"
             vc.peopleArr = userInfo.getTotalLikePeople()
+            guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
@@ -78,6 +81,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Comments"
             vc.peopleArr = userInfo.getTotalCommentsPeople()
+            guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
@@ -97,7 +101,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
                 vc.peopleArr = userInfo.getLostFollowers()
             case .dailyProfileVisitors:
                 // 主页访问量
-                break
+                vc.peopleArr = userInfo.getDailyProfileVisitors()
             case .dontFollowMeBack:
                 // 当前账号关注、但未关注当前账号的用户
                 vc.peopleArr = userInfo.getDontFollowMeBack()
@@ -105,7 +109,8 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
                 // 关注当前账号、但当前账号未关注的用户
                 vc.peopleArr = userInfo.getIdontFollowBack()
             case .whoBlockedMe:
-                break
+                // 谁拉黑我
+                vc.peopleArr = userInfo.getWhoBlockedMe()
             case .blockedByMe:
                 // 当前账号屏蔽的用户
                 vc.peopleArr = userInfo.blockedArr.map{ $0 }
@@ -119,8 +124,15 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
                 // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
                 vc.peopleArr = userInfo.deletedCommentsLikesList.map{ $0 }
             }
-            
+            if vc.peopleArr.isEmpty {
+                return
+            }
+            guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+        vm.goSubscribeVC = {
+            DDTool.pushIAPViewController()
         }
     }
     
@@ -143,6 +155,9 @@ class DDAnalyticsViewModel: ObservableObject {
     /// 正在加载
     @Published var isLoading = false
     
+    /// 是否展示购买vip页面
+    @State var isShowVipPop: Bool = false
+    
     /// 跳转到人员页面
     var goPeopleView: ((AnalyticsListType) -> Void)?
     
@@ -157,6 +172,9 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 去评论页面
     var goCommentsView: (() -> Void)?
+    
+    /// 去订阅页面
+    var goSubscribeVC : (() -> Void)?
     
     /// 获取用户信息
     func getAnalyticsData() {
@@ -183,7 +201,8 @@ class DDAnalyticsViewModel: ObservableObject {
                 model.changeValue = userInfo.getLostFollowers().count
             case .dailyProfileVisitors:
                 // 主页访问量
-                break
+                model.curValue = userInfo.getDailyProfileVisitors().count
+                model.changeValue = userInfo.getDailyProfileVisitorsChange()
             case .dontFollowMeBack:
                 // 当前账号关注、但未关注当前账号的用户
                 model.curValue = userInfo.getDontFollowMeBack().count
@@ -193,7 +212,9 @@ class DDAnalyticsViewModel: ObservableObject {
                 model.curValue = userInfo.getIdontFollowBack().count
                 model.changeValue = userInfo.getIdontFollowBackChange()
             case .whoBlockedMe:
-                break
+                // 谁拉黑了我
+                model.curValue = userInfo.getWhoBlockedMe().count
+                model.changeValue = userInfo.getWhoBlockedMeChange()
             case .blockedByMe:
                 // 当前账号屏蔽的用户
                 model.curValue = userInfo.blockedArr.count

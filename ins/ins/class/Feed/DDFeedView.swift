@@ -60,7 +60,6 @@ struct DDFeedView: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
         }
-        
         .background(.hex("#010101"))
         .ignoresSafeArea()
         // 底部抽屉

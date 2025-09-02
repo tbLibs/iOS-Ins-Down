@@ -23,7 +23,7 @@ struct DDStoriesFilterView: View {
                 Text("Sort:")
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 14.zoom()))
-                Text(vm.postsSelectSort.title)
+                Text(vm.storiesSelectSort.title)
                     .foregroundStyle(Color(hex: "#0F8FFF"))
                     .font(.system(size: 14.zoom()))
                 Image(.icCommonDowntarrow)
@@ -32,7 +32,6 @@ struct DDStoriesFilterView: View {
             .onTapGesture {
                 // 弹出底部抽屉
                 DDCommon.shared.setTabbarHidden(true)
-                vm.postsScreeningType = .Sort
                 bottomSheetPosition = .dynamic
             }
         }

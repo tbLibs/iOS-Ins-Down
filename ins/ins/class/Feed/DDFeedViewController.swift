@@ -52,9 +52,6 @@ class DDFeedViewModel: ObservableObject {
     /// 帖子的数据源
     @Published var postsDataSource = [DDPostsModel]()
     
-    /// stories的数据源
-    @Published var storiesDataSource = [DDStoriesModel]()
-    
     /// posts选中的筛选时间
     @Published var postsSelectRecent: DDRecentType = .oneWeek
     
@@ -63,6 +60,9 @@ class DDFeedViewModel: ObservableObject {
     
     /// posts点击的排序类型（recent/sort）
     @Published var postsScreeningType: DDScreeningType = .Recent
+    
+    /// stories的数据源
+    @Published var storiesDataSource = [DDStoriesModel]()
     
     /// stories选中的排序规则
     @Published var storiesSelectSort: DDStoriesSortType = .date

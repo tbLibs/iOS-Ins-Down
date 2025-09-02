@@ -123,9 +123,14 @@ class DDUserInfo: Object, Mappable {
     /// 用户拉黑的列表
     @Persisted var blockedArr = List<DDBlockedListModel>()
     
+    /// 谁拉黑我的列表
+    @Persisted var whoBlockedMeList = List<DDFollowersModel>()
+    
+    /// 主页访问量
+    @Persisted var dailyProfileVisitorsList = List<DDCommonPeopleModel>()
+    
     /// 取消点赞或删除评论的用户
     @Persisted var deletedCommentsLikesList = List<DDCommonPeopleModel>()
-    
     
     required override init() { }
     
@@ -394,6 +399,8 @@ class DDStoriesModel: DDPostsModel {
     /// 总预览数量
     @Persisted var total_viewer_count = 0
     
+    let storiesOwners = LinkingObjects(fromType: DDUserInfo.self, property: "stories")
+    
     required init() {
         super.init()
     }
@@ -409,6 +416,7 @@ class DDStoriesModel: DDPostsModel {
 }
 
 // MARK: 【原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的人员model】 / 【较高兴趣人的model】
+// MARK: 主页访问量的人员
 class DDCommonPeopleModel: Object, DDCommonPeopleAble {
     
     /// id

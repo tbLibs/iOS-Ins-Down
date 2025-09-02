@@ -108,19 +108,19 @@
             "quiet_time_intervals": null,
             "feature_controls": null
         },
-        "latest_reel_media": 0,
+        "latest_reel_media": 1756700295,
         "latest_besties_reel_media": 0,
         "is_ring_creator": false,
         "has_onboarded_to_text_post_app": false,
         "account_badges": [],
-        "has_highlight_reels": false,
+        "has_highlight_reels": true,
         "is_creator_agent_enabled": false,
         "is_private": false,
         "interop_messaging_user_fbid": "17843466942235855",
         "is_verified": false,
         "profile_pic_id": "3379154365455177475_67021931854",
         "has_anonymous_profile_picture": false,
-        "profile_pic_url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_e0_s150x150_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfXBKYpcpHcjUhOD5V9CJCqfDUgxusDms2uHtZHxYizL6Q\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
+        "profile_pic_url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_e0_s150x150_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QGJAGkJPU_fgFx8-rS2NyeElycjzfpaynxpqa3l-0rNjAzBd6UTG2YYj_M7SFmG8Ww\u0026_nc_ohc=Ye4IA0Nk740Q7kNvwEXEK4n\u0026_nc_gid=JQfZkANskvZ6O4NfJwnkXQ\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfXoV6qJAdFr8yNwaHQ5A4U_No3yV_ZVzqjJz1KDTFeJhA\u0026oe=68BB12DB\u0026_nc_sid=1e20d2",
         "username": "lan.yuanqi",
         "biography": "hello world",
         "biography_with_entities": {
@@ -174,13 +174,12 @@
         },
         "follow_friction_type": 0,
         "follower_count": 3,
-        "following_count": 34,
+        "following_count": 36,
         "has_chaining": true,
         "has_collab_collections": false,
         "has_exclusive_feed_content": false,
         "has_fan_club_subscriptions": false,
         "has_ig_reposts_enabled": false,
-        "has_igtv_series": false,
         "has_legacy_bb_pending_profile_picture_update": false,
         "has_music_on_profile": false,
         "has_mv4b_pending_profile_picture_update": false,
@@ -192,18 +191,18 @@
         "has_views_fetching": true,
         "hd_profile_pic_url_info": {
             "height": 720,
-            "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfU5N3nvGxRt_8nMRpaWErgsvKtxRDfqaKWLvQFSPM9s8g\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
+            "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QGJAGkJPU_fgFx8-rS2NyeElycjzfpaynxpqa3l-0rNjAzBd6UTG2YYj_M7SFmG8Ww\u0026_nc_ohc=Ye4IA0Nk740Q7kNvwEXEK4n\u0026_nc_gid=JQfZkANskvZ6O4NfJwnkXQ\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfXB-cocEiZkGLKqY_QaEIrxyQrul5DLLUtK60efCQDD5Q\u0026oe=68BB12DB\u0026_nc_sid=1e20d2",
             "width": 720
         },
         "hd_profile_pic_versions": [
             {
                 "height": 320,
-                "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s320x320_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfVrLqbWipvci6e-7L-mUGwQaoFjuCI3LljumGfq7vj8cQ\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
+                "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s320x320_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QGJAGkJPU_fgFx8-rS2NyeElycjzfpaynxpqa3l-0rNjAzBd6UTG2YYj_M7SFmG8Ww\u0026_nc_ohc=Ye4IA0Nk740Q7kNvwEXEK4n\u0026_nc_gid=JQfZkANskvZ6O4NfJwnkXQ\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfWNIVxVZH-FTlfpDkZolaPAFSzQ49qRC3vm3kxDRWxfcw\u0026oe=68BB12DB\u0026_nc_sid=1e20d2",
                 "width": 320
             },
             {
                 "height": 640,
-                "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s640x640_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QF6cwLxbOHr6fVmO0slY4MxW6TIGWzS_bc5SfoL06GcuPiMjo0G2lKNu0mYs4NCFx8\u0026_nc_ohc=kPz5_SpKqJQQ7kNvwFzRbCF\u0026_nc_gid=Hmus55guxrCWxeNEUrMptA\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfWbCjXINI3uesB71FYLGDYXI6tMMDsSvW97q8B40ChKbg\u0026oe=68B47B5B\u0026_nc_sid=1e20d2",
+                "url": "https://instagram.fhkg4-1.fna.fbcdn.net/v/t51.2885-19/446850134_1119951679277050_4370242838847421948_n.jpg?stp=dst-jpg_s640x640_tt6\u0026efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby43MjAuYzIifQ\u0026_nc_ht=instagram.fhkg4-1.fna.fbcdn.net\u0026_nc_cat=110\u0026_nc_oc=Q6cZ2QGJAGkJPU_fgFx8-rS2NyeElycjzfpaynxpqa3l-0rNjAzBd6UTG2YYj_M7SFmG8Ww\u0026_nc_ohc=Ye4IA0Nk740Q7kNvwEXEK4n\u0026_nc_gid=JQfZkANskvZ6O4NfJwnkXQ\u0026edm=AEF8tYYBAAAA\u0026ccb=7-5\u0026oh=00_AfUbbI0Qn4bVcTC3BQKgF4RwgaJaPcqF8mHffJICuqoMXw\u0026oe=68BB12DB\u0026_nc_sid=1e20d2",
                 "width": 640
             }
         ],
@@ -254,7 +253,7 @@
         "is_whatsapp_linked": false,
         "limited_interactions_enabled": false,
         "linked_fb_info": {},
-        "media_count": 8,
+        "media_count": 17,
         "nametag": {
             "available_theme_colors": [
                 -1,
@@ -421,7 +420,8 @@
         "nonpro_can_maybe_see_profile_hypercard": false,
         "should_show_tagged_tab": true,
         "is_eligible_for_slide": false,
-        "is_pause_push_notifications_enabled": false
+        "is_pause_push_notifications_enabled": false,
+        "is_eligible_for_creator_product_links": false
     },
     "status": "ok"
 }

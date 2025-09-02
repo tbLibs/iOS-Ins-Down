@@ -20,7 +20,6 @@
 		4B0F4DBB2E5DC63C00F72588 /* DDOBPageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DB92E5DC63C00F72588 /* DDOBPageCell.swift */; };
 		4B0F4DBC2E5DC63C00F72588 /* DDOBPageCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DBA2E5DC63C00F72588 /* DDOBPageCell.xib */; };
 		4B0F4DBE2E5ED57100F72588 /* getUserfollowing.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DBD2E5ED57100F72588 /* getUserfollowing.json */; };
-		4B0F4DC02E5ED60D00F72588 /* getUserInfo.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B0F4DBF2E5ED60D00F72588 /* getUserInfo.json */; };
 		4B0F4DC82E5FEBFC00F72588 /* DDPostsStatisticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DC72E5FEBFC00F72588 /* DDPostsStatisticsView.swift */; };
 		4B0F4DCA2E5FFAFB00F72588 /* DDPostsGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DC92E5FFAFB00F72588 /* DDPostsGridView.swift */; };
 		4B0F4DD12E605DE700F72588 /* DDPostsInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B0F4DD02E605DE700F72588 /* DDPostsInfoViewController.swift */; };
@@ -33,6 +32,9 @@
 		4B1349612E654AC500B5F788 /* DDStoriesInfoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1349602E654AC500B5F788 /* DDStoriesInfoViewController.swift */; };
 		4B1349632E654ADA00B5F788 /* DDStoriesInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1349622E654ADA00B5F788 /* DDStoriesInfoView.swift */; };
 		4B1349652E65563A00B5F788 /* getUserStories.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B1349642E65563A00B5F788 /* getUserStories.json */; };
+		4B1349672E6593AC00B5F788 /* getUserInfo.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B1349662E6593AC00B5F788 /* getUserInfo.json */; };
+		4B13496A2E659A8C00B5F788 /* DDLoginGuideViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1349692E659A8C00B5F788 /* DDLoginGuideViewController.swift */; };
+		4B13496C2E659BB300B5F788 /* DDLoginGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B13496B2E659BB300B5F788 /* DDLoginGuideView.swift */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
@@ -281,7 +283,6 @@
 		4B0F4DB92E5DC63C00F72588 /* DDOBPageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDOBPageCell.swift; sourceTree = "<group>"; };
 		4B0F4DBA2E5DC63C00F72588 /* DDOBPageCell.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = DDOBPageCell.xib; sourceTree = "<group>"; };
 		4B0F4DBD2E5ED57100F72588 /* getUserfollowing.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserfollowing.json; sourceTree = "<group>"; };
-		4B0F4DBF2E5ED60D00F72588 /* getUserInfo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserInfo.json; sourceTree = "<group>"; };
 		4B0F4DC72E5FEBFC00F72588 /* DDPostsStatisticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDPostsStatisticsView.swift; sourceTree = "<group>"; };
 		4B0F4DC92E5FFAFB00F72588 /* DDPostsGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDPostsGridView.swift; sourceTree = "<group>"; };
 		4B0F4DD02E605DE700F72588 /* DDPostsInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDPostsInfoViewController.swift; sourceTree = "<group>"; };
@@ -294,6 +295,9 @@
 		4B1349602E654AC500B5F788 /* DDStoriesInfoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesInfoViewController.swift; sourceTree = "<group>"; };
 		4B1349622E654ADA00B5F788 /* DDStoriesInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDStoriesInfoView.swift; sourceTree = "<group>"; };
 		4B1349642E65563A00B5F788 /* getUserStories.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserStories.json; sourceTree = "<group>"; };
+		4B1349662E6593AC00B5F788 /* getUserInfo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserInfo.json; sourceTree = "<group>"; };
+		4B1349692E659A8C00B5F788 /* DDLoginGuideViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLoginGuideViewController.swift; sourceTree = "<group>"; };
+		4B13496B2E659BB300B5F788 /* DDLoginGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLoginGuideView.swift; sourceTree = "<group>"; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
@@ -746,6 +750,15 @@
 			path = StoriesInfo;
 			sourceTree = "<group>";
 		};
+		4B1349682E659A6B00B5F788 /* LoginGuide */ = {
+			isa = PBXGroup;
+			children = (
+				4B1349692E659A8C00B5F788 /* DDLoginGuideViewController.swift */,
+				4B13496B2E659BB300B5F788 /* DDLoginGuideView.swift */,
+			);
+			path = LoginGuide;
+			sourceTree = "<group>";
+		};
 		4B4726C02E45A4F6005FF675 /* Common */ = {
 			isa = PBXGroup;
 			children = (
@@ -884,8 +897,8 @@
 				4B0F4DBD2E5ED57100F72588 /* getUserfollowing.json */,
 				4B1349642E65563A00B5F788 /* getUserStories.json */,
 				4BA3B6662E65332100896168 /* getUserPosts.json */,
+				4B1349662E6593AC00B5F788 /* getUserInfo.json */,
 				4BA4A5472E4DE0B50063E73F /* getUserfollowers.json */,
-				4B0F4DBF2E5ED60D00F72588 /* getUserInfo.json */,
 				4B0F4AA32E56C4E000F72588 /* getLikes.json */,
 				4B0F4AA52E56F13700F72588 /* getPostsComments.json */,
 				4B0F4AC52E58564400F72588 /* getBlockedList.json */,
@@ -1652,6 +1665,7 @@
 		BFBEE0F22C8EA567007CD355 /* Guide */ = {
 			isa = PBXGroup;
 			children = (
+				4B1349682E659A6B00B5F788 /* LoginGuide */,
 				BFBEE0F32C8EA5D5007CD355 /* InsGuideIntroVC.h */,
 				BFBEE0F42C8EA5D5007CD355 /* InsGuideIntroVC.m */,
 				BFBEE0F62C8EA5E3007CD355 /* InsGuidePurchaseVC.h */,
@@ -1840,6 +1854,7 @@
 				BFBEE1282C8EA97F007CD355 /* OpenSans_SemiCondensed-SemiBoldItalic.ttf in Resources */,
 				4B0F4AD02E5D61BB00F72588 /* unFollow.json in Resources */,
 				BFBEE12D2C8EA97F007CD355 /* OpenSans_SemiCondensed-Regular.ttf in Resources */,
+				4B1349672E6593AC00B5F788 /* getUserInfo.json in Resources */,
 				BFBEE11F2C8EA97F007CD355 /* OpenSans-Medium.ttf in Resources */,
 				BFBEE1302C8EA97F007CD355 /* OpenSans_Condensed-ExtraBold.ttf in Resources */,
 				4BA3B6682E65332100896168 /* getUserPosts.json in Resources */,
@@ -1872,7 +1887,6 @@
 				BFBEE1372C8EA97F007CD355 /* OpenSans_SemiCondensed-LightItalic.ttf in Resources */,
 				BFBEE1392C8EA97F007CD355 /* OpenSans-Regular.ttf in Resources */,
 				858686302A725A67007BCDBB /* Poppins-Medium.ttf in Resources */,
-				4B0F4DC02E5ED60D00F72588 /* getUserInfo.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1947,6 +1961,7 @@
 				8566F59F2A778AE1001FF6BA /* DDRepostDetailTableViewCell_style_1.m in Sources */,
 				85FC22BA2AD4FF66001EB79F /* DDINSServerAnalyzeTool_Login.m in Sources */,
 				8542BA6A2AA7606000BFB5E4 /* DDMyAccountViewController.m in Sources */,
+				4B13496A2E659A8C00B5F788 /* DDLoginGuideViewController.swift in Sources */,
 				8591C4212A78DDAF00330B0B /* ZZCountingLabel.m in Sources */,
 				4B4726C42E45A591005FF675 /* DDConst.swift in Sources */,
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
@@ -1974,6 +1989,7 @@
 				8566F5AB2A77B405001FF6BA /* DDRepostDetailHeaderCollectionViewCell.m in Sources */,
 				8575E2CC2A80DA2B0050D181 /* DDCacheTool.m in Sources */,
 				85B172122A82556F0073FBDC /* DDDescribeView.m in Sources */,
+				4B13496C2E659BB300B5F788 /* DDLoginGuideView.swift in Sources */,
 				85D300F92AC2BC440020428D /* DDIAPTool.m in Sources */,
 				85917C732A970BD600885DDA /* DDCationNoData_Cell.m in Sources */,
 				85FAD2492A83957200F6C4EA /* DDVipTool.m in Sources */,

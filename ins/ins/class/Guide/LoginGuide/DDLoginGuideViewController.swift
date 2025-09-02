@@ -1,0 +1,71 @@
+//
+//  DDLoginGuideViewController.swift
+//  ins
+//
+//  Created by 陶博 on 2025/9/1.
+//
+
+import UIKit
+
+class DDLoginGuideViewController: DDViewController, SwiftUIable {
+
+    var vm = DDLoginGuideViewModel()
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        commonInit()
+        addObservable()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        self.navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
+    func commonInit() {
+        vm = DDLoginGuideViewModel()
+        let swiftUIView = DDLoginGuideView(vm: vm)
+        setSwiftUIView(swiftUIView: swiftUIView)
+    }
+    
+    func addObservable() {
+        vm.clickGoBack = { [weak self] in
+            guard let self = self else { return }
+            dismiss()
+        }
+        vm.showLoginVC = { [weak self] in
+            guard let self = self else { return }
+            self.dismiss(animated: true) {
+                DDRoute.shared.toLogin()
+            }
+        }
+    }
+
+}
+
+
+class DDLoginGuideViewModel: ObservableObject {
+    
+    @Published var guideArr = [DDLoginGuideModel]()
+    
+    var clickGoBack: (() -> Void)?
+    
+    /// 弹出登录页面
+    var showLoginVC : (() -> Void)?
+    
+    init() {
+        guideArr = [
+            DDLoginGuideModel(imageName: "login_guide_0", title: "Secret admirers"),
+            DDLoginGuideModel(imageName: "login_guide_1", title: "Don't follow me back"),
+            DDLoginGuideModel(imageName: "login_guide_2", title: "Who Blocked Me"),
+            DDLoginGuideModel(imageName: "login_guide_3", title: "Mass Unfollow"),
+            DDLoginGuideModel(imageName: "login_guide_4", title: "Analysis & Insights"),
+        ]
+    }
+}
+
+struct DDLoginGuideModel: Identifiable {
+    var id = UUID()
+    var imageName = ""
+    var title = ""
+}

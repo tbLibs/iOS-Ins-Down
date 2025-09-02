@@ -15,3 +15,4 @@
 #import "XYStore.h"
 #import "DDIAPTool.h"
 #import "DDVipTool.h"
+#import "DDTool.h"

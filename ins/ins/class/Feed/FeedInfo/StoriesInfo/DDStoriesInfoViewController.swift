@@ -84,14 +84,19 @@ class DDStoriesInfoViewModel: ObservableObject {
     }
     
     func getTimeString() -> String {
-        // taken_at 是秒级时间戳 (10 位)
         let timestamp = storiesInfo.taken_at
-        let date = Date(timeIntervalSince1970: TimeInterval(timestamp))
-        // 格式化输出
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        formatter.timeZone = .current // 本地时间
-        return formatter.string(from: date)
+        let postDate = Date(timeIntervalSince1970: TimeInterval(timestamp))
+        let now = Date()
+        let interval = now.timeIntervalSince(postDate) // 秒为单位
+        
+        let minutes = interval / 60
+        if minutes < 60 {
+            let mins = Int(ceil(minutes))
+            return "\(mins) minute\(mins > 1 ? "s" : "") ago"
+        } else {
+            let hours = Int(floor(minutes / 60))
+            return "\(hours) hour\(hours > 1 ? "s" : "") ago"
+        }
     }
     
     /// 获取单图片的url

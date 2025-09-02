@@ -39,7 +39,7 @@ struct DDAnalyticsView: View {
                         .overlay(alignment: .top) {
                             if vm.isLoading {
                                 Text("Fetching data...")
-                                    .padding(.top, KStatusBarHeight + 44)
+                                    .padding(.top, KStatusBarHeight + 35)
                                     .foregroundStyle(.white.opacity(0.7))
                                     .font(.system(size: 12))
                             } else {
@@ -315,12 +315,77 @@ struct DDAnalyticsView: View {
             }
             .ignoresSafeArea(edges: .top)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .fullScreenCover(isPresented: $vm.isShowVipPop, content: {
+                ZStack {
+                    BackgroundColorView(color: Color.black.opacity(0.7))
+                        .onTapGesture {
+                            vm.isShowVipPop = false
+                        }
+                    VStack(spacing: 0) {
+                        
+                        Image(.loginNorHeard)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 120.zoom(), height: 120.zoom())
+                            .padding(.top, 24.zoom())
+                            
+                        Text("Your love has recently visited your profile!")
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(.white)
+                            .font(.system(size: 18.zoom(), weight: .medium))
+                            .padding(.top, 16.zoom())
+                            .padding(.horizontal, 16.zoom())
+                        
+                        Button {
+                            
+                        } label: {
+                            Text("Discover who it is")
+                                .foregroundStyle(.white)
+                                .font(.system(size: 16.zoom(), weight: .medium))
+                                .frame(maxWidth: 287.zoom() ,maxHeight: 54.zoom())
+                                .background(LinearGradient(colors: [Color(hex: "#4053D1"),
+                                                                    Color(hex: "#DF3051"),
+                                                                    Color(hex: "#FDC858")],
+                                                           startPoint: .leading,
+                                                           endPoint: .trailing))
+                                .cornerRadius(16)
+                        }
+                        .padding(.top, 28.zoom())
+                        
+                        Button {
+                            vm.isShowVipPop = false
+                        } label: {
+                            Text("Continue with limited version")
+                                .font(.system(size: 14.zoom()))
+                                .underline(true, color: Color(hex: "#666666"))
+                                .foregroundStyle(Color(hex: "#666666"))
+                                .frame(maxHeight: 21.zoom())
+                        }
+                        .padding(.top, 20.zoom())
+                        
+                        Spacer()
+                    }
+                    .frame(width: 327.zoom(), height: 361.zoom())
+                    .background(Color(hex: "#232323"))
+                    .cornerRadius(24)
+                    .overlay {
+                        RoundedCorner(radius: 24)
+                            .stroke(Color(hex: "#9D9D9D").opacity(0.2), lineWidth: 1)
+                    }
+                }
+                .transition(.opacity)
+                
+            })
+            .transaction({ transaction in
+                transaction.disablesAnimations = true
+            })
+            
+            
             // 底部抽屉
             .bottomSheet(bottomSheetPosition: self.$bottomSheetPosition, switchablePositions: [
                 .dynamic
             ]) {
                 VStack(spacing: 0) {
-                    
                     Button {
                         vm.updateAnalytics()
                         DDCommon.shared.setTabbarHidden(false)

@@ -21,3 +21,6 @@ let isRelese = Bundle.main.bundleIdentifier?.contains("com.seamobitech.repost") 
 /// 内购id
 var weekly2_99 = isRelese ? "" : "weekly2.99"
 
+/// ins是否登录的key
+let kUserInsLogin = "USER_INS_login"
+

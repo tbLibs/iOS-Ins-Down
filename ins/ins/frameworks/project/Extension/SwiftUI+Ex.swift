@@ -24,6 +24,7 @@ struct RoundedCorner: Shape {
     }
 }
 
+/// 分页控制器
 struct PageControl: UIViewRepresentable {
     @Binding var currentPage: Int
     var numberOfPages: Int
@@ -68,6 +69,39 @@ struct PageControl: UIViewRepresentable {
         
         @objc func valueChanged(_ pageControl: UIPageControl) {
             self.currentPage.wrappedValue = pageControl.currentPage
+        }
+    }
+}
+
+/// 修改swiftUI中的背景色
+struct BackgroundColorView: UIViewRepresentable {
+    var color: Color
+
+    init(color: Color = .clear) {
+        self.color = color
+    }
+
+    func makeUIView(context: Context) -> UIView {
+        return InnerView(color: color)
+    }
+
+    func updateUIView(_ uiView: UIView, context: Context) {}
+
+    private class InnerView: UIView {
+        let color: Color
+
+        init(color: Color) {
+            self.color = color
+            super.init(frame: .zero)
+        }
+
+        required init?(coder: NSCoder) {
+            fatalError("init(coder:) has not been implemented")
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            superview?.superview?.backgroundColor = UIColor(color)
         }
     }
 }
