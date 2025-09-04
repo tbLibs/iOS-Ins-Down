@@ -77,6 +77,16 @@ extension RealmDB {
         .first
         return data
     }
+    
+    /// 删除数据库
+    func deleteDB() {
+        let realm = try! Realm()
+        try! realm.write {
+            realm.deleteAll()
+        }
+//        let config = Realm.Configuration.defaultConfiguration
+//        let _ = try? Realm.deleteFiles(for: config)
+    }
 }
 
 
@@ -474,7 +484,7 @@ protocol DDCommonPeopleAble: Identifiable {
 
 extension DDCommonPeopleAble {
     var combineId: String {
-        id + user_id
+        username+full_name
     }
     
 }

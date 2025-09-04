@@ -11,8 +11,6 @@ import Kingfisher
 import BottomSheet
 import TBBasicLib
 
-
-
 struct DDFeedView: View {
     
     @ObservedObject var vm: DDFeedViewModel

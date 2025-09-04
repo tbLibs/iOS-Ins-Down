@@ -9,21 +9,51 @@ import Foundation
 import RxSwift
 import RealmSwift
 
+enum SomeDefaultError: LocalizedError {
+    case unknownError
+
+    var errorDescription: String? {
+        switch self {
+        case .unknownError:
+            return NSLocalizedString("Unknown error occurred.", comment: "Default error")
+        }
+    }
+}
+
+enum AnalyticsProgress: Int, CaseIterable {
+    case started = 1
+    case fetchedUsers
+    case fetchedPosts
+    case fetchedFollowers
+    case fetchedFollowing
+    case fetchedBlocked
+    case fetchedStories
+    case completed
+}
+
+
 class DDInsDataTool {
     
     let disposeBag = DisposeBag()
     
     static let shared = DDInsDataTool()
     
-    /// 请求Analytics数据
-    func getAnalyticsData(finsh: ((DDUserInfo)->Void)?) {
-        Observable.zip(getUserInfo(),
-                       getUserPosts(),
-                       getUserFollowers(),
-                       getUserFollowing(),
-                       getBlockedList(),
-                       getUserStoriesList())
-        .subscribe { [weak self] userInfo, postsArr, followerArr, followingArr, blockedArr, storiesArr in
+    /// 获取用户信息
+    /// - Parameters:
+    ///   - progress: 进度
+    ///   - finish: 完成
+    func getAnalyticsDataWithProgress(_ progress: @escaping (AnalyticsProgress) -> Void, finish: ((DDUserInfo) -> Void)?) {
+        progress(.started)
+        
+        Observable.zip(
+            getUserInfo().do(onNext: { _ in progress(.fetchedUsers) }),
+            getUserPosts().do(onNext: { _ in progress(.fetchedPosts) }),
+            getUserFollowers().do(onNext: { _ in progress(.fetchedFollowers) }),
+            getUserFollowing().do(onNext: { _ in progress(.fetchedFollowing) }),
+            getBlockedList().do(onNext: { _ in progress(.fetchedBlocked) }),
+            getUserStoriesList().do(onNext: { _ in progress(.fetchedStories) })
+        )
+        .subscribe(onNext: {  [weak self] userInfo, postsArr, followerArr, followingArr, blockedArr, storiesArr in
             guard let self = self else { return }
             RealmDB.shared.configRealm()
             // 把帖子的列表赋值给userInfo
@@ -46,8 +76,22 @@ class DDInsDataTool {
             debugPrint("结束")
             // 存入数据库中
             RealmDB.shared.addDataToRealmDB(userInfo)
+            progress(.completed)
+            finish?(userInfo)
+        }, onError: { error in
+            DDRoute.shared.toLogin()
+        })
+        .disposed(by: disposeBag)
+    }
+    
+    
+    /// 请求Analytics数据
+    func getAnalyticsData(finsh: ((DDUserInfo)->Void)?) {
+        self.getAnalyticsDataWithProgress { _ in
+            
+        } finish: { userInfo in
             finsh?(userInfo)
-        }.disposed(by: disposeBag)
+        }
     }
     
     /// 获取用户信息
@@ -56,6 +100,8 @@ class DDInsDataTool {
             DDApiRequest.share.getUserInfo {  response in
                 observer.onNext(response)
                 observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
             }
             return Disposables.create()
         }
@@ -68,6 +114,8 @@ class DDInsDataTool {
             DDApiRequest.share.getUserFollowing { response in
                 observer.onNext(response)
                 observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
             }
             return Disposables.create()
         }
@@ -79,6 +127,8 @@ class DDInsDataTool {
             DDApiRequest.share.getUserFollowers { response in
                 observer.onNext(response)
                 observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
             }
             return Disposables.create()
         }
@@ -90,6 +140,8 @@ class DDInsDataTool {
             DDApiRequest.share.getBlockedList { response in
                 observer.onNext(response)
                 observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
             }
             return Disposables.create()
         }
@@ -101,6 +153,8 @@ class DDInsDataTool {
             DDApiRequest.share.getUserStoriesList { response in
                 observer.onNext(response)
                 observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
             }
             return Disposables.create()
         }
@@ -123,6 +177,8 @@ class DDInsDataTool {
                         DDApiRequest.share.getPostsLikes(id: post.id) { likeList in
                             likeObserver.onNext(likeList)
                             likeObserver.onCompleted()
+                        } fail: { error in
+                            observer.onError(error ?? SomeDefaultError.unknownError)
                         }
                         return Disposables.create()
                     }
@@ -132,6 +188,8 @@ class DDInsDataTool {
                         DDApiRequest.share.getPostsComments(id: post.id) { comments in
                             commentObserver.onNext(comments)
                             commentObserver.onCompleted()
+                        } fail: { error in
+                            observer.onError(error ?? SomeDefaultError.unknownError)
                         }
                         return Disposables.create()
                     }
@@ -149,7 +207,11 @@ class DDInsDataTool {
                     .subscribe(onNext: { updatedPosts in
                         observer.onNext(updatedPosts)
                         observer.onCompleted()
+                    }, onError: { error in
+                        observer.onError(error)
                     }).disposed(by: self.disposeBag)
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
             }
             return Disposables.create()
         }

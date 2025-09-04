@@ -11,7 +11,7 @@ import RxSwift
 extension DDApiRequest {
     
     /// 获取用户信息
-    func getUserInfo(success: @escaping RequestSuccessCallBack<DDUserInfo>) {
+    func getUserInfo(success: @escaping RequestSuccessCallBack<DDUserInfo>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getUserInfo)
             .asObservable()
@@ -20,14 +20,17 @@ extension DDApiRequest {
                 if resp.isSuccess {
                     success(resp.user ?? DDUserInfo())
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }).disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
     }
     
     
     /// 获取用户的关注列表
-    func getUserFollowing(success: @escaping RequestSuccessCallBack<[DDFollowingModel]>) {
+    func getUserFollowing(success: @escaping RequestSuccessCallBack<[DDFollowingModel]>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getUserFollowing)
             .asObservable()
@@ -36,13 +39,16 @@ extension DDApiRequest {
                 if resp.isSuccess {
                     success(resp.users ?? [])
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }).disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
     }
     
     /// 获取用户的粉丝列表
-    func getUserFollowers(success: @escaping RequestSuccessCallBack<[DDFollowersModel]>) {
+    func getUserFollowers(success: @escaping RequestSuccessCallBack<[DDFollowersModel]>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getUserFollowers)
             .asObservable()
@@ -51,13 +57,16 @@ extension DDApiRequest {
                 if resp.isSuccess {
                     success(resp.users ?? [])
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }).disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
     }
     
     /// 获取用户的Posts
-    func getUserPosts(success: @escaping RequestSuccessCallBack<[DDPostsModel]>) {
+    func getUserPosts(success: @escaping RequestSuccessCallBack<[DDPostsModel]>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getUserPosts)
             .asObservable()
@@ -66,79 +75,97 @@ extension DDApiRequest {
                 if resp.isSuccess {
                     success(resp.items ?? [])
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }).disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
     }
     
     /// 获取用户的Stories列表
     /// - Parameter id: 帖子id
-    func getUserStoriesList(success: @escaping RequestSuccessCallBack<[DDStoriesModel]>) {
+    func getUserStoriesList(success: @escaping RequestSuccessCallBack<[DDStoriesModel]>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getUserStories)
             .asObservable()
             .mapObject(DDCommonUserResponse<DDStoriesModel>.self)
-            .subscribe { resp in
+            .subscribe(onNext: { resp in
                 if resp.isSuccess {
                     success(resp.items ?? [])
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }.disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
     }
     
     /// 获取帖子的点赞列表
     /// - Parameter id: 帖子id
-    func getPostsLikes(id: String, success: @escaping RequestSuccessCallBack<[DDPostsLikesModel]>) {
+    func getPostsLikes(id: String, success: @escaping RequestSuccessCallBack<[DDPostsLikesModel]>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getPostsLikeList(id: id))
             .asObservable()
             .mapObject(DDCommonUserResponse<DDPostsLikesModel>.self)
-            .subscribe { resp in
+            .subscribe(onNext: { resp in
                 if resp.isSuccess {
                     success(resp.users ?? [])
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }.disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
+        
+            
     }
     
     /// 获取帖子的评论列表
     /// - Parameter id: 帖子id
-    func getPostsComments(id: String, success: @escaping RequestSuccessCallBack<[DDPostsCommentsModel]>) {
+    func getPostsComments(id: String, success: @escaping RequestSuccessCallBack<[DDPostsCommentsModel]>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getPostsCommentsList(id: id))
             .asObservable()
             .mapObject(DDCommonUserResponse<DDPostsCommentsModel>.self)
-            .subscribe { resp in
+            .subscribe(onNext: { resp in
                 if resp.isSuccess {
                     success(resp.comments ?? [])
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }.disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
+        
     }
     
     /// 获取拉黑的用户列表
-    func getBlockedList(success: @escaping RequestSuccessCallBack<[DDBlockedListModel]>) {
+    func getBlockedList(success: @escaping RequestSuccessCallBack<[DDBlockedListModel]>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.getBlockedList)
             .asObservable()
             .mapObject(DDCommonUserResponse<DDBlockedListModel>.self)
-            .subscribe { resp in
+            .subscribe(onNext: { resp in
                 if resp.isSuccess {
                     success(resp.blocked_list ?? [])
                 } else {
-//                    DDRoute.shared.toLogin()
+                    fail(nil)
                 }
-            }.disposed(by: disposeBag)
+            }, onError: { error in
+                fail(error)
+            })
+            .disposed(by: disposeBag)
     }
     
     
     /// 关注用户
     /// - Parameters:
     ///   - id: 用户id
-    func followUser(id: String, success: @escaping RequestSuccessCallBack<Bool>) {
+    func followUser(id: String, success: @escaping RequestSuccessCallBack<Bool>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.followUser(id: id))
             .asObservable()
@@ -152,7 +179,7 @@ extension DDApiRequest {
     /// 取消关注用户
     /// - Parameters:
     ///   - id: 用户id
-    func unFollowUser(id: String, success: @escaping RequestSuccessCallBack<Bool>) {
+    func unFollowUser(id: String, success: @escaping RequestSuccessCallBack<Bool>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
             .request(.unFollowUser(id: id))
             .asObservable()

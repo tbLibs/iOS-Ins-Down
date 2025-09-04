@@ -17,7 +17,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
-        
+//        vm.getAnalyticsData()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -28,23 +28,23 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     func commonInit() {
         let swiftUIView = DDAnalyticsView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
-        
-//        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-//        if isLogin == false {
-//            // 没有登录  跳登录引导页
-//            DDRoute.shared.toLoginGuide()
-//        } else {
-//            vm.getAnalyticsData()
-//        }
     }
     
     func addObservable() {
         // 去粉丝页面
         vm.goFollowersView = { [weak self] in
             guard let self = self else { return }
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录引导页
+                DDRoute.shared.toLoginGuide()
+                return
+            }
+            
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Followers"
+            vc.isAstrictVisit = false
             vc.peopleArr = userInfo.followers.map({ $0 })
             guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
@@ -53,9 +53,17 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 去我的关注页面
         vm.goFollowingView = { [weak self] in
             guard let self = self else { return }
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录引导页
+                DDRoute.shared.toLoginGuide()
+                return
+            }
+            
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Following"
+            vc.isAstrictVisit = false
             vc.peopleArr = userInfo.following.map({ $0 })
             guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
@@ -64,6 +72,13 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 去点赞页面
         vm.goLikesView = { [weak self] in
             guard let self = self else { return }
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录引导页
+                DDRoute.shared.toLoginGuide()
+                return
+            }
+            
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Likes"
@@ -75,6 +90,13 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 去评论页面
         vm.goCommentsView = { [weak self] in
             guard let self = self else { return }
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录引导页
+                DDRoute.shared.toLoginGuide()
+                return
+            }
+            
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Comments"
@@ -86,6 +108,14 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 跳转到人员页面
         vm.goPeopleView = { [weak self] type in
             guard let self = self else { return }
+            
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录引导页
+                DDRoute.shared.toLoginGuide()
+                return
+            }
+            
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             
             let vc = DDAnalyticsPeopleViewController()
@@ -144,11 +174,6 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         }
         
     }
-    
-    
-    override func goIapVC() {
-        vm.login()
-    }
 
 }
 
@@ -166,6 +191,8 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 是否展示购买vip页面
     @Published var isShowVipPop: Bool = false
+    
+    @Published var progress: CGFloat = 0  // 值范围：0.0 – 1.0
     
     /// 跳转到人员页面
     var goPeopleView: ((AnalyticsListType) -> Void)?
@@ -191,12 +218,21 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 获取用户信息
     func getAnalyticsData() {
-        DDInsDataTool.shared.getAnalyticsData { [weak self] userInfo in
+        DDInsDataTool.shared.getAnalyticsDataWithProgress { [weak self] netProgress in
+            guard let self = self else { return }
+            debugPrint("进度")
+            debugPrint(netProgress)
+            self.progress = CGFloat(netProgress.rawValue/(AnalyticsProgress.allCases.count))
+            if netProgress == .completed {
+                self.isLoading = false
+            }
+        } finish: { [weak self] userInfo in
             guard let self = self else { return }
             DDCommon.shared.userInfo = userInfo // 保存数据
             self.userInfo = userInfo
             self.setAnalyticsArr(userInfo)
         }
+
     }
     
     /// 设置底部的变化数据
@@ -251,15 +287,21 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 更新Analytics
     func updateAnalytics() {
-        
+        getAnalyticsData()
     }
     
     /// 退出登录
     func logout() {
-        
+        // 删除数据库&清空Cookies
+        DDCommon.shared.logout()
+        // 清空数据
+        userInfo = DDUserInfo()
+        setAnalyticsArr(userInfo)
+        // 展示登录页面
+        DDRoute.shared.toLogin()
     }
     
-    func login() {
+    func showLogin() {
         DDRoute.shared.toLogin()
     }
     
@@ -352,7 +394,4 @@ enum AnalyticsListType: CaseIterable {
             "analytics_main_logo9"
         }
     }
-    
-    
-    
 }

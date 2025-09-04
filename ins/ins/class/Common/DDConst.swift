@@ -26,3 +26,7 @@ let kInsLoginSuccess = "Ins_Login_Success"
 /// ins退出登录的通知
 let kInsLogout = "Ins_Logout"
 
+/// 用户内购成功
+let kUserIapSuccess = "USER_IAP_Success"
+
+

@@ -58,6 +58,8 @@ class DDRoute: NSObject {
     
     /// 跳转登录页面
     func toLogin(_ callBack: (()->Void)? = nil) {
+        // 删除数据库&清空Cookies
+        DDCommon.shared.logout()
         let vc = DDWebViewInsLoginViewController()
         vc.callBack = {
             callBack?()

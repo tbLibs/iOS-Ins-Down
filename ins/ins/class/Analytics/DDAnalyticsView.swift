@@ -15,8 +15,6 @@ import TBBasicLib
 
 struct DDAnalyticsView: View {
     
-    @State var progress: CGFloat = 0  // 值范围：0.0 – 1.0
-    
     @ObservedObject var vm: DDAnalyticsViewModel
     
     @State var bottomSheetPosition: BottomSheetPosition = .hidden
@@ -98,20 +96,18 @@ struct DDAnalyticsView: View {
                                         }
                                     
                                     Circle()
-                                        .trim(from: 0, to: min(max(progress, 0), 1))  // 动态裁剪显示比例
+                                        .trim(from: 0, to: min(max(vm.progress, 0), 1))  // 动态裁剪显示比例
                                         .stroke(
                                             AngularGradient(
-                                                gradient: Gradient(colors: [Color(hex: "#30DFDD"), Color(hex: "#FFF8D4")]),
+                                                gradient: Gradient(colors: vm.isLoading ? [Color(hex: "#30DFDD"), Color(hex: "#FFF8D4")] : [Color.clear]),
                                                 center: .center
                                             ),
                                             style: StrokeStyle(lineWidth: 3, lineCap: .round)
                                         )
                                         .rotationEffect(.degrees(-90))  // 让进度从顶部开始
                                         .frame(width: 80.zoom(), height: 80.zoom())
-                                        .animation(.easeInOut, value: progress)
+                                        .animation(.easeInOut, value: vm.progress)
                                 }
-                                
-                                
                                 
                                 // 关注数
                                 VStack {
@@ -301,9 +297,9 @@ struct DDAnalyticsView: View {
                             .padding(.top, -30.zoom())
                             .onTapGesture {
                                 debugPrint("点击刷新")
-                                progress += 0.2
+//                                progress += 0.2
                                 vm.isLoading = true
-                                DDLocalNotice.shared.setLocalNoticeFor14Days(enumType: DDLoginNoticeType.self)
+                                vm.getAnalyticsData()
                             }
                             
                     }

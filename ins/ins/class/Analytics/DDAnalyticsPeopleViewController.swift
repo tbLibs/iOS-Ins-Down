@@ -6,14 +6,21 @@
 //
 
 import UIKit
+import RxSwift
+import RxCocoa
 
 class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
+    
+    let disposeBag = DisposeBag()
     
     /// 人员信息
     var peopleArr = [any DDCommonPeopleAble]()
     
     /// 类型
     var typeStr: String = ""
+    
+    /// 是否根据vip来限制访问
+    var isAstrictVisit = true
     
     var vm = DDAnalyticsPeopleViewModel()
     
@@ -31,6 +38,7 @@ class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
     
     func commonInit() {
         vm.typeStr = self.typeStr
+        vm.isAstrictVisit = self.isAstrictVisit
         // 给数据源添加是否关注的状态
         vm.peopleArr = self.peopleArr.map { peopleAble in
             var copyPeopleAble = peopleAble
@@ -49,6 +57,17 @@ class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
         vm.goBack = { [weak self] in
             self?.navigationController?.popViewController(animated: true)
         }
+        // 内购成功
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(kUserIapSuccess), object: nil, queue: .main) { _ in
+            
+        }
+        // 内购成功
+        NotificationCenter.default.rx
+            .notification(Notification.Name(kUserIapSuccess))
+            .observe(on: MainScheduler.instance).subscribe { [weak self] _ in
+                guard let self = self else { return }
+                vm.peopleArr = self.peopleArr
+        }.disposed(by: disposeBag)
     }
 }
 
@@ -61,7 +80,51 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
     /// 类型
     @Published var typeStr: String = ""
     
+    /// 是否根据vip来限制访问
+    @Published var isAstrictVisit = true
+    
     var goBack: (() -> Void)?
+    
+    /// // 关注和取消关注
+    /// - Parameter item: item
+    func followOrUnFollowUser(item: any DDCommonPeopleAble) {
+        
+        if isAstrictVisit {
+            if !DDVipTool.isVip {
+                DDTool.pushIAPViewController()
+                return
+            }
+        }
+        
+        if item.isFollowed == true {
+            unFollowUser(item: item)
+        } else {
+            followUser(item: item)
+        }
+    }
+    
+    /// 去ins的用户首页
+    /// - Parameter username: username
+    func toInstagramFor(username: String) {
+        if isAstrictVisit {
+            if !DDVipTool.isVip {
+                DDTool.pushIAPViewController()
+                return
+            }
+        }
+        
+        DDRoute.shared.toInstagramFor(username: username)
+    }
+    
+    /// 获取模糊度
+    /// - Returns: 模糊度
+    func getBlurRadius() -> CGFloat {
+        if isAstrictVisit {
+            return DDVipTool.isVip ? 0.0 : 5.0
+        } else {
+            return 0
+        }
+    }
     
     /// 关注用户
     /// - Parameter id: id
@@ -75,6 +138,8 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
                     peopleArr[index] = copyItem
                 }
             }
+        } fail: { _ in
+            
         }
     }
     
@@ -90,6 +155,8 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
                     peopleArr[index] = copyItem
                 }
             }
+        } fail: { _ in
+            
         }
     }
     

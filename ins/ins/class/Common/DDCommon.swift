@@ -35,5 +35,17 @@ import Foundation
         }
     }
     
+    /// 退出登录
+    func logout() {
+        // 删除数据库
+        RealmDB.shared.deleteDB()
+        // 清除Cookies
+        HTTPCookieStorage.shared.cookies?.forEach(HTTPCookieStorage.shared.deleteCookie)
+        // 设置本地登录数据为false
+        UserDefaults.standard.set(false, forKey: kUserInsLogin)
+        // 发送退出登录的通知
+        NotificationCenter.default.post(name: NSNotification.Name(kInsLogout), object: nil)
+    }
+    
 }
 

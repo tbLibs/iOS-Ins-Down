@@ -74,7 +74,7 @@ class DDFeedViewModel: ObservableObject {
     @Published var storiesSelectSort: DDStoriesSortType = .date
     
     /// 是否展示登录的提示框
-    @Published var isShowoLoginPop: Bool = true
+    @Published var isShowoLoginPop: Bool = false
     
     /// 点击帖子的回调
     var clickPostsItem: ((DDPostsModel) -> Void)?

@@ -484,7 +484,7 @@ class DDOBSubsciptController: DDViewController {
                     guard let self = self else { return }
                     self.view.hideToastActivity()
                     if DDVipTool.isVip {
-                        NotificationCenter.default.post(name: NSNotification.Name(rawValue: "USER_IAP_Success"), object: nil)
+                        NotificationCenter.default.post(name: NSNotification.Name(rawValue: kUserIapSuccess), object: nil)
                         self.dismiss()
                     }
                 }

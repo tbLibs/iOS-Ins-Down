@@ -43,17 +43,13 @@ struct DDAnalyticsPeopleView: View {
                         .contentShape(Rectangle())
                         .onTapGesture {
                             // 跳转用户主页
-                            DDRoute.shared.toInstagramFor(username: item.username)
+                            vm.toInstagramFor(username: item.username)
                         }
-                        .blur(radius: 0) // 模糊度
+                        .blur(radius: vm.getBlurRadius()) // 模糊度
                         Spacer()
                         Button {
-                            // 关注和取消关注
-                            if item.isFollowed == true {
-                                vm.unFollowUser(item: item)
-                            } else {
-                                vm.followUser(item: item)
-                            }
+                            // 取关/关注
+                            vm.followOrUnFollowUser(item: item)
                         } label: {
                             Text(item.isFollowed ? "Unfollow" : "Follow")
                                 .font(.system(size: 14.zoom(), weight: .medium))
@@ -73,7 +69,16 @@ struct DDAnalyticsPeopleView: View {
                     .listRowSeparator(.hidden)
                 }
                 .listStyle(.plain)
-                
+                .simultaneousGesture(
+                    DragGesture()
+                        .onEnded({ _ in
+                            // 滑动了
+                            if !DDVipTool.isVip {
+                                DDTool.pushIAPViewController()
+                                return
+                            }
+                        })
+                )
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(Color(hex: "#010101"))
