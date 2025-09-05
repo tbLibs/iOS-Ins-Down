@@ -69,7 +69,7 @@ import RxSwift
     /// 从远程配置中获取主题类型
     func getThemeTypeFormRemoteConfig() {
         // 主题
-        DDCommon.shared.themeType = ThemeType(rawValue: self.remoteConfig["OBType"].numberValue.intValue) ?? .def
+        DDCommon.shared.themeType = ThemeType(rawValue: self.remoteConfig["insiOS_OBType"].numberValue.intValue) ?? .def
         debugPrint("获取到的themeType=\(DDCommon.shared.themeType)")
 //        DDCommon.shared.themeType = .def
         DDRoute.shared.setRootVC()

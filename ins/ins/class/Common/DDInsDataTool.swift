@@ -42,18 +42,46 @@ class DDInsDataTool {
     /// - Parameters:
     ///   - progress: 进度
     ///   - finish: 完成
-    func getAnalyticsDataWithProgress(_ progress: @escaping (AnalyticsProgress) -> Void, finish: ((DDUserInfo) -> Void)?) {
-        progress(.started)
+    func getAnalyticsDataWithProgress(_ progress: @escaping (Double) -> Void, finish: ((DDUserInfo) -> Void)?) {
+        var progressNum = 0.0
+        let stepNum = 1.0/Double(5)
+        
+        progress(progressNum)
         
         Observable.zip(
-            getUserInfo().do(onNext: { _ in progress(.fetchedUsers) }),
-            getUserPosts().do(onNext: { _ in progress(.fetchedPosts) }),
-            getUserFollowers().do(onNext: { _ in progress(.fetchedFollowers) }),
-            getUserFollowing().do(onNext: { _ in progress(.fetchedFollowing) }),
-            getBlockedList().do(onNext: { _ in progress(.fetchedBlocked) }),
-            getUserStoriesList().do(onNext: { _ in progress(.fetchedStories) })
+            getUserInfo().do(onNext: { _ in
+                progressNum += stepNum
+                progress(progressNum)
+            }),
+            getUserPosts().do(onNext: { _ in
+                progressNum += stepNum
+                progress(progressNum)
+            }),
+            getUserFollowers().do(onNext: { _ in
+                progressNum += stepNum
+                progress(progressNum)
+            }),
+            getUserFollowing().do(onNext: { _ in
+                progressNum += stepNum
+                progress(progressNum)
+            }),
+            getBlockedList().do(onNext: { _ in
+                progressNum += stepNum
+                progress(progressNum)
+            }),
+            getUserStoriesList().do(onNext: { _ in
+                progressNum += stepNum
+                progress(progressNum)
+            })
         )
-        .subscribe(onNext: {  [weak self] userInfo, postsArr, followerArr, followingArr, blockedArr, storiesArr in
+        .subscribe(onNext: {  [weak self]
+            userInfo,
+            postsArr,
+            followerArr,
+            followingArr,
+            blockedArr,
+            storiesArr
+            in
             guard let self = self else { return }
             RealmDB.shared.configRealm()
             // 把帖子的列表赋值给userInfo
@@ -76,7 +104,7 @@ class DDInsDataTool {
             debugPrint("结束")
             // 存入数据库中
             RealmDB.shared.addDataToRealmDB(userInfo)
-            progress(.completed)
+            progress(1.0)
             finish?(userInfo)
         }, onError: { error in
             DDRoute.shared.toLogin()
@@ -164,52 +192,55 @@ class DDInsDataTool {
     func getUserPosts() -> Observable<[DDPostsModel]> {
         return Observable<[DDPostsModel]>.create { observer in
             DDApiRequest.share.getUserPosts { posts in
-                guard !posts.isEmpty else {
-                    observer.onNext(posts)
-                    observer.onCompleted()
-                    return
-                }
+//                guard !posts.isEmpty else {
+//                    observer.onNext(posts)
+//                    observer.onCompleted()
+//                    return
+//                }
                 
-                // 为每个帖子创建一个 Observable，组合点赞和评论请求
-                let postObservables = posts.map { post in
-                    // 点赞 Observable
-                    let likesObservable = Observable<[DDPostsLikesModel]>.create { likeObserver in
-                        DDApiRequest.share.getPostsLikes(id: post.id) { likeList in
-                            likeObserver.onNext(likeList)
-                            likeObserver.onCompleted()
-                        } fail: { error in
-                            observer.onError(error ?? SomeDefaultError.unknownError)
-                        }
-                        return Disposables.create()
-                    }
-                    
-                    // 评论 Observable
-                    let commentsObservable = Observable<[DDPostsCommentsModel]>.create { commentObserver in
-                        DDApiRequest.share.getPostsComments(id: post.id) { comments in
-                            commentObserver.onNext(comments)
-                            commentObserver.onCompleted()
-                        } fail: { error in
-                            observer.onError(error ?? SomeDefaultError.unknownError)
-                        }
-                        return Disposables.create()
-                    }
-                    
-                    // 组合点赞和评论
-                    return Observable.zip(likesObservable, commentsObservable) { likes, comments -> DDPostsModel in
-                        post.likesList.append(objectsIn: likes)
-                        post.commentsList.append(objectsIn: comments)
-                        return post
-                    }
-                }
+                observer.onNext(posts)
+                observer.onCompleted()
+                
+//                // 为每个帖子创建一个 Observable，组合点赞和评论请求
+//                let postObservables = posts.map { post in
+//                    // 点赞 Observable
+//                    let likesObservable = Observable<[DDPostsLikesModel]>.create { likeObserver in
+//                        DDApiRequest.share.getPostsLikes(id: post.id) { likeList in
+//                            likeObserver.onNext(likeList)
+//                            likeObserver.onCompleted()
+//                        } fail: { error in
+//                            observer.onError(error ?? SomeDefaultError.unknownError)
+//                        }
+//                        return Disposables.create()
+//                    }
+//
+//                    // 评论 Observable
+//                    let commentsObservable = Observable<[DDPostsCommentsModel]>.create { commentObserver in
+//                        DDApiRequest.share.getPostsComments(id: post.id) { comments in
+//                            commentObserver.onNext(comments)
+//                            commentObserver.onCompleted()
+//                        } fail: { error in
+//                            observer.onError(error ?? SomeDefaultError.unknownError)
+//                        }
+//                        return Disposables.create()
+//                    }
+//
+//                    // 组合点赞和评论
+//                    return Observable.zip(likesObservable, commentsObservable) { likes, comments -> DDPostsModel in
+//                        post.likesList.append(objectsIn: likes)
+//                        post.commentsList.append(objectsIn: comments)
+//                        return post
+//                    }
+//                }
                 
                 // 等待所有帖子的点赞和评论请求完成
-                Observable.zip(postObservables)
-                    .subscribe(onNext: { updatedPosts in
-                        observer.onNext(updatedPosts)
-                        observer.onCompleted()
-                    }, onError: { error in
-                        observer.onError(error)
-                    }).disposed(by: self.disposeBag)
+//                Observable.zip(postObservables)
+//                    .subscribe(onNext: { updatedPosts in
+//                        observer.onNext(updatedPosts)
+//                        observer.onCompleted()
+//                    }, onError: { error in
+//                        observer.onError(error)
+//                    }).disposed(by: self.disposeBag)
             } fail: { error in
                 observer.onError(error ?? SomeDefaultError.unknownError)
             }

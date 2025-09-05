@@ -27,12 +27,6 @@ class DDFeedViewController: DDViewController, SwiftUIable {
         vm = DDFeedViewModel()
         let swiftUIView = DDFeedView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
-        
-//        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-//        if isLogin == false {
-//            // 没有登录  跳登录提示页
-//            vm.isShowoLoginPop = true
-//        }
     }
     
     func addObservable() {

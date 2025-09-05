@@ -28,6 +28,16 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     func commonInit() {
         let swiftUIView = DDAnalyticsView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
+        
+        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+        if isLogin == false {
+            // 没有登录  跳登录引导页
+            DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
+                DDRoute.shared.toLoginGuide()
+            }
+        } else {
+            vm.getAnalyticsData()
+        }
     }
     
     func addObservable() {
@@ -192,7 +202,11 @@ class DDAnalyticsViewModel: ObservableObject {
     /// 是否展示购买vip页面
     @Published var isShowVipPop: Bool = false
     
-    @Published var progress: CGFloat = 0  // 值范围：0.0 – 1.0
+    /// 请求进度
+    @Published var progress: Double = 0.0  // 值范围：0.0 – 1.0
+    
+    /// 上次更新的时间（分钟）
+    @Published var lastUpdatedTime: Int = 0
     
     /// 跳转到人员页面
     var goPeopleView: ((AnalyticsListType) -> Void)?
@@ -216,14 +230,23 @@ class DDAnalyticsViewModel: ObservableObject {
         self.setAnalyticsArr(userInfo)
     }
     
+    /// 获取上次更新的时间
+    func getLastUpdatedTime() {
+        let userInfo = RealmDB.shared.getAllNewUserInfo()
+        if let `userInfo` = userInfo {
+            let timeInterval = Date().timeIntervalSince1970 - userInfo.date.timeIntervalSince1970
+            lastUpdatedTime = Int(timeInterval / 60.0)
+        } else {
+            lastUpdatedTime = 0
+        }
+    }
+    
     /// 获取用户信息
     func getAnalyticsData() {
         DDInsDataTool.shared.getAnalyticsDataWithProgress { [weak self] netProgress in
             guard let self = self else { return }
-            debugPrint("进度")
-            debugPrint(netProgress)
-            self.progress = CGFloat(netProgress.rawValue/(AnalyticsProgress.allCases.count))
-            if netProgress == .completed {
+            self.progress = netProgress
+            if netProgress == 1.0 {
                 self.isLoading = false
             }
         } finish: { [weak self] userInfo in
@@ -231,6 +254,9 @@ class DDAnalyticsViewModel: ObservableObject {
             DDCommon.shared.userInfo = userInfo // 保存数据
             self.userInfo = userInfo
             self.setAnalyticsArr(userInfo)
+            if !DDVipTool.isVip {
+                self.isShowVipPop = true
+            }
         }
 
     }

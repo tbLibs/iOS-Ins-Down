@@ -47,6 +47,7 @@
 		4B4728372E45CE71005FF675 /* banner2.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4B4728332E45CE71005FF675 /* banner2.mp4 */; };
 		4B4728412E4990B8005FF675 /* AppDelegate+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */; };
 		4B4C9FAC2E66D10F004B8DDC /* DDLocalNotice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4C9FAB2E66D10F004B8DDC /* DDLocalNotice.swift */; };
+		4B4CA2962E6AB016004B8DDC /* String+ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4CA2952E6AB015004B8DDC /* String+ex.swift */; };
 		4B91FB3C2E49A02100F04749 /* DDApiManage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB352E49A02100F04749 /* DDApiManage.swift */; };
 		4B91FB3D2E49A02100F04749 /* DDApiHandle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB342E49A02100F04749 /* DDApiHandle.swift */; };
 		4B91FB3F2E49A02100F04749 /* DDApiResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB372E49A02100F04749 /* DDApiResponse.swift */; };
@@ -311,6 +312,7 @@
 		4B4728342E45CE71005FF675 /* banner3.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = banner3.mp4; sourceTree = "<group>"; };
 		4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppDelegate+Ex.swift"; sourceTree = "<group>"; };
 		4B4C9FAB2E66D10F004B8DDC /* DDLocalNotice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLocalNotice.swift; sourceTree = "<group>"; };
+		4B4CA2952E6AB015004B8DDC /* String+ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+ex.swift"; sourceTree = "<group>"; };
 		4B6277C62E4450CD00ADE69C /* ins-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "ins-Bridging-Header.h"; sourceTree = "<group>"; };
 		4B91FB322E49A02100F04749 /* DDRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDRequest.swift; sourceTree = "<group>"; };
 		4B91FB342E49A02100F04749 /* DDApiHandle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiHandle.swift; sourceTree = "<group>"; };
@@ -950,6 +952,7 @@
 				4BA8CC712E459CA000A6186B /* UIColor+Ex.swift */,
 				4B4728402E4990B8005FF675 /* AppDelegate+Ex.swift */,
 				4B0F4AC32E57177B00F72588 /* Int+ex.swift */,
+				4B4CA2952E6AB015004B8DDC /* String+ex.swift */,
 			);
 			path = Extension;
 			sourceTree = "<group>";
@@ -2052,6 +2055,7 @@
 				4B91FB3D2E49A02100F04749 /* DDApiHandle.swift in Sources */,
 				4B91FB3F2E49A02100F04749 /* DDApiResponse.swift in Sources */,
 				4B91FB402E49A02100F04749 /* DDRequest.swift in Sources */,
+				4B4CA2962E6AB016004B8DDC /* String+ex.swift in Sources */,
 				4B91FB412E49A02100F04749 /* DDApiRequest.swift in Sources */,
 				85B126F12BBD2D6500577C8C /* DDIAPType2TrialView.m in Sources */,
 				4BA4A3732E49EC380063E73F /* RealmDB.swift in Sources */,
@@ -2311,7 +2315,7 @@
 				CODE_SIGN_ENTITLEMENTS = ins/insDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
@@ -2357,7 +2361,7 @@
 				CODE_SIGN_ENTITLEMENTS = ins/ins.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";

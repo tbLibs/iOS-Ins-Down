@@ -93,7 +93,7 @@ struct DDFeedView: View {
                         Text("Log in with instagram")
                             .foregroundStyle(.white)
                             .font(.system(size: 16.zoom(), weight: .medium))
-                            .frame(maxWidth: 287.zoom(), maxHeight: 54.zoom())
+                            .frame(width: 287.zoom(), height: 54.zoom())
                             .background(LinearGradient(colors: [Color(hex: "#4053D1"),
                                                                 Color(hex: "#DF3051"),
                                                                 Color(hex: "#FDC858")],

@@ -83,7 +83,7 @@ if [ $? -eq 0 ]; then
 
         # 上传
         log_info "开始上传 IPA..."
-        # sh "$script_dir/upload.sh" "$PROJECT_PATH/build/IpaFile/$SCHEME.ipa" "$contentString"
+        sh "$script_dir/upload.sh" "$PROJECT_PATH/build/IpaFile/$SCHEME.ipa" "$contentString"
     else
         log_error "❌ IPA 文件导出失败"
         say "IPA 文件导出失败"

@@ -30,8 +30,8 @@
         [self.Title_label mas_makeConstraints:^(MASConstraintMaker *make) {
             make.top.equalTo(self.icon_ImageView.mas_bottom).offset(10);
             make.centerX.equalTo(self);
-            make.left.equalTo(self).inset(8);
-            make.right.equalTo(self).inset(-8);
+            make.left.equalTo(self).inset(0);
+            make.right.equalTo(self).inset(0);
         }];
         
     }

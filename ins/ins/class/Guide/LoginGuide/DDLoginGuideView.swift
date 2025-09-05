@@ -87,6 +87,7 @@ struct DDLoginGuideView: View {
                     }
                     
                     Text("We don’t see or store your password.We will never inappropriately use your data.")
+                        .multilineTextAlignment(.center)
                         .frame(maxWidth: 220.zoom())
                         .font(.system(size: 10.zoom()))
                         .foregroundStyle(Color(hex: "#8D8D93"))

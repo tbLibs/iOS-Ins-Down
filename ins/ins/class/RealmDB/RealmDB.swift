@@ -32,6 +32,12 @@ class RealmDB {
         
     }
     
+    
+    
+}
+// MARK: 操作数据库的方法（增删改查）
+extension RealmDB {
+    
     /// 添加一条数据到数据库
     /// - Parameter model: 当前数据
     public func addDataToRealmDB(_ model: Object) {
@@ -40,10 +46,6 @@ class RealmDB {
             realm.add(model, update: .all)
         }
     }
-    
-}
-// MARK: 操作数据库的方法（增删改查）
-extension RealmDB {
     
     /// 获取上个自然日的用户信息
     /// - Returns: 信息
@@ -61,7 +63,7 @@ extension RealmDB {
         .first
     }
     
-    /// 获取最新的用户信息
+    /// 获取今天最新的用户信息
     /// - Returns: 信息
     func getNewUserInfo() -> DDUserInfo? {
         let realm = try! Realm()
@@ -75,6 +77,18 @@ extension RealmDB {
         // 再过滤出最大日期的数据
         .sorted(byKeyPath: "date", ascending: false)
         .first
+        return data
+    }
+    
+    /// 在全部的数据中获取最新的用户信息
+    /// - Returns: 用户信息
+    func getAllNewUserInfo() -> DDUserInfo? {
+        let realm = try! Realm()
+        let result = realm.objects(DDUserInfo.self)
+        let data = result
+            // 过滤出最大日期的数据
+            .sorted(byKeyPath: "date", ascending: false)
+            .first
         return data
     }
     

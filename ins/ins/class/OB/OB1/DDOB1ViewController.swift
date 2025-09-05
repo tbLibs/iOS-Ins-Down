@@ -60,9 +60,12 @@ class DDOB1ViewModel: ObservableObject {
     
     init() {
         dataArr = [
-            OB1DataModel(videoName: "banner1", title: "Who Unfollowed, Visited, Blocked & More"),
-            OB1DataModel(videoName: "banner2", title: "Switch between accounts"),
-            OB1DataModel(videoName: "banner3", title: "Boost Your Profile"),
+            OB1DataModel(videoName: "banner1",
+                         title: "Who Unfollowed, Visited, Blocked & More".local()),
+            OB1DataModel(videoName: "banner2",
+                         title: "Switch between accounts".local()),
+            OB1DataModel(videoName: "banner3",
+                         title: "Boost Your Profile".local()),
         ]
     }
     

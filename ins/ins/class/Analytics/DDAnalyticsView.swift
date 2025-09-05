@@ -76,7 +76,7 @@ struct DDAnalyticsView: View {
                                 ZStack {
                                     KFImage(URL(string: vm.userInfo.profile_pic_url))
                                         .placeholder {
-                                            ProgressView()
+                                            Image(.icMainHeader)
                                         }
                                         .onFailure { error in
                                             print("加载失败：\(error.localizedDescription)")
@@ -238,8 +238,8 @@ struct DDAnalyticsView: View {
                                             .font(.system(size: 11.zoom(), weight: .medium))
                                             .frame(height: 17.zoom())
                                             .padding(.horizontal, 6)
-                                            .foregroundStyle(Color(hex: "#2ECC47"))
-                                            .background(Color(hex: "#2ECC47").opacity(0.2))
+                                            .foregroundStyle(item.changeValue.configTextColor())
+                                            .background(item.changeValue.configBottomTextColor())
                                             .cornerRadius(5)
                                             .hidden(item.changeValue == 0)
                                     }
@@ -258,9 +258,9 @@ struct DDAnalyticsView: View {
                             .onTapGesture(perform: {
                                 vm.goPeopleView?(item.analyticsType)
                             })
-                            
                         }
                     }
+                    .padding(.bottom, 20.zoom())
                     .background(Color(hex: "#010101"))
                     .clipShape(RoundedCorner(radius: 24, corners: [.topLeft, .topRight]))
                     
@@ -289,15 +289,17 @@ struct DDAnalyticsView: View {
                                     }
                                     Spacer()
                                         .frame(maxHeight: 5)
-                                    Text("Last updated 0 minutes ago")
+                                    Text("Last updated \(vm.lastUpdatedTime) minutes ago")
                                         .font(.system(size: 12.zoom()))
                                         .foregroundStyle(Color(hex: "#010101").opacity(0.7))
+                                        .onAppear {
+                                            vm.getLastUpdatedTime()
+                                        }
                                 }
                             })
                             .padding(.top, -30.zoom())
                             .onTapGesture {
                                 debugPrint("点击刷新")
-//                                progress += 0.2
                                 vm.isLoading = true
                                 vm.getAnalyticsData()
                             }
@@ -435,20 +437,6 @@ struct DDAnalyticsView: View {
             )
             .onDismiss {
                 DDCommon.shared.setTabbarHidden(false)
-            }
-        }
-        .onAppear {
-            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-            if isLogin == false {
-                // 没有登录  跳登录引导页
-                DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
-                    DDRoute.shared.toLoginGuide()
-                }
-            } else {
-                vm.getAnalyticsData()
-                if !DDVipTool.isVip {
-                    vm.isShowVipPop = true
-                }
             }
         }
     }

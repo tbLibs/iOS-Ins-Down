@@ -10,15 +10,6 @@ import SwiftUI
 
 extension Int {
     
-    /// 给数字添加符号【+】 和 【-】
-    /// - Returns: 字符串
-//    func addSymbol() -> String {
-//        if self > 0 {
-//            return "+\(self)"
-//        }
-//        return "\(self)"
-//    }
-    
     /// 配置背景色
     /// - Returns: 颜色
     func configBackground() -> Color {
@@ -35,6 +26,15 @@ extension Int {
             return Color(hex: "#2ECC47")
         }
         return Color(hex: "#FA2E4A")
+    }
+    
+    /// 配置底部数据的bg颜色
+    /// - Returns: 颜色
+    func configBottomTextColor() -> Color {
+        if self > 0 {
+            return  Color(hex: "#2ECC47").opacity(0.2)
+        }
+        return  Color(hex: "#FA2E4A").opacity(0.2)
     }
     
 }
