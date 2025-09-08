@@ -40,7 +40,11 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
                 DDRoute.shared.toLoginGuide()
             }
+        } else if !DDVipTool.isVip {
+            // 展示内购页
+            vm.isShowVipPop = true
         } else {
+            // 获取数据
             vm.getAnalyticsData()
         }
     }
