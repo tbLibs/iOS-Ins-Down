@@ -53,8 +53,8 @@ import RxCocoa
         var baseDateComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: now)
         if type is DDLogoutNoticeType {
             // 未登录
-            baseDateComponents.hour = 15
-            baseDateComponents.minute = 48
+            baseDateComponents.hour = 17
+            baseDateComponents.minute = 0
             baseDateComponents.second = 0
         } else {
             // 已登录
