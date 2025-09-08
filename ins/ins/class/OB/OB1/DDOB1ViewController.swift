@@ -25,6 +25,11 @@ class DDOB1ViewController: DDViewController, SwiftUIable {
         navigationController?.setNavigationBarHidden(true, animated: false)
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
     func commonInit() {
         // 加载swiftUI
         let ob1View = DDOB1View(vm: ob1VM)

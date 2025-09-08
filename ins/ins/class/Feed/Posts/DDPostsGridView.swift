@@ -29,6 +29,8 @@ struct DDPostsGridView: View {
                     .font(.system(size: 16.zoom()))
             }
             .frame(maxWidth: .infinity , maxHeight: .infinity)
+            .ignoresSafeArea()
+            .padding(.top, -80.zoom())
         } else {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 10.zoom()) {

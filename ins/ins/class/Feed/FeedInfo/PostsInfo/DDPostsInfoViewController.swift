@@ -29,6 +29,11 @@ class DDPostsInfoViewController: DDViewController, SwiftUIable {
         self.navigationController?.setNavigationBarHidden(true, animated: false)
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
     func commonInit() {
         vm = DDPostsInfoViewModel()
         vm.postInfo = self.postInfo

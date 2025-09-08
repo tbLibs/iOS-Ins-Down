@@ -116,6 +116,8 @@
         InsGuidePurchaseVC *vc=[[InsGuidePurchaseVC alloc]init];
         vc.modalPresentationStyle=UIModalPresentationFullScreen;
         [self presentViewController:vc animated:YES completion:nil];
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"isNotShowGuide"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
         return;
     }
     self.currentIndex+=1;

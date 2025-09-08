@@ -14,7 +14,7 @@ import Foundation
 
 @objc class DDCommon: NSObject {
     
-    static let shared = DDCommon()
+    @objc static let shared = DDCommon()
     
     /// OB的类型
     var themeType: ThemeType = .def
@@ -23,7 +23,7 @@ import Foundation
     var userInfo: DDUserInfo = DDUserInfo()
     
     /// 项目的TabBarController
-    var ddTabBarController: CYLTabBarController = CYLTabBarController()
+    @objc var ddTabBarController: CYLTabBarController = CYLTabBarController()
     
     /// 设置TabBarController的显隐
     /// - Parameter isHidden: 是否隐藏
@@ -40,7 +40,18 @@ import Foundation
         // 删除数据库
         RealmDB.shared.deleteDB()
         // 清除Cookies
-        HTTPCookieStorage.shared.cookies?.forEach(HTTPCookieStorage.shared.deleteCookie)
+        // 1. 清除 HTTPCookieStorage 中的 Cookies
+        HTTPCookieStorage.shared.removeCookies(since: Date.distantPast)
+        
+        // 2. 清除 WebView 存储的数据（包括 Cookies、缓存等）
+        WKWebsiteDataStore.default().fetchDataRecords(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes()) { records in
+            WKWebsiteDataStore.default().removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(),
+                                                    for: records,
+                                                    completionHandler: {
+                print("Web data and cookies cleared")
+            })
+        }
+        
         // 设置本地登录数据为false
         UserDefaults.standard.set(false, forKey: kUserInsLogin)
         // 发送退出登录的通知

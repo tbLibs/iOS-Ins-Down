@@ -51,9 +51,17 @@ import RxCocoa
         // 获取今天的 17:00 或下一天的 17:00（如果已过今天 17:00）
         let now = Date()
         var baseDateComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: now)
-        baseDateComponents.hour = 17
-        baseDateComponents.minute = 56
-        baseDateComponents.second = 0
+        if type is DDLogoutNoticeType {
+            // 未登录
+            baseDateComponents.hour = 15
+            baseDateComponents.minute = 48
+            baseDateComponents.second = 0
+        } else {
+            // 已登录
+            baseDateComponents.hour = 18
+            baseDateComponents.minute = 30
+            baseDateComponents.second = 0
+        }
         baseDateComponents.timeZone = timeZone // 设置时区为用户当前时区
 
         guard let baseDate = calendar.date(from: baseDateComponents) else { return }

@@ -23,6 +23,11 @@ class DDFeedViewController: DDViewController, SwiftUIable {
         self.navigationController?.setNavigationBarHidden(true, animated: false)
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
     func commonInit() {
         vm = DDFeedViewModel()
         let swiftUIView = DDFeedView(vm: vm)
@@ -194,6 +199,16 @@ class DDFeedViewModel: ObservableObject {
     /// 获取Stories的总预览量
     func getStoriesTotalViewsCount() -> Int {
         storiesDataSource.reduce(0) { $0 + $1.total_viewer_count }
+    }
+    
+    /// 点击登录
+    func clickLogin() {
+        isShowoLoginPop = false
+        DDCommon.shared.ddTabBarController.selectedIndex = 0
+        DispatchQueue.main.asyncAfter(deadline: .now()+0.1) {
+            DDRoute.shared.toLogin()
+        }
+        
     }
     
 }

@@ -22,7 +22,7 @@ class DDSubscribeBasicViewModel: ObservableObject {
     /// 获取产品价格
     func getProductPrice() {
         isLaoding = true
-        DYFStore.default().requestProduct(withIdentifier: weekly2_99) { [weak self] products , _ in
+        DYFStore.default().requestProduct(withIdentifier: weekly4_99) { [weak self] products , _ in
             let product = products?.first as? SKProduct
             let localePrice = DYFStore.default().localizedPrice(of: product)
             self?.priceStr = localePrice ?? ""

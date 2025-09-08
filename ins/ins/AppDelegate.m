@@ -93,6 +93,7 @@
 -(void)setNormalRootVC{
     DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
     config.tabBarController.delegate = self;
+    [DDCommon shared].ddTabBarController = config.tabBarController;
     self.window.rootViewController =config.tabBarController;
 }
 

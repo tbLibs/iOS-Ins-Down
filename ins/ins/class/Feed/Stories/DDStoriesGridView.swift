@@ -20,14 +20,17 @@ struct DDStoriesGridView: View {
     )
     
     var body: some View {
-        if vm.postsDataSource.isEmpty {
+        if vm.storiesDataSource.isEmpty {
             VStack(spacing: 12) {
                 Image(.imgStoriesNodata)
                 Text("No data available")
                     .foregroundStyle(Color(hex: "#535353"))
                     .font(.system(size: 16.zoom()))
+                    
             }
             .frame(maxWidth: .infinity , maxHeight: .infinity)
+            .ignoresSafeArea()
+            .padding(.top, -80.zoom())
         } else {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 10.zoom()) {

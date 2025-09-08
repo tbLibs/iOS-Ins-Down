@@ -30,9 +30,6 @@ class DDRoute: NSObject {
     func setNormalRootVC() {
         let config = DDTabbarControllerConfig()
         config.tabBarController.delegate = self
-#if DEBUG
-//        config.tabBarController.selectedIndex = 1
-#endif
         DDCommon.shared.ddTabBarController = config.tabBarController
         KWindow?.rootViewController = config.tabBarController
     }
@@ -40,11 +37,11 @@ class DDRoute: NSObject {
     /// 去引导页
     func setRootVC() {
         // 判断window.rootViewController
-        let isShowGuide = DDUserDefaults.getValue(forKey: firstInstall) as? Bool ?? false
-        if !isShowGuide {
-            DDRoute.shared.toGuideVC()
-        } else {
+        let isNotShowGuide = DDUserDefaults.getValue(forKey: isNotShowGuide) as? Bool ?? false
+        if isNotShowGuide {
             setNormalRootVC()
+        } else {
+            DDRoute.shared.toGuideVC()
         }
     }
     

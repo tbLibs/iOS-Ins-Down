@@ -69,7 +69,9 @@ struct DDOB1View: View {
                         ArmchairTool.shared.showArmchair()
                     }
                     if selectedIndex >= 2 {
+                        UserDefaults.standard.set(true, forKey: isNotShowGuide)
                         vm.pushNext()
+                        return
                     }
                     selectedIndex+=1
                 } label: {

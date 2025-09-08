@@ -27,6 +27,11 @@ class DDStoriesInfoViewController: DDViewController, SwiftUIable {
         self.navigationController?.setNavigationBarHidden(true, animated: false)
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
     func commonInit() {
         vm = DDStoriesInfoViewModel()
         vm.storiesInfo = self.storiesInfo

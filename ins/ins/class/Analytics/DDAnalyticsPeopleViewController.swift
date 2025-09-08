@@ -36,6 +36,11 @@ class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
         self.navigationController?.setNavigationBarHidden(true, animated: false)
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
     func commonInit() {
         vm.typeStr = self.typeStr
         vm.isAstrictVisit = self.isAstrictVisit

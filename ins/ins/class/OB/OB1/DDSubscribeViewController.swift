@@ -63,7 +63,7 @@ class DDSubscribeViewModel: DDSubscribeBasicViewModel {
     /// 点击内购
     func clickPurchase() {
         self.isLaoding = true
-        XYStore.default().addPayment(weekly2_99) { [weak self] transaction in
+        XYStore.default().addPayment(weekly4_99) { [weak self] transaction in
             DDIAPTool.shareInstance().checkPurchaseStatus()
             DispatchQueue.main.asyncAfter(deadline: .now()+2) {
                 DispatchQueue.main.async {

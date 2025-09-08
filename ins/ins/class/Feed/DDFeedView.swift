@@ -87,8 +87,7 @@ struct DDFeedView: View {
                     
                     Button {
                         // 去首页登录
-                        vm.isShowoLoginPop = false
-                        DDCommon.shared.ddTabBarController.selectedIndex = 0
+                        vm.clickLogin()
                     } label: {
                         Text("Log in with instagram")
                             .foregroundStyle(.white)

@@ -25,6 +25,11 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         self.navigationController?.setNavigationBarHidden(true, animated: false)
     }
     
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: false)
+    }
+    
     func commonInit() {
         let swiftUIView = DDAnalyticsView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
@@ -162,10 +167,6 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
                 // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
                 vc.peopleArr = userInfo.deletedCommentsLikesList.map{ $0 }
             }
-            if vc.peopleArr.isEmpty {
-                return
-            }
-            guard !vc.peopleArr.isEmpty else { return  }
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
@@ -243,6 +244,9 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 获取用户信息
     func getAnalyticsData() {
+        if isLoading {
+            return
+        }
         DDInsDataTool.shared.getAnalyticsDataWithProgress { [weak self] netProgress in
             guard let self = self else { return }
             self.progress = netProgress

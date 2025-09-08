@@ -178,7 +178,6 @@ class DDOBSubsciptController: DDViewController {
         lineView.bounds = CGRect(x: 0, y: 0, width: 1, height: 8)
         
         view.addSubview(bottomTipLabel)
-        bottomTipLabel.text = "Billed $4.99/week, free trial for 3 days. Request a refund if you're not 100% satisfied."
         bottomTipLabel.font = .systemFont(ofSize: 11.zoom())
         bottomTipLabel.textColor = .white
         bottomTipLabel.numberOfLines = 0
@@ -193,9 +192,6 @@ class DDOBSubsciptController: DDViewController {
         view.addSubview(continueBtn)
         continueBtn.addCornerRadius(16)
         continueBtn.setTitle("Start free trial", for: .normal)
-        continueBtn.setTitle("Continue", for: .selected)
-        continueBtn.setTitleColor(.white, for: .normal)
-        continueBtn.setTitleColor(.white, for: .selected)
         continueBtn.titleLabel?.font = .systemFont(ofSize: 15.zoom(), weight: .semibold)
         continueBtn.backgroundColor = UIColor(hex: "#0A84FF")
         continueBtn.isSelected = false
@@ -225,7 +221,6 @@ class DDOBSubsciptController: DDViewController {
         }
         
         monthView.addSubview(monthPriceLabel)
-        monthPriceLabel.text = "$7.99"
         monthPriceLabel.textColor = .white
         monthPriceLabel.font = .systemFont(ofSize: 15.zoom(), weight: .semibold)
         monthPriceLabel.textAlignment = .right
@@ -293,7 +288,6 @@ class DDOBSubsciptController: DDViewController {
         }
         
         weekView.addSubview(weekPriceLabel)
-        weekPriceLabel.text = "$4.99"
         weekPriceLabel.textColor = .white
         weekPriceLabel.font = .systemFont(ofSize: 15.zoom(), weight: .semibold)
         weekPriceLabel.textAlignment = .right
@@ -315,7 +309,6 @@ class DDOBSubsciptController: DDViewController {
         }
         
         weekView.addSubview(weekTwoLabel)
-        weekTwoLabel.text = "then $4.99/week"
         weekTwoLabel.font = .systemFont(ofSize: 11.zoom())
         weekTwoLabel.textColor = .white
         weekTwoLabel.snp.makeConstraints { make in
@@ -429,6 +422,8 @@ class DDOBSubsciptController: DDViewController {
             
             bottomTipLabel.text = monthBottomString
             continueBtn.isSelected = true
+            
+            continueBtn.setTitle("Continue", for: .normal)
         } else {
             monthView.layer.borderColor = UIColor.clear.cgColor
             monthView.layer.borderWidth = 0
@@ -442,6 +437,8 @@ class DDOBSubsciptController: DDViewController {
             
             bottomTipLabel.text = weekBottomString
             continueBtn.isSelected = false
+            
+            continueBtn.setTitle("Start free trial", for: .normal)
         }
     }
     
@@ -458,13 +455,13 @@ class DDOBSubsciptController: DDViewController {
                     guard let self = self else { return }
                     self.view.hideToastActivity()
                     let localePrice = DYFStore.default().localizedPrice(of: product)
-                    if product.productIdentifier == "month_0_49" {
+                    if product.productIdentifier == weekly4_99 {
                         // 周
                         weekPriceLabel.text = localePrice
                         weekTwoLabel.text = "then \(localePrice ?? "")/week"
                         weekBottomString = "Billed \(localePrice ?? "")/week, free trial for 3 days. Request a refund if you're not 100% satisfied. "
                         bottomTipLabel.text = weekBottomString
-                    } else if product.productIdentifier == "LGTVRemote_yeay_3_99" {
+                    } else if product.productIdentifier == monthly7_99 {
                         // 月
                         monthPriceLabel.text = localePrice
                         monthBottomString = "Get full access for only \(localePrice ?? "")/month. Cancel anytime."
@@ -498,9 +495,9 @@ class DDOBSubsciptController: DDViewController {
     func startBuy() {
         var productId = ""
         if selectView == monthView {
-            productId = "LGTVRemote_yeay_3_99"
+            productId = monthly7_99
         } else {
-            productId = "month_0_49"
+            productId = weekly4_99
         }
         view.makeToastActivity(.center)
         XYStore.default().addPayment(productId) { [weak self] transaction in

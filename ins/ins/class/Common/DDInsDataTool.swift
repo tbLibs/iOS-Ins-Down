@@ -191,15 +191,20 @@ class DDInsDataTool {
     /// 获取用户的Posts(帖子)，点赞和评论组合请求
     func getUserPosts() -> Observable<[DDPostsModel]> {
         return Observable<[DDPostsModel]>.create { observer in
-            DDApiRequest.share.getUserPosts { posts in
+            
+            DDApiRequest.share.getUserPosts { response in
+                observer.onNext(response)
+                observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
+            }
+
+//            DDApiRequest.share.getUserPosts { posts in
 //                guard !posts.isEmpty else {
 //                    observer.onNext(posts)
 //                    observer.onCompleted()
 //                    return
 //                }
-                
-                observer.onNext(posts)
-                observer.onCompleted()
                 
 //                // 为每个帖子创建一个 Observable，组合点赞和评论请求
 //                let postObservables = posts.map { post in
@@ -241,9 +246,9 @@ class DDInsDataTool {
 //                    }, onError: { error in
 //                        observer.onError(error)
 //                    }).disposed(by: self.disposeBag)
-            } fail: { error in
-                observer.onError(error ?? SomeDefaultError.unknownError)
-            }
+//            } fail: { error in
+//                observer.onError(error ?? SomeDefaultError.unknownError)
+//            }
             return Disposables.create()
         }
     }

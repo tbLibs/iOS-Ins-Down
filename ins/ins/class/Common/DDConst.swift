@@ -8,14 +8,17 @@
 import Foundation
 
 
-/// 是否是第一次启动
-let firstInstall = "UserDefaultfirstInstall"
+/// 是否显示OB页
+let isNotShowGuide = "isNotShowGuide"
 
 /// 是否是生产环境
 let isRelese = Bundle.main.bundleIdentifier?.contains("com.seamobitech.repost") ?? false
 
-/// 内购id
-var weekly2_99 = isRelese ? "" : "weekly2.99"
+/// 周内购id
+var weekly4_99 = isRelese ? "weekly_pro_default" : "month_0_49"
+
+/// 月内购id
+var monthly7_99 = isRelese ? "repost_week_one" : "LGTVRemote_yeay_3_99"
 
 /// ins是否登录的key
 let kUserInsLogin = "USER_INS_login"
