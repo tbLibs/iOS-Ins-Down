@@ -89,7 +89,7 @@ struct DDFeedView: View {
                         // 去首页登录
                         vm.clickLogin()
                     } label: {
-                        Text("Log in with instagram")
+                        Text("Log in with Instagram")
                             .foregroundStyle(.white)
                             .font(.system(size: 16.zoom(), weight: .medium))
                             .frame(width: 287.zoom(), height: 54.zoom())

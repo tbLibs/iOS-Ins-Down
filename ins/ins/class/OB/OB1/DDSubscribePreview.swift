@@ -89,7 +89,7 @@ struct DDSubscribePreview: View {
                     Button {
                         vm.clickContinue?()
                     } label: {
-                        Text("Contiue")
+                        Text("Continue")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .foregroundStyle(.white)
                             .font(.system(size: 16, weight: .semibold))
@@ -112,7 +112,7 @@ struct DDSubscribePreview: View {
                         }
                     }
                     .foregroundStyle(Color(hex: "#7A7A7A"))
-                    .font(.system(size: 10))
+                    .font(.system(size: 10.zoom()))
                     .padding(.top, 26.zoom())
                     
                     Spacer()

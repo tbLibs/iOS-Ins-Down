@@ -91,8 +91,14 @@ struct DDAnalyticsView: View {
                                         .cornerRadius(36.zoom())
                                         .onTapGesture {
                                             // 弹出底部抽屉
-                                            DDCommon.shared.setTabbarHidden(true)
-                                            bottomSheetPosition = .dynamic
+                                            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+                                            if isLogin == false {
+                                                // 没有登录  跳登录引导页
+                                                DDRoute.shared.toLogin()
+                                            } else {
+                                                DDCommon.shared.setTabbarHidden(true)
+                                                bottomSheetPosition = .dynamic
+                                            }
                                         }
                                     
                                     Circle()
@@ -163,7 +169,7 @@ struct DDAnalyticsView: View {
                                         
                                 }
                                 .onTapGesture {
-                                    DDCommon.shared.ddTabBarController.selectedIndex = 1
+//                                    DDCommon.shared.ddTabBarController.selectedIndex = 1
                                 }
                             // Likes
                             RoundedRectangle(cornerRadius: 12)
@@ -190,7 +196,7 @@ struct DDAnalyticsView: View {
                                     
                                 }
                                 .onTapGesture {
-                                    vm.goLikesView?()
+//                                    vm.goLikesView?()
                                 }
                             // Comments
                             RoundedRectangle(cornerRadius: 12)
@@ -216,7 +222,7 @@ struct DDAnalyticsView: View {
                                         .hidden(vm.userInfo.getCommentCountChange() == 0)
                                 }
                                 .onTapGesture {
-                                    vm.goCommentsView?()
+//                                    vm.goCommentsView?()
                                 }
                         }
                         .padding(.top, 46.zoom())
@@ -300,8 +306,7 @@ struct DDAnalyticsView: View {
                             .padding(.top, -30.zoom())
                             .onTapGesture {
                                 debugPrint("点击刷新")
-                                vm.isLoading = true
-                                vm.getAnalyticsData()
+                                vm.updateAnalytics()
                             }
                             
                     }

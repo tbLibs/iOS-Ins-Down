@@ -43,6 +43,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         } else if !DDVipTool.isVip {
             // 展示内购页
             vm.isShowVipPop = true
+            vm.getAnalyticsData()
         } else {
             // 获取数据
             vm.getAnalyticsData()
@@ -89,40 +90,40 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         }
         
         // 去点赞页面
-        vm.goLikesView = { [weak self] in
-            guard let self = self else { return }
-            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-            if isLogin == false {
-                // 没有登录  跳登录引导页
-                DDRoute.shared.toLoginGuide()
-                return
-            }
-            
-            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
-            let vc = DDAnalyticsPeopleViewController()
-            vc.typeStr = "Likes"
-            vc.peopleArr = userInfo.getTotalLikePeople()
-            guard !vc.peopleArr.isEmpty else { return  }
-            self.navigationController?.pushViewController(vc, animated: true)
-        }
+//        vm.goLikesView = { [weak self] in
+//            guard let self = self else { return }
+//            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+//            if isLogin == false {
+//                // 没有登录  跳登录引导页
+//                DDRoute.shared.toLoginGuide()
+//                return
+//            }
+//            
+//            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
+//            let vc = DDAnalyticsPeopleViewController()
+//            vc.typeStr = "Likes"
+//            vc.peopleArr = userInfo.getTotalLikePeople()
+//            guard !vc.peopleArr.isEmpty else { return  }
+//            self.navigationController?.pushViewController(vc, animated: true)
+//        }
         
         // 去评论页面
-        vm.goCommentsView = { [weak self] in
-            guard let self = self else { return }
-            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-            if isLogin == false {
-                // 没有登录  跳登录引导页
-                DDRoute.shared.toLoginGuide()
-                return
-            }
-            
-            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
-            let vc = DDAnalyticsPeopleViewController()
-            vc.typeStr = "Comments"
-            vc.peopleArr = userInfo.getTotalCommentsPeople()
-            guard !vc.peopleArr.isEmpty else { return  }
-            self.navigationController?.pushViewController(vc, animated: true)
-        }
+//        vm.goCommentsView = { [weak self] in
+//            guard let self = self else { return }
+//            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+//            if isLogin == false {
+//                // 没有登录  跳登录引导页
+//                DDRoute.shared.toLoginGuide()
+//                return
+//            }
+//            
+//            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
+//            let vc = DDAnalyticsPeopleViewController()
+//            vc.typeStr = "Comments"
+//            vc.peopleArr = userInfo.getTotalCommentsPeople()
+//            guard !vc.peopleArr.isEmpty else { return  }
+//            self.navigationController?.pushViewController(vc, animated: true)
+//        }
         
         // 跳转到人员页面
         vm.goPeopleView = { [weak self] type in
@@ -223,10 +224,10 @@ class DDAnalyticsViewModel: ObservableObject {
     var goFollowingView: (() -> Void)?
     
     /// 去点赞页面
-    var goLikesView: (() -> Void)?
+//    var goLikesView: (() -> Void)?
     
     /// 去评论页面
-    var goCommentsView: (() -> Void)?
+//    var goCommentsView: (() -> Void)?
     
     /// 去订阅页面
     var goSubscribeVC : (() -> Void)?
@@ -321,7 +322,14 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 更新Analytics
     func updateAnalytics() {
-        getAnalyticsData()
+        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+        if isLogin == false {
+            // 没有登录  跳登录引导页
+            DDRoute.shared.toLogin()
+        } else {
+            isLoading = true
+            getAnalyticsData()
+        }
     }
     
     /// 退出登录

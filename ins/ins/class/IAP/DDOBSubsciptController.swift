@@ -325,12 +325,23 @@ class DDOBSubsciptController: DDViewController {
             make.bottom.equalTo(weekView.snp.top)
         }
         
+        
+        
         view.addSubview(pagerControl)
-        pagerControl.snp.makeConstraints { make in
-            make.left.right.equalToSuperview()
-            make.bottom.equalTo(weekView.snp.top).inset(-87.zoom())
-            make.height.equalTo(8)
+        if UIScreen.main.bounds.width > 375 {
+            pagerControl.snp.makeConstraints { make in
+                make.left.right.equalToSuperview()
+                make.bottom.equalTo(weekView.snp.top).inset(-87.zoom())
+                make.height.equalTo(8)
+            }
+        } else {
+            pagerControl.snp.makeConstraints { make in
+                make.left.right.equalToSuperview()
+                make.top.equalTo(bannerView.snp.bottom).inset(25.zoom())
+                make.height.equalTo(8)
+            }
         }
+        
         
         selectView = weekView
         

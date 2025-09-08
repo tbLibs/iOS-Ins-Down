@@ -11,6 +11,7 @@ import Kingfisher
 import AVFoundation
 import AVKit
 import TBBasicLib
+import SwiftUIIntrospect
 
 struct DDPostsInfoView: View {
     
@@ -44,6 +45,9 @@ struct DDPostsInfoView: View {
                         .onDisappear {
                             vm.removeObserver()
                         }
+                        .introspect(.videoPlayer, on: .iOS(.v15, .v16, .v17, .v18, .v26)) { videoPlayer in
+                            videoPlayer.showsPlaybackControls = false
+                        }
                 } else {
                     TabView(selection: $tabviewSelectIndex) {
                         ForEach(Array(vm.postInfo.carousel_media.enumerated()), id: \.element.uuid) { index, feed in
@@ -62,6 +66,9 @@ struct DDPostsInfoView: View {
                                         }
                                         .onDisappear {
                                             vm.removeObserver()
+                                        }
+                                        .introspect(.videoPlayer, on: .iOS(.v15, .v16, .v17, .v18, .v26)) { videoPlayer in
+                                            videoPlayer.showsPlaybackControls = false
                                         }
                                 }
                             }

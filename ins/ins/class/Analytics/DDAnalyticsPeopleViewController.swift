@@ -63,10 +63,6 @@ class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
             self?.navigationController?.popViewController(animated: true)
         }
         // 内购成功
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(kUserIapSuccess), object: nil, queue: .main) { _ in
-            
-        }
-        // 内购成功
         NotificationCenter.default.rx
             .notification(Notification.Name(kUserIapSuccess))
             .observe(on: MainScheduler.instance).subscribe { [weak self] _ in

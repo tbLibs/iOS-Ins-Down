@@ -31,7 +31,7 @@ import Foundation
         if #available(iOS 18.0, *) {
             DDCommon.shared.ddTabBarController.setTabBarHidden(isHidden, animated: true)
         } else {
-            DDCommon.shared.ddTabBarController.tabBar.isHidden = true
+            DDCommon.shared.ddTabBarController.tabBar.isHidden = isHidden
         }
     }
     

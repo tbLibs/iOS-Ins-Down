@@ -92,6 +92,7 @@ struct DDLoginGuideView: View {
                         .font(.system(size: 10.zoom()))
                         .foregroundStyle(Color(hex: "#8D8D93"))
                         .padding(.top, 24.zoom())
+                        .padding(.bottom, 12.zoom())
 
                     
                 }

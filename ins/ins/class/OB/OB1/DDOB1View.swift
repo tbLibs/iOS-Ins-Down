@@ -29,6 +29,7 @@ struct DDOB1View: View {
             
             VStack {
                 VideoPlayer(player: vm.player)
+                    .disabled(true)
                     .frame(width: KWidth, height: KWidth/1090*1540)
                     .onAppear {
                         vm.startPlay(model: vm.dataArr.first!)
@@ -36,6 +37,10 @@ struct DDOB1View: View {
                     .onDisappear {
                         vm.removeObserver()
                     }
+                    .introspect(.videoPlayer, on: .iOS(.v15, .v16, .v17, .v18, .v26)) { videoPlayer in
+                        videoPlayer.showsPlaybackControls = false
+                    }
+                    
                 Spacer()
                 
             }

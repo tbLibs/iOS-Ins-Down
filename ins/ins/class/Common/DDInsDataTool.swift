@@ -555,87 +555,95 @@ extension DDUserInfo {
     }
     
     /// 获取 主页访问量
-    /// 特殊说明：接口抓取不到以下项数据，调研了几个竞品应该都是假数据（竞品接口实际无该项数据）； 2、Daily Profile Visitors：
-    ///    1）当天所有「Likes」 + 「Comments」+「Followers」列表中随机选取20%，整体去重显示；
+    /// Followers列表中随机选40%
     func getDailyProfileVisitors() -> [DDCommonPeopleModel] {
-        
-        var newFollowers = [DDCommonPeopleModel]()
-        var newCommentsPeoples = [DDCommonPeopleModel]()
-        var newLikePeoples = [DDCommonPeopleModel]()
-        
-        if let oldUserInfo = RealmDB.shared.getOldUserInfo() {
-            
-            let oldTotalLikePeoples = oldUserInfo.getTotalLikePeople() // 老数据的点赞人
-            let oldTotalLikePeoplesIds = oldTotalLikePeoples.map { $0.id } // 老数据的点赞人的ids
-            let totalLikePeoples = getTotalLikePeople() // 新数据的点赞人
-            newLikePeoples = totalLikePeoples
-                .filter { !oldTotalLikePeoplesIds.contains($0.id) }
-                .map {
-                    DDCommonPeopleModel(id: $0.id,
-                                        profile_pic_url: $0.profile_pic_url,
-                                        username: $0.username,
-                                        full_name: $0.full_name)
-                }
-            
-            let oldTotalCommentsPeoples = oldUserInfo.getTotalCommentsPeople() // 老数据的评论人
-            let oldTotalCommentsPeoplesIds = oldTotalCommentsPeoples.map { $0.id } // 老数据的评论人的ids
-            let totalCommentsPeoples = getTotalLikePeople() // 新数据的评论人
-            newCommentsPeoples = totalCommentsPeoples
-                .filter { !oldTotalCommentsPeoplesIds.contains($0.id) }
-                .map {
-                    DDCommonPeopleModel(id: $0.id,
-                                        profile_pic_url: $0.profile_pic_url,
-                                        username: $0.username,
-                                        full_name: $0.full_name)
-                }
-            // 今天新增的粉丝
-            newFollowers = getNewFollowers().map {
-                DDCommonPeopleModel(id: $0.id,
-                                    profile_pic_url: $0.profile_pic_url,
-                                    username: $0.username,
-                                    full_name: $0.full_name)
-            }
-            
-        } else {
-            // 所有点赞人
-            newLikePeoples = getTotalLikePeople().map {
-                DDCommonPeopleModel(id: $0.id,
-                                    profile_pic_url: $0.profile_pic_url,
-                                    username: $0.username,
-                                    full_name: $0.full_name)
-            }
-            // 所有评论人
-            newCommentsPeoples = getTotalLikePeople().map {
-                DDCommonPeopleModel(id: $0.id,
-                                    profile_pic_url: $0.profile_pic_url,
-                                    username: $0.username,
-                                    full_name: $0.full_name)
-            }
-            // 所有的粉丝
-            newFollowers = followers.map {
-                DDCommonPeopleModel(id: $0.id,
-                                    profile_pic_url: $0.profile_pic_url,
-                                    username: $0.username,
-                                    full_name: $0.full_name)
-            }
-            
-            
-        }
-        
-        // 合并数组并去重
-        var allArr = newFollowers + newCommentsPeoples + newLikePeoples
-        allArr = allArr.reduce(into: [DDCommonPeopleModel]()) { partialResult, model in
-            // 根据id去重
-            if !partialResult.contains(where: { $0.id == model.id }) {
-                partialResult.append(model)
-            }
-        }
-        guard !allArr.isEmpty else { return [] }
         // 计算 40% 并四舍五入，至少取 1
-        let desired = max(1, Int((Double(allArr.count) * 0.4).rounded()))
+        let desired = max(1, Int((Double(followers.count) * 0.4).rounded()))
         // 先随机打乱数组，然后取前 [desired] 个元素
-        let result = Array(allArr.shuffled().prefix(desired))
+        let result = Array(followers.shuffled().prefix(desired)).map {
+            DDCommonPeopleModel(id: $0.id,
+                                profile_pic_url: $0.profile_pic_url,
+                                username: $0.username,
+                                full_name: $0.full_name)
+        }
         return result
+        
+        
+        // 老逻辑
+//        var newFollowers = [DDCommonPeopleModel]()
+//        var newCommentsPeoples = [DDCommonPeopleModel]()
+//        var newLikePeoples = [DDCommonPeopleModel]()
+//        
+//        if let oldUserInfo = RealmDB.shared.getOldUserInfo() {
+//            
+//            let oldTotalLikePeoples = oldUserInfo.getTotalLikePeople() // 老数据的点赞人
+//            let oldTotalLikePeoplesIds = oldTotalLikePeoples.map { $0.id } // 老数据的点赞人的ids
+//            let totalLikePeoples = getTotalLikePeople() // 新数据的点赞人
+//            newLikePeoples = totalLikePeoples
+//                .filter { !oldTotalLikePeoplesIds.contains($0.id) }
+//                .map {
+//                    DDCommonPeopleModel(id: $0.id,
+//                                        profile_pic_url: $0.profile_pic_url,
+//                                        username: $0.username,
+//                                        full_name: $0.full_name)
+//                }
+//            
+//            let oldTotalCommentsPeoples = oldUserInfo.getTotalCommentsPeople() // 老数据的评论人
+//            let oldTotalCommentsPeoplesIds = oldTotalCommentsPeoples.map { $0.id } // 老数据的评论人的ids
+//            let totalCommentsPeoples = getTotalLikePeople() // 新数据的评论人
+//            newCommentsPeoples = totalCommentsPeoples
+//                .filter { !oldTotalCommentsPeoplesIds.contains($0.id) }
+//                .map {
+//                    DDCommonPeopleModel(id: $0.id,
+//                                        profile_pic_url: $0.profile_pic_url,
+//                                        username: $0.username,
+//                                        full_name: $0.full_name)
+//                }
+//            // 今天新增的粉丝
+//            newFollowers = getNewFollowers().map {
+//                DDCommonPeopleModel(id: $0.id,
+//                                    profile_pic_url: $0.profile_pic_url,
+//                                    username: $0.username,
+//                                    full_name: $0.full_name)
+//            }
+//            
+//        } else {
+//            // 所有点赞人
+//            newLikePeoples = getTotalLikePeople().map {
+//                DDCommonPeopleModel(id: $0.id,
+//                                    profile_pic_url: $0.profile_pic_url,
+//                                    username: $0.username,
+//                                    full_name: $0.full_name)
+//            }
+//            // 所有评论人
+//            newCommentsPeoples = getTotalLikePeople().map {
+//                DDCommonPeopleModel(id: $0.id,
+//                                    profile_pic_url: $0.profile_pic_url,
+//                                    username: $0.username,
+//                                    full_name: $0.full_name)
+//            }
+//            // 所有的粉丝
+//            newFollowers = followers.map {
+//                DDCommonPeopleModel(id: $0.id,
+//                                    profile_pic_url: $0.profile_pic_url,
+//                                    username: $0.username,
+//                                    full_name: $0.full_name)
+//            }
+//        }
+//        // 合并数组并去重
+//        var allArr = newFollowers + newCommentsPeoples + newLikePeoples
+//        allArr = allArr.reduce(into: [DDCommonPeopleModel]()) { partialResult, model in
+//            // 根据id去重
+//            if !partialResult.contains(where: { $0.id == model.id }) {
+//                partialResult.append(model)
+//            }
+//        }
+//        guard !allArr.isEmpty else { return [] }
+//        // 计算 40% 并四舍五入，至少取 1
+//        let desired = max(1, Int((Double(allArr.count) * 0.4).rounded()))
+//        // 先随机打乱数组，然后取前 [desired] 个元素
+//        let result = Array(allArr.shuffled().prefix(desired))
+//        return result
     }
     
     /// 获取主页访问量的变化值

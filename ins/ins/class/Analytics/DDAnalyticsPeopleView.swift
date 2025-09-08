@@ -19,66 +19,80 @@ struct DDAnalyticsPeopleView: View {
             VStack(spacing: 0) {
                 Divider()
                     .background(Color(hex: "#343434").ignoresSafeArea(edges: .bottom))
-                List (vm.peopleArr, id: \.combineId) { item in
-                    HStack(spacing: 0) {
-                        HStack(spacing: 12) {
-                            KFImage(URL(string: item.profile_pic_url))
-                                .placeholder({
-                                    Image(.icPeopleHeader)
-                                })
-                                .resizable()
-                                .scaledToFill()
-                                .frame(width: 46.zoom(), height: 46.zoom())
-                                .cornerRadius(23.zoom())
-                            VStack (alignment: .leading, spacing: 3) {
-                                Text(item.username)
-                                    .foregroundStyle(Color.white)
-                                    .font(.system(size: 16.zoom()))
-                                Text(item.full_name)
-                                    .foregroundStyle(Color(hex: "#9D9D9D"))
-                                    .font(.system(size: 12.zoom()))
-                            }
-                        }
-                        .frame(width: (KWidth) - (132.zoom()), alignment: .leading)
-                        .contentShape(Rectangle())
-                        .onTapGesture {
-                            // 跳转用户主页
-                            vm.toInstagramFor(username: item.username)
-                        }
-                        .blur(radius: vm.getBlurRadius()) // 模糊度
-                        Spacer()
-                        Button {
-                            // 取关/关注
-                            vm.followOrUnFollowUser(item: item)
-                        } label: {
-                            Text(item.isFollowed ? "Unfollow" : "Follow")
-                                .font(.system(size: 14.zoom(), weight: .medium))
-                                .foregroundStyle(Color.white)
-                                .frame(width: 100.zoom(), height: 32.zoom())
-                                .background(item.isFollowed ? Color.clear : Color(hex: "#007AFF"))
-                                .cornerRadius(8)
-                                .overlay {
-                                    RoundedCorner(radius: 8)
-                                        .stroke(Color(hex: "#9D9D9D"), lineWidth: item.isFollowed ? 1 : 0)
-                                }
-                        }
+                if vm.peopleArr.isEmpty {
+                    VStack(spacing: 12) {
+                        Image(.imgStoriesNofollow)
+                        Text("No users yet")
+                            .foregroundStyle(Color(hex: "#535353"))
+                            .font(.system(size: 16.zoom()))
                     }
-                    
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: 15.zoom(), leading: 16.zoom(), bottom: 0, trailing: 16.zoom()))
-                    .listRowSeparator(.hidden)
-                }
-                .listStyle(.plain)
-                .simultaneousGesture(
-                    DragGesture()
-                        .onEnded({ _ in
-                            // 滑动了
-                            if !DDVipTool.isVip {
-                                DDTool.pushIAPViewController()
-                                return
+                    .frame(maxWidth: .infinity , maxHeight: .infinity)
+                    .ignoresSafeArea()
+                    .padding(.top, -80.zoom())
+                } else {
+                    List (vm.peopleArr, id: \.combineId) { item in
+                        HStack(spacing: 0) {
+                            HStack(spacing: 12) {
+                                KFImage(URL(string: item.profile_pic_url))
+                                    .placeholder({
+                                        Image(.icPeopleHeader)
+                                    })
+                                    .resizable()
+                                    .scaledToFill()
+                                    .frame(width: 46.zoom(), height: 46.zoom())
+                                    .cornerRadius(23.zoom())
+                                VStack (alignment: .leading, spacing: 3) {
+                                    Text(item.username)
+                                        .foregroundStyle(Color.white)
+                                        .font(.system(size: 16.zoom()))
+                                    Text(item.full_name)
+                                        .foregroundStyle(Color(hex: "#9D9D9D"))
+                                        .font(.system(size: 12.zoom()))
+                                }
                             }
-                        })
-                )
+                            .frame(width: (KWidth) - (132.zoom()), alignment: .leading)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                // 跳转用户主页
+                                vm.toInstagramFor(username: item.username)
+                            }
+                            .blur(radius: vm.getBlurRadius()) // 模糊度
+                            Spacer()
+                            Button {
+                                // 取关/关注
+                                vm.followOrUnFollowUser(item: item)
+                            } label: {
+                                Text(item.isFollowed ? "Unfollow" : "Follow")
+                                    .font(.system(size: 14.zoom(), weight: .medium))
+                                    .foregroundStyle(Color.white)
+                                    .frame(width: 100.zoom(), height: 32.zoom())
+                                    .background(item.isFollowed ? Color.clear : Color(hex: "#007AFF"))
+                                    .cornerRadius(8)
+                                    .overlay {
+                                        RoundedCorner(radius: 8)
+                                            .stroke(Color(hex: "#9D9D9D"), lineWidth: item.isFollowed ? 1 : 0)
+                                    }
+                            }
+                        }
+                        
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets(top: 15.zoom(), leading: 16.zoom(), bottom: 0, trailing: 16.zoom()))
+                        .listRowSeparator(.hidden)
+                    }
+                    .listStyle(.plain)
+                    .simultaneousGesture(
+                        DragGesture()
+                            .onEnded({ _ in
+                                // 滑动了
+                                if !DDVipTool.isVip {
+                                    DDTool.pushIAPViewController()
+                                    return
+                                }
+                            })
+                    )
+                    
+                }
+                
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(Color(hex: "#010101"))

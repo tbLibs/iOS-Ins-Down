@@ -9,6 +9,7 @@ import SwiftUI
 import Kingfisher
 import UIAdapter
 import AVKit
+import SwiftUIIntrospect
 
 struct DDStoriesInfoView: View {
     
@@ -36,6 +37,9 @@ struct DDStoriesInfoView: View {
                         }
                         .onDisappear {
                             vm.removeObserver()
+                        }
+                        .introspect(.videoPlayer, on: .iOS(.v15, .v16, .v17, .v18, .v26)) { videoPlayer in
+                            videoPlayer.showsPlaybackControls = false
                         }
                 }
                 // 底部信息

@@ -101,8 +101,12 @@ class DDRoute: NSObject {
 
 extension DDRoute: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        if tabBarController.selectedIndex == 1 {
-            ThinkingAnalyticsSDK.sharedInstance()?.track("click_home_more")
+        if tabBarController.selectedIndex == 0 {
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                // 没有登录  跳登录引导页
+                DDRoute.shared.toLogin()
+            }
         }
     }
 }
