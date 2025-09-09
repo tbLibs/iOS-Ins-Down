@@ -35,6 +35,8 @@
 		4B1349672E6593AC00B5F788 /* getUserInfo.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B1349662E6593AC00B5F788 /* getUserInfo.json */; };
 		4B13496A2E659A8C00B5F788 /* DDLoginGuideViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B1349692E659A8C00B5F788 /* DDLoginGuideViewController.swift */; };
 		4B13496C2E659BB300B5F788 /* DDLoginGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B13496B2E659BB300B5F788 /* DDLoginGuideView.swift */; };
+		4B441A132E701C3D00CDD828 /* repost_loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B441A122E701C3D00CDD828 /* repost_loading.json */; };
+		4B441A152E701C4F00CDD828 /* ins_loading.json in Resources */ = {isa = PBXBuildFile; fileRef = 4B441A142E701C4F00CDD828 /* ins_loading.json */; };
 		4B4726C22E45A508005FF675 /* DDCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C12E45A508005FF675 /* DDCommon.swift */; };
 		4B4726C42E45A591005FF675 /* DDConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C32E45A591005FF675 /* DDConst.swift */; };
 		4B4726C62E45A733005FF675 /* DDUserDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4726C52E45A733005FF675 /* DDUserDefaults.swift */; };
@@ -300,6 +302,8 @@
 		4B1349662E6593AC00B5F788 /* getUserInfo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserInfo.json; sourceTree = "<group>"; };
 		4B1349692E659A8C00B5F788 /* DDLoginGuideViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLoginGuideViewController.swift; sourceTree = "<group>"; };
 		4B13496B2E659BB300B5F788 /* DDLoginGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDLoginGuideView.swift; sourceTree = "<group>"; };
+		4B441A122E701C3D00CDD828 /* repost_loading.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = repost_loading.json; sourceTree = "<group>"; };
+		4B441A142E701C4F00CDD828 /* ins_loading.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ins_loading.json; sourceTree = "<group>"; };
 		4B4726C12E45A508005FF675 /* DDCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDCommon.swift; sourceTree = "<group>"; };
 		4B4726C32E45A591005FF675 /* DDConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDConst.swift; sourceTree = "<group>"; };
 		4B4726C52E45A733005FF675 /* DDUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDUserDefaults.swift; sourceTree = "<group>"; };
@@ -763,6 +767,15 @@
 			path = LoginGuide;
 			sourceTree = "<group>";
 		};
+		4B441A112E701C2100CDD828 /* lottie */ = {
+			isa = PBXGroup;
+			children = (
+				4B441A142E701C4F00CDD828 /* ins_loading.json */,
+				4B441A122E701C3D00CDD828 /* repost_loading.json */,
+			);
+			path = lottie;
+			sourceTree = "<group>";
+		};
 		4B4726C02E45A4F6005FF675 /* Common */ = {
 			isa = PBXGroup;
 			children = (
@@ -841,6 +854,7 @@
 		4BA4A3672E49C4A90063E73F /* Analytics */ = {
 			isa = PBXGroup;
 			children = (
+				4B441A112E701C2100CDD828 /* lottie */,
 				4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */,
 				4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */,
 				4B0F4AC92E5C3B4500F72588 /* DDAnalyticsPeopleViewController.swift */,
@@ -1862,6 +1876,7 @@
 				BFBEE12D2C8EA97F007CD355 /* OpenSans_SemiCondensed-Regular.ttf in Resources */,
 				4B1349672E6593AC00B5F788 /* getUserInfo.json in Resources */,
 				BFBEE11F2C8EA97F007CD355 /* OpenSans-Medium.ttf in Resources */,
+				4B441A132E701C3D00CDD828 /* repost_loading.json in Resources */,
 				BFBEE1302C8EA97F007CD355 /* OpenSans_Condensed-ExtraBold.ttf in Resources */,
 				4BA3B6682E65332100896168 /* getUserPosts.json in Resources */,
 				85AC3E282A949D4500DCC3A2 /* Localizable.strings in Resources */,
@@ -1892,6 +1907,7 @@
 				BFBEE12B2C8EA97F007CD355 /* OpenSans-Light.ttf in Resources */,
 				BFBEE1372C8EA97F007CD355 /* OpenSans_SemiCondensed-LightItalic.ttf in Resources */,
 				BFBEE1392C8EA97F007CD355 /* OpenSans-Regular.ttf in Resources */,
+				4B441A152E701C4F00CDD828 /* ins_loading.json in Resources */,
 				858686302A725A67007BCDBB /* Poppins-Medium.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1929,13 +1945,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2315,7 +2327,7 @@
 				CODE_SIGN_ENTITLEMENTS = ins/insDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
@@ -2361,7 +2373,7 @@
 				CODE_SIGN_ENTITLEMENTS = ins/ins.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";

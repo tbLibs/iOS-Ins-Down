@@ -29,7 +29,7 @@ struct DDAnalyticsView: View {
                         .frame(maxWidth: .infinity, maxHeight: 280.zoom())
                         .overlay(alignment: .top, content: {
                             // 名字
-                            Text(vm.userInfo.username)
+                            Text(vm.userInfo.username.isEmpty ? "Instagram.username" : vm.userInfo.username)
                                 .foregroundStyle(.white)
                                 .font(.system(size: 18.zoom(), weight: .medium))
                                 .padding(.top, KStatusBarHeight)
@@ -74,6 +74,7 @@ struct DDAnalyticsView: View {
                                 
                                 // 头像
                                 ZStack {
+                                    
                                     KFImage(URL(string: vm.userInfo.profile_pic_url))
                                         .placeholder {
                                             Image(.icMainHeader)
@@ -139,7 +140,7 @@ struct DDAnalyticsView: View {
                                     vm.goFollowingView?()
                                 }
                             }
-                            .padding(.top, 40.zoom())
+                            .padding(.top, 20.zoom())
                         }
                         
                     VStack(spacing: 0) {
@@ -289,7 +290,7 @@ struct DDAnalyticsView: View {
                             .overlay(content: {
                                 VStack {
                                     HStack {
-                                        Text("Update Analysis")
+                                        Text(vm.isLoading ? "Updating" : "Update Analysis")
                                             .font(.system(size: 16.zoom(), weight: .semibold))
                                             .foregroundStyle(Color(hex: "#010101"))
                                     }

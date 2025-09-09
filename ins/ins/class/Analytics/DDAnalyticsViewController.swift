@@ -18,6 +18,15 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         commonInit()
         addObservable()
 //        vm.getAnalyticsData()
+        
+        let addLocalNot = UserDefaults.standard.bool(forKey: "addLocalNot")
+        if addLocalNot == false {
+            DDLocalNotice.shared.setLocalNoticeFor14Days(enumType: DDLogoutNoticeType.self) //本地通知
+        } else {
+            UserDefaults.standard.set(true, forKey: "addLocalNot")
+            UserDefaults.standard.synchronize()
+        }
+        
     }
     
     override func viewWillAppear(_ animated: Bool) {
