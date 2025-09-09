@@ -483,31 +483,29 @@ typedef enum : NSUInteger {
             self.monthView.title_label.text = STRING(@"IAP_Monthly");
             NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_month),@"IAPStyle", nil];
             [self.productArray addObject:dict];
-            
-           
-            
-        } else if ([product.productIdentifier isEqualToString:APP_product_id_week_discount]) {
-            if(self.iapStyle == IAPStyle_week){
-                self.product = product;
-            }
-            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
-            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
-            SKProductDiscount *discount = product.introductoryPrice;
-            if (product.discounts.count > 0) {
-                discount = [product.discounts lastObject];
-            }
-            [priceFormatter setLocale:discount.priceLocale];
-            NSString *formattedPrice = [priceFormatter stringFromNumber:discount.price];
-            if (formattedPrice != nil) {
-                self.monthTrialView.price_label.text = [NSString stringWithFormat:@"%@%@", formattedPrice,STRING(@"IAP_theFirstWeek")];
-            }else {
-                self.monthTrialView.price_label.text = [NSString stringWithFormat:@"%@%@", @"$0.29",STRING(@"IAP_theFirstWeek")];
-            }
-            
-            self.monthTrialView.title_label.text = STRING(@"IAP_7_DayFullAccess");
-            NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
-            [self.productArray addObject:dict];
         }
+//        else if ([product.productIdentifier isEqualToString:APP_product_id_week_trial]) {
+//            if(self.iapStyle == IAPStyle_week){
+//                self.product = product;
+//            }
+//            NSNumberFormatter *priceFormatter = [[NSNumberFormatter alloc] init];
+//            [priceFormatter setNumberStyle:NSNumberFormatterCurrencyStyle];
+//            SKProductDiscount *discount = product.introductoryPrice;
+//            if (product.discounts.count > 0) {
+//                discount = [product.discounts lastObject];
+//            }
+//            [priceFormatter setLocale:discount.priceLocale];
+//            NSString *formattedPrice = [priceFormatter stringFromNumber:discount.price];
+//            if (formattedPrice != nil) {
+//                self.monthTrialView.price_label.text = [NSString stringWithFormat:@"%@%@", formattedPrice,STRING(@"IAP_theFirstWeek")];
+//            }else {
+//                self.monthTrialView.price_label.text = [NSString stringWithFormat:@"%@%@", @"$0.29",STRING(@"IAP_theFirstWeek")];
+//            }
+//            
+//            self.monthTrialView.title_label.text = STRING(@"IAP_7_DayFullAccess");
+//            NSDictionary *dict  = [[NSDictionary alloc] initWithObjectsAndKeys:product,@"product",@(IAPStyle_week),@"IAPStyle", nil];
+//            [self.productArray addObject:dict];
+//        }
     }
 }
 -(void)buyProduct{

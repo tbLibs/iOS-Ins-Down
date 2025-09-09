@@ -67,7 +67,7 @@ typedef enum : NSUInteger {
 }
 -(void)reloadProducts{
     for (SKProduct* product in [DDIAPTool shareInstance].products) {
-        if ([product.productIdentifier isEqualToString:APP_product_id_week]) {
+        if ([product.productIdentifier isEqualToString:APP_product_id_week_trial]) {
             if(self.iapStyle == IAPStyle_week){
                 self.product = product;
             }

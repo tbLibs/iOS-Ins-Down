@@ -67,7 +67,7 @@ struct DDSubscribeView: View {
                     .padding(.top, 10.zoom())
                     
                     Button {
-                        vm.clickPurchase()
+                        vm.clickPurchase { _ in }
                     } label: {
                         Text("Get it Now!")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)

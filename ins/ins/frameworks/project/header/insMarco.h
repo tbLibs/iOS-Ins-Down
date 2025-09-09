@@ -9,17 +9,9 @@
 #define insMarco_h
 //
 #define APP_Secret_Key IS_Real_APP ? @"8f062b66f69047dfb9f53039d331c846" : @"4d09466b40264791bf1e249dd568dd9f"
-#define APP_product_id_week IS_Real_APP ? @"weekly_pro_default" : @"month_0_49"
-#define APP_product_id_week_trial IS_Real_APP ? @"weekly_pro_default" : @"month_0_49"
-#define APP_product_id_week_discount IS_Real_APP ? @"weekly_pro_default" : @"month_0_49"
+#define APP_product_id_week_trial IS_Real_APP ? @"weekly_pro_trial" : @"month_0_49"
 #define APP_product_id_month IS_Real_APP ? @"repost_week_one" : @"LGTVRemote_yeay_3_99"
 
-//realse
-//#define APP_Secret_Key @"8f062b66f69047dfb9f53039d331c846"
-//#define APP_product_id_week @"repost_week_one"
-//#define APP_product_id_week_trial @"weekly_pro_default"
-//#define APP_product_id_week_discount @"weekly_pro"
-//#define APP_product_id_month @"repost_week_one"
 
 #define IS_Real_APP ([[[NSBundle mainBundle] bundleIdentifier] isEqualToString:@"com.seamobitech.repost"])
 

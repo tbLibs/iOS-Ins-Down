@@ -60,27 +60,7 @@ class DDSubscribeViewModel: DDSubscribeBasicViewModel {
         ]
     }
     
-    /// 点击内购
-    func clickPurchase() {
-        self.isLaoding = true
-        XYStore.default().addPayment(weekly4_99) { [weak self] transaction in
-            DDIAPTool.shareInstance().checkPurchaseStatus()
-            DispatchQueue.main.asyncAfter(deadline: .now()+2) {
-                DispatchQueue.main.async {
-                    if DDVipTool.isVip {
-                        DDRoute.shared.setNormalRootVC()
-                    } else {
-                        self?.showError = true
-                    }
-                    self?.isLaoding = false
-                }
-            }
-        } failure: { [weak self] transaction, error in
-            self?.isLaoding = false
-            self?.showError = true
-        }
-
-    }
+    
     
 }
 

@@ -41,6 +41,7 @@ class DDRoute: NSObject {
         if isNotShowGuide {
             setNormalRootVC()
         } else {
+            DDLocalNotice.shared.setLocalNoticeFor14Days(enumType: DDLogoutNoticeType.self) //本地通知
             DDRoute.shared.toGuideVC()
         }
     }

@@ -104,6 +104,16 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
         }
     }
     
+    /// 列表滑动
+    func slideList() {
+        if isAstrictVisit {
+            if !DDVipTool.isVip {
+                DDTool.pushIAPViewController()
+                return
+            }
+        }
+    }
+    
     /// 去ins的用户首页
     /// - Parameter username: username
     func toInstagramFor(username: String) {

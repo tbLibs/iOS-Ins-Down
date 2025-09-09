@@ -83,11 +83,7 @@ struct DDAnalyticsPeopleView: View {
                     .simultaneousGesture(
                         DragGesture()
                             .onEnded({ _ in
-                                // 滑动了
-                                if !DDVipTool.isVip {
-                                    DDTool.pushIAPViewController()
-                                    return
-                                }
+                                vm.slideList()
                             })
                     )
                     

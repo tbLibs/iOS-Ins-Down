@@ -120,14 +120,17 @@ struct DDSubscribePreview: View {
                 
             }
             .toolbar {
+                // X
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        DDRoute.shared.setNormalRootVC()
+//                        DDRoute.shared.setNormalRootVC()
+                        vm.clickX?()
                     } label: {
                         Image(.subPreviewClose)
                     }
 
                 }
+                // Restore
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         vm.clickRestore()

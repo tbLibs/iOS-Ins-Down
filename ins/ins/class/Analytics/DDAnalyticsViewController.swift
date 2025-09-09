@@ -252,22 +252,23 @@ class DDAnalyticsViewModel: ObservableObject {
         if isLoading {
             return
         }
+        isLoading = true
+        
         DDInsDataTool.shared.getAnalyticsDataWithProgress { [weak self] netProgress in
             guard let self = self else { return }
             self.progress = netProgress
-            if netProgress == 1.0 {
-                self.isLoading = false
-            }
         } finish: { [weak self] userInfo in
             guard let self = self else { return }
+            self.isLoading = false
             DDCommon.shared.userInfo = userInfo // 保存数据
             self.userInfo = userInfo
             self.setAnalyticsArr(userInfo)
             if !DDVipTool.isVip {
                 self.isShowVipPop = true
             }
+        } fail: {
+            self.isLoading = false
         }
-
     }
     
     /// 设置底部的变化数据
@@ -327,7 +328,6 @@ class DDAnalyticsViewModel: ObservableObject {
             // 没有登录  跳登录引导页
             DDRoute.shared.toLogin()
         } else {
-            isLoading = true
             getAnalyticsData()
         }
     }

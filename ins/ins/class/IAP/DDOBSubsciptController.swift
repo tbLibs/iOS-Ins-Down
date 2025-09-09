@@ -191,7 +191,7 @@ class DDOBSubsciptController: DDViewController {
         
         view.addSubview(continueBtn)
         continueBtn.addCornerRadius(16)
-        continueBtn.setTitle("Start free trial", for: .normal)
+        continueBtn.setTitle("Continue", for: .normal)
         continueBtn.titleLabel?.font = .systemFont(ofSize: 15.zoom(), weight: .semibold)
         continueBtn.backgroundColor = UIColor(hex: "#0A84FF")
         continueBtn.isSelected = false
@@ -343,7 +343,7 @@ class DDOBSubsciptController: DDViewController {
         }
         
         
-        selectView = weekView
+        selectView = monthView
         
     }
     
@@ -451,6 +451,7 @@ class DDOBSubsciptController: DDViewController {
             
             continueBtn.setTitle("Start free trial", for: .normal)
         }
+        startBuy()
     }
     
     /// 获取产品价格

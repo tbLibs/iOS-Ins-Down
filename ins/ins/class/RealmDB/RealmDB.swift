@@ -147,14 +147,19 @@ class DDUserInfo: Object, Mappable {
     /// 用户拉黑的列表
     @Persisted var blockedArr = List<DDBlockedListModel>()
     
-    /// 谁拉黑我的列表
-    @Persisted var whoBlockedMeList = List<DDFollowersModel>()
+    /// 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
+    @Persisted var secretAdmirersArr = List<DDCommonPeopleModel>()
+    
+    /// 取消点赞或删除评论的用户
+    @Persisted var deletedCommentsLikesList = List<DDCommonPeopleModel>()
     
     /// 主页访问量
     @Persisted var dailyProfileVisitorsList = List<DDCommonPeopleModel>()
     
-    /// 取消点赞或删除评论的用户
-    @Persisted var deletedCommentsLikesList = List<DDCommonPeopleModel>()
+    /// 谁拉黑我的列表
+    @Persisted var whoBlockedMeList = List<DDFollowersModel>()
+    
+    
     
     required override init() { }
     

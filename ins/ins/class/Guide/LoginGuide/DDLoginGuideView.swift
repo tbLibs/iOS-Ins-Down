@@ -86,7 +86,7 @@ struct DDLoginGuideView: View {
                         .cornerRadius(16)
                     }
                     
-                    Text("We don’t see or store your password.We will never inappropriately use your data.")
+                    Text("We don’t see or store your password.\n We will never inappropriately use your data.")
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: 220.zoom())
                         .font(.system(size: 10.zoom()))

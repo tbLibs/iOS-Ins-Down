@@ -15,7 +15,7 @@ let isNotShowGuide = "isNotShowGuide"
 let isRelese = Bundle.main.bundleIdentifier?.contains("com.seamobitech.repost") ?? false
 
 /// 周内购id
-var weekly4_99 = isRelese ? "weekly_pro_default" : "month_0_49"
+var weekly4_99 = isRelese ? "weekly_pro_trial" : "month_0_49"
 
 /// 月内购id
 var monthly7_99 = isRelese ? "repost_week_one" : "LGTVRemote_yeay_3_99"

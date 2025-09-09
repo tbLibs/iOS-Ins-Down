@@ -42,7 +42,9 @@ class DDInsDataTool {
     /// - Parameters:
     ///   - progress: 进度
     ///   - finish: 完成
-    func getAnalyticsDataWithProgress(_ progress: @escaping (Double) -> Void, finish: ((DDUserInfo) -> Void)?) {
+    func getAnalyticsDataWithProgress(_ progress: @escaping (Double) -> Void,
+                                      finish: @escaping ((DDUserInfo) -> Void),
+                                      fail: @escaping (() -> Void)) {
         var progressNum = 0.0
         let stepNum = 1.0/Double(5)
         
@@ -94,19 +96,23 @@ class DDInsDataTool {
             userInfo.following.append(objectsIn: followingArr)
             // 把拉黑的列表赋值给userInfo
             userInfo.blockedArr.append(objectsIn: blockedArr)
-            // 所有的数据都获取完成后 再计算取消点赞或删除评论的用户
-            userInfo.deletedCommentsLikesList.append(objectsIn: getDeletedCommentsLikesList(userInfo))
+            // 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
+            userInfo.secretAdmirersArr.append(objectsIn: userInfo.getSecretAdmirers())
+            // 原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
+            userInfo.deletedCommentsLikesList.append(objectsIn: userInfo.getDeletedCommentsLikes())
             // 所有的数据都获取完成后 再计算谁拉黑我
             userInfo.whoBlockedMeList.append(objectsIn: getWhoBlockedMeList(userInfo))
             // 所有的数据都获取完成后 再计算主页访问量
             userInfo.dailyProfileVisitorsList.append(objectsIn: getDailyProfileVisitorsList(userInfo))
+            
             debugPrint(userInfo)
             debugPrint("结束")
             // 存入数据库中
             RealmDB.shared.addDataToRealmDB(userInfo)
             progress(1.0)
-            finish?(userInfo)
+            finish(userInfo)
         }, onError: { error in
+            fail()
             DDRoute.shared.toLogin()
         })
         .disposed(by: disposeBag)
@@ -114,12 +120,17 @@ class DDInsDataTool {
     
     
     /// 请求Analytics数据
-    func getAnalyticsData(finsh: ((DDUserInfo)->Void)?) {
+    func getAnalyticsData(finsh: @escaping ((DDUserInfo)->Void), fail: @escaping (() -> Void)) {
         self.getAnalyticsDataWithProgress { _ in
             
         } finish: { userInfo in
-            finsh?(userInfo)
+            finsh(userInfo)
+        } fail: {
+            fail()
         }
+
+        
+        
     }
     
     /// 获取用户信息
@@ -424,96 +435,142 @@ extension DDUserInfo {
     /// 获取 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
     /// - Returns: 人员信息
     func getSecretAdmirers() -> [DDCommonPeopleModel] {
-        // 先获取所有帖子中的点赞人和评论人
-        var allLikes = [DDPostsLikesModel]() // 所有的点赞人
-        var allComments = [DDPostsCommentsModel]() // 所有的评论人
-        posts.forEach { postModel in
-            allLikes.append(contentsOf: postModel.likesList)
-            allComments.append(contentsOf: postModel.commentsList)
-        }
-        // 把 所有的点赞人 和 所有的评论人 转成DDSecretAdmirersModel
-        let secretAdmirers_likes_arr = allLikes.map { likesModel in
-            DDCommonPeopleModel(id: likesModel.id,
-                                profile_pic_url: likesModel.profile_pic_url,
-                                username: likesModel.username,
-                                full_name: likesModel.full_name)
-        }
+        let dontFollowMeBackArr = getDontFollowMeBack().map {
+            DDCommonPeopleModel(id: $0.id,
+                                profile_pic_url: $0.profile_pic_url,
+                                username: $0.username,
+                                full_name: $0.full_name)
+        } //没有回关我
+        let newFollowers = getNewFollowers().map {
+            DDCommonPeopleModel(id: $0.id,
+                                profile_pic_url: $0.profile_pic_url,
+                                username: $0.username,
+                                full_name: $0.full_name)
+        } // 新增粉丝
+        let allArr = dontFollowMeBackArr + newFollowers
         
-        let secretAdmirers_comments_arr = allComments.map { commentModel in
-            DDCommonPeopleModel(id: commentModel.user?.id ?? "",
-                                profile_pic_url: commentModel.user?.profile_pic_url ?? "",
-                                username: commentModel.user?.username ?? "",
-                                full_name: commentModel.user?.full_name ?? "")
-        }
-        // 合并成新的数组
-        var newAllArr = secretAdmirers_likes_arr + secretAdmirers_comments_arr
-        // 粉丝的id数组
-        let followerIds = followers.map { $0.id }
-        newAllArr = newAllArr.reduce(into: [DDCommonPeopleModel]()) { result, secretAdmirersModel in
-            // 根据id去重
-            if !result.contains(where: { $0.id == secretAdmirersModel.id }) {
-                result.append(secretAdmirersModel)
-            }
-        }
-        newAllArr = newAllArr.filter({ model in
-            // 把自己过滤掉  因为点赞和评论里也会包含自身的信息
-            model.id != id
-        })
-        newAllArr = newAllArr.filter({ model in
-            // 再过滤出非粉丝（业务需要）
-            !followerIds.contains(model.id)
-        })
-        return newAllArr
+        // 计算 40% 并四舍五入，至少取 1
+        let desired = max(1, Int((Double(allArr.count) * 0.4).rounded()))
+        // 先随机打乱数组，然后取前 [desired] 个元素
+        let result = Array(allArr.shuffled().prefix(desired))
+        return result
+        
+//        // 先获取所有帖子中的点赞人和评论人
+//        var allLikes = [DDPostsLikesModel]() // 所有的点赞人
+//        var allComments = [DDPostsCommentsModel]() // 所有的评论人
+//        posts.forEach { postModel in
+//            allLikes.append(contentsOf: postModel.likesList)
+//            allComments.append(contentsOf: postModel.commentsList)
+//        }
+//        // 把 所有的点赞人 和 所有的评论人 转成DDSecretAdmirersModel
+//        let secretAdmirers_likes_arr = allLikes.map { likesModel in
+//            DDCommonPeopleModel(id: likesModel.id,
+//                                profile_pic_url: likesModel.profile_pic_url,
+//                                username: likesModel.username,
+//                                full_name: likesModel.full_name)
+//        }
+//        
+//        let secretAdmirers_comments_arr = allComments.map { commentModel in
+//            DDCommonPeopleModel(id: commentModel.user?.id ?? "",
+//                                profile_pic_url: commentModel.user?.profile_pic_url ?? "",
+//                                username: commentModel.user?.username ?? "",
+//                                full_name: commentModel.user?.full_name ?? "")
+//        }
+//        // 合并成新的数组
+//        var newAllArr = secretAdmirers_likes_arr + secretAdmirers_comments_arr
+//        // 粉丝的id数组
+//        let followerIds = followers.map { $0.id }
+//        newAllArr = newAllArr.reduce(into: [DDCommonPeopleModel]()) { result, secretAdmirersModel in
+//            // 根据id去重
+//            if !result.contains(where: { $0.id == secretAdmirersModel.id }) {
+//                result.append(secretAdmirersModel)
+//            }
+//        }
+//        newAllArr = newAllArr.filter({ model in
+//            // 把自己过滤掉  因为点赞和评论里也会包含自身的信息
+//            model.id != id
+//        })
+//        newAllArr = newAllArr.filter({ model in
+//            // 再过滤出非粉丝（业务需要）
+//            !followerIds.contains(model.id)
+//        })
+//        return newAllArr
     }
     
     /// 获取 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人的变化值
     /// - Returns: 变化值
     func getSecretAdmirersChange() -> Int {
         guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
-        let oldValue = oldUserInfo.getSecretAdmirers().count
-        let newValue = self.getSecretAdmirers().count
-        return newValue - oldValue
+        let value = self.secretAdmirersArr.count - oldUserInfo.secretAdmirersArr.count
+        return value
     }
     
     /// 获取 原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
     /// - Returns: 人员信息
     func getDeletedCommentsLikes() -> [DDCommonPeopleModel] {
-        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return [] }
-        var allDeletedLike = [DDCommonPeopleModel]() // 所有取消的点赞人
-        var allDeletedComments = [DDCommonPeopleModel]() // 所有取消的评论人
-        // 遍历老数据的帖子
-        oldUserInfo.posts.forEach { oldPost in
-            // 根据老数据帖子的id找到新帖子
-            if let newPost = self.posts.first(where: { $0.id == oldPost.id }) {
-                // 遍历老帖子的点赞
-                oldPost.likesList.forEach { oldLikeModel in
-                    // 在新帖子的点赞列表中找老帖子的点赞人是否存在
-                    if newPost.likesList.first(where: { $0.id == oldLikeModel.id }) == nil {
-                        // 不存在  就是oldLikeModel取消了点赞
-                        let oldLikeCommonModel = DDCommonPeopleModel(id: oldLikeModel.id,
-                                                                     profile_pic_url: oldLikeModel.profile_pic_url,
-                                                                     username: oldLikeModel.username,
-                                                                     full_name: oldLikeModel.full_name)
-                        allDeletedLike.append(oldLikeCommonModel)
-                    }
-                }
-                
-                oldPost.commentsList.forEach { oldCommentModel in
-                    // 在新帖子的评论列表中找老帖子的评论人是否存在
-                    if newPost.commentsList.first(where: { $0.user?.id ?? "" == oldCommentModel.user?.id ?? "" }) == nil {
-                        // 不存在  就是oldCommentModel删除了评论
-                        let oldCommentCommonModel = DDCommonPeopleModel(id: oldCommentModel.user?.id ?? "",
-                                                                        profile_pic_url: oldCommentModel.user?.profile_pic_url ?? "",
-                                                                        username: oldCommentModel.user?.username ?? "",
-                                                                        full_name: oldCommentModel.user?.full_name ?? "")
-                        allDeletedComments.append(oldCommentCommonModel)
-                    }
-                }
-                
+        
+        // 步骤①：从0-9随机生成一个数，如果小于3则返回空列表
+        let rollResult = Int.random(in: 0...9)
+        if rollResult < 3 {
+            return []
+        }
+        let lostFollowers = getLostFollowers().map {
+            DDCommonPeopleModel(id: $0.id,
+                                profile_pic_url: $0.profile_pic_url,
+                                username: $0.username,
+                                full_name: $0.full_name)
+        }
+        
+        let dontFollowBack = getDontFollowMeBack().map {
+            DDCommonPeopleModel(id: $0.id,
+                                profile_pic_url: $0.profile_pic_url,
+                                username: $0.username,
+                                full_name: $0.full_name)
+        }
+        
+        
+        // 步骤②：合并两个列表并去重
+        var uniqueUsers = lostFollowers + dontFollowBack
+        uniqueUsers = uniqueUsers.reduce(into: [DDCommonPeopleModel]()) { partialResult, model in
+            // 根据id去重
+            if !partialResult.contains(where: { $0.id == model.id }) {
+                partialResult.append(model)
             }
         }
-        let allModel = allDeletedLike + allDeletedComments
-        return allModel
+        
+        // 处理特殊情况
+        if uniqueUsers.isEmpty {
+            return []
+        }
+        
+        // 根据粉丝量确定选择范围
+        let selectionRange: ClosedRange<Int>
+        switch followers.count {
+        case 0..<1000:
+            selectionRange = 0...2  // (0, 1k) 粉丝
+        case 1000..<10000:
+            selectionRange = 1...5  // [1k, 10k) 粉丝
+        default:
+            selectionRange = 3...10 // ≥10k 粉丝
+        }
+        
+        // 计算实际要选择的数量
+        let maxPossible = min(selectionRange.upperBound, uniqueUsers.count)
+        let minRequired = selectionRange.lowerBound
+        let actualCount: Int
+        
+        // 对于≥10k粉丝的情况，确保至少返回3个（如果有足够用户）
+        if followers.count >= 10000 {
+            actualCount = max(minRequired, min(maxPossible, Int.random(in: selectionRange)))
+        } else {
+            actualCount = Int.random(in: selectionRange.lowerBound...maxPossible)
+        }
+        
+        // 随机选择用户
+        let peopleArr = uniqueUsers.shuffled().prefix(actualCount).map { $0 }
+        
+        return peopleArr
+        
     }
     
     /// 获取 原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量的变化值
@@ -567,83 +624,6 @@ extension DDUserInfo {
                                 full_name: $0.full_name)
         }
         return result
-        
-        
-        // 老逻辑
-//        var newFollowers = [DDCommonPeopleModel]()
-//        var newCommentsPeoples = [DDCommonPeopleModel]()
-//        var newLikePeoples = [DDCommonPeopleModel]()
-//        
-//        if let oldUserInfo = RealmDB.shared.getOldUserInfo() {
-//            
-//            let oldTotalLikePeoples = oldUserInfo.getTotalLikePeople() // 老数据的点赞人
-//            let oldTotalLikePeoplesIds = oldTotalLikePeoples.map { $0.id } // 老数据的点赞人的ids
-//            let totalLikePeoples = getTotalLikePeople() // 新数据的点赞人
-//            newLikePeoples = totalLikePeoples
-//                .filter { !oldTotalLikePeoplesIds.contains($0.id) }
-//                .map {
-//                    DDCommonPeopleModel(id: $0.id,
-//                                        profile_pic_url: $0.profile_pic_url,
-//                                        username: $0.username,
-//                                        full_name: $0.full_name)
-//                }
-//            
-//            let oldTotalCommentsPeoples = oldUserInfo.getTotalCommentsPeople() // 老数据的评论人
-//            let oldTotalCommentsPeoplesIds = oldTotalCommentsPeoples.map { $0.id } // 老数据的评论人的ids
-//            let totalCommentsPeoples = getTotalLikePeople() // 新数据的评论人
-//            newCommentsPeoples = totalCommentsPeoples
-//                .filter { !oldTotalCommentsPeoplesIds.contains($0.id) }
-//                .map {
-//                    DDCommonPeopleModel(id: $0.id,
-//                                        profile_pic_url: $0.profile_pic_url,
-//                                        username: $0.username,
-//                                        full_name: $0.full_name)
-//                }
-//            // 今天新增的粉丝
-//            newFollowers = getNewFollowers().map {
-//                DDCommonPeopleModel(id: $0.id,
-//                                    profile_pic_url: $0.profile_pic_url,
-//                                    username: $0.username,
-//                                    full_name: $0.full_name)
-//            }
-//            
-//        } else {
-//            // 所有点赞人
-//            newLikePeoples = getTotalLikePeople().map {
-//                DDCommonPeopleModel(id: $0.id,
-//                                    profile_pic_url: $0.profile_pic_url,
-//                                    username: $0.username,
-//                                    full_name: $0.full_name)
-//            }
-//            // 所有评论人
-//            newCommentsPeoples = getTotalLikePeople().map {
-//                DDCommonPeopleModel(id: $0.id,
-//                                    profile_pic_url: $0.profile_pic_url,
-//                                    username: $0.username,
-//                                    full_name: $0.full_name)
-//            }
-//            // 所有的粉丝
-//            newFollowers = followers.map {
-//                DDCommonPeopleModel(id: $0.id,
-//                                    profile_pic_url: $0.profile_pic_url,
-//                                    username: $0.username,
-//                                    full_name: $0.full_name)
-//            }
-//        }
-//        // 合并数组并去重
-//        var allArr = newFollowers + newCommentsPeoples + newLikePeoples
-//        allArr = allArr.reduce(into: [DDCommonPeopleModel]()) { partialResult, model in
-//            // 根据id去重
-//            if !partialResult.contains(where: { $0.id == model.id }) {
-//                partialResult.append(model)
-//            }
-//        }
-//        guard !allArr.isEmpty else { return [] }
-//        // 计算 40% 并四舍五入，至少取 1
-//        let desired = max(1, Int((Double(allArr.count) * 0.4).rounded()))
-//        // 先随机打乱数组，然后取前 [desired] 个元素
-//        let result = Array(allArr.shuffled().prefix(desired))
-//        return result
     }
     
     /// 获取主页访问量的变化值

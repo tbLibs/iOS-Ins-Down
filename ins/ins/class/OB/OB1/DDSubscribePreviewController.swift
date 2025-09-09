@@ -38,9 +38,21 @@ class DDSubscribePreviewController: DDViewController, SwiftUIable {
     /// 添加监听
     func addObservable() {
         
-        vm.clickContinue = { [weak self] in
+        vm.clickX = { [weak self] in
+            guard let self = self else { return }
             let vc = DDSubscribeViewController()
-            self?.navigationController?.pushViewController(vc, animated: true)
+            self.navigationController?.pushViewController(vc, animated: true)
+        }
+        
+        vm.clickContinue = { [weak self] in
+            guard let self = self else { return }
+            vm.clickPurchase { result in
+                if !result {
+                    let vc = DDSubscribeViewController()
+                    self.navigationController?.pushViewController(vc, animated: true)
+                }
+            }
+            
         }
         vm.clickTermsofUse = { [weak self] in
             
@@ -61,6 +73,9 @@ class DDSubscribePreviewController: DDViewController, SwiftUIable {
 class DDSubscribePreviewModel: DDSubscribeBasicViewModel {
     
     var arr = [SubscribePreviewTipModel]()
+    
+    /// 点击X
+    var clickX: (() -> Void)?
     
     /// 点击Continue
     var clickContinue: (() -> Void)?

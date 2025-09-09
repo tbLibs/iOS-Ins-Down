@@ -23,7 +23,7 @@ import RxCocoa
             .observe(on: MainScheduler.instance)
             .subscribe(onNext: { [weak self] _ in
                 guard let self = self else { return }
-                setLocalNoticeFor14Days(enumType: DDLogoutNoticeType.self)
+                setLocalNoticeFor14Days(enumType: DDLoginNoticeType.self)
             })
             .disposed(by: disposeBag)
         
@@ -39,10 +39,8 @@ import RxCocoa
     
     // 用于设置每天 17:00 发送通知，重复 14 天
     func setLocalNoticeFor14Days(enumType: any DDLocalNoticeAble.Type) {
-        let type = enumType.allCases.randomElement() as! (any DDLocalNoticeAble)
+        cancelAllLocalNotices()// 先取消所有推送
         let content = UNMutableNotificationContent()
-        content.title = type.title
-        content.body = type.content
         content.sound = .default
         content.userInfo = ["flag": "login/logout"]
 
@@ -51,7 +49,7 @@ import RxCocoa
         // 获取今天的 17:00 或下一天的 17:00（如果已过今天 17:00）
         let now = Date()
         var baseDateComponents = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: now)
-        if type is DDLogoutNoticeType {
+        if enumType is DDLogoutNoticeType.Type {
             // 未登录
             baseDateComponents.hour = 17
             baseDateComponents.minute = 0
@@ -70,11 +68,17 @@ import RxCocoa
         for dayOffset in 0..<14 {
             guard let triggerDate = calendar.date(byAdding: .day, value: dayOffset, to: startDate) else { continue }
 
+            let type = enumType.allCases.randomElement() as! (any DDLocalNoticeAble)
+            content.title = type.title
+            content.body = type.content
+            
             let components = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: triggerDate)
             let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: false)
 
             let identifier = "login_notice_\(UUID().uuidString)"
-            let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
+            let request = UNNotificationRequest(identifier: identifier,
+                                                content: content,
+                                                trigger: trigger)
             UNUserNotificationCenter.current().add(request) { error in
                 if let error = error {
                     debugPrint("Notification scheduling error: \(error.localizedDescription)")
