@@ -101,12 +101,25 @@ struct DDAnalyticsView: View {
                                                 bottomSheetPosition = .dynamic
                                             }
                                         }
+                                    // 黑色透明背景
+                                    Circle()
+                                        .trim(from: 0, to: 1)
+                                        .stroke(
+                                            AngularGradient(
+                                                gradient: Gradient(colors: vm.isLoading ? [Color.black.opacity(0.1)] : [Color.clear]),
+                                                center: .center
+                                            ),
+                                            style: StrokeStyle(lineWidth: 3, lineCap: .round)
+                                        )
+                                        .rotationEffect(.degrees(-90))  // 让进度从顶部开始
+                                        .frame(width: 80.zoom(), height: 80.zoom())
                                     
+                                    // 进度
                                     Circle()
                                         .trim(from: 0, to: min(max(vm.progress, 0), 1))  // 动态裁剪显示比例
                                         .stroke(
                                             AngularGradient(
-                                                gradient: Gradient(colors: vm.isLoading ? [Color(hex: "#30DFDD"), Color(hex: "#FFF8D4")] : [Color.clear]),
+                                                gradient: Gradient(colors: vm.isLoading ? [Color(hex: "#74FFC8")] : [Color.clear]),
                                                 center: .center
                                             ),
                                             style: StrokeStyle(lineWidth: 3, lineCap: .round)
@@ -275,11 +288,14 @@ struct DDAnalyticsView: View {
                         // 刷新的btn
                         RoundedRectangle(cornerRadius: 30.zoom())
                             .fill(
-                                LinearGradient(colors: [Color(hex: "#94D6FF"),
-                                                        Color(hex: "#E8F0FF"),
-                                                        Color(hex: "#FFB2E6"),
-                                                        Color(hex: "#906CFF")],
-                                               startPoint: .leading, endPoint: .trailing)
+                                vm.isLoading ?
+                                LinearGradient(colors: [Color(hex: "#D9D9D9")],
+                                               startPoint: .leading, endPoint: .trailing) :
+                                    LinearGradient(colors: [Color(hex: "#94D6FF"),
+                                                            Color(hex: "#E8F0FF"),
+                                                            Color(hex: "#FFB2E6"),
+                                                            Color(hex: "#906CFF")],
+                                                   startPoint: .leading, endPoint: .trailing)
                             )
                             .frame(width: 217.zoom(), height: 60.zoom())
                             .overlay(content: {
@@ -290,6 +306,10 @@ struct DDAnalyticsView: View {
                             .overlay(content: {
                                 VStack {
                                     HStack {
+                                        if vm.isLoading {
+                                            ProgressView()
+                                        }
+                                        
                                         Text(vm.isLoading ? "Updating" : "Update Analysis")
                                             .font(.system(size: 16.zoom(), weight: .semibold))
                                             .foregroundStyle(Color(hex: "#010101"))
