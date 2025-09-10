@@ -66,6 +66,12 @@ struct DDOB1View: View {
                     print(newValue)
                     let model = vm.dataArr[newValue]
                     vm.startPlay(model: model)
+                    if selectedIndex == 1 {
+                        DDBurialPoint.shared.pageName("insios_OB2_intro2")
+                    }
+                    if selectedIndex == 2 {
+                        DDBurialPoint.shared.pageName("insios_OB2_intro3")
+                    }
                 }
                 
                 Button {

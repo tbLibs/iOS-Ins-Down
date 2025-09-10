@@ -87,6 +87,10 @@ struct DDSubscribePreview: View {
                     .padding(.top, 10.zoom())
                     
                     Button {
+                        DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "click_sub",
+                                                                                    "source": "obpaywall",
+                                                                                    "type": "week",
+                                                                                    "product_id": weekly4_99])
                         vm.clickContinue?()
                     } label: {
                         Text("Continue".local())

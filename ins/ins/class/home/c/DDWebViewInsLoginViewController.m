@@ -157,6 +157,7 @@
                 [self dismissViewControllerAnimated:YES completion:^{
                     // 发送通知
                     [[NSNotificationCenter defaultCenter] postNotificationName:@"Ins_Login_Success" object:nil];
+                    [[DDBurialPoint shared] coreAction:@"login_success"];
                     if(self.callBack){
                         self.callBack();
                     }

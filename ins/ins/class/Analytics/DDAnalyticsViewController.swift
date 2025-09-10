@@ -49,13 +49,17 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
                 DDRoute.shared.toLoginGuide()
             }
+            DDBurialPoint.shared.pageName("insios_analytics_unlogged")
         } else if !DDVipTool.isVip {
-            // 展示内购页
-//            vm.isShowVipPop = true
-            vm.getAnalyticsData()
-        } else {
+            vm.burialPointType = .coldStart
             // 获取数据
             vm.getAnalyticsData()
+            DDBurialPoint.shared.pageName("insios_analytics_logged")
+        } else {
+            vm.burialPointType = .coldStart
+            // 获取数据
+            vm.getAnalyticsData()
+            DDBurialPoint.shared.pageName("insios_analytics_logged")
         }
     }
     
@@ -63,13 +67,14 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 去粉丝页面
         vm.goFollowersView = { [weak self] in
             guard let self = self else { return }
+            DDBurialPoint.shared.coreAction("ins_click_followers")
             let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
             if isLogin == false {
                 // 没有登录  跳登录引导页
                 DDRoute.shared.toLoginGuide()
                 return
             }
-            
+            DDBurialPoint.shared.pageName("insios_userlist_followers")
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Followers".local()
@@ -82,13 +87,14 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 去我的关注页面
         vm.goFollowingView = { [weak self] in
             guard let self = self else { return }
+            DDBurialPoint.shared.coreAction("ins_click_following")
             let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
             if isLogin == false {
                 // 没有登录  跳登录引导页
                 DDRoute.shared.toLoginGuide()
                 return
             }
-            
+            DDBurialPoint.shared.pageName("insios_userlist_following")
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = "Following".local()
@@ -138,6 +144,40 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         vm.goPeopleView = { [weak self] type in
             guard let self = self else { return }
             
+            switch type {
+            case .dailyNewFollowers:
+                // 新增粉丝
+                DDBurialPoint.shared.coreAction("ins_click_new")
+            case .dailyLostFollowers:
+                // 取关的粉丝
+                DDBurialPoint.shared.coreAction("ins_click_lost")
+            case .dailyProfileVisitors:
+                // 主页访问量
+                DDBurialPoint.shared.coreAction("ins_click_visitor")
+            case .dontFollowMeBack:
+                // 当前账号关注、但未关注当前账号的用户
+                DDBurialPoint.shared.coreAction("ins_click_notfollowback")
+            case .iDontFollowBack:
+                // 关注当前账号、但当前账号未关注的用户
+                DDBurialPoint.shared.coreAction("ins_click_idontfollow")
+            case .whoBlockedMe:
+                // 谁拉黑我
+                DDBurialPoint.shared.coreAction("ins_click_blockme")
+            case .blockedByMe:
+                // 当前账号屏蔽的用户
+                DDBurialPoint.shared.coreAction("ins_click_iblock")
+            case .secretAdmirers:
+                // 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
+                DDBurialPoint.shared.coreAction("ins_click_admire")
+            case .mutualFollowing:
+                // 当前账号关注的用户中、也关注了当前账号的用户
+                DDBurialPoint.shared.coreAction("ins_click_mutual")
+            case .deletedCommentsLikes:
+                // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
+                DDBurialPoint.shared.coreAction("ins_click_delete")
+            }
+            
+            
             let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
             if isLogin == false {
                 // 没有登录  跳登录引导页
@@ -153,33 +193,43 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             case .dailyNewFollowers:
                 // 新增粉丝
                 vc.peopleArr = userInfo.getNewFollowers()
+                DDBurialPoint.shared.pageName("insios_userlist_new")
             case .dailyLostFollowers:
                 // 取关的粉丝
                 vc.peopleArr = userInfo.getLostFollowers()
+                DDBurialPoint.shared.pageName("insios_userlist_lost")
             case .dailyProfileVisitors:
                 // 主页访问量
-                vc.peopleArr = userInfo.getDailyProfileVisitors()
+                vc.peopleArr = userInfo.dailyProfileVisitorsList.map{ $0 }
+                DDBurialPoint.shared.pageName("insios_userlist_visitor")
             case .dontFollowMeBack:
                 // 当前账号关注、但未关注当前账号的用户
                 vc.peopleArr = userInfo.getDontFollowMeBack()
+                DDBurialPoint.shared.pageName("insios_userlist_notfollowback")
             case .iDontFollowBack:
                 // 关注当前账号、但当前账号未关注的用户
                 vc.peopleArr = userInfo.getIdontFollowBack()
+                DDBurialPoint.shared.pageName("insios_userlist_idontfollow")
             case .whoBlockedMe:
                 // 谁拉黑我
-                vc.peopleArr = userInfo.getWhoBlockedMe()
+                vc.peopleArr = userInfo.whoBlockedMeList.map{ $0 }
+                DDBurialPoint.shared.pageName("insios_userlist_blockme")
             case .blockedByMe:
                 // 当前账号屏蔽的用户
                 vc.peopleArr = userInfo.blockedArr.map{ $0 }
+                DDBurialPoint.shared.pageName("insios_userlist_iblock")
             case .secretAdmirers:
                 // 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
                 vc.peopleArr = userInfo.getSecretAdmirers()
+                DDBurialPoint.shared.pageName("insios_userlist_admire")
             case .mutualFollowing:
                 // 当前账号关注的用户中、也关注了当前账号的用户
                 vc.peopleArr = userInfo.getMutualFollowing()
+                DDBurialPoint.shared.pageName("insios_userlist_mutual")
             case .deletedCommentsLikes:
                 // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
                 vc.peopleArr = userInfo.deletedCommentsLikesList.map{ $0 }
+                DDBurialPoint.shared.pageName("insios_userlist_delete")
             }
             self.navigationController?.pushViewController(vc, animated: true)
         }
@@ -195,15 +245,30 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // ins 登录成功
         NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLoginSuccess), object: nil, queue: .main) { [weak self] _ in
             guard let self = self else { return }
+            vm.burialPointType = .login
             vm.getAnalyticsData()
+            DDBurialPoint.shared.pageName("insios_analytics_logged")
+        }
+        
+        // 退出登录
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLogout), object: nil, queue: .main) { _ in
+            DDBurialPoint.shared.pageName("insios_analytics_unlogged")
         }
         
     }
 
 }
 
+enum DDBurialPointType {
+        //登录    冷启动     手动点击
+    case login, coldStart, manual, none
+}
+
 // MARK: Stories的ViewModel
 class DDAnalyticsViewModel: ObservableObject {
+    
+    /// 埋点的类型
+    var burialPointType: DDBurialPointType = .none
     
     /// 用户信息
     @Published var userInfo = DDUserInfo()
@@ -279,6 +344,16 @@ class DDAnalyticsViewModel: ObservableObject {
             if !DDVipTool.isVip {
                 self.isShowVipPop = true
             }
+            if burialPointType == .login {
+                DDBurialPoint.shared.coreAction("ins_update_login")
+            }
+            if burialPointType == .coldStart {
+                DDBurialPoint.shared.coreAction("ins_update_coldstart")
+            }
+            if burialPointType == .manual {
+                DDBurialPoint.shared.coreAction("ins_update_manual")
+            }
+            burialPointType = .none
         } fail: {
             self.isLoading = false
         }
@@ -299,7 +374,7 @@ class DDAnalyticsViewModel: ObservableObject {
                 model.changeValue = userInfo.getLostFollowers().count
             case .dailyProfileVisitors:
                 // 主页访问量
-                model.curValue = userInfo.getDailyProfileVisitors().count
+                model.curValue = userInfo.dailyProfileVisitorsList.count
                 model.changeValue = userInfo.getDailyProfileVisitorsChange()
             case .dontFollowMeBack:
                 // 当前账号关注、但未关注当前账号的用户
@@ -341,6 +416,7 @@ class DDAnalyticsViewModel: ObservableObject {
             // 没有登录  跳登录引导页
             DDRoute.shared.toLogin()
         } else {
+            burialPointType = .manual
             getAnalyticsData()
         }
     }

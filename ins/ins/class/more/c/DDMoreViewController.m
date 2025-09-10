@@ -32,6 +32,7 @@
     [super viewDidLoad];
     self.navigationItem.title = STRING(@"More_More");
     [self initUI];
+    [[DDBurialPoint shared] pageName:@"insios_more"];
 }
 -(void)initUI{
     [self.view addSubview:self.tableView];

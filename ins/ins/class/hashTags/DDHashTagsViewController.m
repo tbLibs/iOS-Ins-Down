@@ -26,6 +26,7 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     [[ThinkingAnalyticsSDK sharedInstance] track:@"enter_hashtags"];
+    [[DDBurialPoint shared] pageName:@"insios_hashtag"];
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -160,6 +161,7 @@
     [self.view endEditing:YES];
 }
 -(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    [[DDBurialPoint shared] coreAction:@"ins_hashtag_search"];
     NSString *str = [textField.text sui_delstrBlankAndWrapInHeadTail];
     if(str.length == 0){
         //       JDStatusBarNotificati

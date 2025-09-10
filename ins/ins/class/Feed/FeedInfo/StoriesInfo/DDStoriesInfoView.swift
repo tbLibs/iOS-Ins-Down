@@ -63,6 +63,7 @@ struct DDStoriesInfoView: View {
                                                endPoint: .bottom))
                 }
                 .onTapGesture {
+                    DDBurialPoint.shared.coreAction("ins_jumptoins_frompost")
                     DDRoute.shared.toInstagramFor(username: DDCommon.shared.userInfo.username)
                 }
             }

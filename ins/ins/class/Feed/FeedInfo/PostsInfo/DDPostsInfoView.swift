@@ -142,6 +142,7 @@ struct DDPostsInfoView: View {
                                                endPoint: .bottom))
                 }
                 .onTapGesture {
+                    DDBurialPoint.shared.coreAction("ins_jumptoins_frompost")
                     DDRoute.shared.toInstagramPostFor(mediaId: vm.postInfo.id)
                 }
             }

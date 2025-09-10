@@ -607,7 +607,7 @@ extension DDUserInfo {
     /// 变化值
     func getWhoBlockedMeChange() -> Int {
         guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
-        let changeValue = getWhoBlockedMe().count - oldUserInfo.getWhoBlockedMe().count
+        let changeValue = whoBlockedMeList.count - oldUserInfo.whoBlockedMeList.count
         return changeValue
     }
     
@@ -630,7 +630,7 @@ extension DDUserInfo {
     /// - Returns: 变化值
     func getDailyProfileVisitorsChange() -> Int {
         guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
-        let changeValue = getDailyProfileVisitors().count - oldUserInfo.getDailyProfileVisitors().count
+        let changeValue = dailyProfileVisitorsList.count - oldUserInfo.dailyProfileVisitorsList.count
         return changeValue
     }
     

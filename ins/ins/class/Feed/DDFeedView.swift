@@ -57,6 +57,18 @@ struct DDFeedView: View {
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: .never))
+            .onChange(of: selectStatus) { newValue in
+                print(newValue)
+                let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+                if isLogin == true {
+                    if selectStatus == .Posts {
+                        DDBurialPoint.shared.pageName("insios_stories_postlist")
+                    } else {
+                        DDBurialPoint.shared.pageName("insios_stories_storylist")
+                    }
+                    
+                }
+            }
         }
         .background(.hex("#010101"))
         .ignoresSafeArea()
@@ -65,6 +77,7 @@ struct DDFeedView: View {
             if isLogin == false {
                 // 没有登录  跳登录提示页
                 vm.isShowoLoginPop = true
+                DDBurialPoint.shared.pageName("insios_stories_unlogged")
             }
         })
         .fullScreenCover(isPresented: $vm.isShowoLoginPop, content: {

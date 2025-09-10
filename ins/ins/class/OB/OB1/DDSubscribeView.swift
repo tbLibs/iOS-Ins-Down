@@ -67,9 +67,20 @@ struct DDSubscribeView: View {
                     .padding(.top, 10.zoom())
                     
                     Button {
-                        vm.clickPurchase { _ in }
+                        DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "click_sub",
+                                                                                    "source": "howftwork",
+                                                                                    "type": "week",
+                                                                                    "product_id": weekly4_99])
+                        vm.clickPurchase { res in
+                            if res {
+                                DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "sub_success",
+                                                                                            "source": "howftwork",
+                                                                                            "type": "week",
+                                                                                            "product_id": weekly4_99])
+                            }
+                        }
                     } label: {
-                        Text("Get it Now!".local())
+                        Text("Get it Now!")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .foregroundStyle(.white)
                             .font(.system(size: 16, weight: .semibold))

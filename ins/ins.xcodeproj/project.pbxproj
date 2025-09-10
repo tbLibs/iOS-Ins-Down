@@ -83,6 +83,7 @@
 		4BDF32C62E530010001AFE5D /* ArmchairTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32C52E530010001AFE5D /* ArmchairTool.swift */; };
 		4BDF32C82E53201C001AFE5D /* SwiftUI+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */; };
 		4BDF32CB2E54211F001AFE5D /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 4BDF32CA2E54211F001AFE5D /* Kingfisher */; };
+		4BFC84E42E71780600AAE9E2 /* DDBurialPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFC84E32E71780600AAE9E2 /* DDBurialPoint.swift */; };
 		8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852582992AA56B3300CB83BB /* DDRepostViewController.m */; };
 		8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */; };
 		85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */; };
@@ -346,6 +347,7 @@
 		4BDF32C32E52F2FB001AFE5D /* DDSubscribeBasicViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDSubscribeBasicViewModel.swift; sourceTree = "<group>"; };
 		4BDF32C52E530010001AFE5D /* ArmchairTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmchairTool.swift; sourceTree = "<group>"; };
 		4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI+Ex.swift"; sourceTree = "<group>"; };
+		4BFC84E32E71780600AAE9E2 /* DDBurialPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDBurialPoint.swift; sourceTree = "<group>"; };
 		6ABC011DD7EA787CEAF54D52 /* Pods-ins.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.release.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.release.xcconfig"; sourceTree = "<group>"; };
 		852582992AA56B3300CB83BB /* DDRepostViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDRepostViewController.m; sourceTree = "<group>"; };
 		8525829D2AA5745B00CB83BB /* DDUserDeafultTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDUserDeafultTool.h; sourceTree = "<group>"; };
@@ -734,8 +736,8 @@
 		4B0F4DCF2E60537C00F72588 /* FeedInfo */ = {
 			isa = PBXGroup;
 			children = (
-				4B13495F2E654A8D00B5F788 /* StoriesInfo */,
 				4B13495E2E6548AB00B5F788 /* PostsInfo */,
+				4B13495F2E654A8D00B5F788 /* StoriesInfo */,
 			);
 			path = FeedInfo;
 			sourceTree = "<group>";
@@ -1669,6 +1671,7 @@
 				8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */,
 				85D300F72AC2BC440020428D /* DDIAPTool.h */,
 				85D300F82AC2BC440020428D /* DDIAPTool.m */,
+				4BFC84E32E71780600AAE9E2 /* DDBurialPoint.swift */,
 			);
 			path = tool;
 			sourceTree = "<group>";
@@ -2068,6 +2071,7 @@
 				859300A72A7BA4F500CD17E7 /* DDMenuViewController.m in Sources */,
 				4BDF32C82E53201C001AFE5D /* SwiftUI+Ex.swift in Sources */,
 				4B91FB3C2E49A02100F04749 /* DDApiManage.swift in Sources */,
+				4BFC84E42E71780600AAE9E2 /* DDBurialPoint.swift in Sources */,
 				4B91FB3D2E49A02100F04749 /* DDApiHandle.swift in Sources */,
 				4B91FB3F2E49A02100F04749 /* DDApiResponse.swift in Sources */,
 				4B91FB402E49A02100F04749 /* DDRequest.swift in Sources */,

@@ -102,7 +102,7 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
                 return
             }
         }
-        
+        DDBurialPoint.shared.coreAction("ins_userlist_followbtn")
         if item.isFollowed == true {
             unFollowUser(item: item)
         } else {
@@ -129,7 +129,7 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
                 return
             }
         }
-        
+        DDBurialPoint.shared.coreAction("ins_jumptoins_fromuserlist")
         DDRoute.shared.toInstagramFor(username: username)
     }
     

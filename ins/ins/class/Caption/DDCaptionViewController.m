@@ -25,6 +25,7 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     [[ThinkingAnalyticsSDK sharedInstance] track:@"enter_caption"];
+    [[DDBurialPoint shared] pageName:@"insios_aicaption"];
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -128,6 +129,7 @@
     [self.view endEditing:YES];
 }
 -(BOOL)textFieldShouldReturn:(UITextField *)textField{
+    [[DDBurialPoint shared] coreAction:@"ins_caption_search"];
     NSString *str = [textField.text sui_delstrBlankAndWrapInHeadTail];
     if(str.length == 0){
         [self.view makeToast:STRING(@"Toast_pleaseEnter") duration:2.0 position:CSToastPositionCenter];
@@ -203,7 +205,7 @@
             
             [MBProgressHUD hideHUDForView:self.view animated:YES];
             
-            
+            [[DDBurialPoint shared] coreAction:@"ins_caption_search_return"];
             
             NSString *des_string = [[NSString alloc] initWithData:responseObject encoding:NSUTF8StringEncoding];
             NSString *json_string= [ASDESTools GPTdecodeDesCBCWithString:des_string];

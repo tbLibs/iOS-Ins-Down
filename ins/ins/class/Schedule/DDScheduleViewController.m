@@ -30,7 +30,7 @@
 //    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];
     [self initdata];
     [self initUI];
-    
+    [[DDBurialPoint shared] pageName:@"insios_scheduled"];
 }
 -(void)goMenu{
     

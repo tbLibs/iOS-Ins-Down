@@ -118,6 +118,8 @@
         [self presentViewController:vc animated:YES completion:nil];
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"isNotShowGuide"];
         [[NSUserDefaults standardUserDefaults] synchronize];
+        
+        [[DDBurialPoint shared] pageName:@"insios_OB1_intro3"];
         return;
     }
     self.currentIndex+=1;
@@ -125,6 +127,13 @@
 }
 
 -(void)refreshViewByIndex{
+    if (self.currentIndex == 0) {
+        [[DDBurialPoint shared] pageName:@"insios_OB1_intro1"];
+    } else if (self.currentIndex == 1) {
+        [[DDBurialPoint shared] pageName:@"insios_OB1_intro2"];
+    }
+    
+    
     self.introLab.text=self.titleArr[self.currentIndex];
     self.introView.image=[UIImage imageNamed:self.imgArr[self.currentIndex]];
 }

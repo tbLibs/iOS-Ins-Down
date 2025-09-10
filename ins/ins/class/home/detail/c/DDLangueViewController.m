@@ -28,6 +28,7 @@
     [self.tableView scrollToRowAtIndexPath:indexPath
                                 atScrollPosition:UITableViewScrollPositionMiddle
                                         animated:YES];
+    [[DDBurialPoint shared] pageName:@"insios_language"];
 }
 -(void)initData{
     __weak typeof(self)weakself = self;

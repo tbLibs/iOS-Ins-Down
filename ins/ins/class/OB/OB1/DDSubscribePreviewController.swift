@@ -19,6 +19,9 @@ class DDSubscribePreviewController: DDViewController, SwiftUIable {
         commonInit()
         addObservable()
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
+        DDBurialPoint.shared.pageName("insios_paywall_OB2")
+        DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "enter_paywall",
+                                                                    "source": "obpaywall"])
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -52,6 +55,11 @@ class DDSubscribePreviewController: DDViewController, SwiftUIable {
                 if !result {
                     let vc = DDSubscribeViewController()
                     self.navigationController?.pushViewController(vc, animated: true)
+                } else {
+                    DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "sub_success",
+                                                                                "source": "obpaywall",
+                                                                                "type": "week",
+                                                                                "product_id": weekly4_99])
                 }
             }
             

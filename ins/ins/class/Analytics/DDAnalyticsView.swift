@@ -466,6 +466,7 @@ struct DDAnalyticsView: View {
         .alert("All your data will be deleted locally. Are you sure to continue?", isPresented: $vm.isShowLogoutAlert, actions: {
             Button("Cancel", role: .cancel) {}
             Button("Continue", role: .destructive) {
+                DDBurialPoint.shared.coreAction("ins_manual_logout")
                 vm.logout()
             }
         })

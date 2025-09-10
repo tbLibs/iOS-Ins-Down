@@ -51,6 +51,7 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     [[ThinkingAnalyticsSDK sharedInstance] track:@"enter_respot"];
+    [[DDBurialPoint shared] pageName:@"insios_repost_postdetail"];
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
@@ -122,6 +123,7 @@
         };
         
         [[ThinkingAnalyticsSDK sharedInstance] track:@"click_scheduie"];
+        [[DDBurialPoint shared] coreAction:@"ins_repost_scheduled"];
     }];
     
     
@@ -153,6 +155,9 @@
 //        NSString *topPath = [[DDCacheTool shareInstance] repostedfullPath:model.display_url];
 //        [[DDCacheTool shareInstance] moveItemAtPath:fullPath toPath:topPath overwrite:YES error:nil];
 //    }
+    
+    [[DDBurialPoint shared] coreAction:@"ins_repost_post"];
+    
     NSString *repostStr = @"";
     if( self.headView.markPositionStyle == MarkPosition_NoWatermark){
         repostStr = @"no watermark";

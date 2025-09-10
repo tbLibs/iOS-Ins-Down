@@ -21,6 +21,7 @@
 -(void)viewWillAppear:(BOOL)animated{
     [super viewWillAppear:animated];
     [[ThinkingAnalyticsSDK sharedInstance] track:@"enter_caption"];
+    [[DDBurialPoint shared] pageName:@"insios_repost_editcaption"];
 }
 - (void)viewDidLoad {
     [super viewDidLoad];

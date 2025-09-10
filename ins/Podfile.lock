@@ -197,22 +197,22 @@ PODS:
   - SDWebImage/Core (5.15.8)
   - SnapKit (5.7.1)
   - Then (3.0.0)
-  - ThinkingSDK (2.8.3.2):
-    - ThinkingSDK/Main (= 2.8.3.2)
-  - ThinkingSDK/Base (2.8.3.2):
-    - ThinkingSDK/Core
-    - ThinkingSDK/Extension
-    - ThinkingSDK/Util
-  - ThinkingSDK/Core (2.8.3.2)
-  - ThinkingSDK/Extension (2.8.3.2):
-    - ThinkingSDK/Core
-  - ThinkingSDK/iOS (2.8.3.2):
-    - ThinkingSDK/Base
-  - ThinkingSDK/Main (2.8.3.2):
+  - ThinkingDataCore (1.2.2):
+    - ThinkingDataCore/Main (= 1.2.2)
+  - ThinkingDataCore/iOS (1.2.2)
+  - ThinkingDataCore/Main (1.2.2):
+    - ThinkingDataCore/iOS
+    - ThinkingDataCore/OSX
+    - ThinkingDataCore/tvOS
+    - ThinkingDataCore/versionOS
+    - ThinkingDataCore/watchOS
+  - ThinkingSDK (3.1.3):
+    - ThinkingSDK/Main (= 3.1.3)
+  - ThinkingSDK/iOS (3.1.3):
+    - ThinkingDataCore (= 1.2.2)
+  - ThinkingSDK/Main (3.1.3):
     - ThinkingSDK/iOS
     - ThinkingSDK/OSX
-  - ThinkingSDK/Util (2.8.3.2):
-    - ThinkingSDK/Core
   - Toast (4.1.1)
   - Toast-Swift (5.1.1)
   - UIAdapter (1.4.0):
@@ -262,7 +262,7 @@ DEPENDENCIES:
   - SDWebImage
   - SnapKit
   - Then
-  - ThinkingSDK
+  - ThinkingSDK (~> 3.1.0)
   - Toast
   - Toast-Swift
   - UIAdapter
@@ -315,6 +315,7 @@ SPEC REPOS:
     - SDWebImage
     - SnapKit
     - Then
+    - ThinkingDataCore
     - ThinkingSDK
     - Toast
     - Toast-Swift
@@ -381,7 +382,8 @@ SPEC CHECKSUMS:
   SDWebImage: cb032eba469c54e0000e78bcb0a13cdde0a52798
   SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
   Then: 844265ae87834bbe1147d91d5d41a404da2ec27d
-  ThinkingSDK: 9ab775360006d73e87a1a760b087e44d19a8b2e8
+  ThinkingDataCore: 696567a978c47e918da8a62e64e7dffa49584af5
+  ThinkingSDK: d8302b77997b13e0e62d4022e7648cd9b54248b6
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   Toast-Swift: 7a03a532afe3a560d4044bc7c237e2864d295173
   UIAdapter: 81dd1efbab6c0d092ac0d02e12a3c6b84e3c3c99
@@ -391,6 +393,6 @@ SPEC CHECKSUMS:
   YYModel: 2a7fdd96aaa4b86a824e26d0c517de8928c04b30
   YYText: 5c461d709e24d55a182d1441c41dc639a18a4849
 
-PODFILE CHECKSUM: 935ed9a98c5a9c9513f0dcc827d9a85f02026ddf
+PODFILE CHECKSUM: 84e8d3579cefe2ea8bb5c776a90f79aa6829a53b
 
 COCOAPODS: 1.16.2

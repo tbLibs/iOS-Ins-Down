@@ -19,6 +19,9 @@ class DDSubscribeViewController: DDViewController, SwiftUIable {
         commonInit()
         addObservable()
         self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
+        DDBurialPoint.shared.pageName("insios_paywall_howftwork")
+        DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "enter_paywall",
+                                                                    "source": "howftwork"])
     }
     
     override func viewWillAppear(_ animated: Bool) {

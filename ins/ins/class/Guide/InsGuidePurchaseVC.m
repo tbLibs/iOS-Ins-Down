@@ -22,6 +22,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{ @"source": @"firstInstall"}];
+    [[DDBurialPoint shared] pageName:@"insios_OB1_intro4"];
     UIImageView *imgView=[[UIImageView alloc]initWithImage:[UIImage imageNamed:@"bg_guidepage"]];
     [self.view addSubview:imgView];
     [imgView mas_makeConstraints:^(MASConstraintMaker *make) {

@@ -124,6 +124,8 @@ typedef void(^DownloadCompletionBlock)(void);
 }
 - (void)viewDidLoad {
     [super viewDidLoad];
+    [[DDBurialPoint shared] pageName:@"insios_repost"];
+    
     [self initNav];
     [self initData];
     [self initUI];
@@ -154,6 +156,7 @@ typedef void(^DownloadCompletionBlock)(void);
     self.navigationItem.title = STRING(@"RepostVideo_RepostVideo");
 //    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];
     [[JTNavigationRightView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"ins"] andNavi:self andblock:^{
+        [[DDBurialPoint shared] coreAction:@"ins_repost_toins"];
         if([[UIApplication sharedApplication] canOpenURL:[NSURL URLWithString:@"https://www.instagram.com"]]){
             [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://www.instagram.com"] options:@{} completionHandler:nil];
         }
@@ -2648,6 +2651,7 @@ typedef void(^DownloadCompletionBlock)(void);
 
 #pragma mark --  刷新界面
 -(void)completeReloadTableView:(DDRepostModel *)model{
+    [[DDBurialPoint shared] coreAction:@"ins_repost_getnew_success"];
     self.isLoading = NO;
     [self.activeArray removeObjectAtIndex:0];
     [self.activeArray insertObject:model atIndex:0];

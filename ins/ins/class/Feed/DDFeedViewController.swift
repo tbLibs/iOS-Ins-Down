@@ -37,12 +37,14 @@ class DDFeedViewController: DDViewController, SwiftUIable {
     func addObservable() {
         vm.clickPostsItem = { [weak self] post in
             guard let self = self else { return }
+            DDBurialPoint.shared.pageName("insios_stories_postdetail")
             let vc = DDPostsInfoViewController()
             vc.postInfo = post
             self.navigationController?.pushViewController(vc, animated: true)
         }
         vm.clickStoriesItem = { [weak self] stories in
             guard let self = self else { return }
+            DDBurialPoint.shared.pageName("insios_stories_storydetail")
             let vc = DDStoriesInfoViewController()
             vc.storiesInfo = stories
             self.navigationController?.pushViewController(vc, animated: true)
@@ -205,7 +207,7 @@ class DDFeedViewModel: ObservableObject {
     func clickLogin() {
         isShowoLoginPop = false
         DDCommon.shared.ddTabBarController.selectedIndex = 0
-        DispatchQueue.main.asyncAfter(deadline: .now()+0.1) {
+        DispatchQueue.main.asyncAfter(deadline: .now()+0.2) {
             DDRoute.shared.toLogin()
         }
         

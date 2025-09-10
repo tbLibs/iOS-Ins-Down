@@ -19,7 +19,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     [self initUI];
-   
+    [[DDBurialPoint shared] pageName:@"insios_hashtag"];
 }
 -(void)initUI{
     [self.view addSubview:self.tableView];

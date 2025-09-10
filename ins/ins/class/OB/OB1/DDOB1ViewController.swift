@@ -18,6 +18,7 @@ class DDOB1ViewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
+        DDBurialPoint.shared.pageName("insios_OB2_intro1")
     }
     
     override func viewWillAppear(_ animated: Bool) {

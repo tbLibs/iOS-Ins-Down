@@ -42,7 +42,7 @@ class DDOBSubsciptController: DDViewController {
     var dataSource: [DDOBSubsciptModel] = [DDOBSubsciptModel]()
     
     let termsBtn = UIButton(type: .custom).then { btn in
-        btn.setTitle("Terms of Use", for: .normal)
+        btn.setTitle("Terms of Use".local(), for: .normal)
         btn.titleLabel?.font = .systemFont(ofSize: 10.zoom())
         btn.setTitleColor(UIColor(hex: "#7A7A7A"), for: .normal)
     }
@@ -52,7 +52,7 @@ class DDOBSubsciptController: DDViewController {
     }
     
     let pricacyBtn = UIButton(type: .custom).then { btn in
-        btn.setTitle("Privacy Policy", for: .normal)
+        btn.setTitle("Privacy Policy".local(), for: .normal)
         btn.titleLabel?.font = .systemFont(ofSize: 10.zoom())
         btn.setTitleColor(UIColor(hex: "#7A7A7A"), for: .normal)
     }
@@ -119,6 +119,10 @@ class DDOBSubsciptController: DDViewController {
         commonInit()
         addSubscript()
         getProductPrice()
+        
+        DDBurialPoint.shared.pageName("insios_paywall_inapp")
+        DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "enter_paywall",
+                                                                    "source": "inapp"])
     }
     
     func commonInit() {
@@ -139,7 +143,7 @@ class DDOBSubsciptController: DDViewController {
         }
         
         view.addSubview(restoreBtn)
-        restoreBtn.setTitle("Restore", for: .normal)
+        restoreBtn.setTitle("Restore".local(), for: .normal)
         restoreBtn.setTitleColor(UIColor.white.withAlphaComponent(0.4), for: .normal)
         restoreBtn.titleLabel?.font = .systemFont(ofSize: 15.zoom())
         restoreBtn.snp.makeConstraints { make in
@@ -149,7 +153,7 @@ class DDOBSubsciptController: DDViewController {
         }
         
         let topLabel = UILabel()
-        topLabel.text = "Unlock All Features"
+        topLabel.text = "Unlock All Features".local()
         topLabel.textColor = .white
         topLabel.font = .systemFont(ofSize: 30.zoom(), weight: .semibold)
         topLabel.textAlignment = .center
@@ -191,7 +195,7 @@ class DDOBSubsciptController: DDViewController {
         
         view.addSubview(continueBtn)
         continueBtn.addCornerRadius(16)
-        continueBtn.setTitle("Continue", for: .normal)
+        continueBtn.setTitle("Continue".local(), for: .normal)
         continueBtn.titleLabel?.font = .systemFont(ofSize: 15.zoom(), weight: .semibold)
         continueBtn.backgroundColor = UIColor(hex: "#0A84FF")
         continueBtn.isSelected = false
@@ -231,7 +235,7 @@ class DDOBSubsciptController: DDViewController {
         }
         
         monthView.addSubview(monthOneLabel)
-        monthOneLabel.text = "Monthly Access"
+        monthOneLabel.text = "Monthly Access".local()
         monthOneLabel.font = .systemFont(ofSize: 14.zoom(), weight: .semibold)
         monthOneLabel.textColor = .white
         monthOneLabel.snp.makeConstraints { make in
@@ -242,7 +246,7 @@ class DDOBSubsciptController: DDViewController {
         }
         
         monthView.addSubview(monthTwoLabel)
-        monthTwoLabel.text = "Unlimited time"
+        monthTwoLabel.text = "Unlimited time".local()
         monthTwoLabel.font = .systemFont(ofSize: 11.zoom())
         monthTwoLabel.textColor = .white
         monthTwoLabel.snp.makeConstraints { make in
@@ -265,7 +269,7 @@ class DDOBSubsciptController: DDViewController {
         
         
         weekTipLabel.textAlignment = .center
-        weekTipLabel.text = "Most popular"
+        weekTipLabel.text = "Most popular".local()
         weekTipLabel.backgroundColor = UIColor(hex: "#FFDB00")
         weekTipLabel.textColor = UIColor.black
         weekTipLabel.font = .systemFont(ofSize: 9.zoom(), weight: .bold)
@@ -298,7 +302,7 @@ class DDOBSubsciptController: DDViewController {
         }
         
         weekView.addSubview(weekOneLabel)
-        weekOneLabel.text = "3-Day Free Trial"
+        weekOneLabel.text = "3-Day Free Trial".local()
         weekOneLabel.font = .systemFont(ofSize: 14.zoom(), weight: .semibold)
         weekOneLabel.textColor = .white
         weekOneLabel.snp.makeConstraints { make in
@@ -349,14 +353,14 @@ class DDOBSubsciptController: DDViewController {
     
     func initData() {
         dataSource = [
-            DDOBSubsciptModel(imageName: "image_pro_1", titleString: "Profile Visitors", contentString: "Find out who visited your profile"),
-            DDOBSubsciptModel(imageName: "image_pro_2", titleString: "Mass Unfollow", contentString: "Quickly unfollow users that don’t follow you back"),
-            DDOBSubsciptModel(imageName: "image_pro_3", titleString: "Watch Stories Secretly", contentString: "Don’t get caught anymore"),
-            DDOBSubsciptModel(imageName: "image_pro_4", titleString: "Engagement Insights", contentString: "See your best and worst followers"),
-            DDOBSubsciptModel(imageName: "image_pro_5", titleString: "Analysis charts", contentString: "Visualize how your audience is changing"),
-            DDOBSubsciptModel(imageName: "image_pro_6", titleString: "Posts and Stories Analysis", contentString: "Analyze and improve your content with us"),
-            DDOBSubsciptModel(imageName: "image_pro_7", titleString: "See Who Blocked You", contentString: "Find out who don’t want to interact with you"),
-            DDOBSubsciptModel(imageName: "image_pro_8", titleString: "No Ads", contentString: "Enjoy the app without ads."),
+            DDOBSubsciptModel(imageName: "image_pro_1", titleString: "Profile Visitors".local(), contentString: "Find out who visited your profile".local()),
+            DDOBSubsciptModel(imageName: "image_pro_2", titleString: "Mass Unfollow".local(), contentString: "Quickly unfollow users that don’t follow you back".local()),
+            DDOBSubsciptModel(imageName: "image_pro_3", titleString: "Watch Stories Secretly".local(), contentString: "Don’t get caught anymore".local()),
+            DDOBSubsciptModel(imageName: "image_pro_4", titleString: "Engagement Insights".local(), contentString: "See your best and worst followers".local()),
+            DDOBSubsciptModel(imageName: "image_pro_5", titleString: "Analysis charts".local(), contentString: "Visualize how your audience is changing".local()),
+            DDOBSubsciptModel(imageName: "image_pro_6", titleString: "Posts and Stories Analysis".local(), contentString: "Analyze and improve your content with us".local()),
+            DDOBSubsciptModel(imageName: "image_pro_7", titleString: "See Who Blocked You".local(), contentString: "Find out who don’t want to interact with you".local()),
+            DDOBSubsciptModel(imageName: "image_pro_8", titleString: "No Ads".local(), contentString: "Enjoy the app without ads.".local()),
         ]
     }
     
@@ -368,6 +372,7 @@ class DDOBSubsciptController: DDViewController {
             .withUnretained(self)
             .subscribe { owner, _ in
                 owner.selectView = owner.monthView
+                owner.startBuy()
             }.disposed(by: disposeBag)
         
         // 点击周订阅
@@ -377,6 +382,7 @@ class DDOBSubsciptController: DDViewController {
             .withUnretained(self)
             .subscribe { owner, tap in
                 owner.selectView = owner.weekView
+                owner.startBuy()
             }.disposed(by: disposeBag)
         
         backBtn.rx
@@ -434,7 +440,7 @@ class DDOBSubsciptController: DDViewController {
             bottomTipLabel.text = monthBottomString
             continueBtn.isSelected = true
             
-            continueBtn.setTitle("Continue", for: .normal)
+            continueBtn.setTitle("Continue".local(), for: .normal)
         } else {
             monthView.layer.borderColor = UIColor.clear.cgColor
             monthView.layer.borderWidth = 0
@@ -449,9 +455,8 @@ class DDOBSubsciptController: DDViewController {
             bottomTipLabel.text = weekBottomString
             continueBtn.isSelected = false
             
-            continueBtn.setTitle("Start free trial", for: .normal)
+            continueBtn.setTitle("Start free trial".local(), for: .normal)
         }
-        startBuy()
     }
     
     /// 获取产品价格
@@ -470,13 +475,13 @@ class DDOBSubsciptController: DDViewController {
                     if product.productIdentifier == weekly4_99 {
                         // 周
                         weekPriceLabel.text = localePrice
-                        weekTwoLabel.text = "then \(localePrice ?? "")/week"
-                        weekBottomString = "Billed \(localePrice ?? "")/week, free trial for 3 days. Request a refund if you're not 100% satisfied. "
+                        weekTwoLabel.text = "then".local() + "\(localePrice ?? "")" + "/" + "week".local()
+                        weekBottomString = "Billed".local() + "\(localePrice ?? "")" + "/" + "week".local() + "," + "free trial for 3 days. Request a refund if you're not 100% satisfied.".local()
                         bottomTipLabel.text = weekBottomString
                     } else if product.productIdentifier == monthly7_99 {
                         // 月
                         monthPriceLabel.text = localePrice
-                        monthBottomString = "Get full access for only \(localePrice ?? "")/month. Cancel anytime."
+                        monthBottomString = "Get full access for only".local() + "\(localePrice ?? "")" + "/" + "month".local() + "." + "Cancel anytime.".local()
                     }
                 }
             }
@@ -511,9 +516,19 @@ class DDOBSubsciptController: DDViewController {
         } else {
             productId = weekly4_99
         }
+        
+        DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "click_sub",
+                                                                    "source": "inapp",
+                                                                    "type": selectView == monthView ? "month" : "week",
+                                                                    "product_id": productId])
+        
         view.makeToastActivity(.center)
         XYStore.default().addPayment(productId) { [weak self] transaction in
             guard let self = self else { return }
+            DDBurialPoint.shared.burialPoint("insios_sub", parameters: ["action": "sub_success",
+                                                                        "source": "inapp",
+                                                                        "type": selectView == monthView ? "month" : "week",
+                                                                        "product_id": productId])
             DDIAPTool.shareInstance().checkPurchaseStatus()
             DispatchQueue.main.asyncAfter(deadline: .now()+2) {
                 DispatchQueue.main.async {

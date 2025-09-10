@@ -15,6 +15,7 @@ class DDLoginGuideViewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
+        DDBurialPoint.shared.pageName("insios_login_guide")
     }
     
     override func viewWillAppear(_ animated: Bool) {
