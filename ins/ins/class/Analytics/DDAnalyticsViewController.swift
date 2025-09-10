@@ -51,7 +51,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             }
         } else if !DDVipTool.isVip {
             // 展示内购页
-            vm.isShowVipPop = true
+//            vm.isShowVipPop = true
             vm.getAnalyticsData()
         } else {
             // 获取数据

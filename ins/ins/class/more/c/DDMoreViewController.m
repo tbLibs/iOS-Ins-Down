@@ -145,8 +145,12 @@
                 [mailComposer setToRecipients:@[@"seamobi-rel@hotmail.com"]];
                 
                 [self presentViewController:mailComposer animated:YES completion:nil];
+            } else {
+                NSURL *url = [NSURL URLWithString:@"itms-apps://itunes.apple.com/app/id1108187098"];
+                if ([[UIApplication sharedApplication] canOpenURL:url]) {
+                    [[UIApplication sharedApplication] openURL:url options:@{} completionHandler:nil];
+                }
             }
-            return;
         }
         if([title isEqualToString:STRING(@"Setting_Shareapp")]){
             NSURL *appURL = [NSURL URLWithString:@"https://itunes.apple.com/app/6462401460"];

@@ -170,9 +170,15 @@ extension DDApiRequest {
             .request(.followUser(id: id))
             .asObservable()
             .mapObject(DDCommonUserResponse<DDBlockedListModel>.self)
-            .subscribe { resp in
-                success(resp.isSuccess)
-            }
+            .subscribe(onNext: { resp in
+                if resp.isSuccess {
+                    success(resp.isSuccess)
+                } else {
+                    fail(nil)
+                }
+            }, onError: { error in
+                fail(error)
+            })
             .disposed(by: disposeBag)
     }
     
@@ -184,9 +190,15 @@ extension DDApiRequest {
             .request(.unFollowUser(id: id))
             .asObservable()
             .mapObject(DDCommonUserResponse<DDBlockedListModel>.self)
-            .subscribe { resp in
-                success(resp.isSuccess)
-            }
+            .subscribe(onNext: { resp in
+                if resp.isSuccess {
+                    success(resp.isSuccess)
+                } else {
+                    fail(nil)
+                }
+            }, onError: { error in
+                fail(error)
+            })
             .disposed(by: disposeBag)
     }
     

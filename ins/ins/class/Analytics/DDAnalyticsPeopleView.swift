@@ -9,6 +9,7 @@ import SwiftUI
 import Kingfisher
 import UIAdapter
 import TBBasicLib
+import AlertToast
 
 struct DDAnalyticsPeopleView: View {
     
@@ -30,7 +31,7 @@ struct DDAnalyticsPeopleView: View {
                     .ignoresSafeArea()
                     .padding(.top, -80.zoom())
                 } else {
-                    List (vm.peopleArr, id: \.combineId) { item in
+                    List (Array(vm.peopleArr.enumerated()), id: \.element.combineId) { index, item in
                         HStack(spacing: 0) {
                             HStack(spacing: 12) {
                                 KFImage(URL(string: item.profile_pic_url))
@@ -62,16 +63,30 @@ struct DDAnalyticsPeopleView: View {
                                 // 取关/关注
                                 vm.followOrUnFollowUser(item: item)
                             } label: {
-                                Text(item.isFollowed ? "Unfollow" : "Follow")
-                                    .font(.system(size: 14.zoom(), weight: .medium))
-                                    .foregroundStyle(Color.white)
-                                    .frame(width: 100.zoom(), height: 32.zoom())
-                                    .background(item.isFollowed ? Color.clear : Color(hex: "#007AFF"))
-                                    .cornerRadius(8)
-                                    .overlay {
-                                        RoundedCorner(radius: 8)
-                                            .stroke(Color(hex: "#9D9D9D"), lineWidth: item.isFollowed ? 1 : 0)
-                                    }
+                                if vm.loadingUsernames.contains(item.combineId) {
+                                    RoundedCorner(radius: 8, corners: .allCorners)
+                                        .fill(item.isFollowed ? Color.clear : Color(hex: "#007AFF"))
+                                        .frame(width: 100.zoom(), height: 32.zoom())
+                                        .overlay {
+                                            RoundedCorner(radius: 8)
+                                                .stroke(Color(hex: "#9D9D9D"), lineWidth: item.isFollowed ? 1 : 0)
+                                        }
+                                        .overlay {
+                                            ProgressView()
+                                                .tint(Color.white)
+                                        }
+                                } else {
+                                    Text(item.isFollowed ? "Unfollow" : "Follow")
+                                        .font(.system(size: 14.zoom(), weight: .medium))
+                                        .foregroundStyle(Color.white)
+                                        .frame(width: 100.zoom(), height: 32.zoom())
+                                        .background(item.isFollowed ? Color.clear : Color(hex: "#007AFF"))
+                                        .cornerRadius(8)
+                                        .overlay {
+                                            RoundedCorner(radius: 8)
+                                                .stroke(Color(hex: "#9D9D9D"), lineWidth: item.isFollowed ? 1 : 0)
+                                        }
+                                }
                             }
                         }
                         
@@ -107,6 +122,9 @@ struct DDAnalyticsPeopleView: View {
                     }
                 }
             }
+            .toast(isPresenting: $vm.showError, alert: {
+                AlertToast(type: .regular, title: "request fail")
+            })
         }
     }
 }

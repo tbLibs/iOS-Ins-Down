@@ -78,11 +78,17 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
     /// 人员信息
     @Published var peopleArr = [any DDCommonPeopleAble]()
     
+    /// loading状态（根据username+fullname）
+    @Published var loadingUsernames = [String]()
+    
     /// 类型
     @Published var typeStr: String = ""
     
     /// 是否根据vip来限制访问
     @Published var isAstrictVisit = true
+    
+    /// 展示错误的信息
+    @Published var showError = false
     
     var goBack: (() -> Void)?
     
@@ -140,34 +146,38 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
     /// 关注用户
     /// - Parameter id: id
     func followUser(item: any DDCommonPeopleAble) {
+        loadingUsernames.append(item.combineId)
         var copyItem = item
         DDApiRequest.share.followUser(id: item.id) { [weak self] response in
             guard let self = self else { return }
-            if response == true {
-                copyItem.isFollowed = true
-                if let index = peopleArr.firstIndex(where: { $0.id == copyItem.id }) {
-                    peopleArr[index] = copyItem
-                }
+            copyItem.isFollowed = true
+            if let index = peopleArr.firstIndex(where: { $0.id == copyItem.id }) {
+                peopleArr[index] = copyItem
             }
-        } fail: { _ in
-            
+            loadingUsernames.removeAll { $0 == item.combineId }
+        } fail: { [weak self] _ in
+            guard let self = self else { return }
+            showError = true
+            loadingUsernames.removeAll { $0 == item.combineId }
         }
     }
     
     /// 取消关注用户
     /// - Parameter id: id
     func unFollowUser(item: any DDCommonPeopleAble) {
+        loadingUsernames.append(item.combineId)
         var copyItem = item
         DDApiRequest.share.unFollowUser(id: item.id) { [weak self] response in
             guard let self = self else { return }
-            if response == true {
-                copyItem.isFollowed = false
-                if let index = peopleArr.firstIndex(where: { $0.id == copyItem.id }) {
-                    peopleArr[index] = copyItem
-                }
+            copyItem.isFollowed = false
+            if let index = peopleArr.firstIndex(where: { $0.id == copyItem.id }) {
+                peopleArr[index] = copyItem
             }
-        } fail: { _ in
-            
+            loadingUsernames.removeAll { $0 == item.combineId }
+        } fail: { [weak self] _ in
+            guard let self = self else { return }
+            showError = true
+            loadingUsernames.removeAll { $0 == item.combineId }
         }
     }
     

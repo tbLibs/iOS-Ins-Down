@@ -7,6 +7,7 @@
 
 import UIKit
 import SafariServices
+import CYLTabBarController
 
 class DDSubscribeViewController: DDViewController, SwiftUIable {
 
@@ -17,6 +18,7 @@ class DDSubscribeViewController: DDViewController, SwiftUIable {
         
         commonInit()
         addObservable()
+        self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
     }
     
     override func viewWillAppear(_ animated: Bool) {

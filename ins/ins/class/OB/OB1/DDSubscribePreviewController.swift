@@ -8,6 +8,7 @@
 import UIKit
 import SafariServices
 import AlertToast
+import CYLTabBarController
 
 class DDSubscribePreviewController: DDViewController, SwiftUIable {
 
@@ -17,6 +18,7 @@ class DDSubscribePreviewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
+        self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
     }
     
     override func viewWillAppear(_ animated: Bool) {
