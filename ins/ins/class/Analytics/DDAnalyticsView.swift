@@ -316,7 +316,7 @@ struct DDAnalyticsView: View {
                                     }
                                     Spacer()
                                         .frame(maxHeight: 5)
-                                    Text("Last updated \(vm.lastUpdatedTime) minutes ago")
+                                    Text("Last updated".local() + "\(vm.lastUpdatedTime)" + "minutes ago".local())
                                         .font(.system(size: 12.zoom()))
                                         .foregroundStyle(Color(hex: "#010101").opacity(0.7))
                                         .onAppear {
@@ -405,8 +405,6 @@ struct DDAnalyticsView: View {
             .transaction({ transaction in
                 transaction.disablesAnimations = true
             })
-            
-            
             // 底部抽屉
             .bottomSheet(bottomSheetPosition: self.$bottomSheetPosition, switchablePositions: [
                 .dynamic
@@ -425,7 +423,7 @@ struct DDAnalyticsView: View {
                     Divider()
                     
                     Button {
-                        vm.logout()
+                        vm.isShowLogoutAlert = true
                         DDCommon.shared.setTabbarHidden(false)
                         bottomSheetPosition = .hidden
                     } label: {
@@ -465,6 +463,12 @@ struct DDAnalyticsView: View {
                 DDCommon.shared.setTabbarHidden(false)
             }
         }
+        .alert("All your data will be deleted locally. Are you sure to continue?", isPresented: $vm.isShowLogoutAlert, actions: {
+            Button("Cancel", role: .cancel) {}
+            Button("Continue", role: .destructive) {
+                vm.logout()
+            }
+        })
     }
 }
 

@@ -90,9 +90,9 @@ class DDSubscribePreviewModel: DDSubscribeBasicViewModel {
     
     override init() {
         arr = [
-            SubscribePreviewTipModel(title: "Easy cancel during the trial", content: "You can cancel any time from the App Store."),
-            SubscribePreviewTipModel(title: "Special trial price", content: "It’s actually 32% discounted price."),
-            SubscribePreviewTipModel(title: "Just try it out", content: "For seven days and then make up your mind.")
+            SubscribePreviewTipModel(title: "Easy cancel during the trial".local(), content: "You can cancel any time from the App Store.".local()),
+            SubscribePreviewTipModel(title: "Special trial price".local(), content: "It’s actually 32% discounted price.".local()),
+            SubscribePreviewTipModel(title: "Just try it out".local(), content: "For seven days and then make up your mind.".local())
         ]
     }
     

@@ -31,14 +31,14 @@ struct DDSubscribePreview: View {
                             .foregroundStyle(.white)
                             .font(.system(size: 36.zoom(), weight: .heavy))
                         HStack {
-                            Text("People become PRO this week")
+                            Text("People become PRO this week".local())
                                 .foregroundStyle(.white)
                             Image(systemName: "heart.fill")
                                 .foregroundStyle(Color(hex: "#CD1D93"))
                         }
                         Image(.subPreviewLogo)
                             .padding(.top, 32.zoom())
-                        Text("It’s a special offer for you")
+                        Text("It’s a special offer for you".local())
                             .foregroundStyle(.white)
                             .font(.system(size: 20.zoom(), weight: .semibold))
                             .padding(.top, 24.zoom())
@@ -77,10 +77,10 @@ struct DDSubscribePreview: View {
                     }
                     
                     HStack(spacing: 4) {
-                        Text("Try 3 days for free. Then")
+                        Text("Try 3 days for free. Then".local())
                         Text(vm.priceStr)
                             .font(.system(size: 17, weight: .medium))
-                        Text("/week")
+                        Text("/" + "week".local())
                     }
                     .foregroundStyle(.white)
                     .font(.system(size: 14.zoom()))
@@ -89,7 +89,7 @@ struct DDSubscribePreview: View {
                     Button {
                         vm.clickContinue?()
                     } label: {
-                        Text("Continue")
+                        Text("Continue".local())
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .foregroundStyle(.white)
                             .font(.system(size: 16, weight: .semibold))
@@ -103,12 +103,12 @@ struct DDSubscribePreview: View {
                         Button {
                             vm.clickTermsofUse?()
                         } label: {
-                            Text("Terms of Use")
+                            Text("Terms of Use".local())
                         }
                         Button {
                             vm.clickPrivacyPolicy?()
                         } label: {
-                            Text("Privacy Policy")
+                            Text("Privacy Policy".local())
                         }
                     }
                     .foregroundStyle(Color(hex: "#7A7A7A"))
@@ -135,7 +135,7 @@ struct DDSubscribePreview: View {
                     Button {
                         vm.clickRestore()
                     } label: {
-                        Text("Restore")
+                        Text("Restore".local())
                             .foregroundStyle(Color(hex: "#8D8D93"))
                             .font(.system(size: 14.zoom(), weight: .regular))
                     }
@@ -147,7 +147,7 @@ struct DDSubscribePreview: View {
             AlertToast(type: .loading)
         })
         .toast(isPresenting: $vm.showError, alert: {
-            AlertToast(type: .regular, title: "restore fail")
+            AlertToast(type: .regular, title: "restore fail".local())
         })
         .onAppear {
             vm.getProductPrice()

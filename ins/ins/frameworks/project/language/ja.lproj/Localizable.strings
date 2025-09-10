@@ -198,3 +198,101 @@ AIキャプション
 "Who Unfollowed, Visited, Blocked & More" = "フォロー解除・訪問・ブロックなど";
 "Switch between accounts" = "アカウントを切り替える";
 "Boost Your Profile" = "プロフィールを強化";
+
+"Continue" = "続ける";
+"You can cancel any time from the App Store." = "App Store からいつでもキャンセルできます。";
+"It’s actually 32% discounted price." = "実際には 32% 割引価格です。";
+"For seven days and then make up your mind." = "7日間試してから決めてください。";
+
+"Easy cancel during the trial" = "試用期間中は簡単に解約できます";
+"Special trial price" = "特別トライアル価格";
+"Just try it out" = "試してみてください";
+"Restore" = "復元";
+"restore fail" = "復元に失敗しました";
+"Privacy Policy" = "プライバシーポリシー";
+"Terms of Use" = "利用規約";
+"Try 3 days for free. Then" = "3日間無料でお試し。その後";
+"week" = "週";
+"It’s a special offer for you" = "あなたへの特別なオファーです";
+"People become PRO this week" = "今週は多くの人がPROになっています";
+
+"Begin exploring all tools and features with unlimited access." = "無制限アクセスで、すべてのツールと機能を探索し始めましょう。";
+"You will receive a reminder before your trial comes to an end." = "試用期間が終了する前にリマインダーを受け取ります。";
+"Your subscription will start, and you will be charged." = "サブスクリプションが開始され、料金が発生します。";
+"Today" = "今日";
+"Day 3" = "3日目";
+"Day 4" = "4日目";
+"purchase fail" = "購入に失敗しました";
+"Not Now" = "今はしない";
+"Get it Now!" = "今すぐ入手！";
+"How Your Trial Period Works" = "試用期間の仕組み";
+
+"Secret admirers" = "秘密の崇拝者";
+"Don't follow me back" = "フォローを返してくれない人";
+"Who Blocked Me" = "誰がブロックしたか";
+"Mass Unfollow" = "一括アンフォロー";
+"Analysis & Insights" = "分析とインサイト";
+"Your Instagram account is protected." = "あなたのInstagramアカウントは保護されています。";
+"Log in with Instagram" = "Instagramでログイン";
+"We don’t see or store your password.\n We will never inappropriately use your data." = "私たちはあなたのパスワードを確認または保存しません。\n データを不適切に使用することは決してありません。";
+
+"Log in to get detailed account analysis and boost your fans growth!" = "詳細なアカウント分析を取得し、ファンの成長を促進するためにログインしてください！";
+"Cancel" = "キャンセル";
+"Fetching data..." = "データを取得中...";
+"Followers" = "フォロワー";
+"Following" = "フォロー中";
+"Posts" = "投稿";
+"Likes" = "いいね";
+"Comments" = "コメント";
+"Updating" = "更新中";
+"Update Analysis" = "分析を更新";
+"Last updated" = "最終更新日";
+"minutes ago" = "分前";
+"Your love has recently visited your profile!" = "あなたの愛が最近プロフィールを訪問しました！";
+"Discover who it is" = "誰かを発見する";
+"Continue with limited version" = "制限版で続ける";
+"Log out and delete data" = "ログアウトしてデータを削除";
+
+"1 week" = "1週間";
+"1 month" = "1か月";
+"3 months" = "3か月";
+"6 months" = "6か月";
+"1 year" = "1年";
+"Date" = "日付";
+"Most Liked" = "最もいいねされた";
+"Least Liked" = "最もいいねが少ない";
+"Most Comments" = "最もコメントされた";
+"Least Comments" = "最もコメントが少ない";
+"Most Viewed" = "最も閲覧された";
+"Least Viewed" = "最も閲覧が少ない";
+
+"Daily New Followers" = "毎日の新しいフォロワー";
+"Daily Lost Followers" = "毎日の失ったフォロワー";
+"Daily Profile Visitors" = "毎日のプロフィール訪問者";
+"Don't Follow Me Back" = "フォローしないでください";
+"I Don't Follow Back" = "フォローしません";
+"Who Blocked Me" = "誰が私をブロックしましたか？";
+"Blocked By Me" = "私がブロックした人";
+"Secret Admirers" = "秘密のファン";
+"Mutual Following" = "相互フォロー";
+"Deleted Comments & Likes" = "削除されたコメントといいね";
+
+"No users yet" = "まだユーザーがいません";
+"Unfollow" = "フォロー解除";
+"Follow" = "フォロー";
+"request fail" = "リクエスト失敗";
+
+"Recent" = "最近";
+"Sort" = "並べ替え";
+"Total Posts" = "投稿総数";
+"No data available" = "データなし";
+"Stories" = "ストーリーズ";
+"Total Views" = "総ビュー数";
+
+"views" = "閲覧数";
+"Show More" = "もっと見る";
+
+"likes" = "いいね";
+"comments" = "コメント";
+
+"All your data will be deleted locally. Are you sure to continue?" = "すべてのデータが端末から削除されます。続行してもよろしいですか？";

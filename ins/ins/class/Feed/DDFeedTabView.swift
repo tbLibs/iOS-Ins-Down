@@ -18,7 +18,7 @@ struct DDFeedTabView: View {
         HStack(spacing: 0) {
             ForEach(FeedTabType.allCases, id: \.self) { type in
                 VStack(spacing: 0) {
-                    Text(type.rawValue)
+                    Text(type.rawValue.local())
                         .foregroundStyle(status == type ? .white : Color(hex: "#9D9D9D"))
                         .font(status == type ? .system(size: 20, weight: .medium) : .system(size: 16))
                         .frame(height: 43.zoom())

@@ -25,7 +25,7 @@ struct DDSubscribeView: View {
                 VStack {
                     
                     ScrollView {
-                        Text("How Your Trial Period Works")
+                        Text("How Your Trial Period Works".local())
                             .foregroundStyle(.white)
                             .font(.system(size: 24.zoom(), weight: .bold))
                             .frame(width: 180.zoom())
@@ -60,7 +60,7 @@ struct DDSubscribeView: View {
                     }
                     
                     HStack(spacing: 4) {
-                        Text("Try 3 days for free. Then \(vm.priceStr)/week")
+                        Text("Try 3 days for free. Then".local() + "\(vm.priceStr)" + "/" + "week".local())
                     }
                     .foregroundStyle(.white)
                     .font(.system(size: 14.zoom()))
@@ -69,7 +69,7 @@ struct DDSubscribeView: View {
                     Button {
                         vm.clickPurchase { _ in }
                     } label: {
-                        Text("Get it Now!")
+                        Text("Get it Now!".local())
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .foregroundStyle(.white)
                             .font(.system(size: 16, weight: .semibold))
@@ -83,12 +83,12 @@ struct DDSubscribeView: View {
                         Button {
                             vm.clickTermsofUse?()
                         } label: {
-                            Text("Terms of Use")
+                            Text("Terms of Use".local())
                         }
                         Button {
                             vm.clickPrivacyPolicy?()
                         } label: {
-                            Text("Privacy Policy")
+                            Text("Privacy Policy".local())
                         }
                     }
                     .foregroundStyle(Color(hex: "#7A7A7A"))
@@ -103,7 +103,7 @@ struct DDSubscribeView: View {
                     Button {
                         DDRoute.shared.setNormalRootVC()
                     } label: {
-                        Text("Not Now")
+                        Text("Not Now".local())
                             .foregroundStyle(Color(hex: "#8D8D93"))
                             .font(.system(size: 14.zoom(), weight: .regular))
                     }
@@ -112,7 +112,7 @@ struct DDSubscribeView: View {
                     Button {
                         vm.clickRestore()
                     } label: {
-                        Text("Restore")
+                        Text("Restore".local())
                             .foregroundStyle(Color(hex: "#8D8D93"))
                             .font(.system(size: 14.zoom(), weight: .regular))
                     }
@@ -123,7 +123,7 @@ struct DDSubscribeView: View {
             AlertToast(type: .loading)
         })
         .toast(isPresenting: $vm.showError, alert: {
-            AlertToast(type: .regular, title: "purchase fail")
+            AlertToast(type: .regular, title: "purchase fail".local())
         })
         .onAppear {
             vm.getProductPrice()

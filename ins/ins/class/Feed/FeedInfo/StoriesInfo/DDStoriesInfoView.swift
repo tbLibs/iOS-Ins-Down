@@ -50,7 +50,7 @@ struct DDStoriesInfoView: View {
                             // 预览量
                             HStack(spacing: 4) {
                                 Image(.icCastListEye)
-                                Text("\(vm.storiesInfo.total_viewer_count) views")
+                                Text("\(vm.storiesInfo.total_viewer_count) " + "views".local())
                             }
                             Spacer()
                         }

@@ -23,7 +23,7 @@ struct DDAnalyticsPeopleView: View {
                 if vm.peopleArr.isEmpty {
                     VStack(spacing: 12) {
                         Image(.imgStoriesNofollow)
-                        Text("No users yet")
+                        Text("No users yet".local())
                             .foregroundStyle(Color(hex: "#535353"))
                             .font(.system(size: 16.zoom()))
                     }
@@ -76,7 +76,7 @@ struct DDAnalyticsPeopleView: View {
                                                 .tint(Color.white)
                                         }
                                 } else {
-                                    Text(item.isFollowed ? "Unfollow" : "Follow")
+                                    Text(item.isFollowed ? "Unfollow".local() : "Follow".local())
                                         .font(.system(size: 14.zoom(), weight: .medium))
                                         .foregroundStyle(Color.white)
                                         .frame(width: 100.zoom(), height: 32.zoom())
@@ -123,7 +123,7 @@ struct DDAnalyticsPeopleView: View {
                 }
             }
             .toast(isPresenting: $vm.showError, alert: {
-                AlertToast(type: .regular, title: "request fail")
+                AlertToast(type: .regular, title: "request fail".local())
             })
         }
     }

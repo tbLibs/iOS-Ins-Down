@@ -72,7 +72,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
-            vc.typeStr = "Followers"
+            vc.typeStr = "Followers".local()
             vc.isAstrictVisit = false
             vc.peopleArr = userInfo.followers.map({ $0 })
             guard !vc.peopleArr.isEmpty else { return  }
@@ -91,7 +91,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             let vc = DDAnalyticsPeopleViewController()
-            vc.typeStr = "Following"
+            vc.typeStr = "Following".local()
             vc.isAstrictVisit = false
             vc.peopleArr = userInfo.following.map({ $0 })
             guard !vc.peopleArr.isEmpty else { return  }
@@ -223,6 +223,9 @@ class DDAnalyticsViewModel: ObservableObject {
     /// 上次更新的时间（分钟）
     @Published var lastUpdatedTime: Int = 0
     
+    /// 弹出退出登录的提示
+    @Published var isShowLogoutAlert = false
+    
     /// 跳转到人员页面
     var goPeopleView: ((AnalyticsListType) -> Void)?
     
@@ -268,6 +271,7 @@ class DDAnalyticsViewModel: ObservableObject {
             self.progress = netProgress
         } finish: { [weak self] userInfo in
             guard let self = self else { return }
+            getLastUpdatedTime()
             self.isLoading = false
             DDCommon.shared.userInfo = userInfo // 保存数据
             self.userInfo = userInfo
@@ -349,7 +353,7 @@ class DDAnalyticsViewModel: ObservableObject {
         userInfo = DDUserInfo()
         setAnalyticsArr(userInfo)
         // 展示登录页面
-        DDRoute.shared.toLogin()
+//        DDRoute.shared.toLogin()
     }
     
     func showLogin() {
@@ -399,25 +403,25 @@ enum AnalyticsListType: CaseIterable {
     var titleString: String {
         switch self {
         case .dailyNewFollowers:
-            "Daily New Followers"
+            "Daily New Followers".local()
         case .dailyLostFollowers:
-            "Daily Lost Followers"
+            "Daily Lost Followers".local()
         case .dailyProfileVisitors:
-            "Daily Profile Visitors"
+            "Daily Profile Visitors".local()
         case .dontFollowMeBack:
-            "Don't Follow Me Back"
+            "Don't Follow Me Back".local()
         case .iDontFollowBack:
-            "I Don't Follow Back"
+            "I Don't Follow Back".local()
         case .whoBlockedMe:
-            "Who Blocked Me"
+            "Who Blocked Me".local()
         case .blockedByMe:
-            "Blocked By Me"
+            "Blocked By Me".local()
         case .secretAdmirers:
-            "Secret Admirers"
+            "Secret Admirers".local()
         case .mutualFollowing:
-            "Mutual Following"
+            "Mutual Following".local()
         case .deletedCommentsLikes:
-            "Deleted Comments & Likes"
+            "Deleted Comments & Likes".local()
         }
     }
     

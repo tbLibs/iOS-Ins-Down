@@ -24,7 +24,7 @@ struct DDPostsGridView: View {
         if vm.postsDataSource.isEmpty {
             VStack(spacing: 12) {
                 Image(.imgStoriesNodata)
-                Text("No data available")
+                Text("No data available".local())
                     .foregroundStyle(Color(hex: "#535353"))
                     .font(.system(size: 16.zoom()))
             }

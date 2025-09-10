@@ -66,9 +66,9 @@ class DDSubscribeViewModel: DDSubscribeBasicViewModel {
     
     override init() {
         streamArr = [
-            DDSubscribeStreamModel(title: "Today", content: "Begin exploring all tools and features with unlimited access.", imageName: "sub_stream_0"),
-            DDSubscribeStreamModel(title: "Day 3", content: "You will receive a reminder before your trial comes to an end.", imageName: "sub_stream_1"),
-            DDSubscribeStreamModel(title: "Day 4", content: "Your subscription will start, and you will be charged.", imageName: "sub_stream_2")
+            DDSubscribeStreamModel(title: "Today".local(), content: "Begin exploring all tools and features with unlimited access.".local(), imageName: "sub_stream_0"),
+            DDSubscribeStreamModel(title: "Day 3".local(), content: "You will receive a reminder before your trial comes to an end.".local(), imageName: "sub_stream_1"),
+            DDSubscribeStreamModel(title: "Day 4".local(), content: "Your subscription will start, and you will be charged.".local(), imageName: "sub_stream_2")
         ]
     }
     

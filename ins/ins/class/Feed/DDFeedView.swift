@@ -78,7 +78,7 @@ struct DDFeedView: View {
                         .frame(width: 120.zoom(), height: 120.zoom())
                         .padding(.top, 24.zoom())
                     
-                    Text("Log in to get detailed account analysis and boost your fans growth!")
+                    Text("Log in to get detailed account analysis and boost your fans growth!".local())
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.white)
                         .font(.system(size: 18.zoom(), weight: .medium))
@@ -89,7 +89,7 @@ struct DDFeedView: View {
                         // 去首页登录
                         vm.clickLogin()
                     } label: {
-                        Text("Log in with Instagram")
+                        Text("Log in with Instagram".local())
                             .foregroundStyle(.white)
                             .font(.system(size: 16.zoom(), weight: .medium))
                             .frame(width: 287.zoom(), height: 54.zoom())
@@ -125,7 +125,7 @@ struct DDFeedView: View {
         // 底部抽屉
         .bottomSheet(bottomSheetPosition: $bottomSheetPosition, switchablePositions: [.dynamic], headerContent: {
             VStack(spacing: 0) {
-                Text(vm.postsScreeningType.rawValue)
+                Text(vm.postsScreeningType.rawValue.local())
                     .foregroundStyle(.white)
                     .font(.system(size: 18.zoom(), weight: .semibold))
                     .frame(maxWidth: .infinity)
@@ -135,7 +135,7 @@ struct DDFeedView: View {
                             bottomSheetPosition = .hidden
                             DDCommon.shared.setTabbarHidden(false)
                         } label: {
-                            Text("Cancel")
+                            Text("Cancel".local())
                                 .foregroundStyle(Color(hex: "#0F8FFF"))
                                 .font(.system(size: 16.zoom()))
                                 .frame(height: 56.zoom())

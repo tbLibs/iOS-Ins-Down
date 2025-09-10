@@ -67,6 +67,15 @@ class DDStoriesInfoViewModel: ObservableObject {
             player?.seek(to: .zero)
             player?.play()
         }
+        // 监听 App 进入前台
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self = self else { return }
+            player?.play()
+        }
         setPlayItem(url: url)
     }
     

@@ -18,7 +18,7 @@ struct DDPostsFilterView: View {
         // 筛选
         HStack {
             HStack {
-                Text("Recent:")
+                Text("Recent".local() + ":")
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 14.zoom()))
                 Text(vm.postsSelectRecent.title)
@@ -35,7 +35,7 @@ struct DDPostsFilterView: View {
             }
             Spacer()
             HStack {
-                Text("Sort:")
+                Text("Sort".local() + ":")
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 14.zoom()))
                 Text(vm.postsSelectSort.title)

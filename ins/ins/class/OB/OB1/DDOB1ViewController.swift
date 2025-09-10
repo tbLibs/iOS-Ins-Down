@@ -76,6 +76,7 @@ class DDOB1ViewModel: ObservableObject {
     
     /// 开始播放
     func startPlay(model: OB1DataModel) {
+        // 监听播放结束
         NotificationCenter.default.addObserver(forName: .AVPlayerItemDidPlayToEndTime,
                                                object: nil,
                                                queue: .main) { [weak self] _ in
@@ -83,6 +84,17 @@ class DDOB1ViewModel: ObservableObject {
             player.seek(to: .zero)
             player.play()
         }
+        
+        // 监听 App 进入前台
+        NotificationCenter.default.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            guard let self = self else { return }
+            player.play()
+        }
+        
         setPlayItem(videoName: model.videoName)
     }
     

@@ -60,11 +60,11 @@ class DDLoginGuideViewModel: ObservableObject {
     
     init() {
         guideArr = [
-            DDLoginGuideModel(imageName: "login_guide_0", title: "Secret admirers"),
-            DDLoginGuideModel(imageName: "login_guide_1", title: "Don't follow me back"),
-            DDLoginGuideModel(imageName: "login_guide_2", title: "Who Blocked Me"),
-            DDLoginGuideModel(imageName: "login_guide_3", title: "Mass Unfollow"),
-            DDLoginGuideModel(imageName: "login_guide_4", title: "Analysis & Insights"),
+            DDLoginGuideModel(imageName: "login_guide_0", title: "Secret admirers".local()),
+            DDLoginGuideModel(imageName: "login_guide_1", title: "Don't follow me back".local()),
+            DDLoginGuideModel(imageName: "login_guide_2", title: "Who Blocked Me".local()),
+            DDLoginGuideModel(imageName: "login_guide_3", title: "Mass Unfollow".local()),
+            DDLoginGuideModel(imageName: "login_guide_4", title: "Analysis & Insights".local()),
         ]
     }
 }

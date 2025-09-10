@@ -196,3 +196,102 @@ chedule_Cancel" = "ยกเลิก";
 "Who Unfollowed, Visited, Blocked & More" = "ใครเลิกติดตาม เยี่ยมชม บล็อก และอื่นๆ";
 "Switch between accounts" = "สลับระหว่างบัญชี";
 "Boost Your Profile" = "เพิ่มพลังโปรไฟล์ของคุณ";
+
+"Continue" = "ดำเนินการต่อ";
+"You can cancel any time from the App Store." = "คุณสามารถยกเลิกได้ทุกเมื่อจาก App Store";
+"It’s actually 32% discounted price." = "จริง ๆ แล้วเป็นราคาลด 32%";
+"For seven days and then make up your mind." = "ทดลองใช้เจ็ดวันแล้วค่อยตัดสินใจ";
+
+"Easy cancel during the trial" = "ยกเลิกได้ง่ายในระหว่างทดลองใช้ฟรี";
+"Special trial price" = "ราคาทดลองพิเศษ";
+"Just try it out" = "ลองใช้เลย";
+"Restore" = "กู้คืน";
+"restore fail" = "การกู้คืนล้มเหลว";
+"Privacy Policy" = "นโยบายความเป็นส่วนตัว";
+"Terms of Use" = "ข้อกำหนดการใช้งาน";
+"Try 3 days for free. Then" = "ทดลองใช้ฟรี 3 วัน แล้ว";
+"week" = "สัปดาห์";
+"It’s a special offer for you" = "นี่คือข้อเสนอพิเศษสำหรับคุณ";
+"People become PRO this week" = "ผู้คนกลายเป็น PRO ในสัปดาห์นี้";
+
+"Begin exploring all tools and features with unlimited access." = "เริ่มสำรวจเครื่องมือและฟีเจอร์ทั้งหมดด้วยการเข้าถึงแบบไม่จำกัด";
+"You will receive a reminder before your trial comes to an end." = "คุณจะได้รับการแจ้งเตือนก่อนที่ช่วงทดลองใช้ฟรีจะสิ้นสุดลง";
+"Your subscription will start, and you will be charged." = "การสมัครสมาชิกของคุณจะเริ่มต้น และจะมีการเรียกเก็บเงิน";
+"Today" = "วันนี้";
+"Day 3" = "วันที่ 3";
+"Day 4" = "วันที่ 4";
+"purchase fail" = "การซื้อไม่สำเร็จ";
+"Not Now" = "ยังไม่ใช่ตอนนี้";
+"Get it Now!" = "รับเลยตอนนี้!";
+"How Your Trial Period Works" = "การทำงานของช่วงทดลองใช้ฟรี";
+
+"Secret admirers" = "ผู้ชื่นชมลับ";
+"Don't follow me back" = "ไม่ติดตามฉันกลับ";
+"Who Blocked Me" = "ใครบล็อกฉัน";
+"Mass Unfollow" = "เลิกติดตามจำนวนมาก";
+"Analysis & Insights" = "การวิเคราะห์และข้อมูลเชิงลึก";
+"Your Instagram account is protected." = "บัญชี Instagram ของคุณได้รับการปกป้องแล้ว";
+"Log in with Instagram" = "เข้าสู่ระบบด้วย Instagram";
+"We don’t see or store your password.\n We will never inappropriately use your data." = "เราไม่เห็นหรือเก็บรหัสผ่านของคุณ\n และจะไม่ใช้ข้อมูลของคุณในทางที่ไม่เหมาะสม";
+
+"Log in to get detailed account analysis and boost your fans growth!" = "เข้าสู่ระบบเพื่อรับการวิเคราะห์บัญชีอย่างละเอียดและเพิ่มการเติบโตของแฟนคลับ!";
+"Cancel" = "ยกเลิก";
+"Fetching data..." = "กำลังดึงข้อมูล...";
+"Followers" = "ผู้ติดตาม";
+"Following" = "กำลังติดตาม";
+"Posts" = "โพสต์";
+"Likes" = "ถูกใจ";
+"Comments" = "ความคิดเห็น";
+"Updating" = "กำลังอัปเดต";
+"Update Analysis" = "อัปเดตการวิเคราะห์";
+"Last updated" = "อัปเดตล่าสุด";
+"minutes ago" = "นาทีที่แล้ว";
+"Your love has recently visited your profile!" = "คนที่คุณรักได้เยี่ยมชมโปรไฟล์ของคุณเมื่อเร็วๆ นี้!";
+"Discover who it is" = "ค้นหาว่าคือใคร";
+"Continue with limited version" = "ดำเนินการต่อด้วยเวอร์ชันจำกัด";
+"Log out and delete data" = "ออกจากระบบและลบข้อมูล";
+
+"1 week" = "1 สัปดาห์";
+"1 month" = "1 เดือน";
+"3 months" = "3 เดือน";
+"6 months" = "6 เดือน";
+"1 year" = "1 ปี";
+"Date" = "วันที่";
+"Most Liked" = "ถูกใจมากที่สุด";
+"Least Liked" = "ถูกใจน้อยที่สุด";
+"Most Comments" = "ความคิดเห็นมากที่สุด";
+"Least Comments" = "ความคิดเห็นน้อยที่สุด";
+"Most Viewed" = "เข้าชมมากที่สุด";
+"Least Viewed" = "เข้าชมน้อยที่สุด";
+
+"Daily New Followers" = "ผู้ติดตามใหม่รายวัน";
+"Daily Lost Followers" = "ผู้ติดตามที่สูญหายรายวัน";
+"Daily Profile Visitors" = "ผู้เยี่ยมชมโปรไฟล์รายวัน";
+"Don't Follow Me Back" = "อย่าติดตามฉันกลับ";
+"I Don't Follow Back" = "ฉันไม่ติดตามกลับ";
+"Who Blocked Me" = "ใครบล็อกฉัน";
+"Blocked By Me" = "ถูกบล็อกโดยฉัน";
+"Secret Admirers" = "ผู้ชื่นชมลับ";
+"Mutual Following" = "การติดตามร่วม";
+"Deleted Comments & Likes" = "ความคิดเห็นและไลค์ที่ถูกลบ";
+
+"No users yet" = "ยังไม่มีผู้ใช้";
+"Unfollow" = "เลิกติดตาม";
+"Follow" = "ติดตาม";
+"request fail" = "ขอข้อมูลล้มเหลว";
+
+"Recent" = "ล่าสุด";
+"Sort" = "จัดเรียง";
+"Total Posts" = "โพสต์ทั้งหมด";
+"No data available" = "ไม่มีข้อมูล";
+"Stories" = "สตอรี่";
+"Total Views" = "ยอดวิวรวม";
+
+"views" = "วิว";
+"Show More" = "ดูเพิ่มเติม";
+
+"likes" = "ไลค์";
+"comments" = "ความคิดเห็น";
+
+"All your data will be deleted locally. Are you sure to continue?" = "ข้อมูลทั้งหมดของคุณจะถูกลบออกจากเครื่อง คุณแน่ใจหรือไม่ว่าต้องการดำเนินการต่อ?";
+

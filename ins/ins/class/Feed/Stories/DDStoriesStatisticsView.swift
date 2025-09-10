@@ -17,7 +17,7 @@ struct DDStoriesStatisticsView: View {
                 Text("\(vm.getStoriesCount())")
                     .foregroundStyle(.white)
                     .font(.system(size: 28, weight: .heavy))
-                Text("Stories")
+                Text("Stories".local())
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 12.zoom()))
             }
@@ -26,7 +26,7 @@ struct DDStoriesStatisticsView: View {
                 Text("\(vm.getStoriesTotalViewsCount())")
                     .foregroundStyle(.white)
                     .font(.system(size: 28, weight: .heavy))
-                Text("Total Views")
+                Text("Total Views".local())
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 12.zoom()))
             }

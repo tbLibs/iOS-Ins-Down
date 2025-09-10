@@ -60,7 +60,7 @@ struct DDLoginGuideView: View {
                         .padding(.top, 77.zoom())
                     HStack {
                         Image(.loginLock)
-                        Text("Your Instagram account is protected.")
+                        Text("Your Instagram account is protected.".local())
                             .foregroundStyle(Color(hex: "#8D8D93"))
                             .font(.system(size: 14, weight: .medium))
                     }
@@ -70,7 +70,7 @@ struct DDLoginGuideView: View {
                     } label: {
                         HStack(spacing: 4) {
                             Image(.loginCarmer)
-                            Text("Log in with Instagram")
+                            Text("Log in with Instagram".local())
                                 .foregroundStyle(.white)
                                 .font(.system(size: 16.zoom(), weight: .medium))
                         }
@@ -86,7 +86,7 @@ struct DDLoginGuideView: View {
                         .cornerRadius(16)
                     }
                     
-                    Text("We don’t see or store your password.\n We will never inappropriately use your data.")
+                    Text("We don’t see or store your password.\n We will never inappropriately use your data.".local())
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: 220.zoom())
                         .font(.system(size: 10.zoom()))

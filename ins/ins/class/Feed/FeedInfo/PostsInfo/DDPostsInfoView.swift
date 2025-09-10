@@ -116,7 +116,7 @@ struct DDPostsInfoView: View {
                             }))
                         
                         if intrinsicSize.height > truncatedSize.height {
-                            Text("Show More")
+                            Text("Show More".local())
                                 .foregroundColor(.white)
                                 .font(.system(size: 14.zoom(), weight: .semibold))
                         }
@@ -125,12 +125,12 @@ struct DDPostsInfoView: View {
                             // 点赞数
                             HStack(spacing: 4) {
                                 Image(.icCastListHeart)
-                                Text("\(vm.postInfo.like_count) likes")
+                                Text("\(vm.postInfo.like_count) " + "likes".local())
                             }
                             // 评论数
                             HStack(spacing: 4) {
                                 Image(.icCastListComments)
-                                Text("\(vm.postInfo.comment_count) comments")
+                                Text("\(vm.postInfo.comment_count) " + "comments".local())
                             }
                         }
                         .foregroundStyle(Color(hex: "#9D9D9D"))

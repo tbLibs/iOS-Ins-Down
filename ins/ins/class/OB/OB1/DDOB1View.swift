@@ -80,7 +80,7 @@ struct DDOB1View: View {
                     }
                     selectedIndex+=1
                 } label: {
-                    Text("Continue")
+                    Text("Continue".local())
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .foregroundStyle(.white)
                         .font(.system(size: 16, weight: .semibold))

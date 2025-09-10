@@ -51,7 +51,7 @@ echo "$response"
 upload_code=$(echo "$response" | jq -r '.code')
 
 # 判断code是否为0
-if [ "$upload_code" -eq 0 ]; then
+if [ "$upload_code" == "0" ]; then
     echo "文件上传成功 ✅"
 else
     echo "文件上传失败 ❌"

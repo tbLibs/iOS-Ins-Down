@@ -20,7 +20,7 @@ struct DDStoriesFilterView: View {
             
             Spacer()
             HStack {
-                Text("Sort:")
+                Text("Sort".local() + ":")
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 14.zoom()))
                 Text(vm.storiesSelectSort.title)

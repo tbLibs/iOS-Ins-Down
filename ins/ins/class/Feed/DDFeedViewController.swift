@@ -235,15 +235,15 @@ enum DDRecentType: CaseIterable {
     var title: String {
         switch self {
         case .oneWeek:
-            "1 week"
+            "1 week".local()
         case .oneMonth:
-            "1 month"
+            "1 month".local()
         case .threeMonth:
-            "3 months"
+            "3 months".local()
         case .sixMonth:
-            "6 months"
+            "6 months".local()
         case .oneYear:
-            "1 year"
+            "1 year".local()
         }
     }
     
@@ -281,15 +281,15 @@ enum DDPostsSortType: CaseIterable {
     var title: String {
         switch self {
         case .date:
-            "Date"
+            "Date".local()
         case .mostLiked:
-            "Most Liked"
+            "Most Liked".local()
         case .leastLiked:
-            "Least Liked"
+            "Least Liked".local()
         case .mostComments:
-            "Most Comments"
+            "Most Comments".local()
         case .leastComments:
-            "Least Comments"
+            "Least Comments".local()
         }
     }
 }
@@ -306,11 +306,11 @@ enum DDStoriesSortType: CaseIterable {
     var title: String {
         switch self {
         case .date:
-            "Date"
+            "Date".local()
         case .mostViewed:
-            "Most Viewed"
+            "Most Viewed".local()
         case .leastViewed:
-            "Least Viewed"
+            "Least Viewed".local()
         }
     }
 }
