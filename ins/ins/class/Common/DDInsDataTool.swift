@@ -454,47 +454,6 @@ extension DDUserInfo {
         // 先随机打乱数组，然后取前 [desired] 个元素
         let result = Array(allArr.shuffled().prefix(desired))
         return result
-        
-//        // 先获取所有帖子中的点赞人和评论人
-//        var allLikes = [DDPostsLikesModel]() // 所有的点赞人
-//        var allComments = [DDPostsCommentsModel]() // 所有的评论人
-//        posts.forEach { postModel in
-//            allLikes.append(contentsOf: postModel.likesList)
-//            allComments.append(contentsOf: postModel.commentsList)
-//        }
-//        // 把 所有的点赞人 和 所有的评论人 转成DDSecretAdmirersModel
-//        let secretAdmirers_likes_arr = allLikes.map { likesModel in
-//            DDCommonPeopleModel(id: likesModel.id,
-//                                profile_pic_url: likesModel.profile_pic_url,
-//                                username: likesModel.username,
-//                                full_name: likesModel.full_name)
-//        }
-//        
-//        let secretAdmirers_comments_arr = allComments.map { commentModel in
-//            DDCommonPeopleModel(id: commentModel.user?.id ?? "",
-//                                profile_pic_url: commentModel.user?.profile_pic_url ?? "",
-//                                username: commentModel.user?.username ?? "",
-//                                full_name: commentModel.user?.full_name ?? "")
-//        }
-//        // 合并成新的数组
-//        var newAllArr = secretAdmirers_likes_arr + secretAdmirers_comments_arr
-//        // 粉丝的id数组
-//        let followerIds = followers.map { $0.id }
-//        newAllArr = newAllArr.reduce(into: [DDCommonPeopleModel]()) { result, secretAdmirersModel in
-//            // 根据id去重
-//            if !result.contains(where: { $0.id == secretAdmirersModel.id }) {
-//                result.append(secretAdmirersModel)
-//            }
-//        }
-//        newAllArr = newAllArr.filter({ model in
-//            // 把自己过滤掉  因为点赞和评论里也会包含自身的信息
-//            model.id != id
-//        })
-//        newAllArr = newAllArr.filter({ model in
-//            // 再过滤出非粉丝（业务需要）
-//            !followerIds.contains(model.id)
-//        })
-//        return newAllArr
     }
     
     /// 获取 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人的变化值
@@ -624,14 +583,6 @@ extension DDUserInfo {
                                 full_name: $0.full_name)
         }
         return result
-    }
-    
-    /// 获取主页访问量的变化值
-    /// - Returns: 变化值
-    func getDailyProfileVisitorsChange() -> Int {
-        guard let oldUserInfo = RealmDB.shared.getOldUserInfo() else { return 0 }
-        let changeValue = dailyProfileVisitorsList.count - oldUserInfo.dailyProfileVisitorsList.count
-        return changeValue
     }
     
 }

@@ -979,6 +979,17 @@
 			path = Extension;
 			sourceTree = "<group>";
 		};
+		4BFC87D32E72A65500AAE9E2 /* Logger */ = {
+			isa = PBXGroup;
+			children = (
+				4BFC87CE2E725F4A00AAE9E2 /* EventLogger.h */,
+				4BFC87CF2E725F4A00AAE9E2 /* EventLogger.m */,
+				4BFC87CB2E725F4200AAE9E2 /* FloatingButtonManager.h */,
+				4BFC87CC2E725F4200AAE9E2 /* FloatingButtonManager.m */,
+			);
+			path = Logger;
+			sourceTree = "<group>";
+		};
 		83D2C0A51448E61433A1C70A /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -1134,10 +1145,7 @@
 		8586859E2A7243E2007BCDBB /* class */ = {
 			isa = PBXGroup;
 			children = (
-				4BFC87CE2E725F4A00AAE9E2 /* EventLogger.h */,
-				4BFC87CF2E725F4A00AAE9E2 /* EventLogger.m */,
-				4BFC87CB2E725F4200AAE9E2 /* FloatingButtonManager.h */,
-				4BFC87CC2E725F4200AAE9E2 /* FloatingButtonManager.m */,
+				4BFC87D32E72A65500AAE9E2 /* Logger */,
 				4BA4A3712E49EC250063E73F /* RealmDB */,
 				4BA4A36C2E49C75C0063E73F /* Feed */,
 				4BA4A3672E49C4A90063E73F /* Analytics */,

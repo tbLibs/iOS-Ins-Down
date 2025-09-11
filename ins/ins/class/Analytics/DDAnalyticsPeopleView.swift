@@ -97,10 +97,22 @@ struct DDAnalyticsPeopleView: View {
                     .listStyle(.plain)
                     .simultaneousGesture(
                         DragGesture()
-                            .onEnded({ _ in
-                                vm.slideList()
-                            })
+                            .onEnded { value in
+                                let vertical = value.translation.height
+                                let horizontal = value.translation.width
+                                
+                                // 竖直方向明显大于水平方向才算上下滑
+                                if abs(vertical) > abs(horizontal) {
+                                    if vertical > 0 {
+                                        print("下滑")
+                                    } else {
+                                        print("上滑")
+                                    }
+                                    vm.slideList()
+                                }
+                            }
                     )
+
                     
                 }
                 

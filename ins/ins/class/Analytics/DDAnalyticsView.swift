@@ -30,7 +30,7 @@ struct DDAnalyticsView: View {
                         .frame(maxWidth: .infinity, maxHeight: 280.zoom())
                         .overlay(alignment: .top, content: {
                             // 名字
-                            Text(vm.userInfo.username.isEmpty ? "Instagram.username" : vm.userInfo.username)
+                            Text(vm.userInfo?.username == nil ? "Instagram.username" : vm.userInfo?.username ?? "")
                                 .foregroundStyle(.white)
                                 .font(.system(size: 18.zoom(), weight: .medium))
                                 .padding(.top, KStatusBarHeight)
@@ -49,7 +49,7 @@ struct DDAnalyticsView: View {
                             HStack(spacing: 17.zoom()) {
                                 // 粉丝数
                                 VStack {
-                                    Text("\(vm.userInfo.follower_count.formattedProfileCount())")
+                                    Text("\(vm.userInfo?.follower_count.formattedProfileCount() ?? "0")")
                                         .foregroundStyle(.white)
                                         .font(.system(size: 30.zoom(), weight: .bold))
                                         
@@ -59,14 +59,14 @@ struct DDAnalyticsView: View {
                                 }
                                 .frame(maxWidth: 118.zoom(), maxHeight: 80.zoom())
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getFollowersChange().formattedProfileCount(addPositive: true))
+                                    Text(vm.userInfo?.getFollowersChange().formattedProfileCount(addPositive: true) ?? "")
                                         .padding(.horizontal, 4)
-                                        .background(vm.userInfo.getFollowersChange().configBackground())
+                                        .background(vm.userInfo?.getFollowersChange().configBackground() ?? Color.clear)
                                         .foregroundStyle(.white)
                                         .font(.system(size: 11.zoom(), weight: .bold))
                                         .cornerRadius(8)
                                         .frame(height: 16)
-                                        .hidden(vm.userInfo.getFollowersChange() == 0)
+                                        .hidden((vm.userInfo?.getFollowersChange() ?? 0) == 0)
                                         
                                 }
                                 .onTapGesture {
@@ -76,7 +76,7 @@ struct DDAnalyticsView: View {
                                 // 头像
                                 ZStack {
                                     
-                                    KFImage(URL(string: vm.userInfo.profile_pic_url))
+                                    KFImage(URL(string: vm.userInfo?.profile_pic_url ?? ""))
                                         .placeholder {
                                             Image(.icMainHeader)
                                         }
@@ -132,7 +132,7 @@ struct DDAnalyticsView: View {
                                 
                                 // 关注数
                                 VStack {
-                                    Text(vm.userInfo.following_count.formattedProfileCount())
+                                    Text(vm.userInfo?.following_count.formattedProfileCount() ?? "0")
                                         .foregroundStyle(.white)
                                         .font(.system(size: 30.zoom(), weight: .bold))
                                     Text("Following")
@@ -141,14 +141,14 @@ struct DDAnalyticsView: View {
                                 }
                                 .frame(maxWidth: 118.zoom(), maxHeight: 80.zoom())
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getFollowingChange().formattedProfileCount(addPositive: true))
+                                    Text(vm.userInfo?.getFollowingChange().formattedProfileCount(addPositive: true) ?? "")
                                         .padding(.horizontal, 4)
-                                        .background(vm.userInfo.getFollowingChange().configBackground())
+                                        .background(vm.userInfo?.getFollowingChange().configBackground() ?? Color.clear)
                                         .foregroundStyle(.white)
                                         .font(.system(size: 11.zoom(), weight: .bold))
                                         .cornerRadius(8)
                                         .frame(height: 16)
-                                        .hidden(vm.userInfo.getFollowingChange() == 0)
+                                        .hidden((vm.userInfo?.getFollowingChange() ?? 0) == 0)
                                 }
                                 .onTapGesture {
                                     vm.goFollowingView?()
@@ -165,7 +165,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text(vm.userInfo.media_count.formattedProfileCount())
+                                        Text(vm.userInfo?.media_count.formattedProfileCount() ?? "0")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Posts")
@@ -174,17 +174,14 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getPostsCountChange().formattedProfileCount(addPositive: true))
+                                    Text(vm.userInfo?.getPostsCountChange().formattedProfileCount(addPositive: true) ?? "")
                                         .padding(.horizontal, 4)
-                                        .foregroundStyle(vm.userInfo.getPostsCountChange().configTextColor())
+                                        .foregroundStyle(vm.userInfo?.getPostsCountChange().configTextColor() ?? Color.clear)
                                         .font(.system(size: 10.zoom(), weight: .medium))
-                                        .background(vm.userInfo.getPostsCountChange().configBackground().opacity(0.2))
+                                        .background(vm.userInfo?.getPostsCountChange().configBackground().opacity(0.2) ?? Color.clear)
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
-                                        .hidden(vm.userInfo.getPostsCountChange() == 0)
+                                        .hidden((vm.userInfo?.getPostsCountChange() ?? 0) == 0)
                                         
-                                }
-                                .onTapGesture {
-//                                    DDCommon.shared.ddTabBarController.selectedIndex = 1
                                 }
                             // Likes
                             RoundedRectangle(cornerRadius: 12)
@@ -192,7 +189,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text(vm.userInfo.getTotalLikeCount().formattedProfileCount())
+                                        Text(vm.userInfo?.getTotalLikeCount().formattedProfileCount() ?? "0")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Likes")
@@ -201,17 +198,14 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getLikesCountChange().formattedProfileCount(addPositive: true))
+                                    Text(vm.userInfo?.getLikesCountChange().formattedProfileCount(addPositive: true) ?? "")
                                         .padding(.horizontal, 4)
-                                        .foregroundStyle(vm.userInfo.getLikesCountChange().configTextColor())
+                                        .foregroundStyle(vm.userInfo?.getLikesCountChange().configTextColor() ?? Color.clear)
                                         .font(.system(size: 10.zoom(), weight: .medium))
-                                        .background(vm.userInfo.getLikesCountChange().configBackground().opacity(0.2))
+                                        .background(vm.userInfo?.getLikesCountChange().configBackground().opacity(0.2) ?? Color.clear)
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
-                                        .hidden(vm.userInfo.getLikesCountChange() == 0)
+                                        .hidden((vm.userInfo?.getLikesCountChange() ?? 0) == 0)
                                     
-                                }
-                                .onTapGesture {
-//                                    vm.goLikesView?()
                                 }
                             // Comments
                             RoundedRectangle(cornerRadius: 12)
@@ -219,7 +213,7 @@ struct DDAnalyticsView: View {
                                 .frame(width: 108.zoom(), height: 65.zoom())
                                 .overlay {
                                     VStack {
-                                        Text(vm.userInfo.getTotalCommentCount().formattedProfileCount())
+                                        Text(vm.userInfo?.getTotalCommentCount().formattedProfileCount() ?? "0")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
                                         Text("Comments")
@@ -228,16 +222,13 @@ struct DDAnalyticsView: View {
                                     }
                                 }
                                 .overlay(alignment: .topTrailing) {
-                                    Text(vm.userInfo.getCommentCountChange().formattedProfileCount(addPositive: true))
+                                    Text(vm.userInfo?.getCommentCountChange().formattedProfileCount(addPositive: true) ?? "")
                                         .padding(.horizontal, 4)
-                                        .foregroundStyle(vm.userInfo.getCommentCountChange().configTextColor())
+                                        .foregroundStyle(vm.userInfo?.getCommentCountChange().configTextColor() ?? Color.clear)
                                         .font(.system(size: 10.zoom(), weight: .medium))
-                                        .background(vm.userInfo.getCommentCountChange().configBackground().opacity(0.2))
+                                        .background(vm.userInfo?.getCommentCountChange().configBackground().opacity(0.2) ?? Color.clear)
                                         .clipShape(RoundedCorner(radius: 12, corners: [.topRight, .bottomLeft]))
-                                        .hidden(vm.userInfo.getCommentCountChange() == 0)
-                                }
-                                .onTapGesture {
-//                                    vm.goCommentsView?()
+                                        .hidden((vm.userInfo?.getCommentCountChange() ?? 0) == 0)
                                 }
                         }
                         .padding(.top, 46.zoom())

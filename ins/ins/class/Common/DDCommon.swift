@@ -19,9 +19,6 @@ import Foundation
     /// OB的类型
     var themeType: ThemeType = .def
     
-    /// 保存的用户信息
-    var userInfo: DDUserInfo = DDUserInfo()
-    
     /// 项目的TabBarController
     @objc var ddTabBarController: CYLTabBarController = CYLTabBarController()
     

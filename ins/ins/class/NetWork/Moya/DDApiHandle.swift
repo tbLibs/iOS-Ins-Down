@@ -105,6 +105,7 @@ class DDApiHandle: PluginType {
                     case NSURLErrorTimedOut:
                         print("⏰ 请求超时")
                         NotificationCenter.default.post(name: NSNotification.Name(kInsNetworkError), object: nil, userInfo: ["error": "Failed to fetch data, please retry later."])
+                        
                     default:
                         print("其他网络错误：\(nsError.code) - \(nsError.localizedDescription)")
                         NotificationCenter.default.post(name: NSNotification.Name(kInsNetworkError), object: nil, userInfo: ["error": "Network error, please check your connection."])
@@ -117,6 +118,7 @@ class DDApiHandle: PluginType {
                 print("其他错误：\(error.localizedDescription)")
                 NotificationCenter.default.post(name: NSNotification.Name(kInsNetworkError), object: nil, userInfo: ["error": "Network error, please check your connection."])
             }
+            ApiRequest.session.cancelAllRequests()
         }
     }
     

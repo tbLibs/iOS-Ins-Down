@@ -109,42 +109,6 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
-        // 去点赞页面
-//        vm.goLikesView = { [weak self] in
-//            guard let self = self else { return }
-//            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-//            if isLogin == false {
-//                // 没有登录  跳登录引导页
-//                DDRoute.shared.toLoginGuide()
-//                return
-//            }
-//            
-//            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
-//            let vc = DDAnalyticsPeopleViewController()
-//            vc.typeStr = "Likes"
-//            vc.peopleArr = userInfo.getTotalLikePeople()
-//            guard !vc.peopleArr.isEmpty else { return  }
-//            self.navigationController?.pushViewController(vc, animated: true)
-//        }
-        
-        // 去评论页面
-//        vm.goCommentsView = { [weak self] in
-//            guard let self = self else { return }
-//            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-//            if isLogin == false {
-//                // 没有登录  跳登录引导页
-//                DDRoute.shared.toLoginGuide()
-//                return
-//            }
-//            
-//            let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
-//            let vc = DDAnalyticsPeopleViewController()
-//            vc.typeStr = "Comments"
-//            vc.peopleArr = userInfo.getTotalCommentsPeople()
-//            guard !vc.peopleArr.isEmpty else { return  }
-//            self.navigationController?.pushViewController(vc, animated: true)
-//        }
-        
         // 跳转到人员页面
         vm.goPeopleView = { [weak self] type in
             guard let self = self else { return }
@@ -266,6 +230,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
                 let error = userInfo["error"] as? String ?? ""
                 owner.vm.isShowError = true
                 owner.vm.errorString = error
+                owner.vm.isLoading = false
             }
             
         }.disposed(by: disposeBag)
@@ -286,7 +251,7 @@ class DDAnalyticsViewModel: ObservableObject {
     var burialPointType: DDBurialPointType = .none
     
     /// 用户信息
-    @Published var userInfo = DDUserInfo()
+    @Published var userInfo: DDUserInfo? = RealmDB.shared.getNewUserInfo()
     
     /// Analytics的数据arr
     @Published var analyticsArr = [AnalyticsListModel]()
@@ -331,7 +296,7 @@ class DDAnalyticsViewModel: ObservableObject {
     var goSubscribeVC : (() -> Void)?
     
     init() {
-        self.setAnalyticsArr(userInfo)
+        self.setAnalyticsArr(DDUserInfo())
     }
     
     /// 获取上次更新的时间
@@ -344,6 +309,7 @@ class DDAnalyticsViewModel: ObservableObject {
             lastUpdatedTime = 0
         }
     }
+    
     
     /// 获取用户信息
     func getAnalyticsData() {
@@ -359,8 +325,7 @@ class DDAnalyticsViewModel: ObservableObject {
             guard let self = self else { return }
             getLastUpdatedTime()
             self.isLoading = false
-            DDCommon.shared.userInfo = userInfo // 保存数据
-            self.userInfo = userInfo
+            self.userInfo = RealmDB.shared.getNewUserInfo()
             self.setAnalyticsArr(userInfo)
             if !DDVipTool.isVip {
                 self.isShowVipPop = true
@@ -376,6 +341,8 @@ class DDAnalyticsViewModel: ObservableObject {
             }
             burialPointType = .none
         } fail: {
+            self.userInfo = nil
+            self.setAnalyticsArr(DDUserInfo())
             self.isLoading = false
         }
     }
@@ -396,7 +363,7 @@ class DDAnalyticsViewModel: ObservableObject {
             case .dailyProfileVisitors:
                 // 主页访问量
                 model.curValue = userInfo.dailyProfileVisitorsList.count
-                model.changeValue = userInfo.getDailyProfileVisitorsChange()
+                model.changeValue = userInfo.dailyProfileVisitorsList.count
             case .dontFollowMeBack:
                 // 当前账号关注、但未关注当前账号的用户
                 model.curValue = userInfo.getDontFollowMeBack().count
@@ -447,8 +414,8 @@ class DDAnalyticsViewModel: ObservableObject {
         // 删除数据库&清空Cookies
         DDCommon.shared.logout()
         // 清空数据
-        userInfo = DDUserInfo()
-        setAnalyticsArr(userInfo)
+        userInfo = nil
+        setAnalyticsArr(DDUserInfo())
         // 展示登录页面
 //        DDRoute.shared.toLogin()
     }

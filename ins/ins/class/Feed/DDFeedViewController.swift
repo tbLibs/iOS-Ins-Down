@@ -149,10 +149,10 @@ class DDFeedViewModel: ObservableObject {
             storiesDataSource = stories.sorted { $0.taken_at > $1.taken_at }
         case .mostViewed:
             // 按点赞排序  高->低
-            storiesDataSource = stories.sorted { $0.total_viewer_count > $1.total_viewer_count }
+            storiesDataSource = stories.sorted { $0.taken_at > $1.taken_at }.sorted { $0.total_viewer_count > $1.total_viewer_count }
         case .leastViewed:
             // 按点赞排序  低->高
-            storiesDataSource = stories.sorted { $0.total_viewer_count < $1.total_viewer_count }
+            storiesDataSource = stories.sorted { $0.taken_at > $1.taken_at }.sorted { $0.total_viewer_count < $1.total_viewer_count }
         }
     }
     

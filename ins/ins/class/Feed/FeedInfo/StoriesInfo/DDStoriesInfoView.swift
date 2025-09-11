@@ -64,7 +64,7 @@ struct DDStoriesInfoView: View {
                 }
                 .onTapGesture {
                     DDBurialPoint.shared.coreAction("ins_jumptoins_frompost")
-                    DDRoute.shared.toInstagramFor(username: DDCommon.shared.userInfo.username)
+                    DDRoute.shared.toInstagramFor(username: RealmDB.shared.getNewUserInfo()?.username ?? "")
                 }
             }
             .navigationBarTitleDisplayMode(.inline)
