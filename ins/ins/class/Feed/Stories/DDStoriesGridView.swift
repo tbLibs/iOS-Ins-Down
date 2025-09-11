@@ -20,10 +20,10 @@ struct DDStoriesGridView: View {
     )
     
     var body: some View {
-        if vm.storiesDataSource.isEmpty {
+        if vm.storiesDataSource == nil {
             VStack(spacing: 12) {
                 Image(.imgStoriesNodata)
-                Text("No data available".local())
+                Text("No data available")
                     .foregroundStyle(Color(hex: "#535353"))
                     .font(.system(size: 16.zoom()))
                     
@@ -31,10 +31,11 @@ struct DDStoriesGridView: View {
             .frame(maxWidth: .infinity , maxHeight: .infinity)
             .ignoresSafeArea()
             .padding(.top, -80.zoom())
-        } else {
+        }
+        else {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 10.zoom()) {
-                    ForEach(vm.storiesDataSource, id: \.uuid) { storie in
+                    ForEach(vm.storiesDataSource ?? [], id: \.uuid) { storie in
                         KFImage(URL(string: vm.getStorieImageUrl(storie)))
                             .resizable()
                             .placeholder {

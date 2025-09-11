@@ -81,7 +81,7 @@ target 'ins' do
   pod 'FSPagerView', :git => 'https://github.com/tbLibs/FSPagerView.git'
   pod 'SnapKit'
   pod 'Then'
-  pod 'Toast-Swift'
+#  pod 'Toast-Swift'
   
 end
 

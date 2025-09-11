@@ -49,6 +49,14 @@ class DDFeedViewController: DDViewController, SwiftUIable {
             vc.storiesInfo = stories
             self.navigationController?.pushViewController(vc, animated: true)
         }
+        
+        // 退出登录
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLogout), object: nil, queue: .main) { [weak self] _ in
+            guard let self = self else { return }
+            vm.postsDataSource = []
+            vm.storiesDataSource = []
+        }
+        
     }
 
 }
@@ -83,10 +91,10 @@ class DDFeedViewModel: ObservableObject {
     /// 点击stories的回调
     var clickStoriesItem: ((DDStoriesModel) -> Void)?
     
-    init() {
-        refreshPostsData()
-        refreshStoriesData()
-    }
+//    init() {
+//        refreshPostsData()
+//        refreshStoriesData()
+//    }
     
     /// 刷新帖子的数据源
     func refreshPostsData() {
@@ -115,7 +123,6 @@ class DDFeedViewModel: ObservableObject {
     /// 获取排序后的帖子
     func getPostsSortPosts() {
         guard !postsDataSource.isEmpty else {
-            postsDataSource = []
             return
         }
         switch postsSelectSort {

@@ -78,6 +78,9 @@ struct DDFeedView: View {
                 // 没有登录  跳登录提示页
                 vm.isShowoLoginPop = true
                 DDBurialPoint.shared.pageName("insios_stories_unlogged")
+            } else {
+                vm.refreshPostsData()
+                vm.refreshStoriesData()
             }
         })
         .fullScreenCover(isPresented: $vm.isShowoLoginPop, content: {

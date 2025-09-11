@@ -9,6 +9,8 @@ import UIKit
 import SwiftUI
 import RealmSwift
 import RxSwift
+import ThinkingSDK
+import Toast
 
 class DDAnalyticsViewController: DDViewController, SwiftUIable {
     let disposeBag = DisposeBag()
@@ -30,6 +32,13 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 添加埋点
         if !isRelese {
             FloatingButtonManager.shared().showFloatingButton()
+        }
+        
+        if !isRelese {
+            UIPasteboard.general.string = TDAnalytics.getDeviceId()
+            DispatchQueue.main.async {
+                self.view.makeToast("复制成功,设备ID====\(TDAnalytics.getDeviceId())")
+            }
         }
         
     }

@@ -18,7 +18,7 @@ struct DDPostsStatisticsView: View {
                 Text("\(vm.postsDataSource.count)")
                     .foregroundStyle(.white)
                     .font(.system(size: 28, weight: .heavy))
-                Text("Total Posts".local())
+                Text("Total Posts")
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 12.zoom()))
             }
@@ -27,7 +27,7 @@ struct DDPostsStatisticsView: View {
                 Text("\(vm.getPostsLikesCount())")
                     .foregroundStyle(.white)
                     .font(.system(size: 28, weight: .heavy))
-                Text("Likes".local())
+                Text("Likes")
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 12.zoom()))
             }
@@ -36,7 +36,7 @@ struct DDPostsStatisticsView: View {
                 Text("\(vm.getPostsCommentsCount())")
                     .foregroundStyle(.white)
                     .font(.system(size: 28, weight: .heavy))
-                Text("Comments".local())
+                Text("Comments")
                     .foregroundStyle(Color(hex: "#9D9D9D"))
                     .font(.system(size: 12.zoom()))
             }
