@@ -9,6 +9,8 @@ import Foundation
 import Moya
 import RxSwift
 import Alamofire
+import Toast
+import TBBasicLib
 
 //class CustomSessionDelegate: SessionDelegate, @unchecked Sendable {
 //    override func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
@@ -90,13 +92,31 @@ class DDApiHandle: PluginType {
     }
     
     func didReceive(_ result: Result<Response, MoyaError>, target: any TargetType) {
-//        HideLoading()
         // 获取请求状态码
         switch result {
         case .success:
             break
-        case .failure:
-            break
+        case .failure(let error):
+            switch error {
+            case .underlying(let nsError as NSError, _):
+                // 网络异常 (无网络、超时、断开)
+                if nsError.domain == NSURLErrorDomain {
+                    switch nsError.code {
+                    case NSURLErrorTimedOut:
+                        print("⏰ 请求超时")
+                        NotificationCenter.default.post(name: NSNotification.Name(kInsNetworkError), object: nil, userInfo: ["error": "Failed to fetch data, please retry later."])
+                    default:
+                        print("其他网络错误：\(nsError.code) - \(nsError.localizedDescription)")
+                        NotificationCenter.default.post(name: NSNotification.Name(kInsNetworkError), object: nil, userInfo: ["error": "Network error, please check your connection."])
+                    }
+                } else {
+                    print("其他错误：\(nsError.localizedDescription)")
+                    NotificationCenter.default.post(name: NSNotification.Name(kInsNetworkError), object: nil, userInfo: ["error": "Network error, please check your connection."])
+                }
+            default:
+                print("其他错误：\(error.localizedDescription)")
+                NotificationCenter.default.post(name: NSNotification.Name(kInsNetworkError), object: nil, userInfo: ["error": "Network error, please check your connection."])
+            }
         }
     }
     

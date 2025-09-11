@@ -12,6 +12,7 @@ import Kingfisher
 import BottomSheet
 import SwiftUIX
 import TBBasicLib
+import AlertToast
 
 struct DDAnalyticsView: View {
     
@@ -470,6 +471,10 @@ struct DDAnalyticsView: View {
                 vm.logout()
             }
         })
+        .toast(isPresenting: $vm.isShowError, alert: {
+            AlertToast(type: .regular, title: vm.errorString)
+        })
+        
     }
 }
 

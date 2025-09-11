@@ -8,8 +8,10 @@
 import UIKit
 import SwiftUI
 import RealmSwift
+import RxSwift
 
 class DDAnalyticsViewController: DDViewController, SwiftUIable {
+    let disposeBag = DisposeBag()
     
     var vm = DDAnalyticsViewModel()
     
@@ -258,6 +260,16 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             DDBurialPoint.shared.pageName("insios_analytics_unlogged")
         }
         
+        // 网络错误的信息
+        NotificationCenter.default.rx.notification(NSNotification.Name(kInsNetworkError), object: nil).withUnretained(self).subscribe { owner, notification in
+            if let userInfo = notification.userInfo {
+                let error = userInfo["error"] as? String ?? ""
+                owner.vm.isShowError = true
+                owner.vm.errorString = error
+            }
+            
+        }.disposed(by: disposeBag)
+        
     }
 
 }
@@ -293,6 +305,12 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 弹出退出登录的提示
     @Published var isShowLogoutAlert = false
+    
+    /// show错误信息
+    @Published var isShowError = false
+    
+    /// 错误信息
+    @Published var errorString = ""
     
     /// 跳转到人员页面
     var goPeopleView: ((AnalyticsListType) -> Void)?
