@@ -28,6 +28,7 @@
 #import <CoreTelephony/CTCellularData.h>
 #import <GCDWebServer/GCDWebServer.h>
 #import "Armchair.h"
+#import "FloatingButtonManager.h"
 
 @interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate> {
     GCDWebServer* _webServer;

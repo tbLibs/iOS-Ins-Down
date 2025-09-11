@@ -20,7 +20,7 @@ import ThinkingSDK
     @objc func burialPoint(_ key: String, parameters: [String: Any]? = nil) {
         TDAnalytics.track(key, properties: parameters)
         Analytics.logEvent(key, parameters: parameters)
-        
+        EventLogger.sharedInstance().logEvent(key, andParam: parameters ?? [:])
     }
     
     /// 上传页面埋点

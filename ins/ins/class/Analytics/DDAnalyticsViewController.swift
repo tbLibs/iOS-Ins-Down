@@ -17,7 +17,6 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
-//        vm.getAnalyticsData()
         
         let addLocalNot = UserDefaults.standard.bool(forKey: "addLocalNot")
         if addLocalNot == false {
@@ -25,6 +24,10 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         } else {
             UserDefaults.standard.set(true, forKey: "addLocalNot")
             UserDefaults.standard.synchronize()
+        }
+        // 添加埋点
+        if !isRelese {
+            FloatingButtonManager.shared().showFloatingButton()
         }
         
     }

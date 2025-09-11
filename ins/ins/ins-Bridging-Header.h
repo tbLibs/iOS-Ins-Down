@@ -16,3 +16,5 @@
 #import "DDIAPTool.h"
 #import "DDVipTool.h"
 #import "DDTool.h"
+#import "EventLogger.h"
+#import "FloatingButtonManager.h"

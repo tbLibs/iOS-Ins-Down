@@ -84,6 +84,8 @@
 		4BDF32C82E53201C001AFE5D /* SwiftUI+Ex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */; };
 		4BDF32CB2E54211F001AFE5D /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = 4BDF32CA2E54211F001AFE5D /* Kingfisher */; };
 		4BFC84E42E71780600AAE9E2 /* DDBurialPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BFC84E32E71780600AAE9E2 /* DDBurialPoint.swift */; };
+		4BFC87CD2E725F4200AAE9E2 /* FloatingButtonManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 4BFC87CC2E725F4200AAE9E2 /* FloatingButtonManager.m */; };
+		4BFC87D02E725F4A00AAE9E2 /* EventLogger.m in Sources */ = {isa = PBXBuildFile; fileRef = 4BFC87CF2E725F4A00AAE9E2 /* EventLogger.m */; };
 		8525829A2AA56B3300CB83BB /* DDRepostViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 852582992AA56B3300CB83BB /* DDRepostViewController.m */; };
 		8525829F2AA5745B00CB83BB /* DDUserDeafultTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 8525829E2AA5745B00CB83BB /* DDUserDeafultTool.m */; };
 		85293E772AD183DB00643E34 /* DDlocalAnalyzelTool.m in Sources */ = {isa = PBXBuildFile; fileRef = 85293E762AD183DB00643E34 /* DDlocalAnalyzelTool.m */; };
@@ -348,6 +350,10 @@
 		4BDF32C52E530010001AFE5D /* ArmchairTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmchairTool.swift; sourceTree = "<group>"; };
 		4BDF32C72E53201C001AFE5D /* SwiftUI+Ex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SwiftUI+Ex.swift"; sourceTree = "<group>"; };
 		4BFC84E32E71780600AAE9E2 /* DDBurialPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDBurialPoint.swift; sourceTree = "<group>"; };
+		4BFC87CB2E725F4200AAE9E2 /* FloatingButtonManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FloatingButtonManager.h; sourceTree = "<group>"; };
+		4BFC87CC2E725F4200AAE9E2 /* FloatingButtonManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = FloatingButtonManager.m; sourceTree = "<group>"; };
+		4BFC87CE2E725F4A00AAE9E2 /* EventLogger.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EventLogger.h; sourceTree = "<group>"; };
+		4BFC87CF2E725F4A00AAE9E2 /* EventLogger.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EventLogger.m; sourceTree = "<group>"; };
 		6ABC011DD7EA787CEAF54D52 /* Pods-ins.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ins.release.xcconfig"; path = "Target Support Files/Pods-ins/Pods-ins.release.xcconfig"; sourceTree = "<group>"; };
 		852582992AA56B3300CB83BB /* DDRepostViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDRepostViewController.m; sourceTree = "<group>"; };
 		8525829D2AA5745B00CB83BB /* DDUserDeafultTool.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDUserDeafultTool.h; sourceTree = "<group>"; };
@@ -1128,6 +1134,10 @@
 		8586859E2A7243E2007BCDBB /* class */ = {
 			isa = PBXGroup;
 			children = (
+				4BFC87CE2E725F4A00AAE9E2 /* EventLogger.h */,
+				4BFC87CF2E725F4A00AAE9E2 /* EventLogger.m */,
+				4BFC87CB2E725F4200AAE9E2 /* FloatingButtonManager.h */,
+				4BFC87CC2E725F4200AAE9E2 /* FloatingButtonManager.m */,
 				4BA4A3712E49EC250063E73F /* RealmDB */,
 				4BA4A36C2E49C75C0063E73F /* Feed */,
 				4BA4A3672E49C4A90063E73F /* Analytics */,
@@ -2016,6 +2026,7 @@
 				85B172122A82556F0073FBDC /* DDDescribeView.m in Sources */,
 				4B13496C2E659BB300B5F788 /* DDLoginGuideView.swift in Sources */,
 				85D300F92AC2BC440020428D /* DDIAPTool.m in Sources */,
+				4BFC87CD2E725F4200AAE9E2 /* FloatingButtonManager.m in Sources */,
 				85917C732A970BD600885DDA /* DDCationNoData_Cell.m in Sources */,
 				85FAD2492A83957200F6C4EA /* DDVipTool.m in Sources */,
 				8591C4222A78DDAF00330B0B /* ZZCircleProgress.m in Sources */,
@@ -2023,6 +2034,7 @@
 				4BA4A5302E4B44010063E73F /* UIViewController+Ex.swift in Sources */,
 				858686082A724715007BCDBB /* UIControl+SUIAdditions.m in Sources */,
 				858686182A724715007BCDBB /* SUITool+Delay.m in Sources */,
+				4BFC87D02E725F4A00AAE9E2 /* EventLogger.m in Sources */,
 				BFBEE0F52C8EA5D5007CD355 /* InsGuideIntroVC.m in Sources */,
 				4B0F4DD12E605DE700F72588 /* DDPostsInfoViewController.swift in Sources */,
 				85B172092A8214810073FBDC /* DDTool.m in Sources */,
@@ -2367,7 +2379,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -2410,7 +2422,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
