@@ -63,6 +63,8 @@ class DDSubscribeBasicViewModel: ObservableObject {
             DispatchQueue.main.asyncAfter(deadline: .now()+2) {
                 DispatchQueue.main.async {
                     if DDVipTool.isVip {
+                        
+                        SKPaymentQueue.default().finishTransaction(transaction!)
                         DDRoute.shared.setNormalRootVC()
                         result(true)
                     } else {
