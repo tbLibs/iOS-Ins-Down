@@ -255,6 +255,7 @@
                     dispatch_async(dispatch_get_main_queue(), ^{
                         //回调或者说是通知主线程刷新，
                         if(DDVipTool.isVip){
+                            [[SKPaymentQueue defaultQueue] finishTransaction:transaction];
                             [self.view hideToastActivity];
                             [[DDAnalyzeTool shareInstance] track:@"Pro_plan_subscribe" properties:@{ @"plan": @"weekly trial"}];
                             [self toBack];

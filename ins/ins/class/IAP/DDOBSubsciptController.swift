@@ -534,6 +534,7 @@ class DDOBSubsciptController: DDViewController {
                 DispatchQueue.main.async {
                     self.view.hideToastActivity()
                     if DDVipTool.isVip {
+                        SKPaymentQueue.default().finishTransaction(transaction!)
                         NotificationCenter.default.post(name: NSNotification.Name(rawValue: "USER_IAP_Success"), object: nil)
                         self.dismiss()
                     }
