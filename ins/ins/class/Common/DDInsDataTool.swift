@@ -378,8 +378,8 @@ extension DDUserInfo {
     
     /// 获取 当前账号关注、但未关注当前账号的用户
     func getDontFollowMeBack() -> [DDFollowingModel] {
-        let followerIds = followers.map { $0.id }
-        let dontFollowMeBack = following.filter { !followerIds.contains($0.id) }
+        let followerIds = Array(followers).map { $0.id }
+        let dontFollowMeBack = Array(following).filter { !followerIds.contains($0.id) }
         return Array(dontFollowMeBack)
     }
     

@@ -244,6 +244,11 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             
         }.disposed(by: disposeBag)
         
+        // 点击了stories
+        NotificationCenter.default.rx.notification(Notification.Name(kClickStoriesTab), object: nil).withUnretained(self).subscribe { owner, _ in
+            owner.vm.isShowoLoginPop = true
+        }.disposed(by: disposeBag)
+        
     }
 
 }
@@ -270,6 +275,9 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 是否展示购买vip页面
     @Published var isShowVipPop: Bool = false
+    
+    /// 是否展示登录的提示框
+    @Published var isShowoLoginPop: Bool = false
     
     /// 请求进度
     @Published var progress: Double = 0.0  // 值范围：0.0 – 1.0
@@ -427,6 +435,14 @@ class DDAnalyticsViewModel: ObservableObject {
         setAnalyticsArr(DDUserInfo())
         // 展示登录页面
 //        DDRoute.shared.toLogin()
+    }
+    
+    /// 点击登录
+    func clickLogin() {
+        isShowoLoginPop = false
+        DispatchQueue.main.asyncAfter(deadline: .now()+0.2) {
+            DDRoute.shared.toLogin()
+        }
     }
     
     func showLogin() {

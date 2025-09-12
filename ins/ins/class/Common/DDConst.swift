@@ -32,6 +32,9 @@ let kInsLogout = "Ins_Logout"
 /// ins网络错误的信息
 let kInsNetworkError = "kInsNetworkError"
 
+/// 点击了stories的tab
+let kClickStoriesTab = "kClickStoriesTab"
+
 /// 用户内购成功
 let kUserIapSuccess = "USER_IAP_Success"
 

@@ -53,8 +53,8 @@ class DDFeedViewController: DDViewController, SwiftUIable {
         // 退出登录
         NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLogout), object: nil, queue: .main) { [weak self] _ in
             guard let self = self else { return }
-            vm.postsDataSource = []
-            vm.storiesDataSource = []
+//            vm.postsDataSource = []
+//            vm.storiesDataSource = []
         }
         
     }
@@ -81,9 +81,6 @@ class DDFeedViewModel: ObservableObject {
     
     /// stories选中的排序规则
     @Published var storiesSelectSort: DDStoriesSortType = .date
-    
-    /// 是否展示登录的提示框
-    @Published var isShowoLoginPop: Bool = false
     
     /// 点击帖子的回调
     var clickPostsItem: ((DDPostsModel) -> Void)?
@@ -208,16 +205,6 @@ class DDFeedViewModel: ObservableObject {
     /// 获取Stories的总预览量
     func getStoriesTotalViewsCount() -> Int {
         storiesDataSource.reduce(0) { $0 + $1.total_viewer_count }
-    }
-    
-    /// 点击登录
-    func clickLogin() {
-        isShowoLoginPop = false
-        DDCommon.shared.ddTabBarController.selectedIndex = 0
-        DispatchQueue.main.asyncAfter(deadline: .now()+0.2) {
-            DDRoute.shared.toLogin()
-        }
-        
     }
     
 }

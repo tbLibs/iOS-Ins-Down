@@ -109,4 +109,17 @@ extension DDRoute: UITabBarControllerDelegate {
             }
         }
     }
+    
+    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {
+        if viewController == tabBarController.viewControllers?[1] {
+            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+            if isLogin == false {
+                NotificationCenter.default.post(name: NSNotification.Name(kClickStoriesTab), object: nil)
+            }
+            return isLogin
+        }
+        return true
+    }
+    
 }
+
