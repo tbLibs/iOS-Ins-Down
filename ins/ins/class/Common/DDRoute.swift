@@ -8,8 +8,8 @@
 import Foundation
 import TBBasicLib
 
-class DDRoute: NSObject {
-    static let shared = DDRoute()
+@objc class DDRoute: NSObject {
+    @objc static let shared = DDRoute()
     
     /// 跳转OB页面
     func toGuideVC() {
@@ -38,11 +38,20 @@ class DDRoute: NSObject {
     func setRootVC() {
         // 判断window.rootViewController
         let isNotShowGuide = DDUserDefaults.getValue(forKey: isNotShowGuide) as? Bool ?? false
+#if DEBUG
         if isNotShowGuide {
             setNormalRootVC()
         } else {
             DDRoute.shared.toGuideVC()
         }
+#else
+        if isNotShowGuide {
+            setNormalRootVC()
+        } else {
+            DDRoute.shared.toGuideVC()
+        }
+#endif
+        
     }
     
     /// 跳转登录引导页面
@@ -114,6 +123,7 @@ extension DDRoute: UITabBarControllerDelegate {
         if viewController == tabBarController.viewControllers?[1] {
             let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
             if isLogin == false {
+                DDCommon.shared.ddTabBarController.selectedIndex = 0
                 NotificationCenter.default.post(name: NSNotification.Name(kClickStoriesTab), object: nil)
             }
             return isLogin

@@ -93,7 +93,7 @@
 
 -(void)setNormalRootVC{
     DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
-    config.tabBarController.delegate = self;
+    config.tabBarController.delegate = [DDRoute shared];
     [DDCommon shared].ddTabBarController = config.tabBarController;
     self.window.rootViewController =config.tabBarController;
 }
@@ -111,7 +111,7 @@
     NSString *path = url.path;
     if ([path isEqual:@"/Home"]) {
         DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
-        config.tabBarController.delegate = self;
+        config.tabBarController.delegate = [DDRoute shared];
         config.tabBarController.selectedIndex = 0;
         [self customizeInterface];
         __weak typeof(self)weakself = self;
@@ -122,7 +122,7 @@
     } else if ([path isEqual:@"/Caption"]){
         
         DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
-        config.tabBarController.delegate = self;
+        config.tabBarController.delegate = [DDRoute shared];
         config.tabBarController.selectedIndex = 1;
         UINavigationController *nvc = config.tabBarController.selectedViewController;
         [self customizeInterface];
@@ -137,7 +137,7 @@
         
     }else if ([path isEqual:@"/HashTags"]){
         DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
-        config.tabBarController.delegate = self;
+        config.tabBarController.delegate = [DDRoute shared];
         config.tabBarController.selectedIndex = 1;
         UINavigationController *nvc = config.tabBarController.selectedViewController;
         [self customizeInterface];
@@ -151,7 +151,7 @@
         [nvc pushViewController:vc animated:YES];
     }else if ([path isEqual:@"/Schedule"]){
         DDTabbarControllerConfig *config = [[DDTabbarControllerConfig alloc] init];
-        config.tabBarController.delegate = self;
+        config.tabBarController.delegate = [DDRoute shared];
         config.tabBarController.selectedIndex = 1;
         UINavigationController *nvc = config.tabBarController.selectedViewController;
         [self customizeInterface];
@@ -415,8 +415,10 @@
 - (void)updateTabbarByLogin:(NSInteger)selectIndex controllers:(NSMutableArray *)controllers {
     DDTabbarControllerConfig *tabBarControllerConfig = [[DDTabbarControllerConfig alloc] init];
     CYLTabBarController *tabBarController = tabBarControllerConfig.tabBarController;
+    [DDCommon shared].ddTabBarController = tabBarController;
     tabBarController.hidesBottomBarWhenPushed = YES;
     tabBarController.selectedIndex = selectIndex;
+    tabBarController.delegate = [DDRoute shared];
     UINavigationController *nvc = tabBarController.selectedViewController;
     NSMutableArray *vcs = nvc.viewControllers.mutableCopy;
     [vcs addObjectsFromArray:controllers];
@@ -427,13 +429,6 @@
         [weakself.window setRootViewController:tabBarController];
         nvc.viewControllers = vcs;
     });
-}
-
-
--(void)tabBarController:(UITabBarController *)tabBarController didSelectViewController:(UIViewController *)viewController{
-    if(tabBarController.selectedIndex == 1){
-        [[ThinkingAnalyticsSDK sharedInstance] track:@"click_home_more"];
-    }
 }
 
 
