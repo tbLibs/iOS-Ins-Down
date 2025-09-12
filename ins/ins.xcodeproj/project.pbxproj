@@ -1966,9 +1966,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ins/Pods-ins-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -2351,7 +2355,7 @@
 				CODE_SIGN_ENTITLEMENTS = ins/insDebug.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
@@ -2359,8 +2363,12 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ins/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Repost Video";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSContactsUsageDescription = "This application does not read or store your contact information";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This application does not track your location and is only used to provide a better service experience when necessary.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Access is need to save crafted art. You photos will Not be store or used on any of our servers and will not be shared with third parties.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Access is need to save crafted art. You photos will Not be store or used on any of our servers and will not be shared with third parties.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "This application does not collect or save your voice. It only provides voice recognition when necessary.";
 				INFOPLIST_KEY_NSUserTrackingUsageDescription = "This identifier is used to deliver personalized advertising to you";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -2383,7 +2391,7 @@
 				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -2397,15 +2405,19 @@
 				CODE_SIGN_ENTITLEMENTS = ins/ins.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 10;
+				CURRENT_PROJECT_VERSION = 1;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = 3R4AW678R7;
 				GCC_PREFIX_HEADER = "$(SRCROOT)/ins/frameworks/project/header/insPrefixHeader.pch";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ins/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Repost Video";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSContactsUsageDescription = "This application does not read or store your contact information";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This application does not track your location and is only used to provide a better service experience when necessary.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Access is need to save crafted art. You photos will Not be store or used on any of our servers and will not be shared with third parties.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Access is need to save crafted art. You photos will Not be store or used on any of our servers and will not be shared with third parties.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "This application does not collect or save your voice. It only provides voice recognition when necessary.";
 				INFOPLIST_KEY_NSUserTrackingUsageDescription = "This identifier is used to deliver personalized advertising to you";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
@@ -2426,7 +2438,7 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "ins/ins-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};

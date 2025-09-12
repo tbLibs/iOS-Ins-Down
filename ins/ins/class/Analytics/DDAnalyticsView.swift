@@ -308,7 +308,7 @@ struct DDAnalyticsView: View {
                                     }
                                     Spacer()
                                         .frame(maxHeight: 5)
-                                    Text("Last updated".local() + "\(vm.lastUpdatedTime)" + "minutes ago".local())
+                                    Text("Last updated".local() + " \(vm.lastUpdatedTime) " + "minutes ago".local())
                                         .font(.system(size: 12.zoom()))
                                         .foregroundStyle(Color(hex: "#010101").opacity(0.7))
                                         .onAppear {

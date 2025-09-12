@@ -104,7 +104,7 @@ extension DDRoute: UITabBarControllerDelegate {
         if tabBarController.selectedIndex == 0 {
             let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
             if isLogin == false {
-                // 没有登录  跳登录引导页
+                // 没有登录  跳登录页
                 DDRoute.shared.toLogin()
             }
         }
