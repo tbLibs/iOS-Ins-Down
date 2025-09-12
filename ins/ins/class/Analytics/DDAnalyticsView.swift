@@ -344,7 +344,7 @@ struct DDAnalyticsView: View {
                             .frame(width: 120.zoom(), height: 120.zoom())
                             .padding(.top, 24.zoom())
                         
-                        Text("Log in to get detailed account analysis and boost your fans growth!")
+                        Text("Log in to get detailed account analysis and boost your fans growth!".local())
                             .multilineTextAlignment(.center)
                             .foregroundStyle(.white)
                             .font(.system(size: 18.zoom(), weight: .medium))
