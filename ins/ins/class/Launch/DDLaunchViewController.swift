@@ -71,15 +71,16 @@ import RxSwift
         // 主题
         DDCommon.shared.themeType = ThemeType(rawValue: self.remoteConfig["insiOS_OBType"].numberValue.intValue) ?? .def
         debugPrint("获取到的themeType=\(DDCommon.shared.themeType)")
+        
+#if DEBUG
+        DDCommon.shared.themeType = .one
+#else
+        
+#endif
+        
 //        DDCommon.shared.themeType = .one
         DDRoute.shared.setRootVC()
     }
-    
-    
-    
-    
-    
-    
 }
 
 

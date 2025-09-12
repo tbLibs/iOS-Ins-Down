@@ -53,7 +53,7 @@ struct DDAnalyticsView: View {
                                         .foregroundStyle(.white)
                                         .font(.system(size: 30.zoom(), weight: .bold))
                                         
-                                    Text("Followers")
+                                    Text("Followers".local())
                                         .foregroundStyle(.white.opacity(0.7))
                                         .font(.system(size: 14.zoom()))
                                 }
@@ -135,7 +135,7 @@ struct DDAnalyticsView: View {
                                     Text(vm.userInfo?.following_count.formattedProfileCount() ?? "0")
                                         .foregroundStyle(.white)
                                         .font(.system(size: 30.zoom(), weight: .bold))
-                                    Text("Following")
+                                    Text("Following".local())
                                         .foregroundStyle(.white.opacity(0.7))
                                         .font(.system(size: 14.zoom()))
                                 }
@@ -168,7 +168,7 @@ struct DDAnalyticsView: View {
                                         Text(vm.userInfo?.media_count.formattedProfileCount() ?? "0")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
-                                        Text("Posts")
+                                        Text("Posts".local())
                                             .foregroundStyle(Color(hex: "#9D9D9D"))
                                             .font(.system(size: 12.zoom()))
                                     }
@@ -192,7 +192,7 @@ struct DDAnalyticsView: View {
                                         Text(vm.userInfo?.getTotalLikeCount().formattedProfileCount() ?? "0")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
-                                        Text("Likes")
+                                        Text("Likes".local())
                                             .foregroundStyle(Color(hex: "#9D9D9D"))
                                             .font(.system(size: 12.zoom()))
                                     }
@@ -216,7 +216,7 @@ struct DDAnalyticsView: View {
                                         Text(vm.userInfo?.getTotalCommentCount().formattedProfileCount() ?? "0")
                                             .foregroundStyle(.white)
                                             .font(.system(size: 24.zoom(), weight: .bold))
-                                        Text("Comments")
+                                        Text("Comments".local())
                                             .foregroundStyle(Color(hex: "#9D9D9D"))
                                             .font(.system(size: 12.zoom()))
                                     }
@@ -302,7 +302,7 @@ struct DDAnalyticsView: View {
                                             ProgressView()
                                         }
                                         
-                                        Text(vm.isLoading ? "Updating" : "Update Analysis")
+                                        Text(vm.isLoading ? "Updating".local() : "Update Analysis".local())
                                             .font(.system(size: 16.zoom(), weight: .semibold))
                                             .foregroundStyle(Color(hex: "#010101"))
                                     }
