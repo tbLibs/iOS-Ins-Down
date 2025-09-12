@@ -433,8 +433,7 @@ class DDAnalyticsViewModel: ObservableObject {
         // 清空数据
         userInfo = nil
         setAnalyticsArr(DDUserInfo())
-        // 展示登录页面
-//        DDRoute.shared.toLogin()
+        lastUpdatedTime = 0
     }
     
     /// 点击登录

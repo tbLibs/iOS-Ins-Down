@@ -69,13 +69,13 @@
 - (NSArray *)tabBarItemsAttributesForController {
     
     NSDictionary * analyticsTabBarItemsAttributes = @{
-        CYLTabBarItemTitle : @"Analytics",
+        CYLTabBarItemTitle : STRING(@"Analytics"),
         CYLTabBarItemImage : @"tabbar_analytics_nom",
         CYLTabBarItemSelectedImage : @"tabbar_analytics_select"
     };
     
     NSDictionary * feedTabBarItemsAttributes = @{
-        CYLTabBarItemTitle : @"Stories",
+        CYLTabBarItemTitle : STRING(@"Stories"),
         CYLTabBarItemImage : @"tabbar_stories_nom",
         CYLTabBarItemSelectedImage : @"tabbar_stories_select"
     };
