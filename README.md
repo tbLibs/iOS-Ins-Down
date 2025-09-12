@@ -1,3 +1,27 @@
+
+
+
+
+# ins
+
+## [需求文档](https://www.figma.com/design/FvsDnWrNvMQtgruP5GW6sS/AI-Note?node-id=2432-2&m=dev&t=J9V2nkI1jeRm6G7I-1)
+
+## [BUG列表](https://xxacj7iv5vw.feishu.cn/wiki/QrTewzVJBi4woKk6tZocmMdWnPf?sheet=xlo55z)
+
+### 发布内容：
+
+### 2025-09-12
+
+- 添加【分析】和【动态】页面
+
+- 新增一个OB1
+
+  
+
+
+
+
+
 ### ins粉丝追踪功能调研
 
 #### 第三方的API平台有：https://hikerapi.com，https://rapidapi.com/hub
