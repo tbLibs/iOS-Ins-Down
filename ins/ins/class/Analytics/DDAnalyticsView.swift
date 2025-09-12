@@ -511,7 +511,7 @@ struct DDAnalyticsView: View {
                 DDCommon.shared.setTabbarHidden(false)
             }
         }
-        .alert("All your data will be deleted locally. Are you sure to continue?", isPresented: $vm.isShowLogoutAlert, actions: {
+        .alert("All your data will be deleted locally. Are you sure to continue?".local(), isPresented: $vm.isShowLogoutAlert, actions: {
             Button("Cancel", role: .cancel) {}
             Button("Continue", role: .destructive) {
                 DDBurialPoint.shared.coreAction("ins_manual_logout")
