@@ -51,10 +51,16 @@ class DDFeedViewController: DDViewController, SwiftUIable {
         }
         
         // 退出登录
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLogout), object: nil, queue: .main) { [weak self] _ in
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(kInsLoginSuccess), object: nil, queue: .main) { [weak self] _ in
             guard let self = self else { return }
-//            vm.postsDataSource = []
-//            vm.storiesDataSource = []
+            vm.getPostsStoriesData()
+        }
+        
+        // 退出登录
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(kInsLogout), object: nil, queue: .main) { [weak self] _ in
+            guard let self = self else { return }
+            vm.postsDataSource = []
+            vm.storiesDataSource = []
         }
         
     }
@@ -82,46 +88,63 @@ class DDFeedViewModel: ObservableObject {
     /// stories选中的排序规则
     @Published var storiesSelectSort: DDStoriesSortType = .date
     
+    /// 是否展示登录的提示框
+    @Published var isShowoLoginPop: Bool = false
+    
     /// 点击帖子的回调
     var clickPostsItem: ((DDPostsModel) -> Void)?
     
     /// 点击stories的回调
     var clickStoriesItem: ((DDStoriesModel) -> Void)?
     
-//    init() {
-//        refreshPostsData()
-//        refreshStoriesData()
-//    }
     
-    /// 刷新帖子的数据源
-    func refreshPostsData() {
-        // 先筛选 后排序
-        getPostsRecentPosts()
-        getPostsSortPosts()
+    init() {
+        getPostsStoriesData()
     }
     
-    /// 获取时间段筛选后的帖子
-    func getPostsRecentPosts() {
-        // 先取全量posts数据
-        guard let posts = RealmDB.shared.getNewUserInfo()?.posts else {
+    func getPostsStoriesData() {
+        getPostsData()
+        getStoriesData()
+    }
+    
+    /// 获取帖子
+    func getPostsData() {
+        DDApiRequest.share.getUserPosts { [weak self] response in
+            guard let self = self else { return }
+            postsDataSource = response
+            recentPosts() // 筛选
+            sortPosts() // 排序
+        } fail: { [weak self] response in
+            guard let self = self else { return }
             postsDataSource = []
-            return
         }
+    }
+    
+    /// 获取Stories
+    func getStoriesData() {
+        DDApiRequest.share.getUserStoriesList { [weak self] response in
+            guard let self = self else { return }
+            storiesDataSource = response
+            sortStories() // 排序
+        } fail: { [weak self] response in
+            guard let self = self else { return }
+            storiesDataSource = []
+        }
+    }
+    
+    /// 筛选posts
+    func recentPosts() {
         let now = Date().timeIntervalSince1970 // 当前毫秒时间戳
         let ago = now - postsSelectRecent.timestamp
-        let filterArr = posts
+        postsDataSource = postsDataSource
             .filter { model in
                 // 按时间筛选
                 model.taken_at >= ago
             }
-        postsDataSource = filterArr.map{ $0 }
     }
     
-    /// 获取排序后的帖子
-    func getPostsSortPosts() {
-        guard !postsDataSource.isEmpty else {
-            return
-        }
+    /// 排序posts
+    func sortPosts() {
         switch postsSelectSort {
         case .date:
             // 按时间排序
@@ -141,25 +164,19 @@ class DDFeedViewModel: ObservableObject {
         }
     }
     
-    /// 刷新Stories的数据源
-    func refreshStoriesData() {
-        // 先取全量Stories数据
-        guard let stories = RealmDB.shared.getNewUserInfo()?.stories else {
-            storiesDataSource = []
-            return
-        }
+    /// 排序Stories
+    func sortStories() {
         switch storiesSelectSort {
         case .date:
-            storiesDataSource = stories.sorted { $0.taken_at > $1.taken_at }
+            storiesDataSource = storiesDataSource.sorted { $0.taken_at > $1.taken_at }
         case .mostViewed:
             // 按点赞排序  高->低
-            storiesDataSource = stories.sorted { $0.taken_at > $1.taken_at }.sorted { $0.total_viewer_count > $1.total_viewer_count }
+            storiesDataSource = storiesDataSource.sorted { $0.taken_at > $1.taken_at }.sorted { $0.total_viewer_count > $1.total_viewer_count }
         case .leastViewed:
             // 按点赞排序  低->高
-            storiesDataSource = stories.sorted { $0.taken_at > $1.taken_at }.sorted { $0.total_viewer_count < $1.total_viewer_count }
+            storiesDataSource = storiesDataSource.sorted { $0.taken_at > $1.taken_at }.sorted { $0.total_viewer_count < $1.total_viewer_count }
         }
     }
-    
     
     /// 获取posts图片的url
     /// - Parameter post: post
@@ -205,6 +222,14 @@ class DDFeedViewModel: ObservableObject {
     /// 获取Stories的总预览量
     func getStoriesTotalViewsCount() -> Int {
         storiesDataSource.reduce(0) { $0 + $1.total_viewer_count }
+    }
+    
+    /// 点击登录
+    func clickLogin() {
+        isShowoLoginPop = false
+        DispatchQueue.main.asyncAfter(deadline: .now()+0.2) {
+            DDRoute.shared.toLogin()
+        }
     }
     
 }
