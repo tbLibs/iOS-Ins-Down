@@ -8,7 +8,7 @@
 import SwiftUI
 import Kingfisher
 import TBBasicLib
-
+import Refresh
 
 struct DDPostsGridView: View {
     
@@ -21,18 +21,30 @@ struct DDPostsGridView: View {
     
     var body: some View {
         
-        if vm.postsDataSource.isEmpty {
-            VStack(spacing: 12) {
-                Image(.imgStoriesNodata)
-                Text("No data available")
-                    .foregroundStyle(Color(hex: "#535353"))
-                    .font(.system(size: 16.zoom()))
+        ScrollView {
+            RefreshHeader(refreshing: $vm.postsHeaderRefreshing) {
+                vm.getPostsData()
+            } label: { _ in
+                if vm.postsHeaderRefreshing {
+                    Text("refreshing...")
+                        .foregroundStyle(.white)
+                } else {
+                    Text("Pull to refresh")
+                        .foregroundStyle(.white)
+                }
             }
-            .frame(maxWidth: .infinity , maxHeight: .infinity)
-            .ignoresSafeArea()
-            .padding(.top, -80.zoom())
-        } else {
-            ScrollView {
+            
+            if vm.postsDataSource.isEmpty {
+                VStack(spacing: 12) {
+                    Image(.imgStoriesNodata)
+                    Text("No data available")
+                        .foregroundStyle(Color(hex: "#535353"))
+                        .font(.system(size: 16.zoom()))
+                }
+                .frame(maxWidth: .infinity , maxHeight: .infinity)
+                .ignoresSafeArea()
+                .padding(.top, 80.zoom())
+            } else {
                 LazyVGrid(columns: columns, spacing: 10.zoom()) {
                     ForEach(vm.postsDataSource, id: \.uuid) { post in
                         KFImage(URL(string: vm.getPostImageUrl(post)))
@@ -88,7 +100,23 @@ struct DDPostsGridView: View {
                 }
                 .padding(.horizontal, 16.zoom())
             }
+            
+            RefreshFooter(refreshing: $vm.postsFooterRefreshing) {
+                
+            } label: {
+                if vm.postsNoMore {
+                    Text("No more data !")
+                        .foregroundStyle(.white)
+                } else {
+                    Text("refreshing...")
+                        .foregroundStyle(.white)
+                }
+            }
+            .noMore(vm.postsNoMore)
+            .preload(offset: 50)
+
         }
+        .enableRefresh()
     }
 }
 

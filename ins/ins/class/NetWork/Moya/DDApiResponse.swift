@@ -45,6 +45,13 @@ class DDCommonUserResponse<T: Mappable>: DDApiResponse {
     /// 拉黑用户的列表
     var blocked_list: [T]?
     
+    /// 是否还有更多
+    var has_more: Bool?
+    
+    /// 粉丝列表的max_id
+    var next_max_id: String?
+    
+    
     override func mapping(map: ObjectMapper.Map) {
         super.mapping(map: map)
         user  <- map["user"]
@@ -52,6 +59,7 @@ class DDCommonUserResponse<T: Mappable>: DDApiResponse {
         items <- map["items"]
         comments <- map["comments"]
         blocked_list <- map["blocked_list"]
+        next_max_id <- map["next_max_id"]
     }
 }
 

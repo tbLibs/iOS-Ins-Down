@@ -30,14 +30,15 @@ extension DDApiRequest {
     
     
     /// 获取用户的关注列表
-    func getUserFollowing(success: @escaping RequestSuccessCallBack<[DDFollowingModel]>, fail: @escaping RequestFailCallBack) {
+    func getUserFollowing(_ max_id: String? = nil, success: @escaping RequestSuccessCallBack<DDCommonUserResponse<DDFollowingModel>>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
-            .request(.getUserFollowing)
+            .request(.getUserFollowing(max_id: max_id))
             .asObservable()
             .mapObject(DDCommonUserResponse<DDFollowingModel>.self)
             .subscribe(onNext: { resp in
                 if resp.isSuccess {
-                    success(resp.users ?? [])
+//                    success(resp.users ?? [])
+                    success(resp)
                 } else {
                     fail(nil)
                 }
@@ -48,14 +49,14 @@ extension DDApiRequest {
     }
     
     /// 获取用户的粉丝列表
-    func getUserFollowers(success: @escaping RequestSuccessCallBack<[DDFollowersModel]>, fail: @escaping RequestFailCallBack) {
+    func getUserFollowers(_ max_id: String? = nil, success: @escaping RequestSuccessCallBack<DDCommonUserResponse<DDFollowersModel>>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
-            .request(.getUserFollowers)
+            .request(.getUserFollowers(max_id: max_id))
             .asObservable()
             .mapObject(DDCommonUserResponse<DDFollowersModel>.self)
             .subscribe(onNext: { resp in
                 if resp.isSuccess {
-                    success(resp.users ?? [])
+                    success(resp)
                 } else {
                     fail(nil)
                 }
@@ -66,14 +67,14 @@ extension DDApiRequest {
     }
     
     /// 获取用户的Posts
-    func getUserPosts(success: @escaping RequestSuccessCallBack<[DDPostsModel]>, fail: @escaping RequestFailCallBack) {
+    func getUserPosts(_ max_id: String? = nil, success: @escaping RequestSuccessCallBack<DDCommonUserResponse<DDPostsModel>>, fail: @escaping RequestFailCallBack) {
         ApiRequest.rx
-            .request(.getUserPosts)
+            .request(.getUserPosts(max_id: max_id))
             .asObservable()
             .mapObject(DDCommonUserResponse<DDPostsModel>.self)
             .subscribe(onNext: { resp in
                 if resp.isSuccess {
-                    success(resp.items ?? [])
+                    success(resp)
                 } else {
                     fail(nil)
                 }

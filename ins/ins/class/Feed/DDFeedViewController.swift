@@ -91,6 +91,18 @@ class DDFeedViewModel: ObservableObject {
     /// 是否展示登录的提示框
     @Published var isShowoLoginPop: Bool = false
     
+    /// posts下拉刷新
+    @Published var postsHeaderRefreshing = false
+    
+    /// posts上拉加载更多
+    @Published var postsFooterRefreshing = false
+    
+    /// posts上拉加载更多 没有更多数据
+    @Published var postsNoMore = false
+    
+    /// 帖子的max_id
+    var posts_next_max_id: String? = nil
+    
     /// 点击帖子的回调
     var clickPostsItem: ((DDPostsModel) -> Void)?
     
@@ -109,9 +121,14 @@ class DDFeedViewModel: ObservableObject {
     
     /// 获取帖子
     func getPostsData() {
-        DDApiRequest.share.getUserPosts { [weak self] response in
+        DDApiRequest.share.getUserPosts(posts_next_max_id) { [weak self] response in
             guard let self = self else { return }
-            postsDataSource = response
+            if posts_next_max_id == nil {
+                postsDataSource = response.items ?? []
+            } else {
+                postsDataSource = (response.items ?? []).reduce(into: postsDataSource) { $0.append($1) } // 拼接数据
+            }
+            posts_next_max_id = response.next_max_id
             recentPosts() // 筛选
             sortPosts() // 排序
         } fail: { [weak self] response in

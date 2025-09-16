@@ -21,11 +21,11 @@ enum ApiType {
     /// 通过用户id查询用户详情
     case getUserInfo
     /// 获取用户的关注列表
-    case getUserFollowing
+    case getUserFollowing(max_id: String?)
     /// 获取用户的粉丝列表
-    case getUserFollowers
+    case getUserFollowers(max_id: String?)
     /// 获取用户的帖子列表
-    case getUserPosts
+    case getUserPosts(max_id: String?)
     /// 获取用户的Stories
     case getUserStories
     /// 获取帖子的点赞列表（id:帖子id）
@@ -102,13 +102,22 @@ extension ApiType: TargetType {
         switch self {
         case .getUserInfo, .getPostsLikeList, .getBlockedList, .followUser, .unFollowUser, .getUserStories:
             return .requestPlain
-        case .getUserFollowing:
-            parmerDic["count"] = 50
-        case .getUserFollowers:
-            parmerDic["count"] = 50
+        case .getUserFollowing(let max_id):
+            parmerDic["count"] = 25
+            if let max_id {
+                parmerDic["max_id"] = max_id
+            }
+        case .getUserFollowers(let max_id):
+            parmerDic["count"] = 25
             parmerDic["search_surface"] = "follow_list_page"
-        case .getUserPosts:
-            parmerDic["count"] = 50
+            if let max_id {
+                parmerDic["max_id"] = max_id
+            }
+        case .getUserPosts(let max_id):
+            parmerDic["count"] = 12
+            if let max_id {
+                parmerDic["max_id"] = max_id
+            }
         case .getPostsCommentsList:
             parmerDic["can_support_threading"] = true
         }

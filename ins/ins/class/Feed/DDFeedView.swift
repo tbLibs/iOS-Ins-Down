@@ -76,7 +76,7 @@ struct DDFeedView: View {
             let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
             if isLogin == false {
                 // 没有登录  跳登录提示页
-                vm.isShowoLoginPop = true
+//                vm.isShowoLoginPop = true
                 DDBurialPoint.shared.pageName("insios_stories_unlogged")
             }
         })

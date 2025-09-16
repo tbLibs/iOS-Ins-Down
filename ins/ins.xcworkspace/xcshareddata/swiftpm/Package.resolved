@@ -1,5 +1,5 @@
 {
-  "originHash" : "5d70ffc5ce259d9cd87b750ca29ded7ad43969b0db7779fd39a315c6660c628c",
+  "originHash" : "fcd6b407bce989f8b86d45c10495a6549047c7f99d5f951a70997a2f340ccfab",
   "pins" : [
     {
       "identity" : "alerttoast",
@@ -26,6 +26,15 @@
       "state" : {
         "revision" : "2015fda791daa72c8058619545a593bf8c1dd59f",
         "version" : "8.5.0"
+      }
+    },
+    {
+      "identity" : "refresh",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/wxxsw/Refresh",
+      "state" : {
+        "revision" : "4b507f7c6f08f80d853b7ff052f4324a1279cdfe",
+        "version" : "0.2.0"
       }
     },
     {

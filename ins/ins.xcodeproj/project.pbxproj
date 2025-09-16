@@ -56,6 +56,7 @@
 		4B91FB402E49A02100F04749 /* DDRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB322E49A02100F04749 /* DDRequest.swift */; };
 		4B91FB412E49A02100F04749 /* DDApiRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB362E49A02100F04749 /* DDApiRequest.swift */; };
 		4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 4B91FB462E49BD1A00F04749 /* SwiftUIX */; };
+		4B9DAA632E7821D1001D050E /* Refresh in Frameworks */ = {isa = PBXBuildFile; productRef = 4B9DAA622E7821D1001D050E /* Refresh */; };
 		4BA3B6682E65332100896168 /* getUserPosts.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA3B6662E65332100896168 /* getUserPosts.json */; };
 		4BA4A3662E49BDB50063E73F /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = 4BA4A3652E49BDB50063E73F /* SwiftUIIntrospect */; };
 		4BA4A3692E49C4D80063E73F /* DDAnalyticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */; };
@@ -732,6 +733,7 @@
 				C6BB6C197A1E2F7F57A5DD7E /* Pods_ins.framework in Frameworks */,
 				4BDF32B72E4EF671001AFE5D /* TBBasicLib in Frameworks */,
 				4BDF32C22E52CE47001AFE5D /* AlertToast in Frameworks */,
+				4B9DAA632E7821D1001D050E /* Refresh in Frameworks */,
 				4BA4A3662E49BDB50063E73F /* SwiftUIIntrospect in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1853,6 +1855,7 @@
 				4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */,
 				4BDF32C92E54211F001AFE5D /* XCRemoteSwiftPackageReference "Kingfisher" */,
 				4B0F4A9A2E55B35F00F72588 /* XCRemoteSwiftPackageReference "BottomSheet" */,
+				4B9DAA612E7821D1001D050E /* XCRemoteSwiftPackageReference "Refresh" */,
 			);
 			productRefGroup = 858685832A72419B007BCDBB /* Products */;
 			projectDirPath = "";
@@ -2484,6 +2487,14 @@
 				minimumVersion = 0.2.4;
 			};
 		};
+		4B9DAA612E7821D1001D050E /* XCRemoteSwiftPackageReference "Refresh" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/wxxsw/Refresh";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.2.0;
+			};
+		};
 		4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/siteline/swiftui-introspect";
@@ -2528,6 +2539,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4B91FB452E49BD1A00F04749 /* XCRemoteSwiftPackageReference "SwiftUIX" */;
 			productName = SwiftUIX;
+		};
+		4B9DAA622E7821D1001D050E /* Refresh */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4B9DAA612E7821D1001D050E /* XCRemoteSwiftPackageReference "Refresh" */;
+			productName = Refresh;
 		};
 		4BA4A3652E49BDB50063E73F /* SwiftUIIntrospect */ = {
 			isa = XCSwiftPackageProductDependency;
