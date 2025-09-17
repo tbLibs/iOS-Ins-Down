@@ -332,6 +332,7 @@ struct DDAnalyticsView: View {
             }
             .ignoresSafeArea(edges: .top)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(hex: "#010101"))
             .fullScreenCover(isPresented: $vm.isShowVipPop, content: {
                 // 订阅弹框
                 ZStack {

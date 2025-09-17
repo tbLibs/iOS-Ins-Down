@@ -22,118 +22,121 @@ struct DDFeedView: View {
     @State var bottomSheetPosition: BottomSheetPosition = .hidden
     
     var body: some View {
-        VStack(spacing: 0) {
-            // 切换标签
-            DDFeedTabView(status: $selectStatus)
-                .padding(.top, KStatusBarHeight)
-            
-            TabView(selection: $selectStatus) {
-                ForEach(FeedTabType.allCases, id: \.self) { feedTabType in
-                    VStack(spacing: 0) {
-                        
-                        if feedTabType == .Posts {
-                            // 筛选的view
-                            DDPostsFilterView(vm: vm, bottomSheetPosition: $bottomSheetPosition)
+        ZStack {
+            Color(hex: "#010101")
+                .ignoresSafeArea()
+            VStack(spacing: 0) {
+                // 切换标签
+                DDFeedTabView(status: $selectStatus)
+                    .padding(.top, KStatusBarHeight)
+                
+                TabView(selection: $selectStatus) {
+                    ForEach(FeedTabType.allCases, id: \.self) { feedTabType in
+                        VStack(spacing: 0) {
                             
-                            // 统计数据
-                            DDPostsStatisticsView(vm: vm)
-                                .padding(.top, 12)
-                                .padding(.bottom, 24)
-                            // 数据
-                            DDPostsGridView(vm: vm)
+                            if feedTabType == .Posts {
+                                // 筛选的view
+                                DDPostsFilterView(vm: vm, bottomSheetPosition: $bottomSheetPosition)
+                                
+                                // 统计数据
+                                DDPostsStatisticsView(vm: vm)
+                                    .padding(.top, 12)
+                                    .padding(.bottom, 24)
+                                // 数据
+                                DDPostsGridView(vm: vm)
+                            } else {
+                                // 筛选的view
+                                DDStoriesFilterView(vm: vm, bottomSheetPosition: $bottomSheetPosition)
+                                // 统计数据
+                                DDStoriesStatisticsView(vm: vm)
+                                    .padding(.top, 12)
+                                    .padding(.bottom, 24)
+                                // 数据
+                                DDStoriesGridView(vm: vm)
+                            }
+                            
+                        }
+                        .tag(feedTabType)
+                    }
+                }
+                .tabViewStyle(.page(indexDisplayMode: .never))
+                .onChange(of: selectStatus) { newValue in
+                    print(newValue)
+                    let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+                    if isLogin == true {
+                        if selectStatus == .Posts {
+                            DDBurialPoint.shared.pageName("insios_stories_postlist")
                         } else {
-                            // 筛选的view
-                            DDStoriesFilterView(vm: vm, bottomSheetPosition: $bottomSheetPosition)
-                            // 统计数据
-                            DDStoriesStatisticsView(vm: vm)
-                                .padding(.top, 12)
-                                .padding(.bottom, 24)
-                            // 数据
-                            DDStoriesGridView(vm: vm)
+                            DDBurialPoint.shared.pageName("insios_stories_storylist")
                         }
                         
                     }
-                    .tag(feedTabType)
                 }
             }
-            .tabViewStyle(.page(indexDisplayMode: .never))
-            .onChange(of: selectStatus) { newValue in
-                print(newValue)
+            .ignoresSafeArea(.container, edges: .top)
+            .onAppear(perform: {
                 let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-                if isLogin == true {
-                    if selectStatus == .Posts {
-                        DDBurialPoint.shared.pageName("insios_stories_postlist")
-                    } else {
-                        DDBurialPoint.shared.pageName("insios_stories_storylist")
-                    }
-                    
+                if isLogin == false {
+                    // 没有登录  跳登录提示页
+                    vm.isShowoLoginPop = true
+                    DDBurialPoint.shared.pageName("insios_stories_unlogged")
                 }
-            }
-        }
-        .background(.hex("#010101"))
-        .ignoresSafeArea()
-        .onAppear(perform: {
-            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-            if isLogin == false {
-                // 没有登录  跳登录提示页
-//                vm.isShowoLoginPop = true
-                DDBurialPoint.shared.pageName("insios_stories_unlogged")
-            }
-        })
-        .fullScreenCover(isPresented: $vm.isShowoLoginPop, content: {
-            // 登录弹框
-            ZStack {
-                BackgroundColorView(color: Color.black.opacity(0.7))
-                VStack(spacing: 0) {
-                    Image(.icLoginTop)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 120.zoom(), height: 120.zoom())
-                        .padding(.top, 24.zoom())
-                    
-                    Text("Log in to get detailed account analysis and boost your fans growth!".local())
-                        .multilineTextAlignment(.center)
-                        .foregroundStyle(.white)
-                        .font(.system(size: 18.zoom(), weight: .medium))
-                        .padding(.top, 16.zoom())
-                        .padding(.horizontal, 16.zoom())
-                    
-                    Button {
-                        // 去首页登录
-                        vm.clickLogin()
-                    } label: {
-                        Text("Log in with Instagram".local())
+            })
+            .fullScreenCover(isPresented: $vm.isShowoLoginPop, content: {
+                // 登录弹框
+                ZStack {
+                    BackgroundColorView(color: Color.black.opacity(0.7))
+                    VStack(spacing: 0) {
+                        Image(.icLoginTop)
+                            .resizable()
+                            .scaledToFill()
+                            .frame(width: 120.zoom(), height: 120.zoom())
+                            .padding(.top, 24.zoom())
+                        
+                        Text("Log in to get detailed account analysis and boost your fans growth!".local())
+                            .multilineTextAlignment(.center)
                             .foregroundStyle(.white)
-                            .font(.system(size: 16.zoom(), weight: .medium))
-                            .frame(width: 287.zoom(), height: 54.zoom())
-                            .background(LinearGradient(colors: [Color(hex: "#4053D1"),
-                                                                Color(hex: "#DF3051"),
-                                                                Color(hex: "#FDC858")],
-                                                       startPoint: .leading,
-                                                       endPoint: .trailing))
-                            .cornerRadius(16)
+                            .font(.system(size: 18.zoom(), weight: .medium))
+                            .padding(.top, 16.zoom())
+                            .padding(.horizontal, 16.zoom())
+                        
+                        Button {
+                            // 去首页登录
+                            vm.clickLogin()
+                        } label: {
+                            Text("Log in with Instagram".local())
+                                .foregroundStyle(.white)
+                                .font(.system(size: 16.zoom(), weight: .medium))
+                                .frame(width: 287.zoom(), height: 54.zoom())
+                                .background(LinearGradient(colors: [Color(hex: "#4053D1"),
+                                                                    Color(hex: "#DF3051"),
+                                                                    Color(hex: "#FDC858")],
+                                                           startPoint: .leading,
+                                                           endPoint: .trailing))
+                                .cornerRadius(16)
+                        }
+                        .padding(.top, 28.zoom())
+                        .padding(.bottom, 24.zoom())
                     }
-                    .padding(.top, 28.zoom())
-                    .padding(.bottom, 24.zoom())
+                    .frame(maxWidth: 327.zoom())
+                    .background(Color(hex: "#232323"))
+                    .cornerRadius(24)
+                    .overlay(alignment: .top) {
+                        Image(.icPopupBg)
+                            .resizable()
+                            .frame(maxWidth: .infinity, maxHeight: 200.zoom())
+                    }
+                    .overlay {
+                        RoundedCorner(radius: 24)
+                            .stroke(Color(hex: "#9D9D9D").opacity(0.2), lineWidth: 1)
+                    }
                 }
-                .frame(maxWidth: 327.zoom())
-                .background(Color(hex: "#232323"))
-                .cornerRadius(24)
-                .overlay(alignment: .top) {
-                    Image(.icPopupBg)
-                        .resizable()
-                        .frame(maxWidth: .infinity, maxHeight: 200.zoom())
-                }
-                .overlay {
-                    RoundedCorner(radius: 24)
-                        .stroke(Color(hex: "#9D9D9D").opacity(0.2), lineWidth: 1)
-                }
-            }
-            .transition(.opacity)
-        })
-        .transaction({ transaction in
-            transaction.disablesAnimations = true
-        })
+                .transition(.opacity)
+            })
+            .transaction({ transaction in
+                transaction.disablesAnimations = true
+            })
+        }
         // 底部抽屉
         .bottomSheet(bottomSheetPosition: $bottomSheetPosition, switchablePositions: [.dynamic], headerContent: {
             VStack(spacing: 0) {

@@ -131,8 +131,10 @@ class DDFeedViewModel: ObservableObject {
             posts_next_max_id = response.next_max_id
             recentPosts() // 筛选
             sortPosts() // 排序
+            postsHeaderRefreshing = false
         } fail: { [weak self] response in
             guard let self = self else { return }
+            postsHeaderRefreshing = false
             postsDataSource = []
         }
     }
