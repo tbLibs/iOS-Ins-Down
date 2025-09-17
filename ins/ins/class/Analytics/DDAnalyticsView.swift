@@ -13,6 +13,7 @@ import BottomSheet
 import SwiftUIX
 import TBBasicLib
 import AlertToast
+import Lottie
 
 struct DDAnalyticsView: View {
     
@@ -75,6 +76,12 @@ struct DDAnalyticsView: View {
                                 
                                 // 头像
                                 ZStack {
+                                    if vm.isLoading {
+                                        LottieView(animation: .named("ins_loading"))
+                                            .resizable()
+                                            .playing(loopMode: .loop)
+                                            .frame(width: 86.zoom(), height: 86.zoom())
+                                    }
                                     
                                     KFImage(URL(string: vm.userInfo?.profile_pic_url ?? ""))
                                         .placeholder {
@@ -87,8 +94,9 @@ struct DDAnalyticsView: View {
                                         .scaledToFill()
                                         .frame(width: 72.zoom(), height: 72.zoom())
                                         .overlay(content: {
-                                            RoundedCorner(radius: 36.zoom())
-                                                .stroke(Color.white.opacity(0.7), lineWidth: 5)
+                                            RoundedCorner(radius: 32.zoom())
+                                                .path(in: CGRect(x: 4.zoom(), y: 4.zoom(), width: 64.zoom(), height: 64.zoom()))
+                                                .stroke(Color.white.opacity(0.7), lineWidth: 2)
                                         })
                                         .cornerRadius(36.zoom())
                                         .onTapGesture {
@@ -102,32 +110,6 @@ struct DDAnalyticsView: View {
                                                 bottomSheetPosition = .dynamic
                                             }
                                         }
-                                    // 黑色透明背景
-                                    Circle()
-                                        .trim(from: 0, to: 1)
-                                        .stroke(
-                                            AngularGradient(
-                                                gradient: Gradient(colors: vm.isLoading ? [Color.black.opacity(0.1)] : [Color.clear]),
-                                                center: .center
-                                            ),
-                                            style: StrokeStyle(lineWidth: 3, lineCap: .round)
-                                        )
-                                        .rotationEffect(.degrees(-90))  // 让进度从顶部开始
-                                        .frame(width: 80.zoom(), height: 80.zoom())
-                                    
-                                    // 进度
-                                    Circle()
-                                        .trim(from: 0, to: min(max(vm.progress, 0), 1))  // 动态裁剪显示比例
-                                        .stroke(
-                                            AngularGradient(
-                                                gradient: Gradient(colors: vm.isLoading ? [Color(hex: "#74FFC8")] : [Color.clear]),
-                                                center: .center
-                                            ),
-                                            style: StrokeStyle(lineWidth: 3, lineCap: .round)
-                                        )
-                                        .rotationEffect(.degrees(-90))  // 让进度从顶部开始
-                                        .frame(width: 80.zoom(), height: 80.zoom())
-                                        .animation(.easeInOut, value: vm.progress)
                                 }
                                 
                                 // 关注数
@@ -299,7 +281,8 @@ struct DDAnalyticsView: View {
                                 VStack {
                                     HStack {
                                         if vm.isLoading {
-                                            ProgressView()
+                                            LottieView(animation: .named("repost_loading"))
+                                                .playing(loopMode: .loop)
                                         }
                                         
                                         Text(vm.isLoading ? "Updating".local() : "Update Analysis".local())
