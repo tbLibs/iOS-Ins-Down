@@ -29,6 +29,8 @@
 #import <GCDWebServer/GCDWebServer.h>
 #import "Armchair.h"
 #import "FloatingButtonManager.h"
+#import <GoogleMobileAds/GoogleMobileAds.h>
+#import <ins-Swift.h>
 
 @interface AppDelegate ()<UNUserNotificationCenterDelegate,UITabBarControllerDelegate> {
     GCDWebServer* _webServer;
@@ -41,7 +43,7 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-    
+    [self initAdmob];
     [self customizeInterface];
     [self firstInstall];
     [self Getipinfo];
@@ -80,6 +82,13 @@
 /// 初始化Armchair
 - (void)initArmchair {
     [[ArmchairTool shared] configArmchair];
+}
+
+/// 初始化Admob
+- (void)initAdmob {
+    [[GADMobileAds sharedInstance] startWithCompletionHandler:^(GADInitializationStatus * _Nonnull status) {
+        NSLog(@"status=%@", status)
+    }];
 }
 
 -(void)setPayInfo{
@@ -241,15 +250,12 @@
     }
 }
 -(void)applicationDidBecomeActive:(UIApplication *)application{
-
-    if (@available(iOS 14.0, *)) {
-         [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {}];
-        if(ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusDenied){
-            [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {}];
-        }
-    }else{
-        
+    [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {}];
+    if(ATTrackingManager.trackingAuthorizationStatus == ATTrackingManagerAuthorizationStatusDenied){
+        [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {}];
     }
+    [[AppOpenAdManager shared] showAdIfAvailable];
+    NSLog(@"App 已经进入前台并激活，可以交互了");
 }
 //- (void)applicationDidBecomeActive:(UIApplication *)application {
 //    NSLog(@"已经获得焦点：%s",__func__);
@@ -265,7 +271,8 @@
 
 - (void)applicationWillEnterForeground:(UIApplication *)application {
     [self readPastboard];
-    NSLog(@"将要进入前台：%s",__func__);
+    [DDCommon shared].isHotLaunch = true;
+    NSLog(@"App 从后台即将进入前台，但还没激活");
 }
 
 //- (void)applicationWillTerminate:(UIApplication *)application {

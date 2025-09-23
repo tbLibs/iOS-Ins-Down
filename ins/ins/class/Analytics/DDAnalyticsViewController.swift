@@ -11,14 +11,21 @@ import RealmSwift
 import RxSwift
 import ThinkingSDK
 import Toast
+import TBBasicLib
 
 class DDAnalyticsViewController: DDViewController, SwiftUIable {
     let disposeBag = DisposeBag()
     
     var vm = DDAnalyticsViewModel()
     
+    let loginVC = DDWebViewInsLoginViewController()
+    let navView = UIView()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        DDUserDefaults.set(value: true, forKey: kUserInsLogin)
+        
         commonInit()
         addObservable()
         
@@ -45,7 +52,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        self.navigationController?.setNavigationBarHidden(true, animated: false)
+        navigationController?.setNavigationBarHidden(true, animated: false)
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -54,14 +61,38 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     }
     
     func commonInit() {
+        
         let swiftUIView = DDAnalyticsView(vm: vm)
         setSwiftUIView(swiftUIView: swiftUIView)
         
         let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
         if isLogin == false {
+            // 没有登录  把ins登录页嵌在首页的最上层  登录后隐藏登录的view
+            self.view.addSubview(navView)
+            navView.backgroundColor = .black
+            navView.frame = CGRect(x: 0, y: 0, width: KWidth, height: KStatusBarHeight + 44)
+            
+            let navTitleLB = UILabel(frame: CGRect(x: 0, y: 44, width: KWidth, height: 44))
+            navTitleLB.text = "Login with Instagram".local()
+            navTitleLB.textColor = .white
+            navTitleLB.font = .boldSystemFont(ofSize: 18)
+            navTitleLB.textAlignment = .center
+            navView.addSubview(navTitleLB)
+            
+            loginVC.view.frame = CGRect(x: 0, y: KStatusBarHeight + 44, width: KWidth, height: KHeight-(KStatusBarHeight)-44-49-(KBottomHeight))
+            self.view.addSubview(loginVC.view)
+            self.addChild(loginVC)
+            loginVC.callBack = { [weak self] in
+                guard let self = self else { return }
+                loginVC.view.isHidden = true
+                navView.isHidden = true
+            }
+        }
+        
+        if isLogin == false {
             // 没有登录  跳登录引导页
             DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
-                DDRoute.shared.toLoginGuide()
+                DDRoute.shared.toLoginGuide(false)
             }
             DDBurialPoint.shared.pageName("insios_analytics_unlogged")
         } else if !DDVipTool.isVip {
@@ -75,6 +106,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             vm.getAnalyticsData()
             DDBurialPoint.shared.pageName("insios_analytics_logged")
         }
+        
     }
     
     func addObservable() {
@@ -156,12 +188,12 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             }
             
             
-            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-            if isLogin == false {
-                // 没有登录  跳登录引导页
-                DDRoute.shared.toLoginGuide()
-                return
-            }
+//            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+//            if isLogin == false {
+//                // 没有登录  跳登录引导页
+//                DDRoute.shared.toLoginGuide()
+//                return
+//            }
             
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
             
@@ -223,14 +255,20 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // ins 登录成功
         NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLoginSuccess), object: nil, queue: .main) { [weak self] _ in
             guard let self = self else { return }
-            vm.burialPointType = .login
             vm.getAnalyticsData()
+            loginVC.view.isHidden = true
+            navView.isHidden = true
+            vm.burialPointType = .login
             DDBurialPoint.shared.pageName("insios_analytics_logged")
         }
         
         // 退出登录
-        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLogout), object: nil, queue: .main) { _ in
+        NotificationCenter.default.addObserver(forName: NSNotification.Name(rawValue: kInsLogout), object: nil, queue: .main) { [weak self] _ in
+            guard let self = self else { return }
             DDBurialPoint.shared.pageName("insios_analytics_unlogged")
+            loginVC.view.isHidden = false
+            navView.isHidden = false
+            loginVC.reload()
         }
         
         // 网络错误的信息
@@ -295,12 +333,6 @@ class DDAnalyticsViewModel: ObservableObject {
     /// 去我的关注页面
     var goFollowingView: (() -> Void)?
     
-    /// 去点赞页面
-//    var goLikesView: (() -> Void)?
-    
-    /// 去评论页面
-//    var goCommentsView: (() -> Void)?
-    
     /// 去订阅页面
     var goSubscribeVC : (() -> Void)?
     
@@ -349,10 +381,12 @@ class DDAnalyticsViewModel: ObservableObject {
                 DDBurialPoint.shared.coreAction("ins_update_manual")
             }
             burialPointType = .none
-        } fail: {
-            self.userInfo = nil
-            self.setAnalyticsArr(DDUserInfo())
-            self.isLoading = false
+        } fail: { [weak self] in
+            guard let self = self else { return }
+            userInfo = nil
+            setAnalyticsArr(DDUserInfo())
+            isLoading = false
+            logout()
         }
     }
     

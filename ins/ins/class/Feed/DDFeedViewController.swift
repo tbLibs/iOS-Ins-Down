@@ -100,6 +100,9 @@ class DDFeedViewModel: ObservableObject {
     /// posts上拉加载更多 没有更多数据
     @Published var postsNoMore = false
     
+    /// 模糊度
+    @Published var blurRadius: CGFloat = 0.0
+    
     /// 帖子的max_id
     var posts_next_max_id: String? = nil
     
@@ -123,11 +126,12 @@ class DDFeedViewModel: ObservableObject {
     func getPostsData() {
         DDApiRequest.share.getUserPosts(posts_next_max_id) { [weak self] response in
             guard let self = self else { return }
-            if posts_next_max_id == nil {
-                postsDataSource = response.items ?? []
-            } else {
-                postsDataSource = (response.items ?? []).reduce(into: postsDataSource) { $0.append($1) } // 拼接数据
-            }
+            postsDataSource = response.items ?? []
+//            if posts_next_max_id == nil {
+//                postsDataSource = response.items ?? []
+//            } else {
+//                postsDataSource = (response.items ?? []).reduce(into: postsDataSource) { $0.append($1) } // 拼接数据
+//            }
             posts_next_max_id = response.next_max_id
             recentPosts() // 筛选
             sortPosts() // 排序
@@ -249,6 +253,13 @@ class DDFeedViewModel: ObservableObject {
         DispatchQueue.main.asyncAfter(deadline: .now()+0.2) {
             DDRoute.shared.toLogin()
         }
+    }
+    
+    /// 获取模糊度
+    /// - Returns: 模糊度
+    func setBlurRadius() {
+        let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+        blurRadius = isLogin ? 0.0 : 5.0
     }
     
 }

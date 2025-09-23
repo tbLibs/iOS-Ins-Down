@@ -133,25 +133,25 @@ typedef void(^DownloadCompletionBlock)(void);
     /*
      内购
      */
-    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
-        if([[NSUserDefaults standardUserDefaults] boolForKey:@"noFirstLaunch"]){
-            [self presentIAP];
-        }else{//首次安装不显示弹窗
-            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"noFirstLaunch"];
-            [[NSUserDefaults standardUserDefaults] synchronize];
-        }
-        
-    }else{
-        
-    }
+//    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
+//        if([[NSUserDefaults standardUserDefaults] boolForKey:@"noFirstLaunch"]){
+//            [self presentIAP];
+//        }else{//首次安装不显示弹窗
+//            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"noFirstLaunch"];
+//            [[NSUserDefaults standardUserDefaults] synchronize];
+//        }
+//        
+//    }else{
+//        
+//    }
 }
 
--(void)presentIAP{
-    if (!DDVipTool.isVip) {
-        [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{@"source": @"open_screen"}];
-        [DDTool pushIAPViewController];
-    }
-}
+//-(void)presentIAP{
+//    if (!DDVipTool.isVip) {
+//        [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{@"source": @"open_screen"}];
+//        [DDTool pushIAPViewController];
+//    }
+//}
 -(void)initNav{
     self.navigationItem.title = STRING(@"RepostVideo_RepostVideo");
 //    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];

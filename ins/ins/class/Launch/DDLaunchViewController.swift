@@ -8,6 +8,7 @@
 import UIKit
 import FirebaseRemoteConfig
 import RxSwift
+import GoogleMobileAds
 
 @objc class DDLaunchViewController: DDViewController {
     
@@ -15,18 +16,30 @@ import RxSwift
 
     var remoteConfig: RemoteConfig!
     
+    /// Number of seconds remaining to show the app open ad.
+    /// This simulates the time needed to load the app.
+    var secondsRemaining: Int = 5
+    /// The countdown timer.
+    var countdownTimer: Timer?
+    /// Indicates whether the Google Mobile Ads SDK has been intitialized.
+    private var isMobileAdsStartCalled = false
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
         commonInit()
         remoteConf()
         getFireBaseRemoteConfig()
+        AppOpenAdManager.shared.showAdIfAvailable()
     }
     
     func commonInit() {
         view.backgroundColor = .color010101
     }
-    
+}
+
+// MARK: firebase的远程配置
+extension DDLaunchViewController {
     func remoteConf() {
         remoteConfig = RemoteConfig.remoteConfig()
         remoteConfig.setDefaults(fromPlist: "remote_config_defaults")
@@ -77,10 +90,14 @@ import RxSwift
 #else
         
 #endif
-        
 //        DDCommon.shared.themeType = .one
         DDRoute.shared.setRootVC()
     }
 }
 
+// MARK: admob的开屏广告
+extension DDLaunchViewController {
+    
+    
+}
 

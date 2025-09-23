@@ -22,21 +22,7 @@ struct DDPostsGridView: View {
     
     var body: some View {
         GeometryReader { geometryProxy in
-
             ScrollView {
-                
-//                RefreshHeader(refreshing: $vm.postsHeaderRefreshing) {
-//                    vm.getPostsData()
-//                } label: { _ in
-//                    Group {
-//                        if self.vm.postsHeaderRefreshing {
-//                            Text("refreshing...")
-//                        } else {
-//                            Text("Pull to refresh")
-//                        }
-//                    }
-//                }
-
                 if vm.postsDataSource.isEmpty {
                     VStack(spacing: 12) {
                         Image(.imgStoriesNodata)
@@ -46,7 +32,6 @@ struct DDPostsGridView: View {
                     }
                     
                     .frame(width: geometryProxy.size.width, height: geometryProxy.size.height)
-                    .background(Color.green.opacity(0.2))
                     .padding(.top, 13.zoom())
                 } else {
                     LazyVGrid(columns: columns, spacing: 10.zoom()) {
@@ -105,24 +90,23 @@ struct DDPostsGridView: View {
                     .frame(minHeight: geometryProxy.size.height)
                 }
                 
-                RefreshFooter(refreshing: $vm.postsFooterRefreshing) {
-                    
-                } label: {
-                    if vm.postsNoMore {
-                        Text("No more data !")
-                            .foregroundStyle(.white)
-                    } else {
-                        Text("refreshing...")
-                            .foregroundStyle(.white)
-                    }
-                }
-                .noMore(vm.postsNoMore)
+//                RefreshFooter(refreshing: $vm.postsFooterRefreshing) {
+//                    
+//                } label: {
+//                    if vm.postsNoMore {
+//                        Text("No more data !")
+//                            .foregroundStyle(.white)
+//                    } else {
+//                        Text("refreshing...")
+//                            .foregroundStyle(.white)
+//                    }
+//                }
+//                .noMore(vm.postsNoMore)
             }
-            .enableRefresh()
-            .refreshable {
-                vm.getPostsData()
-            }
-            
+//            .enableRefresh()
+//            .refreshable {
+//                vm.getPostsData()
+//            }
         }
     }
 }

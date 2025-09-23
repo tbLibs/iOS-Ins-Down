@@ -11,6 +11,9 @@ class DDLoginGuideViewController: DDViewController, SwiftUIable {
 
     var vm = DDLoginGuideViewModel()
     
+    /// dismiss后时候弹出登录页
+    var isShowLogin = true
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         commonInit()
@@ -42,7 +45,9 @@ class DDLoginGuideViewController: DDViewController, SwiftUIable {
         vm.showLoginVC = { [weak self] in
             guard let self = self else { return }
             self.dismiss(animated: true) {
-                DDRoute.shared.toLogin()
+                if self.isShowLogin {
+                    DDRoute.shared.toLogin()
+                }
             }
         }
     }

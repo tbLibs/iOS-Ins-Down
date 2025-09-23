@@ -113,7 +113,6 @@ class DDInsDataTool {
             finish(userInfo)
         }, onError: { error in
             fail()
-            DDRoute.shared.toLogin()
         })
         .disposed(by: disposeBag)
     }
@@ -146,55 +145,79 @@ class DDInsDataTool {
         }
     }
     
-    
     /// 获取用户的关注列表（支持递归/分页抓取）
     func getUserFollowing() -> Observable<[DDFollowingModel]> {
         return Observable<[DDFollowingModel]>.create { observer in
-            self.fetchUserFollowingPage(nextMaxId: nil, accumulated: [], observer: observer)
+            DDApiRequest.share.getUserFollowing() { response in
+                observer.onNext(response.users ?? [])
+                observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
+            }
             return Disposables.create()
         }
     }
-
-    /// 分页递归抓取用户关注列表的私有方法
-    private func fetchUserFollowingPage(nextMaxId: String?, accumulated: [DDFollowingModel], observer: AnyObserver<[DDFollowingModel]>) {
-        DDApiRequest.share.getUserFollowing(nextMaxId) { response in
-            let newUsers = response.users ?? []
-            let updated = accumulated + newUsers
-            if let nextId = response.next_max_id, !nextId.isEmpty {
-                self.fetchUserFollowingPage(nextMaxId: nextId, accumulated: updated, observer: observer)
-            } else {
-                observer.onNext(updated)
-                observer.onCompleted()
-            }
-        } fail: { error in
-            observer.onError(error ?? SomeDefaultError.unknownError)
-        }
-    }
     
+    /// 获取用户的关注列表（支持递归/分页抓取）
+//    func getUserFollowing() -> Observable<[DDFollowingModel]> {
+//        return Observable<[DDFollowingModel]>.create { observer in
+//            self.fetchUserFollowingPage(nextMaxId: nil, accumulated: [], observer: observer)
+//            return Disposables.create()
+//        }
+//    }
+//
+//    /// 分页递归抓取用户关注列表的私有方法
+//    private func fetchUserFollowingPage(nextMaxId: String?, accumulated: [DDFollowingModel], observer: AnyObserver<[DDFollowingModel]>) {
+//        DDApiRequest.share.getUserFollowing(nextMaxId) { response in
+//            let newUsers = response.users ?? []
+//            let updated = accumulated + newUsers
+//            if let nextId = response.next_max_id, !nextId.isEmpty {
+//                self.fetchUserFollowingPage(nextMaxId: nextId, accumulated: updated, observer: observer)
+//            } else {
+//                observer.onNext(updated)
+//                observer.onCompleted()
+//            }
+//        } fail: { error in
+//            observer.onError(error ?? SomeDefaultError.unknownError)
+//        }
+//    }
     
     /// 获取用户的粉丝列表（支持递归/分页抓取）
     func getUserFollowers() -> Observable<[DDFollowersModel]> {
         return Observable<[DDFollowersModel]>.create { observer in
-            self.fetchUserFollowersPage(nextMaxId: nil, accumulated: [], observer: observer)
+            DDApiRequest.share.getUserFollowers() { response in
+                observer.onNext(response.users ?? [])
+                observer.onCompleted()
+            } fail: { error in
+                observer.onError(error ?? SomeDefaultError.unknownError)
+            }
             return Disposables.create()
         }
     }
-
-    /// 分页递归抓取用户粉丝列表的私有方法
-    private func fetchUserFollowersPage(nextMaxId: String?, accumulated: [DDFollowersModel], observer: AnyObserver<[DDFollowersModel]>) {
-        DDApiRequest.share.getUserFollowers(nextMaxId) { response in
-            let newUsers = response.users ?? []
-            let updated = accumulated + newUsers
-            if let nextId = response.next_max_id, !nextId.isEmpty {
-                self.fetchUserFollowersPage(nextMaxId: nextId, accumulated: updated, observer: observer)
-            } else {
-                observer.onNext(updated)
-                observer.onCompleted()
-            }
-        } fail: { error in
-            observer.onError(error ?? SomeDefaultError.unknownError)
-        }
-    }
+    
+//    /// 获取用户的粉丝列表（支持递归/分页抓取）
+//    func getUserFollowers() -> Observable<[DDFollowersModel]> {
+//        return Observable<[DDFollowersModel]>.create { observer in
+//            self.fetchUserFollowersPage(nextMaxId: nil, accumulated: [], observer: observer)
+//            return Disposables.create()
+//        }
+//    }
+//
+//    /// 分页递归抓取用户粉丝列表的私有方法
+//    private func fetchUserFollowersPage(nextMaxId: String?, accumulated: [DDFollowersModel], observer: AnyObserver<[DDFollowersModel]>) {
+//        DDApiRequest.share.getUserFollowers(nextMaxId) { response in
+//            let newUsers = response.users ?? []
+//            let updated = accumulated + newUsers
+//            if let nextId = response.next_max_id, !nextId.isEmpty {
+//                self.fetchUserFollowersPage(nextMaxId: nextId, accumulated: updated, observer: observer)
+//            } else {
+//                observer.onNext(updated)
+//                observer.onCompleted()
+//            }
+//        } fail: { error in
+//            observer.onError(error ?? SomeDefaultError.unknownError)
+//        }
+//    }
     
     /// 获取用户拉黑的列表
     func getBlockedList() -> Observable<[DDBlockedListModel]> {

@@ -57,6 +57,10 @@
 		4B91FB412E49A02100F04749 /* DDApiRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B91FB362E49A02100F04749 /* DDApiRequest.swift */; };
 		4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */ = {isa = PBXBuildFile; productRef = 4B91FB462E49BD1A00F04749 /* SwiftUIX */; };
 		4B9DAA632E7821D1001D050E /* Refresh in Frameworks */ = {isa = PBXBuildFile; productRef = 4B9DAA622E7821D1001D050E /* Refresh */; };
+		4BA0CF352E8148F80046AEC9 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 4BA0CF342E8148F80046AEC9 /* GoogleMobileAds */; };
+		4BA0CF382E82380A0046AEC9 /* AppOpenAdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA0CF372E82380A0046AEC9 /* AppOpenAdManager.swift */; };
+		4BA0CF3E2E82A1000046AEC9 /* ADConst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA0CF3D2E82A1000046AEC9 /* ADConst.swift */; };
+		4BA0CF402E82A23A0046AEC9 /* DDBannerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA0CF3F2E82A23A0046AEC9 /* DDBannerManager.swift */; };
 		4BA3B6682E65332100896168 /* getUserPosts.json in Resources */ = {isa = PBXBuildFile; fileRef = 4BA3B6662E65332100896168 /* getUserPosts.json */; };
 		4BA4A3662E49BDB50063E73F /* SwiftUIIntrospect in Frameworks */ = {isa = PBXBuildFile; productRef = 4BA4A3652E49BDB50063E73F /* SwiftUIIntrospect */; };
 		4BA4A3692E49C4D80063E73F /* DDAnalyticsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */; };
@@ -328,6 +332,9 @@
 		4B91FB352E49A02100F04749 /* DDApiManage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiManage.swift; sourceTree = "<group>"; };
 		4B91FB362E49A02100F04749 /* DDApiRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiRequest.swift; sourceTree = "<group>"; };
 		4B91FB372E49A02100F04749 /* DDApiResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDApiResponse.swift; sourceTree = "<group>"; };
+		4BA0CF372E82380A0046AEC9 /* AppOpenAdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppOpenAdManager.swift; sourceTree = "<group>"; };
+		4BA0CF3D2E82A1000046AEC9 /* ADConst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADConst.swift; sourceTree = "<group>"; };
+		4BA0CF3F2E82A23A0046AEC9 /* DDBannerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDBannerManager.swift; sourceTree = "<group>"; };
 		4BA3B6662E65332100896168 /* getUserPosts.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = getUserPosts.json; sourceTree = "<group>"; };
 		4BA4A3682E49C4D80063E73F /* DDAnalyticsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsViewController.swift; sourceTree = "<group>"; };
 		4BA4A36A2E49C57D0063E73F /* DDAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDAnalyticsView.swift; sourceTree = "<group>"; };
@@ -730,6 +737,7 @@
 			files = (
 				4BDF32CB2E54211F001AFE5D /* Kingfisher in Frameworks */,
 				4B91FB472E49BD1A00F04749 /* SwiftUIX in Frameworks */,
+				4BA0CF352E8148F80046AEC9 /* GoogleMobileAds in Frameworks */,
 				4BF58A092E7A646700E23286 /* Lottie in Frameworks */,
 				4B0F4A9C2E55B35F00F72588 /* BottomSheet in Frameworks */,
 				C6BB6C197A1E2F7F57A5DD7E /* Pods_ins.framework in Frameworks */,
@@ -841,6 +849,32 @@
 				4B91FB382E49A02100F04749 /* Moya */,
 			);
 			path = NetWork;
+			sourceTree = "<group>";
+		};
+		4BA0CF362E8237990046AEC9 /* Admob */ = {
+			isa = PBXGroup;
+			children = (
+				4BA0CF3D2E82A1000046AEC9 /* ADConst.swift */,
+				4BA0CF3C2E8254800046AEC9 /* Banner */,
+				4BA0CF3B2E82511A0046AEC9 /* StartLaunch */,
+			);
+			path = Admob;
+			sourceTree = "<group>";
+		};
+		4BA0CF3B2E82511A0046AEC9 /* StartLaunch */ = {
+			isa = PBXGroup;
+			children = (
+				4BA0CF372E82380A0046AEC9 /* AppOpenAdManager.swift */,
+			);
+			path = StartLaunch;
+			sourceTree = "<group>";
+		};
+		4BA0CF3C2E8254800046AEC9 /* Banner */ = {
+			isa = PBXGroup;
+			children = (
+				4BA0CF3F2E82A23A0046AEC9 /* DDBannerManager.swift */,
+			);
+			path = Banner;
 			sourceTree = "<group>";
 		};
 		4BA3B66A2E6536BB00896168 /* Posts */ = {
@@ -1149,6 +1183,7 @@
 		8586859E2A7243E2007BCDBB /* class */ = {
 			isa = PBXGroup;
 			children = (
+				4BA0CF362E8237990046AEC9 /* Admob */,
 				4BFC87D32E72A65500AAE9E2 /* Logger */,
 				4BA4A3712E49EC250063E73F /* RealmDB */,
 				4BA4A36C2E49C75C0063E73F /* Feed */,
@@ -1859,6 +1894,7 @@
 				4B0F4A9A2E55B35F00F72588 /* XCRemoteSwiftPackageReference "BottomSheet" */,
 				4B9DAA612E7821D1001D050E /* XCRemoteSwiftPackageReference "Refresh" */,
 				4BF58A072E7A646700E23286 /* XCRemoteSwiftPackageReference "lottie-spm" */,
+				4BA0CF332E8148F80046AEC9 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
 			);
 			productRefGroup = 858685832A72419B007BCDBB /* Products */;
 			projectDirPath = "";
@@ -2012,6 +2048,7 @@
 				8542BA6A2AA7606000BFB5E4 /* DDMyAccountViewController.m in Sources */,
 				4B13496A2E659A8C00B5F788 /* DDLoginGuideViewController.swift in Sources */,
 				8591C4212A78DDAF00330B0B /* ZZCountingLabel.m in Sources */,
+				4BA0CF3E2E82A1000046AEC9 /* ADConst.swift in Sources */,
 				4B4726C42E45A591005FF675 /* DDConst.swift in Sources */,
 				858686102A724715007BCDBB /* NSDate+SUIAdditions.m in Sources */,
 				858686052A724715007BCDBB /* UITextField+SUIAdditions.m in Sources */,
@@ -2047,6 +2084,7 @@
 				4BA8CC6F2E459B9C00A6186B /* DDLaunchViewController.swift in Sources */,
 				4BA4A5302E4B44010063E73F /* UIViewController+Ex.swift in Sources */,
 				858686082A724715007BCDBB /* UIControl+SUIAdditions.m in Sources */,
+				4BA0CF382E82380A0046AEC9 /* AppOpenAdManager.swift in Sources */,
 				858686182A724715007BCDBB /* SUITool+Delay.m in Sources */,
 				4BFC87D02E725F4A00AAE9E2 /* EventLogger.m in Sources */,
 				BFBEE0F52C8EA5D5007CD355 /* InsGuideIntroVC.m in Sources */,
@@ -2186,6 +2224,7 @@
 				858685FE2A724715007BCDBB /* UITextView+SUIAdditions.m in Sources */,
 				858686032A724715007BCDBB /* UIViewController+SUIAdditions.m in Sources */,
 				8566F59C2A778AD5001FF6BA /* DDRepostDetailTableViewCell_style_0.m in Sources */,
+				4BA0CF402E82A23A0046AEC9 /* DDBannerManager.swift in Sources */,
 				4B1349592E653AAC00B5F788 /* DDStoriesFilterView.swift in Sources */,
 				BFBEE0F82C8EA5E3007CD355 /* InsGuidePurchaseVC.m in Sources */,
 				85AC3E2F2A94BCDB00DCC3A2 /* NSBundle+DDBundle.m in Sources */,
@@ -2498,6 +2537,14 @@
 				minimumVersion = 0.2.0;
 			};
 		};
+		4BA0CF332E8148F80046AEC9 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.11.0;
+			};
+		};
 		4BA4A3642E49BDB50063E73F /* XCRemoteSwiftPackageReference "swiftui-introspect" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/siteline/swiftui-introspect";
@@ -2511,7 +2558,7 @@
 			repositoryURL = "https://github.com/tbLibs/TBBasicLib.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.1.7;
+				minimumVersion = 0.2.6;
 			};
 		};
 		4BDF32C02E52CE47001AFE5D /* XCRemoteSwiftPackageReference "AlertToast" */ = {
@@ -2555,6 +2602,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 4B9DAA612E7821D1001D050E /* XCRemoteSwiftPackageReference "Refresh" */;
 			productName = Refresh;
+		};
+		4BA0CF342E8148F80046AEC9 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4BA0CF332E8148F80046AEC9 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
 		};
 		4BA4A3652E49BDB50063E73F /* SwiftUIIntrospect */ = {
 			isa = XCSwiftPackageProductDependency;

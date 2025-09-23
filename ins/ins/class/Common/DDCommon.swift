@@ -19,6 +19,9 @@ import Foundation
     /// OB的类型
     var themeType: ThemeType = .def
     
+    /// 是否是热启动
+    @objc var isHotLaunch = false
+    
     /// 项目的TabBarController
     @objc var ddTabBarController: CYLTabBarController = CYLTabBarController()
     
@@ -38,7 +41,7 @@ import Foundation
         RealmDB.shared.deleteDB()
 #if DEBUG
         
-#else
+//#else
         // 清除Cookies
         // 1. 清除 HTTPCookieStorage 中的 Cookies
         HTTPCookieStorage.shared.removeCookies(since: Date.distantPast)

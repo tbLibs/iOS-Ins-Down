@@ -27,6 +27,13 @@
     [[ThinkingAnalyticsSDK sharedInstance] track:@"ins_login_dialog"];
 }
 
+/// 重新加载
+- (void)reload {
+    NSURL *url = [NSURL URLWithString:@"https://www.instagram.com/accounts/login/"];
+    NSURLRequest *request = [NSURLRequest requestWithURL:url];
+    [self.webView loadRequest:request];
+}
+
 -(void)initUI{
     
     UIView *content_View = [[UIView alloc] init];

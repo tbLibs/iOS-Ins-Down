@@ -23,6 +23,8 @@ import Armchair
 //        Armchair.significantEventsUntilPrompt(5)
         // 每次启动重置重要事件的次数为0
 //        Armchair.resetSignificantEventCount()
+        // 用系统的评分
+        Armchair.useStoreKitReviewPrompt(true)
         Armchair.debugEnabled(false)
     }
     

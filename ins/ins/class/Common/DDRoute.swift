@@ -55,8 +55,9 @@ import TBBasicLib
     }
     
     /// 跳转登录引导页面
-    func toLoginGuide() {
+    func toLoginGuide(_ isShowLogin: Bool = true) {
         let vc = DDLoginGuideViewController()
+        vc.isShowLogin = isShowLogin
         let nav = DDNavigationController(rootViewController: vc)
         nav.modalPresentationStyle = .fullScreen
         UIViewController.getCurrentViewController()?.present(nav, animated: true)
@@ -110,13 +111,13 @@ import TBBasicLib
 
 extension DDRoute: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        if tabBarController.selectedIndex == 0 {
-            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-            if isLogin == false {
-                // 没有登录  跳登录页
-                DDRoute.shared.toLogin()
-            }
-        }
+//        if tabBarController.selectedIndex == 0 {
+//            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+//            if isLogin == false {
+//                // 没有登录  跳登录页
+//                DDRoute.shared.toLogin()
+//            }
+//        }
     }
     
 //    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {

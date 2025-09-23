@@ -81,12 +81,14 @@ struct DDFeedView: View {
                     vm.isShowoLoginPop = true
                     DDBurialPoint.shared.pageName("insios_stories_unlogged")
                 }
+                vm.setBlurRadius()
             })
-            .fullScreenCover(isPresented: $vm.isShowoLoginPop, content: {
+            
+            if vm.isShowoLoginPop {
                 // 登录弹框
                 ZStack {
-                    BackgroundColorView(color: Color.black.opacity(0.7))
-                    VStack(spacing: 0) {
+                    Color.black.opacity(0.7)
+                    VStack {
                         Image(.icLoginTop)
                             .resizable()
                             .scaledToFill()
@@ -102,7 +104,7 @@ struct DDFeedView: View {
                         
                         Button {
                             // 去首页登录
-                            vm.clickLogin()
+                            DDCommon.shared.ddTabBarController.selectedIndex = 0
                         } label: {
                             Text("Log in with Instagram".local())
                                 .foregroundStyle(.white)
@@ -132,10 +134,8 @@ struct DDFeedView: View {
                     }
                 }
                 .transition(.opacity)
-            })
-            .transaction({ transaction in
-                transaction.disablesAnimations = true
-            })
+            }
+            
         }
         // 底部抽屉
         .bottomSheet(bottomSheetPosition: $bottomSheetPosition, switchablePositions: [.dynamic], headerContent: {
