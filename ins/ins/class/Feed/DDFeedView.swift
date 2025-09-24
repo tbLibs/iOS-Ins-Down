@@ -72,6 +72,11 @@ struct DDFeedView: View {
                         
                     }
                 }
+                // banner广告
+                let adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
+                DDBannerViewContainer(adSize)
+                    .frame(width: adSize.size.width, height: adSize.size.height)
+                    .background(.hex("#232323"))
             }
             .ignoresSafeArea(.container, edges: .top)
             .onAppear(perform: {

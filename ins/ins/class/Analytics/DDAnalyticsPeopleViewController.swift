@@ -60,6 +60,7 @@ class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
     
     func addObservable() {
         vm.goBack = { [weak self] in
+            DDTapBackInterstitialManager.shared.showAd()
             self?.navigationController?.popViewController(animated: true)
         }
         // 内购成功

@@ -33,6 +33,10 @@
 @property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) NSMutableArray *dataArray;
 
+/// banner广告
+@property (nonatomic, strong) GADBannerView *bannerView;
+
+
 @property (nonatomic, strong)  DDRepostDetailHeader *headView;
 
 
@@ -59,30 +63,13 @@
     [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"back_dark"] andNavi:self andSEL:@selector(back)];
     [self initData];
     [self initUI];
-    
-//    DDRepostDetaiMedialModel *model = self.dataArray[self.select_idx];
-//    NSString *fullPath = [[DDCacheTool shareInstance] fullPath:model.display_url];
-//    NSString *topPath = [[DDCacheTool shareInstance] repostedfullPath:model.display_url];
-//    
-//    [[DDCacheTool shareInstance] moveItemAtPath:fullPath toPath:topPath overwrite:YES error:nil];
-    
-//    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(waterStatueChange) name:USER_IAP_Success object:nil];
 }
 
-//-(void)waterStatueChange{
-//    if (DDVipTool.isVip) {
-//        self.DetailTableViewCell_style_1.select_idx = 0;
-//        [self.DetailTableViewCell_style_1.collectionView reloadData];
-//        self.headView.markPositionStyle  = MarkPosition_NoWatermark;
-//        [self.headView switchWaterMark];
-//    };
-//
-//
-//}
 
 
 -(void)back{
     [super back];
+    [[DDTapBackInterstitialManager shared] showAd];
     [self.navigationController popViewControllerAnimated:YES];
 }
 -(void)initUI{
@@ -92,13 +79,25 @@
         weakself.select_idx = index;
         
     };
-    [self.view addSubview:self.tableView];
+    
+    self.bannerView = [[GADBannerView alloc] init];
+    self.bannerView.adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(kScreenWidth);
+    self.bannerView.adUnitID = ADBannerid;
+    GADRequest *request = [GADRequest request];
+    [self.bannerView loadRequest:request];
+    
+    [self.view addSubview:self.bannerView];
+    [self.bannerView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.bottom.equalTo(self.view).offset(-TabBar_Bottom);
+        make.centerX.equalTo(self.view);
+        make.size.mas_equalTo(CGSizeMake(self.bannerView.adSize.size.width, DDVipTool.isVip ? 0 : self.bannerView.adSize.size.height));
+    }];
     
     
     [self.view addSubview:self.Schedule_Btn];
     [self.Schedule_Btn mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.equalTo(self.view).offset(20);
-        make.bottom.equalTo(self.view).offset(-TabBar_Bottom);
+        make.bottom.equalTo(self.bannerView.mas_top);
         make.height.mas_equalTo(54);
         make.width.mas_equalTo((SCREENW-40)*0.4);
     }];
@@ -106,11 +105,18 @@
     
     [self.view addSubview:self.repost_Btn];
     [self.repost_Btn mas_makeConstraints:^(MASConstraintMaker *make) {
-//        make.left.equalTo(self.view).offset(20);
+        //        make.left.equalTo(self.view).offset(20);
         make.right.equalTo(self.view).offset(-20);
-        make.bottom.equalTo(self.view).offset(-TabBar_Bottom);
+        make.bottom.equalTo(self.bannerView.mas_top);
         make.height.mas_equalTo(54);
         make.width.mas_equalTo((SCREENW-40)*0.6);
+    }];
+    
+    [self.view addSubview:self.tableView];
+    [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
+        make.top.equalTo(self.headView.mas_bottom);
+        make.left.right.equalTo(self.view);
+        make.bottom.equalTo(self.repost_Btn.mas_top);
     }];
     
     [self.Schedule_Btn sui_addTapGes:^(UITapGestureRecognizer * _Nonnull cTapGes) {
@@ -148,13 +154,13 @@
     
 }
 -(void)repost{
-//    [[DDDataBaseTool shareInstance] UpdaterepostStuate:@2 repostId:self.repostModel.repostId];
-//    DDRepostDetaiMedialModel *model = self.dataArray[self.select_idx];
-//    if([model.__typename isEqualToString:@"GraphVideo"] || [model.__typename isEqualToString:@"video"]){
-//        NSString *fullPath = [[DDCacheTool shareInstance] fullPath:model.display_url];
-//        NSString *topPath = [[DDCacheTool shareInstance] repostedfullPath:model.display_url];
-//        [[DDCacheTool shareInstance] moveItemAtPath:fullPath toPath:topPath overwrite:YES error:nil];
-//    }
+    //    [[DDDataBaseTool shareInstance] UpdaterepostStuate:@2 repostId:self.repostModel.repostId];
+    //    DDRepostDetaiMedialModel *model = self.dataArray[self.select_idx];
+    //    if([model.__typename isEqualToString:@"GraphVideo"] || [model.__typename isEqualToString:@"video"]){
+    //        NSString *fullPath = [[DDCacheTool shareInstance] fullPath:model.display_url];
+    //        NSString *topPath = [[DDCacheTool shareInstance] repostedfullPath:model.display_url];
+    //        [[DDCacheTool shareInstance] moveItemAtPath:fullPath toPath:topPath overwrite:YES error:nil];
+    //    }
     
     [[DDBurialPoint shared] coreAction:@"ins_repost_post"];
     
@@ -190,7 +196,7 @@
         default:
             break;
     }
-
+    
     __weak typeof(self)weakself = self;
     if(self.isAutoCopy){
         UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
@@ -212,8 +218,8 @@
                     [SKStoreReviewController requestReview];
                 }
                 DDUserDeafultTool.repostSuccessTimes ++;
-               
-              
+                
+                
                 switch (weakself.inslinktype) {
                     case insLinkType_other:
                     {
@@ -239,7 +245,7 @@
                     default:
                         break;
                 }
-               
+                
             }else{
                 switch (weakself.inslinktype) {
                     case insLinkType_other:
@@ -293,7 +299,7 @@
         DDRepostDetaiMedialModel *model = [DDRepostDetaiMedialModel mj_objectWithKeyValues:dict];
         [self.dataArray addObject:model];
     }else if ([_repostModel.__typename isEqualToString:@"story"]){
-       
+        
         for (NSDictionary *dict in _repostModel.media_list) {
             if([dict[@"media_type"] isEqualToString:@"Carousel"]){
                 
@@ -309,7 +315,7 @@
                             DDRepostDetaiMedialModel *model = [DDRepostDetaiMedialModel mj_objectWithKeyValues:dictT];
                             [self.dataArray addObject:model];
                         }
-
+                        
                     }
                 }
             }else if ([dict[@"media_type"] isEqualToString:@"Post-Video"]){
@@ -331,9 +337,9 @@
                     DDRepostDetaiMedialModel *model = [DDRepostDetaiMedialModel mj_objectWithKeyValues:dictT];
                     [self.dataArray addObject:model];
                 }
-              
+                
             }
-          
+            
             
         }
         
@@ -377,7 +383,7 @@
         [_repost_Btn setTitleEdgeInsets:UIEdgeInsetsMake(0, -imageSize.width-10, 0, imageSize.width)];
         [_repost_Btn setImageEdgeInsets:UIEdgeInsetsMake(0,titleSize.width, 0, -titleSize.width)];
         _repost_Btn.backgroundColor = [UIColor colorWithHexString:@"#3797EF"];
-//        _repost_Btn.sui_cornerRadius = 10;
+        //        _repost_Btn.sui_cornerRadius = 10;
         _repost_Btn.layer.cornerRadius = 10;
         _repost_Btn.layer.maskedCorners =  kCALayerMaxXMinYCorner |kCALayerMaxXMaxYCorner;
         
@@ -404,7 +410,8 @@
 
 -(UITableView *)tableView{
     if(!_tableView){
-        _tableView = [[UITableView alloc] initWithFrame:CGRectMake(0,SCREENW+30, SCREENW, SCREENH-SCREENW-Navigation_Height-54-TabBar_Bottom-30) style:UITableViewStylePlain];
+        //        _tableView = [[UITableView alloc] initWithFrame:CGRectMake(0,SCREENW+30, SCREENW, SCREENH-SCREENW-Navigation_Height-54-TabBar_Bottom-30) style:UITableViewStylePlain];
+        _tableView = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
         _tableView.backgroundColor = [UIColor baseViewBackgroundColor];
         _tableView.showsVerticalScrollIndicator = NO;
         _tableView.dataSource = self;
@@ -442,7 +449,7 @@
             weakself.headView.markPositionStyle = style;
             [weakself.headView switchWaterMark];
         };
-//        self.DetailTableViewCell_style_1 = cell;
+        //        self.DetailTableViewCell_style_1 = cell;
         return cell;
     }
     if(indexPath.row == 2){
@@ -470,10 +477,10 @@
     
     
     if(indexPath.row == 2){
-//        DDRepostDetailMoreSetViewController *VC = [[DDRepostDetailMoreSetViewController alloc] init];
-//        VC.captions_string = self.repostModel.contentText;
-//        VC.isAutoCopy = self.isAutoCopy;
-//        [self presentViewController:VC animated:YES completion:^{}];
+        //        DDRepostDetailMoreSetViewController *VC = [[DDRepostDetailMoreSetViewController alloc] init];
+        //        VC.captions_string = self.repostModel.contentText;
+        //        VC.isAutoCopy = self.isAutoCopy;
+        //        [self presentViewController:VC animated:YES completion:^{}];
         __weak typeof(self)weakself = self;
         DDEditCaptionViewController *Vc = [[DDEditCaptionViewController alloc] init];
         Vc.originCaption_string = self.repostModel.contentText;
@@ -504,17 +511,17 @@
     PHAuthorizationStatus status = [PHPhotoLibrary authorizationStatus];
     
     if (status == PHAuthorizationStatusRestricted ||
-                   status == PHAuthorizationStatusDenied)
-   {
-       
-       DDPhotoAuthorizationViewController *VC = [[DDPhotoAuthorizationViewController alloc] init];
-       [self presentViewController:VC animated:YES completion:^{ }];
-       VC.callBack = ^{
-           [[UIApplication sharedApplication] openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString] options:@{} completionHandler:nil];
-       };
-   }
-   //第一次进来还没有选择是否授权
-   else if (status == PHAuthorizationStatusNotDetermined)
+        status == PHAuthorizationStatusDenied)
+    {
+        
+        DDPhotoAuthorizationViewController *VC = [[DDPhotoAuthorizationViewController alloc] init];
+        [self presentViewController:VC animated:YES completion:^{ }];
+        VC.callBack = ^{
+            [[UIApplication sharedApplication] openURL:[NSURL URLWithString:UIApplicationOpenSettingsURLString] options:@{} completionHandler:nil];
+        };
+    }
+    //第一次进来还没有选择是否授权
+    else if (status == PHAuthorizationStatusNotDetermined)
     {
         DDPhotoAuthorizationViewController *VC = [[DDPhotoAuthorizationViewController alloc] init];
         [self presentViewController:VC animated:YES completion:^{ }];
@@ -534,26 +541,26 @@
                 });
             }];
         };
-   }
-   else{
-       [weakself persentProcessing];
-   }
+    }
+    else{
+        [weakself persentProcessing];
+    }
 }
 
 -(void)persentProcessing{
-
-       __weak typeof(self)weakself = self;
-        DDRepostDetailProcessingViewController *vc = [[DDRepostDetailProcessingViewController alloc] init];
-        vc.dataArray = [weakself.dataArray copy];
-        vc.selectIndex  = weakself.select_idx;
-        vc.WaterMark_view = weakself.headView.WaterMark_view;
-        vc.markPositionStyle = weakself.headView.markPositionStyle;
-        vc.callback = ^{
-            [weakself repost];
-        };
-        [weakself presentViewController:vc animated:YES completion:^{
-            [vc downAllMedia];
-        }];
+    
+    __weak typeof(self)weakself = self;
+    DDRepostDetailProcessingViewController *vc = [[DDRepostDetailProcessingViewController alloc] init];
+    vc.dataArray = [weakself.dataArray copy];
+    vc.selectIndex  = weakself.select_idx;
+    vc.WaterMark_view = weakself.headView.WaterMark_view;
+    vc.markPositionStyle = weakself.headView.markPositionStyle;
+    vc.callback = ^{
+        [weakself repost];
+    };
+    [weakself presentViewController:vc animated:YES completion:^{
+        [vc downAllMedia];
+    }];
 }
 
 

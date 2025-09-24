@@ -10,6 +10,7 @@ import Kingfisher
 import UIAdapter
 import TBBasicLib
 import AlertToast
+import GoogleMobileAds
 
 struct DDAnalyticsPeopleView: View {
     
@@ -20,6 +21,7 @@ struct DDAnalyticsPeopleView: View {
             VStack(spacing: 0) {
                 Divider()
                     .background(Color(hex: "#343434").ignoresSafeArea(edges: .bottom))
+                
                 if vm.peopleArr.isEmpty {
                     VStack(spacing: 12) {
                         Image(.imgStoriesNofollow)
@@ -112,10 +114,11 @@ struct DDAnalyticsPeopleView: View {
                                 }
                             }
                     )
-
-                    
                 }
-                
+                let adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
+                DDBannerViewContainer(adSize)
+                    .frame(width: adSize.size.width, height: adSize.size.height)
+                    .background(.hex("#232323"))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(Color(hex: "#010101"))

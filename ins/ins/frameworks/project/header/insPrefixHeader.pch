@@ -10,7 +10,7 @@
 //头文件
 #import "insHeader.h"
 #import "insMarco.h"
-
+#import "ADConst.h"
 
 
 #pragma mark - Log

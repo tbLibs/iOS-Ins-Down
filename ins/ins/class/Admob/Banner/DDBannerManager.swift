@@ -27,7 +27,7 @@ import SwiftUI
     @objc func loadBannerAd() {
         // [START ad_size]
         // Request an anchored adaptive banner with a width of 375.
-        bannerView.adSize = currentOrientationAnchoredAdaptiveBanner(width: 375)
+        bannerView.adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
         // [END ad_size]
         
         // [START load_ad]

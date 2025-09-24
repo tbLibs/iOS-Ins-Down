@@ -8,6 +8,7 @@
 import UIKit
 import FirebaseRemoteConfig
 import RxSwift
+import RxCocoa
 import GoogleMobileAds
 
 @objc class DDLaunchViewController: DDViewController {
@@ -16,22 +17,38 @@ import GoogleMobileAds
 
     var remoteConfig: RemoteConfig!
     
-    /// Number of seconds remaining to show the app open ad.
-    /// This simulates the time needed to load the app.
-    var secondsRemaining: Int = 5
-    /// The countdown timer.
-    var countdownTimer: Timer?
-    /// Indicates whether the Google Mobile Ads SDK has been intitialized.
-    private var isMobileAdsStartCalled = false
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         
         commonInit()
         remoteConf()
-        getFireBaseRemoteConfig()
-        AppOpenAdManager.shared.showAdIfAvailable()
+//        getFireBaseRemoteConfig()
+        adConfig()
+        zipObservable()
     }
+    
+    /// 组合监听
+    func zipObservable() {
+        
+        // 组合、超时 8 秒
+        Observable.zip(self.remoteConfigObs(), self.adLoadObs())
+            .timeout(.seconds(8), scheduler: MainScheduler.instance)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onNext: { [weak self] (_, _) in
+                guard let self = self else { return }
+                // 两者都成功
+                debugPrint("两者都成功")
+                getThemeTypeFormRemoteConfig()
+            }, onError: { [weak self] error in
+                guard let self = self else { return }
+                // 超时或任意 一个 出错
+                debugPrint("超时或任意 一个 出错")
+                getThemeTypeFormRemoteConfig()
+            })
+            .disposed(by: disposeBag)
+        
+    }
+    
     
     func commonInit() {
         view.backgroundColor = .color010101
@@ -49,15 +66,17 @@ extension DDLaunchViewController {
         remoteConfig.configSettings = settings
     }
     
-    
-    /// 获取远程配置
-    func getFireBaseRemoteConfig() {
-        Observable<Void>.create { observer in
+    /// 加载远程配置
+    /// - Returns: 订阅
+    func remoteConfigObs() -> Observable<Void> {
+        return Observable<Void>.create { observer in
             self.remoteConfig.fetchAndActivate { _, error in
                 debugPrint("获取fetchAndActivate")
                 if let error = error {
+                    debugPrint("获取fetchAndActivate出错")
                     observer.onError(error)
                 } else {
+                    debugPrint("获取fetchAndActivate成功")
                     observer.onNext(())
                     observer.onCompleted()
                 }
@@ -65,19 +84,10 @@ extension DDLaunchViewController {
             return Disposables.create()
         }
         .timeout(.seconds(2), scheduler: MainScheduler.instance)
-        .retry(3) // 重试3次
+        .retry(3)
         .observe(on: MainScheduler.instance)
-        .subscribe(onNext: { [weak self] in
-            guard let self = self else { return }
-            debugPrint("fetchAndActivate 拉取成功")
-            getThemeTypeFormRemoteConfig()
-        }, onError: { [weak self] error in
-            guard let self = self else { return }
-            debugPrint("fetchAndActivate 最终失败: \(error.localizedDescription)")
-            getThemeTypeFormRemoteConfig()
-        })
-        .disposed(by: disposeBag)
     }
+    
     
     /// 从远程配置中获取主题类型
     func getThemeTypeFormRemoteConfig() {
@@ -87,17 +97,35 @@ extension DDLaunchViewController {
         
 #if DEBUG
         DDCommon.shared.themeType = .one
-#else
-        
 #endif
-//        DDCommon.shared.themeType = .one
         DDRoute.shared.setRootVC()
     }
 }
 
-// MARK: admob的开屏广告
+// MARK: admob的广告
 extension DDLaunchViewController {
     
+    /// 配置广告
+    func adConfig() {
+        AppOpenAdManager.shared.showAdIfAvailable() // 开屏广告（热启动）
+        
+        DDOpenScreenInterstitialManager.shared.loadAd() // 插页广告
+        DDSwitchTabInterstitialManager.shared.loadAd() // 插页广告
+        DDTapBackInterstitialManager.shared.loadAd() // 插页广告
+    }
+    
+    /// 加载广告
+    func adLoadObs() -> Observable<Void> {
+        
+        return Observable<Void>.create { observer in
+            DDOpenScreenInterstitialManager.shared.loadSuccess = {
+                debugPrint("获取adLoad成功")
+                observer.onNext(())
+                observer.onCompleted()
+            }
+            return Disposables.create()
+        }
+    }
     
 }
 

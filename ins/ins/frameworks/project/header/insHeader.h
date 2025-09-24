@@ -18,6 +18,7 @@
 #import <MBProgressHUD.h>
 #import <JDStatusBarNotification.h>
 #import <ThinkingSDK.h>
+#import <GoogleMobileAds/GoogleMobileAds.h>
 
 
 /******************************头文件************************************/

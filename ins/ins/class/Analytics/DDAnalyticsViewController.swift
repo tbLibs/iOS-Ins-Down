@@ -23,11 +23,13 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
+#if DEBUG
         DDUserDefaults.set(value: true, forKey: kUserInsLogin)
-        
+#endif
         commonInit()
         addObservable()
+        // 显示插页广告
+        DDOpenScreenInterstitialManager.shared.showAd()
         
         let addLocalNot = UserDefaults.standard.bool(forKey: "addLocalNot")
         if addLocalNot == false {
@@ -381,6 +383,7 @@ class DDAnalyticsViewModel: ObservableObject {
                 DDBurialPoint.shared.coreAction("ins_update_manual")
             }
             burialPointType = .none
+            DDTapBackInterstitialManager.shared.showAd()
         } fail: { [weak self] in
             guard let self = self else { return }
             userInfo = nil

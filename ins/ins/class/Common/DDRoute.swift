@@ -7,9 +7,30 @@
 
 import Foundation
 import TBBasicLib
+import RxSwift
+import RxCocoa
 
 @objc class DDRoute: NSObject {
+    
     @objc static let shared = DDRoute()
+    
+    private let disposeBag = DisposeBag()
+    
+    /// 给tab的插屏广告做限制（最多1分钟一次）
+    private let interstitialTapSubject = PublishSubject<Void>()
+    
+    override init() {
+        super.init()
+        // 在初始化中订阅、限制频率
+        interstitialTapSubject
+            // throttle: 最多每 一分钟 才允许一次触发
+            .throttle(.seconds(60), scheduler: MainScheduler.instance)
+            .subscribe(onNext: {
+                // 真正调用展示
+                DDSwitchTabInterstitialManager.shared.showAd()
+            })
+            .disposed(by: disposeBag)
+    }
     
     /// 跳转OB页面
     func toGuideVC() {
@@ -31,6 +52,9 @@ import TBBasicLib
         let config = DDTabbarControllerConfig()
         config.tabBarController.delegate = self
         DDCommon.shared.ddTabBarController = config.tabBarController
+#if DEBUG
+//        DDCommon.shared.ddTabBarController.selectedIndex = 1
+#endif
         KWindow?.rootViewController = config.tabBarController
     }
     
@@ -111,13 +135,8 @@ import TBBasicLib
 
 extension DDRoute: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-//        if tabBarController.selectedIndex == 0 {
-//            let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
-//            if isLogin == false {
-//                // 没有登录  跳登录页
-//                DDRoute.shared.toLogin()
-//            }
-//        }
+        // 不直接调用 showLoadInterstitial，而是发信号
+        interstitialTapSubject.onNext(())
     }
     
 //    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {

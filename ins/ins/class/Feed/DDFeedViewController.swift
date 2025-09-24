@@ -132,7 +132,7 @@ class DDFeedViewModel: ObservableObject {
 //            } else {
 //                postsDataSource = (response.items ?? []).reduce(into: postsDataSource) { $0.append($1) } // 拼接数据
 //            }
-            posts_next_max_id = response.next_max_id
+//            posts_next_max_id = response.next_max_id
             recentPosts() // 筛选
             sortPosts() // 排序
             postsHeaderRefreshing = false

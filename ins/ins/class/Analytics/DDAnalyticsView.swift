@@ -311,14 +311,14 @@ struct DDAnalyticsView: View {
                 }
                 .ignoresSafeArea(edges: .top)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(Color(hex: "#010101"))
                 
                 // banner广告
-                let adSize = currentOrientationAnchoredAdaptiveBanner(width: 375)
+                let adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
                 DDBannerViewContainer(adSize)
                     .frame(width: adSize.size.width, height: adSize.size.height)
+                    .background(.hex("#232323"))
             }
-            
+            .background(Color(hex: "#010101"))
         }
         .fullScreenCover(isPresented: $vm.isShowVipPop, content: {
             // 订阅弹框

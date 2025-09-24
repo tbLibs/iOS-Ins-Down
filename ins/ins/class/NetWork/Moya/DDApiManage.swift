@@ -11,11 +11,18 @@ import RxCocoa
 import Moya
 import Alamofire
 
-// 走网络的handle
-//var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])
 
+
+#if DEBUG
 // mock数据的handle
 var ApiRequest = MoyaProvider<ApiType>(stubClosure: MoyaProvider.immediatelyStub, plugins: [DDApiHandle()])
+// 走网络的handle
+//var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])
+#else
+// 走网络的handle
+var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])
+#endif
+
 
 enum ApiType {
     /// 通过用户id查询用户详情
