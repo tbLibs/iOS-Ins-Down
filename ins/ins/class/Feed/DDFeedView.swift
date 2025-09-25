@@ -10,6 +10,7 @@ import UIAdapter
 import Kingfisher
 import BottomSheet
 import TBBasicLib
+import PopupView
 
 struct DDFeedView: View {
     
@@ -19,7 +20,7 @@ struct DDFeedView: View {
     @State var selectStatus: FeedTabType = .Posts
     
     /// 帖子的抽屉
-    @State var bottomSheetPosition: BottomSheetPosition = .hidden
+    @State var bottomSheetPosition = false
     
     var body: some View {
         ZStack {
@@ -37,7 +38,6 @@ struct DDFeedView: View {
                             if feedTabType == .Posts {
                                 // 筛选的view
                                 DDPostsFilterView(vm: vm, bottomSheetPosition: $bottomSheetPosition)
-                                
                                 // 统计数据
                                 DDPostsStatisticsView(vm: vm)
                                     .padding(.top, 12)
@@ -145,9 +145,13 @@ struct DDFeedView: View {
             }
             
         }
-        // 底部抽屉
-        .bottomSheet(bottomSheetPosition: $bottomSheetPosition, switchablePositions: [.dynamic], headerContent: {
+        .popup(isPresented: $bottomSheetPosition) {
             VStack(spacing: 0) {
+                RoundedCorner(radius: 3)
+                    .fill(Color(hex: "#707070"))
+                    .frame(width: 45.zoom(), height: 3.zoom())
+                    .padding(.vertical, 12)
+                
                 Text(vm.postsScreeningType.rawValue.local())
                     .foregroundStyle(.white)
                     .font(.system(size: 18.zoom(), weight: .semibold))
@@ -155,7 +159,7 @@ struct DDFeedView: View {
                     .frame(height: 56.zoom())
                     .overlay(alignment: .leading) {
                         Button {
-                            bottomSheetPosition = .hidden
+                            bottomSheetPosition = false
                             DDCommon.shared.setTabbarHidden(false)
                         } label: {
                             Text("Cancel".local())
@@ -167,83 +171,78 @@ struct DDFeedView: View {
                         
                     }
                 Divider()
-            }
-            
-        }, mainContent: {
-            VStack(spacing: 0) {
-                if selectStatus == .Posts {
-                    if vm.postsScreeningType == .Recent {
-                        ForEach(DDRecentType.allCases, id: \.self) { item in
-                            Button {
-                                vm.postsSelectRecent = item
-                                bottomSheetPosition = .hidden
-                                DDCommon.shared.setTabbarHidden(false)
-                                vm.getPostsData()
-                            } label: {
-                                Text(item.title)
-                                    .foregroundStyle(item == vm.postsSelectRecent ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
-                                    .frame(height: 56.zoom())
-                                    .frame(maxWidth: .infinity)
+                
+                VStack(spacing: 0) {
+                    if selectStatus == .Posts {
+                        if vm.postsScreeningType == .Recent {
+                            ForEach(DDRecentType.allCases, id: \.self) { item in
+                                Button {
+                                    vm.postsSelectRecent = item
+                                    bottomSheetPosition = false
+                                    vm.getPostsData()
+                                } label: {
+                                    Text(item.title)
+                                        .foregroundStyle(item == vm.postsSelectRecent ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
+                                        .frame(height: 56.zoom())
+                                        .frame(maxWidth: .infinity)
+                                }
+                                if DDRecentType.allCases.last != item {
+                                    Divider()
+                                }
                             }
-                            if DDRecentType.allCases.last != item {
-                                Divider()
+                        } else {
+                            ForEach(DDPostsSortType.allCases, id: \.self) { item in
+                                Button {
+                                    vm.postsSelectSort = item
+                                    bottomSheetPosition = false
+                                    vm.getPostsData()
+                                } label: {
+                                    Text(item.title)
+                                        .foregroundStyle(item == vm.postsSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
+                                        .frame(height: 56.zoom())
+                                        .frame(maxWidth: .infinity)
+                                }
+                                if DDPostsSortType.allCases.last != item {
+                                    Divider()
+                                }
                             }
                         }
-                    } else {
-                        ForEach(DDPostsSortType.allCases, id: \.self) { item in
+                    }
+                    else {
+                        ForEach(DDStoriesSortType.allCases, id: \.self) { item in
                             Button {
-                                vm.postsSelectSort = item
-                                bottomSheetPosition = .hidden
-                                DDCommon.shared.setTabbarHidden(false)
-                                vm.getPostsData()
+                                vm.storiesSelectSort = item
+                                bottomSheetPosition = false
+                                vm.sortStories()
                             } label: {
                                 Text(item.title)
-                                    .foregroundStyle(item == vm.postsSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
+                                    .foregroundStyle(item == vm.storiesSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
                                     .frame(height: 56.zoom())
                                     .frame(maxWidth: .infinity)
                             }
-                            if DDPostsSortType.allCases.last != item {
+                            if DDStoriesSortType.allCases.last != item {
                                 Divider()
                             }
                         }
                     }
                 }
-                else {
-                    ForEach(DDStoriesSortType.allCases, id: \.self) { item in
-                        Button {
-                            vm.storiesSelectSort = item
-                            bottomSheetPosition = .hidden
-                            DDCommon.shared.setTabbarHidden(false)
-                            vm.sortStories()
-                        } label: {
-                            Text(item.title)
-                                .foregroundStyle(item == vm.storiesSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
-                                .frame(height: 56.zoom())
-                                .frame(maxWidth: .infinity)
-                        }
-                        if DDStoriesSortType.allCases.last != item {
-                            Divider()
-                        }
-                    }
-                }
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, KBottomHeight)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.bottom, KBottomHeight)
-        })
-        .enableBackgroundBlur(true)
-        .backgroundBlurMaterial(.systemDark)
-        .dragIndicatorColor(Color.hex("#707070"))
-        .showDragIndicator(true)
-        .enableContentDrag()
-        .enableSwipeToDismiss()
-        .enableTapToDismiss()
-        .customBackground(
-            Color(hex: "#232323")
-                .cornerRadius(12)
-        )
-        .onDismiss {
-            DDCommon.shared.setTabbarHidden(false)
+            .background(Color(hex: "#232323"))
+            .clipShape(RoundedCorner(radius: 24, corners: [.topLeft, .topRight]))
+        } customize: { parameters in
+            parameters
+                .position(.bottom)
+                .backgroundColor(.black.opacity(0.3))
+                .closeOnTap(false)
+                .closeOnTapOutside(true)
+                .displayMode(.sheet)
+                .dragToDismiss(true)
+                .isOpaque(true)
         }
+        
+        
     }
 }
 

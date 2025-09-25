@@ -12,7 +12,7 @@ struct DDStoriesFilterView: View {
     
     @ObservedObject var vm: DDFeedViewModel
     
-    @Binding var bottomSheetPosition: BottomSheetPosition
+    @Binding var bottomSheetPosition: Bool
     
     var body: some View {
         // 筛选
@@ -31,8 +31,7 @@ struct DDStoriesFilterView: View {
             .padding(.trailing, 16.zoom())
             .onTapGesture {
                 // 弹出底部抽屉
-                DDCommon.shared.setTabbarHidden(true)
-                bottomSheetPosition = .dynamic
+                bottomSheetPosition = true
             }
         }
         .frame(height: 44.zoom())
@@ -41,5 +40,5 @@ struct DDStoriesFilterView: View {
 }
 
 #Preview {
-    DDStoriesFilterView(vm: DDFeedViewModel(), bottomSheetPosition: .constant(.dynamic))
+    DDStoriesFilterView(vm: DDFeedViewModel(), bottomSheetPosition: .constant(true))
 }

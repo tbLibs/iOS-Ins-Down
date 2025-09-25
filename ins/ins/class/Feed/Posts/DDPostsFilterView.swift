@@ -12,7 +12,7 @@ struct DDPostsFilterView: View {
     
     @ObservedObject var vm: DDFeedViewModel
     
-    @Binding var bottomSheetPosition: BottomSheetPosition
+    @Binding var bottomSheetPosition: Bool
     
     var body: some View {
         // 筛选
@@ -29,9 +29,9 @@ struct DDPostsFilterView: View {
             .padding(.leading, 16.zoom())
             .onTapGesture {
                 // 弹出底部抽屉
-                DDCommon.shared.setTabbarHidden(true)
+//                DDCommon.shared.setTabbarHidden(true)
                 vm.postsScreeningType = .Recent
-                bottomSheetPosition = .dynamic
+                bottomSheetPosition = true
             }
             Spacer()
             HStack {
@@ -46,9 +46,8 @@ struct DDPostsFilterView: View {
             .padding(.trailing, 16.zoom())
             .onTapGesture {
                 // 弹出底部抽屉
-                DDCommon.shared.setTabbarHidden(true)
                 vm.postsScreeningType = .Sort
-                bottomSheetPosition = .dynamic
+                bottomSheetPosition = true
             }
         }
         .frame(height: 44.zoom())
@@ -57,5 +56,5 @@ struct DDPostsFilterView: View {
 }
 
 #Preview {
-    DDPostsFilterView(vm: DDFeedViewModel(), bottomSheetPosition: .constant(.dynamic))
+    DDPostsFilterView(vm: DDFeedViewModel(), bottomSheetPosition: .constant(true))
 }

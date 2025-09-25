@@ -75,9 +75,6 @@ struct DDStoriesGridView: View {
                 }
                 .padding(.horizontal, 16.zoom())
             }
-//            .refreshable {
-//                vm.getStoriesData()
-//            }
         }
     }
 }

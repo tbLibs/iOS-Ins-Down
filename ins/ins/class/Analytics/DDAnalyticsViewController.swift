@@ -24,7 +24,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     override func viewDidLoad() {
         super.viewDidLoad()
 #if DEBUG
-//        DDUserDefaults.set(value: true, forKey: kUserInsLogin)
+        DDUserDefaults.set(value: true, forKey: kUserInsLogin)
 #endif
         commonInit()
         addObservable()

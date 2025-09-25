@@ -9,6 +9,6 @@
 #define ADConst_h
 
 /// banner的id
-#define ADBannerid IS_Real_APP ? @"" : @"ca-app-pub-3940256099942544/2435281174"
+#define ADBannerid IS_Real_APP ? @"ca-app-pub-5194010596732019/3547575029" : @"ca-app-pub-3940256099942544/2435281174"
 
 #endif /* ADConst_h */

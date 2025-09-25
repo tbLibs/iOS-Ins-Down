@@ -30,9 +30,7 @@ struct DDPostsGridView: View {
                             .foregroundStyle(Color(hex: "#535353"))
                             .font(.system(size: 16.zoom()))
                     }
-                    
                     .frame(width: geometryProxy.size.width, height: geometryProxy.size.height)
-                    .padding(.top, 13.zoom())
                 } else {
                     LazyVGrid(columns: columns, spacing: 10.zoom()) {
                         ForEach(vm.postsDataSource, id: \.uuid) { post in
@@ -87,8 +85,7 @@ struct DDPostsGridView: View {
                         }
                     }
                     .padding(.horizontal, 16.zoom())
-                    .frame(minHeight: geometryProxy.size.height)
-                }
+                    .frame(minHeight: geometryProxy.size.height)                }
                 
 //                RefreshFooter(refreshing: $vm.postsFooterRefreshing) {
 //                    
@@ -104,9 +101,6 @@ struct DDPostsGridView: View {
 //                .noMore(vm.postsNoMore)
             }
 //            .enableRefresh()
-//            .refreshable {
-//                vm.getPostsData()
-//            }
         }
     }
 }

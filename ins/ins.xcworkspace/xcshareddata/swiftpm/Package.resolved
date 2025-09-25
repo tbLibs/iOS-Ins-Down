@@ -1,5 +1,5 @@
 {
-  "originHash" : "41c07563079e7326d983f9f09a39e6444b1f50ed209cf4914297971ba805c967",
+  "originHash" : "d58798921ecbab939ba7e6b55e440508fde495f2321f80cb6b04c7d384ed3659",
   "pins" : [
     {
       "identity" : "alerttoast",
@@ -35,6 +35,15 @@
       "state" : {
         "revision" : "04f2fd18cc9404a0a0917265a449002674f24ec9",
         "version" : "4.5.2"
+      }
+    },
+    {
+      "identity" : "popupview",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/exyte/PopupView.git",
+      "state" : {
+        "revision" : "8e412d57717ed5bae46ce1e43c6c666225290929",
+        "version" : "4.1.13"
       }
     },
     {
