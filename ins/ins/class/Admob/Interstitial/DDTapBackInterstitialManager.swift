@@ -46,6 +46,9 @@ import GoogleMobileAds
     
     /// 展示插屏广告
     @objc func showAd() {
+        if DDVipTool.isVip {
+            return
+        }
         if let ad = interstitial {
             DispatchQueue.main.async {
                 ad.present(from: nil)

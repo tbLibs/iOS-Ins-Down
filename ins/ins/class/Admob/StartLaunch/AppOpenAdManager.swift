@@ -90,11 +90,15 @@ protocol AppOpenAdManagerDelegate: AnyObject {
     
     // [START show_ad]
     @objc func showAdIfAvailable() {
+        if DDVipTool.isVip {
+            return
+        }
         // 是否是热启动
         if !DDCommon.shared.isHotLaunch {
             Task {
                 await loadAd()
             }
+            return
         }
         
         // If the app open ad is already showing, do not show the ad again.

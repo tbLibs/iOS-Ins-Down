@@ -86,6 +86,10 @@ typedef void(^DownloadCompletionBlock)(void);
 
 
 @property(nonatomic, assign) NSInteger recieveTimes;
+
+/// banner广告
+@property (nonatomic, strong) GADBannerView *bannerView;
+
 @end
 
 @implementation DDRepostViewController
@@ -130,28 +134,10 @@ typedef void(^DownloadCompletionBlock)(void);
     [self initData];
     [self initUI];
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(pasteBoardNotifaction:) name:NOTIFACATIION_PASTEBOARD_STRING object:nil];
-    /*
-     内购
-     */
-//    if([[NSUserDefaults standardUserDefaults] boolForKey:UserDefaultfirstInstall]){
-//        if([[NSUserDefaults standardUserDefaults] boolForKey:@"noFirstLaunch"]){
-//            [self presentIAP];
-//        }else{//首次安装不显示弹窗
-//            [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"noFirstLaunch"];
-//            [[NSUserDefaults standardUserDefaults] synchronize];
-//        }
-//        
-//    }else{
-//        
-//    }
+    // 订阅成功的通知
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(vipSuccess) name:USER_IAP_Success object:nil];
 }
 
-//-(void)presentIAP{
-//    if (!DDVipTool.isVip) {
-//        [[DDAnalyzeTool shareInstance] track:@"pro_plan_show" properties:@{@"source": @"open_screen"}];
-//        [DDTool pushIAPViewController];
-//    }
-//}
 -(void)initNav{
     self.navigationItem.title = STRING(@"RepostVideo_RepostVideo");
 //    [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"menu"] andNavi:self andSEL:@selector(goMenu)];
@@ -216,9 +202,41 @@ typedef void(^DownloadCompletionBlock)(void);
     [self.view addSubview:self.tableView];
     [[DDKitTool getMainWindow] addSubview:self.wrong_View];
     [[DDKitTool getMainWindow] bringSubviewToFront:self.wrong_View];
-    
-
+    [self configBannerView:DDVipTool.isVip];
 }
+
+/// 订阅成功
+- (void)vipSuccess {
+    [self configBannerView:YES];
+}
+
+/// 添加广告
+/// - Parameter isVip: 是否是vip
+- (void)configBannerView: (BOOL)isVip {
+    if (isVip) {
+        if (self.bannerView != nil) {
+            [self.bannerView removeFromSuperview];
+            self.tableView.frame = CGRectMake(0, 0,SCREENW, SCREENH-Navigation_Height-TabBar_Height);
+        }
+    } else {
+        self.bannerView = [[GADBannerView alloc] init];
+        self.bannerView.backgroundColor = [UIColor colorWithHexString:@"#232323"];
+        self.bannerView.adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(kScreenWidth);
+        self.bannerView.adUnitID = ADBannerid;
+        GADRequest *request = [GADRequest request];
+        [self.bannerView loadRequest:request];
+        
+        [self.view addSubview:self.bannerView];
+        [self.bannerView mas_makeConstraints:^(MASConstraintMaker *make) {
+            make.bottom.equalTo(self.view).offset(-TabBar_Height);
+            make.centerX.equalTo(self.view);
+            make.size.mas_equalTo(CGSizeMake(self.bannerView.adSize.size.width, self.bannerView.adSize.size.height));
+        }];
+        self.tableView.frame = CGRectMake(0, 0,SCREENW, SCREENH-Navigation_Height-TabBar_Height-(self.bannerView.adSize.size.height));
+    }
+}
+
+
 -(void)refreshMainUI{
     if(self.activeArray.count > 0 || self.repostedArray.count >0){
         self.tableView.hidden = NO;

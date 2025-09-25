@@ -8,6 +8,7 @@
 import UIKit
 import RxSwift
 import RxCocoa
+import SwiftUI
 
 class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
     
@@ -90,6 +91,9 @@ class DDAnalyticsPeopleViewModel: ObservableObject {
     
     /// 展示错误的信息
     @Published var showError = false
+    
+    /// 是否是vip
+    @AppStorage("UserDefaults_isVip") var isVip: Bool = false
     
     var goBack: (() -> Void)?
     

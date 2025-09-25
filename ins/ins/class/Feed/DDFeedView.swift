@@ -72,11 +72,14 @@ struct DDFeedView: View {
                         
                     }
                 }
-                // banner广告
-                let adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
-                DDBannerViewContainer(adSize)
-                    .frame(width: adSize.size.width, height: adSize.size.height)
-                    .background(.hex("#232323"))
+                
+                if vm.isVip == false {
+                    // banner广告
+                    let adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
+                    DDBannerViewContainer(adSize)
+                        .frame(width: adSize.size.width, height: adSize.size.height)
+                        .background(.hex("#232323"))
+                }
             }
             .ignoresSafeArea(.container, edges: .top)
             .onAppear(perform: {
@@ -175,7 +178,7 @@ struct DDFeedView: View {
                                 vm.postsSelectRecent = item
                                 bottomSheetPosition = .hidden
                                 DDCommon.shared.setTabbarHidden(false)
-                                vm.recentPosts()
+                                vm.getPostsData()
                             } label: {
                                 Text(item.title)
                                     .foregroundStyle(item == vm.postsSelectRecent ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))
@@ -192,7 +195,7 @@ struct DDFeedView: View {
                                 vm.postsSelectSort = item
                                 bottomSheetPosition = .hidden
                                 DDCommon.shared.setTabbarHidden(false)
-                                vm.sortPosts()
+                                vm.getPostsData()
                             } label: {
                                 Text(item.title)
                                     .foregroundStyle(item == vm.postsSelectSort ? Color(hex: "#0F8FFF") : Color(hex: "#9D9D9D"))

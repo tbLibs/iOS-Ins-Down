@@ -22,7 +22,6 @@ import GoogleMobileAds
         
         commonInit()
         remoteConf()
-//        getFireBaseRemoteConfig()
         adConfig()
         zipObservable()
     }
@@ -105,16 +104,15 @@ extension DDLaunchViewController {
 // MARK: admob的广告
 extension DDLaunchViewController {
     
-    /// 配置广告
+    /// 加载广告
     func adConfig() {
         AppOpenAdManager.shared.showAdIfAvailable() // 开屏广告（热启动）
-        
         DDOpenScreenInterstitialManager.shared.loadAd() // 插页广告
         DDSwitchTabInterstitialManager.shared.loadAd() // 插页广告
         DDTapBackInterstitialManager.shared.loadAd() // 插页广告
     }
     
-    /// 加载广告
+    /// 开屏广告（热启动）加载成功的监听
     func adLoadObs() -> Observable<Void> {
         
         return Observable<Void>.create { observer in

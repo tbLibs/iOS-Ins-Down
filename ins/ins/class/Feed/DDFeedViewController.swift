@@ -7,6 +7,7 @@
 
 import UIKit
 import RealmSwift
+import SwiftUI
 
 class DDFeedViewController: DDViewController, SwiftUIable {
 
@@ -102,6 +103,9 @@ class DDFeedViewModel: ObservableObject {
     
     /// 模糊度
     @Published var blurRadius: CGFloat = 0.0
+    
+    /// 是否是vip
+    @AppStorage("UserDefaults_isVip") var isVip: Bool = false
     
     /// 帖子的max_id
     var posts_next_max_id: String? = nil

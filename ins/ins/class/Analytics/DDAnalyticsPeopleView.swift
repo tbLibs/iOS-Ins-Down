@@ -115,10 +115,12 @@ struct DDAnalyticsPeopleView: View {
                             }
                     )
                 }
-                let adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
-                DDBannerViewContainer(adSize)
-                    .frame(width: adSize.size.width, height: adSize.size.height)
-                    .background(.hex("#232323"))
+                if vm.isVip == false {
+                    let adSize = currentOrientationAnchoredAdaptiveBanner(width: KWidth)
+                    DDBannerViewContainer(adSize)
+                        .frame(width: adSize.size.width, height: adSize.size.height)
+                        .background(.hex("#232323"))
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .background(Color(hex: "#010101"))

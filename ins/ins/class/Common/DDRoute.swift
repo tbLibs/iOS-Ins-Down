@@ -135,8 +135,10 @@ import RxCocoa
 
 extension DDRoute: UITabBarControllerDelegate {
     func tabBarController(_ tabBarController: UITabBarController, didSelect viewController: UIViewController) {
-        // 不直接调用 showLoadInterstitial，而是发信号
-        interstitialTapSubject.onNext(())
+        if !DDVipTool.isVip {
+            // 切换tab展示广告，不直接调用 showLoadInterstitial，而是发信号
+            interstitialTapSubject.onNext(())
+        }
     }
     
 //    func tabBarController(_ tabBarController: UITabBarController, shouldSelect viewController: UIViewController) -> Bool {

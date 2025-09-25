@@ -63,8 +63,73 @@
     [[JTNavigationLeftView shareManager] initWithTitle:nil andImage:[UIImage imageNamed:@"back_dark"] andNavi:self andSEL:@selector(back)];
     [self initData];
     [self initUI];
+    [self configBannerView:DDVipTool.isVip];
+    // 订阅成功的通知
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(vipSuccess) name:USER_IAP_Success object:nil];
 }
 
+/// 订阅成功
+- (void)vipSuccess {
+    [self configBannerView:YES];
+}
+
+- (void)configBannerView:(BOOL)isVip {
+    if (isVip) {
+        if (self.bannerView != nil) {
+            [self.bannerView removeFromSuperview];
+            
+            [self.Schedule_Btn mas_remakeConstraints:^(MASConstraintMaker *make) {
+                make.left.equalTo(self.view).offset(20);
+                make.bottom.equalTo(self.view).offset(-TabBar_Bottom);
+                make.height.mas_equalTo(54);
+                make.width.mas_equalTo((SCREENW-40)*0.4);
+            }];
+            
+            [self.repost_Btn mas_remakeConstraints:^(MASConstraintMaker *make) {
+                make.right.equalTo(self.view).offset(-20);
+                make.bottom.equalTo(self.view).offset(-TabBar_Bottom);
+                make.height.mas_equalTo(54);
+                make.width.mas_equalTo((SCREENW-40)*0.6);
+            }];
+            
+            [self.tableView mas_remakeConstraints:^(MASConstraintMaker *make) {
+                make.top.equalTo(self.headView.mas_bottom);
+                make.left.right.equalTo(self.view);
+                make.bottom.equalTo(self.repost_Btn.mas_top);
+            }];
+            
+        }
+    } else {
+        [self.view addSubview:self.bannerView];
+        
+        [self.bannerView mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.bottom.equalTo(self.view).offset(-TabBar_Bottom);
+            make.centerX.equalTo(self.view);
+            make.size.mas_equalTo(CGSizeMake(self.bannerView.adSize.size.width, self.bannerView.adSize.size.height));
+        }];
+        
+        [self.Schedule_Btn mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.left.equalTo(self.view).offset(20);
+            make.bottom.equalTo(self.bannerView.mas_top);
+            make.height.mas_equalTo(54);
+            make.width.mas_equalTo((SCREENW-40)*0.4);
+        }];
+        
+        [self.repost_Btn mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.right.equalTo(self.view).offset(-20);
+            make.bottom.equalTo(self.bannerView.mas_top);
+            make.height.mas_equalTo(54);
+            make.width.mas_equalTo((SCREENW-40)*0.6);
+        }];
+        
+        [self.tableView mas_remakeConstraints:^(MASConstraintMaker *make) {
+            make.top.equalTo(self.headView.mas_bottom);
+            make.left.right.equalTo(self.view);
+            make.bottom.equalTo(self.repost_Btn.mas_top);
+        }];
+        
+    }
+}
 
 
 -(void)back{
@@ -81,6 +146,7 @@
     };
     
     self.bannerView = [[GADBannerView alloc] init];
+    self.bannerView.backgroundColor = [UIColor colorWithHexString:@"#232323"];
     self.bannerView.adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(kScreenWidth);
     self.bannerView.adUnitID = ADBannerid;
     GADRequest *request = [GADRequest request];

@@ -24,7 +24,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     override func viewDidLoad() {
         super.viewDidLoad()
 #if DEBUG
-        DDUserDefaults.set(value: true, forKey: kUserInsLogin)
+//        DDUserDefaults.set(value: true, forKey: kUserInsLogin)
 #endif
         commonInit()
         addObservable()
@@ -325,6 +325,9 @@ class DDAnalyticsViewModel: ObservableObject {
     
     /// 错误信息
     @Published var errorString = ""
+    
+    /// 是否是vip
+    @AppStorage("UserDefaults_isVip") var isVip: Bool = false
     
     /// 跳转到人员页面
     var goPeopleView: ((AnalyticsListType) -> Void)?

@@ -937,8 +937,8 @@
 				4BA4A36D2E49C7820063E73F /* DDFeedViewController.swift */,
 				4BA4A36F2E49C7B80063E73F /* DDFeedView.swift */,
 				4B1349542E65387200B5F788 /* DDFeedTabView.swift */,
-				4BA3B66B2E6537E800896168 /* Stories */,
 				4BA3B66A2E6536BB00896168 /* Posts */,
+				4BA3B66B2E6537E800896168 /* Stories */,
 				4B0F4DCF2E60537C00F72588 /* FeedInfo */,
 			);
 			path = Feed;
