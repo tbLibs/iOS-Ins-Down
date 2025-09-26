@@ -44,7 +44,7 @@ import Foundation
         RealmDB.shared.deleteDB()
 #if DEBUG
         
-//#else
+#else
         // 清除Cookies
         // 1. 清除 HTTPCookieStorage 中的 Cookies
         HTTPCookieStorage.shared.removeCookies(since: Date.distantPast)

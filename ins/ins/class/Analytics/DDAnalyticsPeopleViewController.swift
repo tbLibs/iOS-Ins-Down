@@ -29,7 +29,7 @@ class DDAnalyticsPeopleViewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
-        
+        self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
     }
     
     override func viewWillAppear(_ animated: Bool) {

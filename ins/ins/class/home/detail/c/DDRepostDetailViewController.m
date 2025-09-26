@@ -66,6 +66,8 @@
     [self configBannerView:DDVipTool.isVip];
     // 订阅成功的通知
     [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(vipSuccess) name:USER_IAP_Success object:nil];
+//    self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
+    [self.navigationController.interactivePopGestureRecognizer setEnabled:NO];
 }
 
 /// 订阅成功

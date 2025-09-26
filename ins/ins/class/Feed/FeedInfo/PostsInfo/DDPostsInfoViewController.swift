@@ -22,6 +22,7 @@ class DDPostsInfoViewController: DDViewController, SwiftUIable {
         
         commonInit()
         addObservable()
+        self.navigationController?.interactivePopGestureRecognizer?.isEnabled = false
     }
     
     override func viewWillAppear(_ animated: Bool) {
