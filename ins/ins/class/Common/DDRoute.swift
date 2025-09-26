@@ -73,7 +73,7 @@ import RxCocoa
         // 判断window.rootViewController
         let isNotShowGuide = DDUserDefaults.getValue(forKey: isNotShowGuide) as? Bool ?? false
 #if DEBUG
-        if !isNotShowGuide {
+        if isNotShowGuide {
             setNormalRootVC()
         } else {
             DDRoute.shared.toGuideVC()
@@ -85,6 +85,7 @@ import RxCocoa
             DDRoute.shared.toGuideVC()
         }
 #endif
+        DDCommon.shared.isOBLaunch = !isNotShowGuide
         
     }
     

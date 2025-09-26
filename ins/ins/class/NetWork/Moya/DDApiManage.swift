@@ -15,9 +15,9 @@ import Alamofire
 
 #if DEBUG
 // mock数据的handle
-var ApiRequest = MoyaProvider<ApiType>(stubClosure: MoyaProvider.immediatelyStub, plugins: [DDApiHandle()])
+//var ApiRequest = MoyaProvider<ApiType>(stubClosure: MoyaProvider.immediatelyStub, plugins: [DDApiHandle()])
 // 走网络的handle
-//var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])
+var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])
 #else
 // 走网络的handle
 var ApiRequest = MoyaProvider<ApiType>(plugins: [DDApiHandle()])

@@ -23,17 +23,16 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-#if DEBUG
-//        DDUserDefaults.set(value: true, forKey: kUserInsLogin)
-#endif
         commonInit()
         addObservable()
         // 冷启动显示插页广告
         DispatchQueue.main.asyncAfter(deadline: .now()+0.75) {
             DDOpenScreenInterstitialManager.shared.showAd()
             DDOpenScreenInterstitialManager.shared.adDismiss = {
-                // 显示订阅页
-                DDTool.pushIAPViewController()
+                if DDCommon.shared.isOBLaunch == false {
+                    // 显示订阅页
+                    DDTool.pushIAPViewController()
+                }
             }
         }
         
@@ -48,7 +47,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         if !isRelese {
             FloatingButtonManager.shared().showFloatingButton()
         }
-        
+        // 复制数数的设备id
         if !isRelese {
             UIPasteboard.general.string = TDAnalytics.getDeviceId()
             DispatchQueue.main.async {
@@ -307,6 +306,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 订阅成功
         NotificationCenter.default.rx.notification(NSNotification.Name(kUserIapSuccess), object: nil).withUnretained(self).subscribe { owner, notification in
             owner.vm.isShowVipPop = false
+            debugPrint("订阅页面false")
         }.disposed(by: disposeBag)
         
         // 网络错误的信息
@@ -408,26 +408,33 @@ class DDAnalyticsViewModel: ObservableObject {
             self.progress = netProgress
         } finish: { [weak self] userInfo in
             guard let self = self else { return }
-            getLastUpdatedTime()
-            self.isLoading = false
-            self.userInfo = RealmDB.shared.getNewUserInfo()
-            self.setAnalyticsArr(userInfo)
-            if !DDVipTool.isVip {
-                self.isShowVipPop = true
-            }
-            if burialPointType == .login {
-                DDBurialPoint.shared.coreAction("ins_update_login")
-            }
-            if burialPointType == .coldStart {
-                DDBurialPoint.shared.coreAction("ins_update_coldstart")
-            }
-            if burialPointType == .manual {
-                DDBurialPoint.shared.coreAction("ins_update_manual")
-            }
-            burialPointType = .none
             
-            DispatchQueue.main.asyncAfter(deadline: .now()+1.0) {
-                DDTapBackInterstitialManager.shared.showAd()
+            DispatchQueue.main.async { [weak self] in
+                guard let self = self else { return }
+                getLastUpdatedTime()
+                self.isLoading = false
+                self.userInfo = RealmDB.shared.getNewUserInfo()
+                self.setAnalyticsArr(userInfo)
+                if !DDVipTool.isVip {
+                    debugPrint("显示VIP的提示框。。。")
+                    self.isShowVipPop = true
+                }
+                if burialPointType == .login {
+                    DDBurialPoint.shared.coreAction("ins_update_login")
+                }
+                if burialPointType == .coldStart {
+                    DDBurialPoint.shared.coreAction("ins_update_coldstart")
+                }
+                if burialPointType == .manual {
+                    DDBurialPoint.shared.coreAction("ins_update_manual")
+                }
+                burialPointType = .none
+                
+                DispatchQueue.main.asyncAfter(deadline: .now()+1.0) {
+                    DDTapBackInterstitialManager.shared.showAd()
+                }
+                
+                
             }
             
         } fail: { [weak self] in

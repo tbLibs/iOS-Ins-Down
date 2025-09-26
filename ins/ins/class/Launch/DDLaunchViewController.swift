@@ -95,7 +95,7 @@ extension DDLaunchViewController {
         debugPrint("获取到的themeType=\(DDCommon.shared.themeType)")
         
 #if DEBUG
-        DDCommon.shared.themeType = .one
+        DDCommon.shared.themeType = .def
 #endif
         DDRoute.shared.setRootVC()
     }

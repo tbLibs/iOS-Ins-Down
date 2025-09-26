@@ -19,6 +19,9 @@ import Foundation
     /// OB的类型
     var themeType: ThemeType = .def
     
+    /// 是否是OB启动
+    var isOBLaunch = false
+    
     /// 是否是热启动
     @objc var isHotLaunch = false
     
@@ -42,9 +45,8 @@ import Foundation
     func logout() {
         // 删除数据库
         RealmDB.shared.deleteDB()
-#if DEBUG
-        
-#else
+//#if DEBUG
+//#else
         // 清除Cookies
         // 1. 清除 HTTPCookieStorage 中的 Cookies
         HTTPCookieStorage.shared.removeCookies(since: Date.distantPast)
@@ -57,7 +59,7 @@ import Foundation
                 print("Web data and cookies cleared")
             })
         }
-#endif
+//#endif
         
         
         // 设置本地登录数据为false

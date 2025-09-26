@@ -1,17 +1,16 @@
 {
   "images" : [
     {
-      "filename" : "tabbar_Repost_select.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "tabbar_Repost_select@2x.png",
+      "filename" : "Frame 1912054357@2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "tabbar_Repost_select@3x.png",
+      "filename" : "Frame 1912054357@3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }
