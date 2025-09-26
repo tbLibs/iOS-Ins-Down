@@ -106,22 +106,30 @@ extension DDLaunchViewController {
     
     /// 加载广告
     func adConfig() {
-        AppOpenAdManager.shared.showAdIfAvailable() // 开屏广告（热启动）
-        DDOpenScreenInterstitialManager.shared.loadAd() // 插页广告
-        DDSwitchTabInterstitialManager.shared.loadAd() // 插页广告
-        DDTapBackInterstitialManager.shared.loadAd() // 插页广告
+        if !DDVipTool.isVip {
+            AppOpenAdManager.shared.showAdIfAvailable() // 开屏广告（热启动）
+            DDOpenScreenInterstitialManager.shared.loadAd() // 插页广告
+            DDSwitchTabInterstitialManager.shared.loadAd() // 插页广告
+            DDTapBackInterstitialManager.shared.loadAd() // 插页广告
+        }
     }
     
     /// 开屏广告（热启动）加载成功的监听
     func adLoadObs() -> Observable<Void> {
         
         return Observable<Void>.create { observer in
-            DDOpenScreenInterstitialManager.shared.loadSuccess = {
-                debugPrint("获取adLoad成功")
+            if DDVipTool.isVip {
                 observer.onNext(())
                 observer.onCompleted()
+                return Disposables.create()
+            } else {
+                DDOpenScreenInterstitialManager.shared.loadSuccess = {
+                    debugPrint("获取adLoad成功")
+                    observer.onNext(())
+                    observer.onCompleted()
+                }
+                return Disposables.create()
             }
-            return Disposables.create()
         }
     }
     

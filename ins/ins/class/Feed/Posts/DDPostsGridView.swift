@@ -16,7 +16,7 @@ struct DDPostsGridView: View {
     @ObservedObject var vm: DDFeedViewModel
     
     let columns = Array(
-        repeating: GridItem(.flexible(), spacing: 10.zoom()), // ✅ 设置列间距
+        repeating: GridItem(.flexible(), spacing: 10.zoom(), alignment: .top), // ✅ 设置列间距
         count: 3 // 列数
     )
     
@@ -32,7 +32,7 @@ struct DDPostsGridView: View {
                     }
                     .frame(width: geometryProxy.size.width, height: geometryProxy.size.height)
                 } else {
-                    LazyVGrid(columns: columns, spacing: 10.zoom()) {
+                    LazyVGrid(columns: columns) {
                         ForEach(vm.postsDataSource, id: \.uuid) { post in
                             KFImage(URL(string: vm.getPostImageUrl(post)))
                                 .resizable()
@@ -85,7 +85,8 @@ struct DDPostsGridView: View {
                         }
                     }
                     .padding(.horizontal, 16.zoom())
-                    .frame(minHeight: geometryProxy.size.height)                }
+                    .frame(minHeight: geometryProxy.size.height, alignment: .top)
+                }
                 
 //                RefreshFooter(refreshing: $vm.postsFooterRefreshing) {
 //                    

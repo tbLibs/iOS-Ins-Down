@@ -49,6 +49,10 @@ import GoogleMobileAds
         if DDVipTool.isVip {
             return
         }
+        
+        if DDCommon.shared.isInterstitialShowing {
+            return
+        }
         if let ad = interstitial {
             DispatchQueue.main.async {
                 ad.present(from: nil)
@@ -64,30 +68,32 @@ import GoogleMobileAds
 extension DDTapBackInterstitialManager: FullScreenContentDelegate {
     // [START ad_events]
     func adDidRecordImpression(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("tapback-FullScreenContentDelegate\(#function) called")
     }
     
     func adDidRecordClick(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("tapback-FullScreenContentDelegate\(#function) called")
     }
     
     func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
-        print("FullScreenContentDelegate\(#function) called with error: \(error.localizedDescription)")
+        print("tapback-FullScreenContentDelegate\(#function) called with error: \(error.localizedDescription)")
         // Clear the interstitial ad.
         interstitial = nil
         loadAd()
     }
     
     func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("tapback-FullScreenContentDelegate\(#function) called")
+        DDCommon.shared.isInterstitialShowing = true
     }
     
     func adWillDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("tapback-FullScreenContentDelegate\(#function) called")
+        DDCommon.shared.isInterstitialShowing = false
     }
     
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("tapback-FullScreenContentDelegate\(#function) called")
         // Clear the interstitial ad.
         interstitial = nil
         loadAd()

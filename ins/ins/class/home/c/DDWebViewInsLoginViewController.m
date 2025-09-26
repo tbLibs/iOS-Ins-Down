@@ -91,7 +91,29 @@
         }
     }];
     
+#if DEBUG
+    UIButton * btn = [UIButton buttonWithType:UIButtonTypeCustom];
+    btn.center = CGPointMake(200, 700);
+    btn.bounds = CGRectMake(0, 0, 100, 50);
+    btn.backgroundColor = UIColor.blueColor;
+    [btn setTitleColor:UIColor.whiteColor forState:UIControlStateNormal];
+    [btn setTitle:@"登录" forState:UIControlStateNormal];
+    [btn addTarget:self action:@selector(loginSuccess) forControlEvents:UIControlEventTouchUpInside];
+    [self.view addSubview:btn];
+#endif
+    
 }
+
+- (void)loginSuccess {
+    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:USER_INS_login];
+    [[NSUserDefaults standardUserDefaults] setObject:@"USER_INS_login_SessionID" forKey:USER_INS_login_SessionID];
+    [[NSNotificationCenter defaultCenter] postNotificationName:@"Ins_Login_Success" object:nil];
+    if(self.callBack){
+        self.callBack();
+    }
+}
+
+
 -(void)back{
     [super back];
     __weak typeof(self)weakself = self;
@@ -163,6 +185,7 @@
                 *stop = YES;
                 [self dismissViewControllerAnimated:YES completion:^{
                     // 发送通知
+                    NSLog(@"ins登录成功-发起通知");
                     [[NSNotificationCenter defaultCenter] postNotificationName:@"Ins_Login_Success" object:nil];
                     [[DDBurialPoint shared] coreAction:@"login_success"];
                     if(self.callBack){

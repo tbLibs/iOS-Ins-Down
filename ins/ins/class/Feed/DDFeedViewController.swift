@@ -51,7 +51,7 @@ class DDFeedViewController: DDViewController, SwiftUIable {
             self.navigationController?.pushViewController(vc, animated: true)
         }
         
-        // 退出登录
+        // 登录成功
         NotificationCenter.default.addObserver(forName: NSNotification.Name(kInsLoginSuccess), object: nil, queue: .main) { [weak self] _ in
             guard let self = self else { return }
             vm.getPostsStoriesData()

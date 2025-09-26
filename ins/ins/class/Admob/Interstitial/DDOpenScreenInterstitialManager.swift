@@ -18,6 +18,9 @@ class DDOpenScreenInterstitialManager: NSObject {
     /// 加载成功
     var loadSuccess : (() -> Void)?
     
+    /// 广告消失
+    var adDismiss : (() -> Void)?
+    
     required override init() {
         super.init()
         
@@ -49,6 +52,11 @@ class DDOpenScreenInterstitialManager: NSObject {
         if DDVipTool.isVip {
             return
         }
+        
+        if DDCommon.shared.isInterstitialShowing {
+            return
+        }
+        
         if let ad = interstitial {
             DispatchQueue.main.async {
                 ad.present(from: nil)
@@ -64,32 +72,35 @@ class DDOpenScreenInterstitialManager: NSObject {
 extension DDOpenScreenInterstitialManager: FullScreenContentDelegate {
     // [START ad_events]
     func adDidRecordImpression(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("openscreen-FullScreenContentDelegate\(#function) called")
     }
     
     func adDidRecordClick(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("openscreen-FullScreenContentDelegate\(#function) called")
     }
     
     func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
-        print("FullScreenContentDelegate\(#function) called with error: \(error.localizedDescription)")
+        print("openscreen-FullScreenContentDelegate\(#function) called with error: \(error.localizedDescription)")
         // Clear the interstitial ad.
         interstitial = nil
         loadAd()
     }
     
     func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("openscreen-FullScreenContentDelegate\(#function) called")
+        DDCommon.shared.isInterstitialShowing = true
     }
     
     func adWillDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("openscreen-FullScreenContentDelegate\(#function) called")
+        DDCommon.shared.isInterstitialShowing = false
     }
     
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("openscreen-FullScreenContentDelegate\(#function) called")
         // Clear the interstitial ad.
         interstitial = nil
+        adDismiss?()
         loadAd()
     }
 }

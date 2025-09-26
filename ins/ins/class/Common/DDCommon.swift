@@ -22,6 +22,9 @@ import Foundation
     /// 是否是热启动
     @objc var isHotLaunch = false
     
+    /// 是否正在显示插屏广告
+    var isInterstitialShowing = false
+    
     /// 项目的TabBarController
     @objc var ddTabBarController: CYLTabBarController = CYLTabBarController()
     

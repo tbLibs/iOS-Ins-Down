@@ -19,14 +19,24 @@ import RxCocoa
     /// 给tab的插屏广告做限制（最多1分钟一次）
     private let interstitialTapSubject = PublishSubject<Void>()
     
+    /// 冷却结束时间戳（下次可以响应的最早时刻）
+        private var nextAllowedTime: Date = .distantPast
+    
     override init() {
         super.init()
         // 在初始化中订阅、限制频率
         interstitialTapSubject
-            // throttle: 最多每 一分钟 才允许一次触发
-            .throttle(.seconds(60), scheduler: MainScheduler.instance)
+            .filter { [weak self] _ in
+                guard let self = self else { return false }
+                // 只有在当前时间 ≥ nextAllowedTime 时 才允许通过
+                return Date() >= self.nextAllowedTime
+            }
+            .do(onNext: { [weak self] _ in
+                // 一旦过滤通过，就设置下一次允许执行的时间 = 60 秒后
+                self?.nextAllowedTime = Date().addingTimeInterval(60)
+            })
             .subscribe(onNext: {
-                // 真正调用展示
+                // 这里是真正执行 showAd
                 DDSwitchTabInterstitialManager.shared.showAd()
             })
             .disposed(by: disposeBag)

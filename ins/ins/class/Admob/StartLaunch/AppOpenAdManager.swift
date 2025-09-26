@@ -93,6 +93,9 @@ protocol AppOpenAdManagerDelegate: AnyObject {
         if DDVipTool.isVip {
             return
         }
+        if DDCommon.shared.isInterstitialShowing {
+            return
+        }
         // 是否是热启动
         if !DDCommon.shared.isHotLaunch {
             Task {

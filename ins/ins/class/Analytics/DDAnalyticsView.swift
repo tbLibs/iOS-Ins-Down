@@ -328,6 +328,7 @@ struct DDAnalyticsView: View {
                 BackgroundColorView(color: Color.black.opacity(0.7))
                     .onTapGesture {
                         vm.isShowVipPop = false
+                        debugPrint("订阅页面false")
                     }
                 VStack(spacing: 0) {
                     
@@ -362,6 +363,7 @@ struct DDAnalyticsView: View {
                     
                     Button {
                         vm.isShowVipPop = false
+                        debugPrint("订阅页面false")
                     } label: {
                         Text("Continue with limited version")
                             .font(.system(size: 14.zoom()))

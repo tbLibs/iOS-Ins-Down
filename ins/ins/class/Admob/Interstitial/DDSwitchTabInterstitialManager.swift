@@ -46,6 +46,13 @@ class DDSwitchTabInterstitialManager: NSObject {
     
     /// 展示插屏广告
     func showAd() {
+        if DDVipTool.isVip {
+            return
+        }
+        
+        if DDCommon.shared.isInterstitialShowing {
+            return
+        }
         if let ad = interstitial {
             DispatchQueue.main.async {
                 ad.present(from: nil)
@@ -61,30 +68,32 @@ class DDSwitchTabInterstitialManager: NSObject {
 extension DDSwitchTabInterstitialManager: FullScreenContentDelegate {
     // [START ad_events]
     func adDidRecordImpression(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("switchtab-FullScreenContentDelegate\(#function) called")
     }
     
     func adDidRecordClick(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("switchtab-FullScreenContentDelegate\(#function) called")
     }
     
     func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
-        print("FullScreenContentDelegate\(#function) called with error: \(error.localizedDescription)")
+        print("switchtab-FullScreenContentDelegate\(#function) called with error: \(error.localizedDescription)")
         // Clear the interstitial ad.
         interstitial = nil
         loadAd()
     }
     
     func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("switchtab-FullScreenContentDelegate\(#function) called")
+        DDCommon.shared.isInterstitialShowing = true
     }
     
     func adWillDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("switchtab-FullScreenContentDelegate\(#function) called")
+        DDCommon.shared.isInterstitialShowing = false
     }
     
     func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        print("FullScreenContentDelegate\(#function) called")
+        print("switchtab-FullScreenContentDelegate\(#function) called")
         // Clear the interstitial ad.
         interstitial = nil
         loadAd()
