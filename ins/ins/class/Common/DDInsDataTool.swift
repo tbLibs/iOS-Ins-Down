@@ -105,12 +105,18 @@ class DDInsDataTool {
             // 所有的数据都获取完成后 再计算主页访问量
             userInfo.dailyProfileVisitorsList.append(objectsIn: getDailyProfileVisitorsList(userInfo))
             
-            debugPrint(userInfo)
-            debugPrint("结束")
+            debugPrint("userInfo-结束")
             // 存入数据库中
             RealmDB.shared.addDataToRealmDB(userInfo)
             progress(1.0)
+#if DEBUG
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0) {
+                finish(userInfo)
+            }
+#else
             finish(userInfo)
+#endif
+            
         }, onError: { error in
             fail()
         })

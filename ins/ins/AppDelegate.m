@@ -43,7 +43,6 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions {
     self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-    [self initAdmob];
     [self customizeInterface];
     [self firstInstall];
     [self Getipinfo];
@@ -53,6 +52,7 @@
     [self setPayInfo];
     //test
     [self initFirebase];
+    [self initAdmob];
     [self initFlurry];
     [self initThinkingData];
     [self configRealm];

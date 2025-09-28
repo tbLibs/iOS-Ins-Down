@@ -25,16 +25,7 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         super.viewDidLoad()
         commonInit()
         addObservable()
-        // 冷启动显示插页广告
-        DispatchQueue.main.asyncAfter(deadline: .now()+0.75) {
-            DDOpenScreenInterstitialManager.shared.showAd()
-            DDOpenScreenInterstitialManager.shared.adDismiss = {
-                if DDCommon.shared.isOBLaunch == false {
-                    // 显示订阅页
-                    DDTool.pushIAPViewController()
-                }
-            }
-        }
+        showOpenScreenAd()
         
         let addLocalNot = UserDefaults.standard.bool(forKey: "addLocalNot")
         if addLocalNot == false {
@@ -99,6 +90,20 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         
     }
     
+    /// 展示冷启动插屏广告
+    func showOpenScreenAd() {
+        // 冷启动显示插页广告
+        DispatchQueue.main.asyncAfter(deadline: .now()+0.75) {
+            DDOpenScreenInterstitialManager.shared.showAd()
+            DDOpenScreenInterstitialManager.shared.adDismiss = {
+                if DDCommon.shared.isOBLaunch == false {
+                    // 显示订阅页
+                    DDTool.pushIAPViewController()
+                }
+            }
+        }
+    }
+    
     /// 添加登录的view
     func addLoginView() {
         // 没有登录  把ins登录页嵌在首页的最上层  登录后隐藏登录的view
@@ -130,10 +135,6 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         self.addChild(loginVC)
     }
     
-    @objc func reloadWebView() {
-        loginVC.reload()
-    }
-    
     /// 移除登录的view
     func removeLoginView() {
         if navView.superview != nil {
@@ -142,6 +143,10 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             loginVC.view.removeFromSuperview()
             loginVC.removeFromParent()
         }
+    }
+    
+    @objc func reloadWebView() {
+        loginVC.reload()
     }
     
     func addObservable() {
@@ -188,84 +193,63 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
         // 跳转到人员页面
         vm.goPeopleView = { [weak self] type in
             guard let self = self else { return }
-            
-            switch type {
-            case .dailyNewFollowers:
-                // 新增粉丝
-                DDBurialPoint.shared.coreAction("ins_click_new")
-            case .dailyLostFollowers:
-                // 取关的粉丝
-                DDBurialPoint.shared.coreAction("ins_click_lost")
-            case .dailyProfileVisitors:
-                // 主页访问量
-                DDBurialPoint.shared.coreAction("ins_click_visitor")
-            case .dontFollowMeBack:
-                // 当前账号关注、但未关注当前账号的用户
-                DDBurialPoint.shared.coreAction("ins_click_notfollowback")
-            case .iDontFollowBack:
-                // 关注当前账号、但当前账号未关注的用户
-                DDBurialPoint.shared.coreAction("ins_click_idontfollow")
-            case .whoBlockedMe:
-                // 谁拉黑我
-                DDBurialPoint.shared.coreAction("ins_click_blockme")
-            case .blockedByMe:
-                // 当前账号屏蔽的用户
-                DDBurialPoint.shared.coreAction("ins_click_iblock")
-            case .secretAdmirers:
-                // 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
-                DDBurialPoint.shared.coreAction("ins_click_admire")
-            case .mutualFollowing:
-                // 当前账号关注的用户中、也关注了当前账号的用户
-                DDBurialPoint.shared.coreAction("ins_click_mutual")
-            case .deletedCommentsLikes:
-                // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
-                DDBurialPoint.shared.coreAction("ins_click_delete")
+            // 正在加载  拦截跳转
+            if vm.isLoading {
+                return
             }
-            
             let userInfo = RealmDB.shared.getNewUserInfo() ?? DDUserInfo()
-            
             let vc = DDAnalyticsPeopleViewController()
             vc.typeStr = type.titleString
             switch type {
             case .dailyNewFollowers:
                 // 新增粉丝
                 vc.peopleArr = userInfo.getNewFollowers()
+                DDBurialPoint.shared.coreAction("ins_click_new")
                 DDBurialPoint.shared.pageName("insios_userlist_new")
             case .dailyLostFollowers:
                 // 取关的粉丝
                 vc.peopleArr = userInfo.getLostFollowers()
+                DDBurialPoint.shared.coreAction("ins_click_lost")
                 DDBurialPoint.shared.pageName("insios_userlist_lost")
             case .dailyProfileVisitors:
                 // 主页访问量
                 vc.peopleArr = userInfo.dailyProfileVisitorsList.map{ $0 }
+                DDBurialPoint.shared.coreAction("ins_click_visitor")
                 DDBurialPoint.shared.pageName("insios_userlist_visitor")
             case .dontFollowMeBack:
                 // 当前账号关注、但未关注当前账号的用户
                 vc.peopleArr = userInfo.getDontFollowMeBack()
+                DDBurialPoint.shared.coreAction("ins_click_notfollowback")
                 DDBurialPoint.shared.pageName("insios_userlist_notfollowback")
             case .iDontFollowBack:
                 // 关注当前账号、但当前账号未关注的用户
                 vc.peopleArr = userInfo.getIdontFollowBack()
+                DDBurialPoint.shared.coreAction("ins_click_idontfollow")
                 DDBurialPoint.shared.pageName("insios_userlist_idontfollow")
             case .whoBlockedMe:
                 // 谁拉黑我
                 vc.peopleArr = userInfo.whoBlockedMeList.map{ $0 }
+                DDBurialPoint.shared.coreAction("ins_click_blockme")
                 DDBurialPoint.shared.pageName("insios_userlist_blockme")
             case .blockedByMe:
                 // 当前账号屏蔽的用户
                 vc.peopleArr = userInfo.blockedArr.map{ $0 }
+                DDBurialPoint.shared.coreAction("ins_click_iblock")
                 DDBurialPoint.shared.pageName("insios_userlist_iblock")
             case .secretAdmirers:
                 // 不是粉丝，但经常与当前账号的内容互动（点赞、评论），表现出较高兴趣的人
                 vc.peopleArr = userInfo.getSecretAdmirers()
+                DDBurialPoint.shared.coreAction("ins_click_admire")
                 DDBurialPoint.shared.pageName("insios_userlist_admire")
             case .mutualFollowing:
                 // 当前账号关注的用户中、也关注了当前账号的用户
                 vc.peopleArr = userInfo.getMutualFollowing()
+                DDBurialPoint.shared.coreAction("ins_click_mutual")
                 DDBurialPoint.shared.pageName("insios_userlist_mutual")
             case .deletedCommentsLikes:
                 // 在拉到的帖子中，原本存在于内容上的评论或点赞，后来被用户取消（取消点赞或删除评论）的数量
                 vc.peopleArr = userInfo.deletedCommentsLikesList.map{ $0 }
+                DDBurialPoint.shared.coreAction("ins_click_delete")
                 DDBurialPoint.shared.pageName("insios_userlist_delete")
             }
             self.navigationController?.pushViewController(vc, animated: true)
@@ -276,18 +260,24 @@ class DDAnalyticsViewController: DDViewController, SwiftUIable {
             guard let self = self else { return }
             vm.isShowVipPop = false
             debugPrint("订阅页面false")
-            DispatchQueue.main.asyncAfter(wallDeadline: .now() + 0.1) {
+            DispatchQueue.main.asyncAfter(wallDeadline: .now() + 1) {
                 DDTool.pushIAPViewController()
             }
         }
         
         // ins 登录成功
         NotificationCenter.default.rx.notification(NSNotification.Name(kInsLoginSuccess))
-            .throttle(.seconds(5), scheduler: MainScheduler.instance)
+            .throttle(.seconds(20), scheduler: MainScheduler.instance)
             .observe(on: MainScheduler.instance)
             .subscribe(onNext: { [weak self] _ in
                 guard let self = self else { return }
-                debugPrint("刷新数据-登录成功的通知")
+                debugPrint("[\(Date())]刷新数据-登录成功的通知")
+                let isLogin: Bool = DDUserDefaults.getValue(forKey: kUserInsLogin) as? Bool ?? false
+                if isLogin {
+                    debugPrint("[\(Date())]刷新数据-已经登录成功了，不用刷新数据")
+                    return
+                }
+                debugPrint("[\(Date())]刷新数据-登录成功，现在刷新数据")
                 removeLoginView()
                 vm.burialPointType = .login
                 vm.getAnalyticsData()
@@ -408,35 +398,25 @@ class DDAnalyticsViewModel: ObservableObject {
             self.progress = netProgress
         } finish: { [weak self] userInfo in
             guard let self = self else { return }
-            
-            DispatchQueue.main.async { [weak self] in
-                guard let self = self else { return }
-                getLastUpdatedTime()
-                self.isLoading = false
-                self.userInfo = RealmDB.shared.getNewUserInfo()
-                self.setAnalyticsArr(userInfo)
-                if !DDVipTool.isVip {
-                    debugPrint("显示VIP的提示框。。。")
-                    self.isShowVipPop = true
-                }
-                if burialPointType == .login {
-                    DDBurialPoint.shared.coreAction("ins_update_login")
-                }
-                if burialPointType == .coldStart {
-                    DDBurialPoint.shared.coreAction("ins_update_coldstart")
-                }
-                if burialPointType == .manual {
-                    DDBurialPoint.shared.coreAction("ins_update_manual")
-                }
-                burialPointType = .none
-                
-                DispatchQueue.main.asyncAfter(deadline: .now()+1.0) {
-                    DDTapBackInterstitialManager.shared.showAd()
-                }
-                
-                
+            self.isLoading = false
+            getLastUpdatedTime()
+            self.userInfo = RealmDB.shared.getNewUserInfo()
+            self.setAnalyticsArr(userInfo)
+            if !DDVipTool.isVip {
+                debugPrint("显示VIP的提示框。。。")
+                self.isShowVipPop = true
             }
-            
+            if burialPointType == .login {
+                DDBurialPoint.shared.coreAction("ins_update_login")
+            }
+            if burialPointType == .coldStart {
+                DDBurialPoint.shared.coreAction("ins_update_coldstart")
+            }
+            if burialPointType == .manual {
+                DDBurialPoint.shared.coreAction("ins_update_manual")
+            }
+            burialPointType = .none
+            DDTapBackInterstitialManager.shared.showAd()
         } fail: { [weak self] in
             guard let self = self else { return }
             userInfo = nil

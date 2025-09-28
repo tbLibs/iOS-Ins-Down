@@ -180,13 +180,15 @@
         [cookies enumerateObjectsUsingBlock:^(NSHTTPCookie * _Nonnull obj, NSUInteger idx, BOOL * _Nonnull stop) {
             if([obj.name isEqualToString:@"sessionid"]){
                 [[ThinkingAnalyticsSDK sharedInstance] track:@"ins_login_s"];
-                [[NSUserDefaults standardUserDefaults] setBool:YES forKey:USER_INS_login];
-                [[NSUserDefaults standardUserDefaults] setObject:obj.value forKey:USER_INS_login_SessionID];
+                
                 *stop = YES;
                 [self dismissViewControllerAnimated:YES completion:^{
                     // 发送通知
-                    NSLog(@"ins登录成功-发起通知");
+                    NSLog(@"%@-ins登录成功-发起通知", [NSDate new]);
                     [[NSNotificationCenter defaultCenter] postNotificationName:@"Ins_Login_Success" object:nil];
+                    [[NSUserDefaults standardUserDefaults] setBool:YES forKey:USER_INS_login];
+                    [[NSUserDefaults standardUserDefaults] setObject:obj.value forKey:USER_INS_login_SessionID];
+                    [[NSUserDefaults standardUserDefaults] synchronize];
                     [[DDBurialPoint shared] coreAction:@"login_success"];
                     if(self.callBack){
                         self.callBack();
